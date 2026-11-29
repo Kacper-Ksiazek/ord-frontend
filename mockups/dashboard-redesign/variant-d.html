@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Variant D — Blocks</title>
+		<style>
+			@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap');
+
+			:root {
+				--canvas: #f6f5f2;
+				--surface: #ffffff;
+				--ink: #121110;
+				--ink-body: #2c2b28;
+				--muted: #6b6862;
+				--subtle: #9a968e;
+				--line: #e8e5df;
+				--line-subtle: #f1efea;
+				--accent: #e11d48;
+				--accent-soft: #fff1f3;
+				--accent-line: #fecdd3;
+				--highlight: #fdf0c4;
+				--good: #15803d;
+				--good-soft: #e9f7ee;
+				--bad: #b42318;
+				--bad-soft: #fdecea;
+				--shadow: 0 1px 2px rgba(20, 18, 15, 0.04), 0 12px 32px -16px rgba(20, 18, 15, 0.14);
+				--ai-grad: linear-gradient(120deg, #e11d48 0%, #f97316 55%, #f59e0b 100%);
+			}
+			@media (prefers-color-scheme: dark) {
+				:root {
+					--canvas: #0d0c0b;
+					--surface: #181715;
+					--ink: #ecebe7;
+					--ink-body: #d6d3cd;
+					--muted: #8f8b84;
+					--subtle: #6d6a64;
+					--line: #2b2926;
+					--line-subtle: #211f1d;
+					--accent: #fb7185;
+					--accent-soft: #2a171b;
+					--accent-line: #4c1d27;
+					--highlight: #4a3a12;
+					--good: #4ade80;
+					--good-soft: #12261a;
+					--bad: #f87171;
+					--bad-soft: #2b1514;
+					--shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+				}
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				background: var(--canvas);
+				color: var(--ink-body);
+				font-family: 'Noto Sans', system-ui, sans-serif;
+				font-size: 14px;
+				line-height: 1.5;
+				-webkit-font-smoothing: antialiased;
+			}
+			button {
+				font: inherit;
+				color: inherit;
+			}
+
+			/* ---------- variant switcher ---------- */
+			.variant-bar {
+				position: sticky;
+				top: 0;
+				z-index: 20;
+				display: flex;
+				gap: 6px;
+				align-items: center;
+				padding: 10px 20px;
+				background: color-mix(in srgb, var(--canvas) 80%, transparent);
+				backdrop-filter: blur(12px);
+				border-bottom: 1px solid var(--line);
+				font-size: 12px;
+			}
+			.variant-bar a {
+				color: var(--muted);
+				text-decoration: none;
+				padding: 5px 12px;
+				border-radius: 999px;
+			}
+			.variant-bar a.active {
+				background: var(--ink);
+				color: var(--surface);
+			}
+			.variant-bar .note {
+				margin-left: auto;
+				color: var(--subtle);
+			}
+
+			.page {
+				max-width: 1040px;
+				margin: 0 auto;
+				padding: 40px 24px 80px;
+			}
+
+			.serif {
+				font-family: 'Fraunces', Georgia, serif;
+				font-weight: 400;
+				letter-spacing: -0.02em;
+			}
+			h1,
+			h2,
+			h3 {
+				color: var(--ink);
+				margin: 0;
+			}
+			h2 {
+				font-size: 15px;
+				font-weight: 600;
+			}
+
+			.card {
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-radius: 18px;
+				box-shadow: var(--shadow);
+			}
+
+			/* ---------- buttons ---------- */
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				padding: 10px 16px;
+				border-radius: 10px;
+				font-weight: 600;
+				font-size: 14px;
+				border: 1px solid transparent;
+				cursor: pointer;
+				text-decoration: none;
+				white-space: nowrap;
+				transition:
+					transform 0.12s ease,
+					background 0.15s ease,
+					border-color 0.15s;
+			}
+			.btn:active {
+				transform: scale(0.98);
+			}
+			.btn-primary {
+				background: var(--ink);
+				color: var(--surface);
+			}
+			.btn-primary:hover {
+				background: color-mix(in srgb, var(--ink) 85%, var(--accent));
+			}
+			.btn-ghost {
+				background: transparent;
+				color: var(--ink);
+				border-color: var(--line);
+			}
+			.btn-ghost:hover {
+				border-color: var(--subtle);
+			}
+			.btn-quiet {
+				background: transparent;
+				color: var(--muted);
+				padding: 8px 10px;
+			}
+			.btn-quiet:hover {
+				color: var(--ink);
+			}
+			.btn-lg {
+				padding: 13px 22px;
+				font-size: 15px;
+				border-radius: 12px;
+			}
+
+			/* ---------- AI markers ---------- */
+			.ai-badge {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				font-size: 11px;
+				font-weight: 600;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				color: var(--accent);
+				padding: 3px 9px 3px 7px;
+				border-radius: 999px;
+				background: var(--accent-soft);
+				border: 1px solid var(--accent-line);
+			}
+			.spark {
+				width: 12px;
+				height: 12px;
+				flex: none;
+				background: var(--ai-grad);
+				-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z'/%3E%3C/svg%3E")
+					center/contain no-repeat;
+				mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z'/%3E%3C/svg%3E")
+					center/contain no-repeat;
+			}
+			.ai-edge {
+				position: relative;
+			}
+			.ai-edge::before {
+				content: '';
+				position: absolute;
+				inset: -1px;
+				border-radius: inherit;
+				padding: 1px;
+				background: var(--ai-grad);
+				opacity: 0.55;
+				-webkit-mask:
+					linear-gradient(#000 0 0) content-box,
+					linear-gradient(#000 0 0);
+				-webkit-mask-composite: xor;
+				mask-composite: exclude;
+				pointer-events: none;
+			}
+
+			/* "thinking" state while text streams in */
+			.thinking {
+				color: var(--subtle);
+				display: inline-flex;
+				gap: 4px;
+				align-items: center;
+			}
+			.thinking i {
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				background: var(--accent);
+				animation: blink 1s infinite ease-in-out;
+			}
+			.thinking i:nth-child(2) {
+				animation-delay: 0.15s;
+			}
+			.thinking i:nth-child(3) {
+				animation-delay: 0.3s;
+			}
+			@keyframes blink {
+				0%,
+				80%,
+				100% {
+					opacity: 0.2;
+					transform: scale(0.8);
+				}
+				40% {
+					opacity: 1;
+					transform: scale(1);
+				}
+			}
+
+			.skeleton {
+				border-radius: 8px;
+				height: 12px;
+				background: linear-gradient(
+					90deg,
+					var(--line-subtle) 0%,
+					var(--line) 50%,
+					var(--line-subtle) 100%
+				);
+				background-size: 200% 100%;
+				animation: shimmer 1.3s infinite linear;
+			}
+			@keyframes shimmer {
+				from {
+					background-position: 200% 0;
+				}
+				to {
+					background-position: -200% 0;
+				}
+			}
+
+			.fade-in {
+				animation: fadeIn 0.45s ease both;
+			}
+			@keyframes fadeIn {
+				from {
+					opacity: 0;
+					transform: translateY(6px);
+				}
+				to {
+					opacity: 1;
+					transform: none;
+				}
+			}
+
+			/* ---------- misc ---------- */
+			.muted {
+				color: var(--muted);
+			}
+			.subtle {
+				color: var(--subtle);
+			}
+			mark {
+				background: var(--highlight);
+				color: inherit;
+				padding: 0 3px;
+				border-radius: 4px;
+			}
+			.word {
+				font-weight: 600;
+				color: var(--ink);
+				border-bottom: 1.5px dotted var(--accent);
+				cursor: help;
+			}
+
+			.chip {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				padding: 6px 12px;
+				border-radius: 999px;
+				background: var(--surface);
+				border: 1px solid var(--line);
+				font-size: 13px;
+				color: var(--ink-body);
+				cursor: pointer;
+				transition:
+					border-color 0.15s,
+					background 0.15s;
+			}
+			.chip:hover {
+				border-color: var(--accent-line);
+				background: var(--accent-soft);
+			}
+
+			.persona {
+				width: 36px;
+				height: 36px;
+				border-radius: 50%;
+				flex: none;
+				display: grid;
+				place-items: center;
+				font-weight: 600;
+				font-size: 13px;
+				color: #fff;
+			}
+			.p-sarah {
+				background: linear-gradient(135deg, #f4a26b, #b45309);
+			}
+			.p-max {
+				background: linear-gradient(135deg, #60a5fa, #1d4ed8);
+			}
+			.p-lena {
+				background: linear-gradient(135deg, #c084fc, #7e22ce);
+			}
+			.p-tom {
+				background: linear-gradient(135deg, #4ade80, #15803d);
+			}
+
+			.link {
+				color: var(--muted);
+				text-decoration: none;
+				font-size: 13px;
+			}
+			.link:hover {
+				color: var(--ink);
+			}
+
+			.annot {
+				margin-top: 56px;
+				padding: 18px 22px;
+				border: 1px dashed var(--line);
+				border-radius: 16px;
+				color: var(--muted);
+				font-size: 13px;
+			}
+			.annot h3 {
+				font-size: 13px;
+				margin-bottom: 8px;
+				display: flex;
+				gap: 8px;
+				align-items: center;
+			}
+			.annot ul {
+				margin: 0;
+				padding-left: 18px;
+			}
+			.annot li {
+				margin: 3px 0;
+			}
+
+			@media (max-width: 760px) {
+				.page {
+					padding: 24px 16px 56px;
+				}
+				.variant-bar {
+					padding: 10px 16px;
+				}
+				.variant-bar .note {
+					display: none;
+				}
+			}
+		</style>
+		<style>
+			.ico {
+				width: 18px;
+				height: 18px;
+				flex: none;
+				stroke: currentColor;
+				fill: none;
+				stroke-width: 2;
+				stroke-linecap: round;
+				stroke-linejoin: round;
+			}
+			.ico-sm {
+				width: 15px;
+				height: 15px;
+			}
+
+			.greet {
+				margin-bottom: 20px;
+			}
+			.greet h1 {
+				font-size: 34px;
+				line-height: 1.15;
+			}
+
+			.block-head {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+				margin: 40px 2px 14px;
+			}
+			.block-head h2 {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+			}
+			.block-head p {
+				margin: 2px 0 0;
+				color: var(--muted);
+				font-size: 13px;
+			}
+
+			/* ---------- 1. Explain ---------- */
+			.explain {
+				overflow: hidden;
+			}
+			.explain-top {
+				position: relative;
+				padding: 36px 32px 28px;
+				text-align: center;
+			}
+			.explain-top::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+				background:
+					radial-gradient(
+						420px 160px at 50% 35%,
+						color-mix(in srgb, var(--accent) 8%, transparent),
+						transparent 70%
+					),
+					radial-gradient(
+						300px 120px at 50% 45%,
+						color-mix(in srgb, var(--highlight) 60%, transparent),
+						transparent 70%
+					);
+			}
+			.explain-top > * {
+				position: relative;
+			}
+			.explain-top .q {
+				font-size: 26px;
+				font-weight: 500;
+				letter-spacing: -0.01em;
+				color: var(--ink);
+				margin: 0 0 22px;
+			}
+			.composer {
+				max-width: 620px;
+				margin: 0 auto;
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				padding: 8px 8px 8px 12px;
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-radius: 16px;
+				box-shadow: var(--shadow);
+			}
+			.composer:focus-within {
+				border-color: var(--accent-line);
+			}
+			.lang {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				padding: 6px 10px;
+				border-radius: 10px;
+				border: 1px solid var(--line);
+				background: var(--line-subtle);
+				font-size: 13px;
+				font-weight: 500;
+				cursor: pointer;
+				white-space: nowrap;
+			}
+			.composer input {
+				flex: 1;
+				min-width: 0;
+				border: 0;
+				outline: 0;
+				background: transparent;
+				font: inherit;
+				font-size: 16px;
+				color: var(--ink);
+				padding: 8px 4px;
+			}
+			.composer input::placeholder {
+				color: var(--subtle);
+			}
+			.icon-btn {
+				width: 36px;
+				height: 36px;
+				border-radius: 10px;
+				display: grid;
+				place-items: center;
+				border: 0;
+				background: transparent;
+				color: var(--muted);
+				cursor: pointer;
+			}
+			.icon-btn:hover {
+				background: var(--line-subtle);
+				color: var(--ink);
+			}
+			.send {
+				background: var(--ink);
+				color: var(--surface);
+			}
+			.send:hover {
+				background: var(--ink);
+				color: var(--surface);
+				opacity: 0.9;
+			}
+			.send:disabled {
+				opacity: 0.35;
+				cursor: default;
+			}
+			.try {
+				display: flex;
+				gap: 8px;
+				justify-content: center;
+				flex-wrap: wrap;
+				margin-top: 14px;
+				font-size: 13px;
+				color: var(--subtle);
+				align-items: center;
+			}
+
+			.answer {
+				border-top: 1px solid var(--line);
+				padding: 24px 32px 28px;
+			}
+			.answer[hidden] {
+				display: none;
+			}
+			.answer-head {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+				margin-bottom: 14px;
+			}
+			.answer-head .term {
+				font-size: 22px;
+				color: var(--ink);
+			}
+			.answer .lead {
+				font-size: 16px;
+				line-height: 1.7;
+				color: var(--ink);
+				min-height: 28px;
+			}
+			.em {
+				background: color-mix(in srgb, var(--highlight) 90%, transparent);
+				padding: 1px 4px;
+				border-radius: 6px;
+				font-weight: 500;
+				color: var(--ink);
+			}
+			.label {
+				font-size: 13px;
+				font-weight: 500;
+				color: var(--muted);
+				margin: 20px 0 8px;
+			}
+			.examples {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+			}
+			.examples li {
+				display: flex;
+				align-items: flex-start;
+				gap: 8px;
+				font-size: 15px;
+				color: var(--ink);
+			}
+			.examples li .icon-btn {
+				width: 30px;
+				height: 30px;
+				margin-top: -4px;
+			}
+			.examples li b {
+				font-weight: 600;
+			}
+			.followups {
+				display: flex;
+				gap: 8px;
+				flex-wrap: wrap;
+				margin-top: 22px;
+				padding-top: 18px;
+				border-top: 1px dashed var(--line);
+			}
+			.fu {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				padding: 8px 14px;
+				border-radius: 10px;
+				border: 1px solid var(--line);
+				background: var(--surface);
+				cursor: pointer;
+				font-weight: 500;
+			}
+			.fu:hover {
+				border-color: var(--accent-line);
+				background: var(--accent-soft);
+			}
+			.fu:disabled {
+				opacity: 0.45;
+				cursor: default;
+				background: var(--surface);
+				border-color: var(--line);
+			}
+			.fu-out {
+				margin-top: 4px;
+			}
+			.similar {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+			}
+			.sim {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				padding: 12px 14px;
+				border: 1px solid var(--line);
+				border-radius: 12px;
+			}
+			.sim .grow {
+				flex: 1;
+				min-width: 0;
+			}
+			.sim .grow p {
+				margin: 4px 0 0;
+				font-size: 13px;
+				color: var(--muted);
+			}
+			.sim .add.saved {
+				color: var(--good);
+			}
+
+			/* ---------- 2. Recent words ---------- */
+			.words {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 14px;
+			}
+			.wcard {
+				padding: 20px 20px 16px;
+				display: flex;
+				flex-direction: column;
+			}
+			.wcard .w {
+				display: flex;
+				align-items: baseline;
+				gap: 8px;
+				flex-wrap: wrap;
+			}
+			.wcard .w b {
+				font-size: 20px;
+				color: var(--ink);
+				font-weight: 600;
+			}
+			.wcard .tr {
+				color: var(--muted);
+				font-size: 14px;
+				margin-top: 2px;
+			}
+			.wcard .tags {
+				display: flex;
+				gap: 6px;
+				margin-top: 10px;
+			}
+			.tag {
+				font-size: 12px;
+				padding: 1px 8px;
+				border-radius: 6px;
+				background: var(--line-subtle);
+				color: var(--muted);
+			}
+			.tag-adj {
+				background: var(--good-soft);
+				color: var(--good);
+			}
+			.tag-verb {
+				background: var(--bad-soft);
+				color: var(--bad);
+			}
+			.wcard .ex-head {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				margin: 16px 0 8px;
+			}
+			.wcard .ex-list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				flex: 1;
+			}
+			.wcard .ex-list li {
+				display: flex;
+				gap: 8px;
+				align-items: flex-start;
+				padding: 10px 12px;
+				border-radius: 12px;
+				background: var(--line-subtle);
+				font-size: 14px;
+				line-height: 1.5;
+				color: var(--ink-body);
+				min-height: 44px;
+			}
+			.wcard .ex-list li .icon-btn {
+				width: 26px;
+				height: 26px;
+				margin: -2px 0 0 -4px;
+				border-radius: 8px;
+			}
+			.wcard .ex-list li b {
+				color: var(--ink);
+				font-weight: 600;
+			}
+			.wcard .foot {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				margin-top: 12px;
+			}
+			.regen {
+				font-size: 12px;
+				color: var(--muted);
+				background: none;
+				border: 0;
+				cursor: pointer;
+				display: inline-flex;
+				gap: 4px;
+				align-items: center;
+				padding: 4px 6px;
+				border-radius: 6px;
+			}
+			.regen:hover {
+				color: var(--ink);
+				background: var(--line-subtle);
+			}
+
+			/* ---------- 3. Action cards ---------- */
+			.actions {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 14px;
+			}
+			.action {
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+				padding: 22px;
+				text-decoration: none;
+				color: inherit;
+				transition:
+					transform 0.15s ease,
+					border-color 0.15s ease;
+			}
+			.action:hover {
+				transform: translateY(-2px);
+				border-color: var(--subtle);
+			}
+			.action .badge {
+				width: 44px;
+				height: 44px;
+				border-radius: 12px;
+				display: grid;
+				place-items: center;
+				background: var(--line-subtle);
+				color: var(--ink);
+			}
+			.action.primary {
+				background: var(--ink);
+				border-color: var(--ink);
+				color: var(--surface);
+			}
+			.action.primary .badge {
+				background: color-mix(in srgb, var(--surface) 14%, transparent);
+				color: var(--surface);
+			}
+			.action.primary .desc {
+				color: color-mix(in srgb, var(--surface) 70%, transparent);
+			}
+			.action h3 {
+				font-size: 16px;
+				color: inherit;
+			}
+			.action .desc {
+				color: var(--muted);
+				font-size: 13px;
+				margin-top: 4px;
+			}
+			.action .go {
+				margin-top: auto;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				font-size: 13px;
+				font-weight: 600;
+			}
+			.action .go .meta {
+				font-weight: 400;
+				opacity: 0.7;
+			}
+
+			@media (max-width: 860px) {
+				.words,
+				.actions {
+					grid-template-columns: 1fr;
+				}
+				.explain-top {
+					padding: 28px 16px 22px;
+				}
+				.answer {
+					padding: 20px 18px;
+				}
+				.lang .full {
+					display: none;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<svg width="0" height="0" style="position: absolute">
+			<symbol id="i-sparkles" viewBox="0 0 24 24">
+				<path
+					d="M9.94 14.06 4 16l5.94 1.94L12 24l2.06-6.06L20 16l-5.94-1.94L12 8z"
+					transform="scale(.8) translate(3 -4)"
+				/>
+				<path d="M19 3v4M21 5h-4" />
+			</symbol>
+			<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" /></symbol>
+			<symbol id="i-sliders" viewBox="0 0 24 24">
+				<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4" />
+			</symbol>
+			<symbol id="i-volume" viewBox="0 0 24 24">
+				<path d="M11 5 6 9H2v6h4l5 4V5z" />
+				<path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
+			</symbol>
+			<symbol id="i-book-plus" viewBox="0 0 24 24">
+				<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+				<path d="M12 7v6M9 10h6" />
+			</symbol>
+			<symbol id="i-book-open" viewBox="0 0 24 24">
+				<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+			</symbol>
+			<symbol id="i-msg-plus" viewBox="0 0 24 24">
+				<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+				<path d="M12 7v6M9 10h6" />
+			</symbol>
+			<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+			<symbol id="i-eraser" viewBox="0 0 24 24">
+				<path
+					d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4l10-10a1 1 0 0 1 1.4 0l5.6 5.6a1 1 0 0 1 0 1.4L13 19M22 21H7M5 11l9 9"
+				/>
+			</symbol>
+			<symbol id="i-refresh" viewBox="0 0 24 24">
+				<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" />
+			</symbol>
+			<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+		</svg>
+
+		<nav class="variant-bar">
+			<a href="variant-a.html">A · Daily brief</a>
+			<a href="variant-b.html">B · Coach</a>
+			<a href="variant-c.html">C · Practice feed</a>
+			<a class="active" href="variant-d.html">D · Blocks</a>
+			<span class="note">Mockup · AI content is simulated</span>
+		</nav>
+
+		<main class="page">
+			<div class="greet"><h1 class="serif">Good evening, Kacper.</h1></div>
+
+			<!-- ===== 1. Explain (moved out of the modal) ===== -->
+			<section class="card explain ai-edge">
+				<div class="explain-top">
+					<p class="q">What shall we explore, Kacper?</p>
+					<form class="composer" id="explainForm">
+						<button type="button" class="lang" title="Language of the phrase">
+							🇬🇧 <span class="full">English</span>
+						</button>
+						<input
+							id="phrase"
+							maxlength="80"
+							placeholder="Ask about a word or phrase…"
+							autocomplete="off"
+						/>
+						<button type="button" class="icon-btn" title="Advanced options: context, instruction">
+							<svg class="ico"><use href="#i-sliders" /></svg>
+						</button>
+						<button type="submit" class="icon-btn send" id="send" title="Explain" disabled>
+							<svg class="ico"><use href="#i-arrow-up" /></svg>
+						</button>
+					</form>
+					<div class="try">
+						<span>Try:</span>
+						<button class="chip" data-try="once in a blue moon">once in a blue moon</button>
+						<button class="chip" data-try="to get the hang of">to get the hang of</button>
+						<button class="chip" data-try="capricious">capricious</button>
+					</div>
+				</div>
+
+				<div class="answer" id="answer" hidden>
+					<div class="answer-head">
+						<div>
+							<span class="ai-badge"><span class="spark"></span>Explanation</span>
+							<span class="term serif" id="term"></span>
+						</div>
+						<button class="icon-btn" id="clear" title="Clear">
+							<svg class="ico"><use href="#i-eraser" /></svg>
+						</button>
+					</div>
+					<p class="lead" id="lead"></p>
+					<div class="label" id="exLabel" hidden>Examples</div>
+					<ul class="examples" id="examples"></ul>
+
+					<div class="followups" id="followups" hidden>
+						<button class="fu" data-fu="SIMPLER"><span class="spark"></span>Simpler</button>
+						<button class="fu" data-fu="MORE_EXAMPLES"><span class="spark"></span>More examples</button>
+						<button class="fu" data-fu="SIMILAR_EXPRESSIONS">
+							<span class="spark"></span>Similar expressions
+						</button>
+					</div>
+					<div id="simplerOut" class="fu-out" hidden>
+						<div class="label">Simpler definition</div>
+						<p class="lead" id="simpler"></p>
+					</div>
+					<div id="similarOut" class="fu-out" hidden>
+						<div class="label">Similar expressions</div>
+						<div class="similar" id="similar"></div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ===== 2. Recently added words + AI examples ===== -->
+			<div class="block-head">
+				<div>
+					<h2>Recently added words</h2>
+					<p>Fresh example sentences are generated every time you open the page.</p>
+				</div>
+				<button class="btn btn-quiet" id="regenAll">
+					<svg class="ico ico-sm"><use href="#i-refresh" /></svg>New examples
+				</button>
+			</div>
+			<div class="words" id="words"></div>
+
+			<!-- ===== 3. Action cards ===== -->
+			<div class="block-head"><h2>Jump to</h2></div>
+			<div class="actions">
+				<a class="card action primary" href="#/conversations/new">
+					<span class="badge"
+						><svg class="ico"><use href="#i-msg-plus" /></svg
+					></span>
+					<div>
+						<h3>New conversation</h3>
+						<div class="desc">Pick a persona, tone and topic and start talking.</div>
+					</div>
+					<div class="go">
+						<span>Start</span><svg class="ico ico-sm"><use href="#i-chevron" /></svg>
+					</div>
+				</a>
+				<a class="card action" href="#/words/new">
+					<span class="badge"
+						><svg class="ico"><use href="#i-book-plus" /></svg
+					></span>
+					<div>
+						<h3>Add words</h3>
+						<div class="desc">Paste a word or a whole list; AI fills in the translation and type.</div>
+					</div>
+					<div class="go">
+						<span>Add</span><svg class="ico ico-sm"><use href="#i-chevron" /></svg>
+					</div>
+				</a>
+				<a class="card action" href="#/words">
+					<span class="badge"
+						><svg class="ico"><use href="#i-book-open" /></svg
+					></span>
+					<div>
+						<h3>Your words</h3>
+						<div class="desc">Browse, filter and review everything you’ve saved.</div>
+					</div>
+					<div class="go">
+						<span>Open list <span class="meta">· 74 words</span></span
+						><svg class="ico ico-sm"><use href="#i-chevron" /></svg>
+					</div>
+				</a>
+			</div>
+
+			<aside class="annot">
+				<h3><span class="spark"></span>About these blocks</h3>
+				<ul>
+					<li>
+						<b>Explain</b>: the same flow as today’s modal (greeting, phrase + language, advanced options,
+						explanation with examples, then Simpler / More examples / Similar expressions with “add to
+						register”), but inline on the home page instead of behind the sidebar button. Type any phrase,
+						or use a “Try” chip.
+					</li>
+					<li>
+						<b>Recently added words</b>: the last 3 words. Each gets 2 AI example sentences streamed when
+						the page loads (the same <code>» </code> example format the explainer already returns). ↻
+						regenerates them. 🔊 reads the sentence aloud (the browser’s speech synthesis stands in for
+						TTS).
+					</li>
+					<li>
+						<b>Jump to</b>: three action cards that link to a new conversation, the word adder and the
+						word list.
+					</li>
+					<li>
+						Implementation note: the Explain block can reuse <code>useExplainPhraseFlow</code> as is; only
+						the layout shell (modal → section) changes.
+					</li>
+				</ul>
+			</aside>
+		</main>
+
+		<script>
+			// Simulates AI streaming: shows "thinking" dots, then reveals the element's HTML word by word.
+			window.streamInto = function (el, html, { delay = 650, speed = 28 } = {}) {
+				return new Promise((resolve) => {
+					el.innerHTML = '<span class="thinking"><i></i><i></i><i></i></span>';
+					const tokens = html.match(/<[^>]+>|[^<\s]+\s*|\s+/g) || [];
+					setTimeout(() => {
+						let i = 0;
+						const tick = () => {
+							// skip over tags instantly so only words "type"
+							while (i < tokens.length && tokens[i].startsWith('<')) i++;
+							i++;
+							el.innerHTML = tokens.slice(0, i).join('');
+							if (i < tokens.length) setTimeout(tick, speed);
+							else resolve();
+						};
+						tick();
+					}, delay);
+				});
+			};
+
+			document.querySelectorAll('[data-stream]').forEach((el, idx) => {
+				const html = el.innerHTML.trim();
+				const delay = Number(el.dataset.stream || 0) || 500 + idx * 350;
+				streamInto(el, html, { delay });
+			});
+
+			// Reveal [data-reveal] blocks after a short skeleton phase.
+			document.querySelectorAll('[data-reveal]').forEach((el) => {
+				const skel = el.previousElementSibling;
+				el.hidden = true;
+				setTimeout(
+					() => {
+						if (skel && skel.classList.contains('skeleton-wrap')) skel.remove();
+						el.hidden = false;
+						el.classList.add('fade-in');
+					},
+					Number(el.dataset.reveal) || 1200
+				);
+			});
+		</script>
+		<script>
+			const $ = (id) => document.getElementById(id);
+			const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+			const bold = (sentence, term) => {
+				const i = sentence.toLowerCase().indexOf(term.toLowerCase());
+				return i < 0
+					? esc(sentence)
+					: esc(sentence.slice(0, i)) +
+							'<b>' +
+							esc(sentence.slice(i, i + term.length)) +
+							'</b>' +
+							esc(sentence.slice(i + term.length));
+			};
+			const speak = (text) => {
+				try {
+					speechSynthesis.cancel();
+					const u = new SpeechSynthesisUtterance(text);
+					u.lang = 'en-GB';
+					speechSynthesis.speak(u);
+				} catch (e) {}
+			};
+			const playBtn = (text) => {
+				const b = document.createElement('button');
+				b.className = 'icon-btn';
+				b.title = 'Play example';
+				b.innerHTML = '<svg class="ico ico-sm"><use href="#i-volume"/></svg>';
+				b.addEventListener('click', () => speak(text));
+				return b;
+			};
+
+			/* ---------- 1. Explain ---------- */
+			const ANSWERS = {
+				'once in a blue moon': {
+					lead:
+						'An idiom meaning <span class="em">very rarely</span>. Use it in casual speech for something that happens so seldom it feels unusual. It usually goes at the end of the sentence.',
+					ex: [
+						'I only eat fast food once in a blue moon.',
+						'My brother calls me once in a blue moon, usually when he needs something.'
+					],
+					more: [
+						'We go to the cinema once in a blue moon these days.',
+						'Once in a blue moon, the office actually finishes a meeting early.'
+					],
+					simpler: 'It means <span class="em">almost never</span>.',
+					similar: [
+						[
+							'every now and then',
+							'od czasu do czasu',
+							'More often than “once in a blue moon”: <span class="em">occasionally</span>.'
+						],
+						[
+							'hardly ever',
+							'prawie nigdy',
+							'Neutral adverb phrase, fine in <span class="em">formal</span> writing too.'
+						]
+					]
+				},
+				'to get the hang of': {
+					lead:
+						'A phrasal expression meaning <span class="em">to learn how to do something</span>, usually after some practice. It’s typically followed by <i>something</i> or <i>it</i>.',
+					ex: [
+						'It took me a week to get the hang of the new keyboard layout.',
+						'Don’t worry, you’ll get the hang of it soon.'
+					],
+					more: [
+						'She got the hang of driving in the city after a month.',
+						'Once you get the hang of past tense, it feels natural.'
+					],
+					simpler: 'It means <span class="em">to learn how to do it</span>.',
+					similar: [
+						[
+							'to get used to',
+							'przyzwyczaić się',
+							'About becoming <span class="em">comfortable</span> with something, not skill.'
+						],
+						[
+							'to pick up',
+							'załapać, nauczyć się',
+							'Learning <span class="em">casually</span>, without formal study.'
+						]
+					]
+				},
+				capricious: {
+					lead:
+						'An adjective meaning <span class="em">changing suddenly and unpredictably</span>, especially about mood, behaviour or weather. It sounds rather <span class="em">formal</span>.',
+					ex: [
+						'The weather in the mountains is notoriously capricious.',
+						'Her capricious boss changed the deadline three times.'
+					],
+					more: [
+						'Markets can be capricious in an election year.',
+						'The cat’s capricious mood made it hard to pet him.'
+					],
+					simpler: 'It means <span class="em">often changing your mind or mood</span>.',
+					similar: [
+						[
+							'fickle',
+							'zmienny, niestały',
+							'Often about <span class="em">loyalty or affection</span> that changes easily.'
+						],
+						[
+							'unpredictable',
+							'nieprzewidywalny',
+							'A <span class="em">neutral</span>, everyday alternative.'
+						]
+					]
+				}
+			};
+			const generic = (p) => ({
+				lead: `“${esc(p)}” is used to <span class="em">describe or express an idea</span> in everyday English. (In the real app this explanation streams from the explainer endpoint.)`,
+				ex: [`I heard “${p}” in a podcast yesterday.`, `Can you use “${p}” in a sentence?`],
+				more: [`My teacher used “${p}” twice today.`],
+				simpler: 'A simpler version of the definition would appear here.',
+				similar: [
+					[
+						'similar phrase',
+						'podobne wyrażenie',
+						'A <span class="em">related</span> expression with a short note.'
+					]
+				]
+			});
+
+			let current = null,
+				currentTerm = '';
+			const phrase = $('phrase'),
+				send = $('send');
+			phrase.addEventListener('input', () => {
+				send.disabled = !phrase.value.trim();
+			});
+
+			function addExamples(list, term) {
+				$('exLabel').hidden = false;
+				list.forEach((s, i) =>
+					setTimeout(() => {
+						const li = document.createElement('li');
+						li.className = 'fade-in';
+						li.appendChild(playBtn(s));
+						const span = document.createElement('span');
+						span.innerHTML = bold(s, term);
+						li.appendChild(span);
+						$('examples').appendChild(li);
+					}, i * 450)
+				);
+			}
+
+			async function explain(p) {
+				currentTerm = p.trim();
+				current = ANSWERS[currentTerm.toLowerCase()] || generic(currentTerm);
+				$('answer').hidden = false;
+				$('term').textContent = currentTerm;
+				$('examples').innerHTML = '';
+				$('exLabel').hidden = true;
+				$('followups').hidden = true;
+				$('simplerOut').hidden = true;
+				$('similarOut').hidden = true;
+				document.querySelectorAll('.fu').forEach((b) => (b.disabled = false));
+				send.disabled = true;
+				await streamInto($('lead'), current.lead, { delay: 600, speed: 30 });
+				addExamples(current.ex, currentTerm);
+				setTimeout(() => {
+					$('followups').hidden = false;
+					$('followups').classList.add('fade-in');
+					send.disabled = !phrase.value.trim();
+				}, 1000);
+			}
+
+			$('explainForm').addEventListener('submit', (e) => {
+				e.preventDefault();
+				if (phrase.value.trim()) explain(phrase.value);
+			});
+			document.querySelectorAll('[data-try]').forEach((c) =>
+				c.addEventListener('click', () => {
+					phrase.value = c.dataset.try;
+					explain(c.dataset.try);
+				})
+			);
+			$('clear').addEventListener('click', () => {
+				$('answer').hidden = true;
+				phrase.value = '';
+				send.disabled = true;
+				phrase.focus();
+			});
+
+			document.querySelectorAll('.fu').forEach((b) =>
+				b.addEventListener('click', () => {
+					b.disabled = true;
+					const a = b.dataset.fu;
+					if (a === 'MORE_EXAMPLES') addExamples(current.more, currentTerm);
+					if (a === 'SIMPLER') {
+						$('simplerOut').hidden = false;
+						streamInto($('simpler'), current.simpler, { delay: 500 });
+					}
+					if (a === 'SIMILAR_EXPRESSIONS') {
+						$('similarOut').hidden = false;
+						const box = $('similar');
+						box.innerHTML =
+							'<div class="skeleton" style="height:56px;border-radius:12px"></div><div class="skeleton" style="height:56px;border-radius:12px"></div>';
+						setTimeout(() => {
+							box.innerHTML = '';
+							current.similar.forEach(([w, tr, d], i) => {
+								const row = document.createElement('div');
+								row.className = 'sim fade-in';
+								row.style.animationDelay = i * 120 + 'ms';
+								row.innerHTML = `<div class="grow"><b style="color:var(--ink)">${esc(w)}</b> <span class="subtle">·</span> <span class="muted">${esc(tr)}</span><p>${d}</p></div>
+						<button class="icon-btn add" title="Add “${esc(w)}” to your word register"><svg class="ico ico-sm"><use href="#i-book-plus"/></svg></button>`;
+								const add = row.querySelector('.add');
+								add.addEventListener('click', () => {
+									add.classList.add('saved');
+									add.title = 'Added to your word register';
+									add.innerHTML = '<svg class="ico ico-sm"><use href="#i-check"/></svg>';
+								});
+								box.appendChild(row);
+							});
+						}, 1100);
+					}
+				})
+			);
+
+			/* ---------- 2. Recent words with on-the-fly examples ---------- */
+			const WORDS = [
+				{
+					w: 'capricious',
+					tr: 'kapryśny, zmienny',
+					pos: ['Adjective', 'tag-adj'],
+					reg: 'Formal',
+					pool: [
+						'The capricious spring weather ruined our picnic twice.',
+						'Sarah’s cat is capricious: affectionate one minute, distant the next.',
+						'Investors grew tired of the CEO’s capricious decisions.',
+						'Mountain winds are capricious, so check the forecast often.'
+					]
+				},
+				{
+					w: 'obfuscate',
+					tr: 'zaciemniać, utrudniać zrozumienie',
+					pos: ['Verb', 'tag-verb'],
+					reg: 'Formal',
+					pool: [
+						'The report seemed designed to obfuscate the real costs.',
+						'Please don’t obfuscate the issue with technical jargon.',
+						'Politicians often obfuscate when asked direct questions.',
+						'Long contracts can obfuscate what you’re actually agreeing to.'
+					]
+				},
+				{
+					w: 'laconic',
+					tr: 'lakoniczny, zwięzły',
+					pos: ['Adjective', 'tag-adj'],
+					reg: 'Formal',
+					pool: [
+						'His laconic reply, “Fine.”, ended the discussion.',
+						'The recruiter’s laconic emails made me nervous.',
+						'She has a laconic sense of humour that I really like.',
+						'Grandpa’s laconic texts always end with a full stop.'
+					]
+				}
+			];
+			let round = 0;
+			const words = $('words');
+			WORDS.forEach((d, idx) => {
+				const c = document.createElement('article');
+				c.className = 'card wcard';
+				c.innerHTML = `
+			<div class="w"><b>${d.w}</b></div>
+			<div class="tr">${d.tr}</div>
+			<div class="tags"><span class="tag ${d.pos[1]}">${d.pos[0]}</span><span class="tag">${d.reg}</span></div>
+			<div class="ex-head"><span class="ai-badge"><span class="spark"></span>Examples</span>
+				<button class="regen" title="Generate new examples"><svg class="ico ico-sm"><use href="#i-refresh"/></svg></button></div>
+			<ul class="ex-list"></ul>
+			<div class="foot"><a class="link" href="#/words/${d.w}">Open word ›</a><a class="link" href="#" data-explain="${d.w}">Explain ✦</a></div>`;
+				c.querySelector('.regen').addEventListener('click', () => gen(c, d, idx, ++d.offset));
+				c.querySelector('[data-explain]').addEventListener('click', (e) => {
+					e.preventDefault();
+					phrase.value = d.w;
+					explain(d.w);
+					document.querySelector('.explain').scrollIntoView({ behavior: 'smooth', block: 'start' });
+				});
+				d.offset = 0;
+				words.appendChild(c);
+				gen(c, d, idx, 0);
+			});
+
+			function gen(card, d, idx, offset) {
+				const ul = card.querySelector('.ex-list');
+				ul.innerHTML = '';
+				[0, 1].forEach((k) => {
+					const s = d.pool[(offset * 2 + k) % d.pool.length];
+					const li = document.createElement('li');
+					const span = document.createElement('span');
+					li.appendChild(playBtn(s));
+					li.appendChild(span);
+					ul.appendChild(li);
+					streamInto(span, bold(s, d.w), { delay: 500 + idx * 300 + k * 700, speed: 32 });
+				});
+			}
+			$('regenAll').addEventListener('click', () => {
+				document.querySelectorAll('.wcard').forEach((c, i) => gen(c, WORDS[i], i, ++WORDS[i].offset));
+			});
+		</script>
+	</body>
+</html>

@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Variant A — Daily brief</title>
+		<style>
+			@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap');
+
+			:root {
+				--canvas: #f6f5f2;
+				--surface: #ffffff;
+				--ink: #121110;
+				--ink-body: #2c2b28;
+				--muted: #6b6862;
+				--subtle: #9a968e;
+				--line: #e8e5df;
+				--line-subtle: #f1efea;
+				--accent: #e11d48;
+				--accent-soft: #fff1f3;
+				--accent-line: #fecdd3;
+				--highlight: #fdf0c4;
+				--good: #15803d;
+				--good-soft: #e9f7ee;
+				--bad: #b42318;
+				--bad-soft: #fdecea;
+				--shadow: 0 1px 2px rgba(20, 18, 15, 0.04), 0 12px 32px -16px rgba(20, 18, 15, 0.14);
+				--ai-grad: linear-gradient(120deg, #e11d48 0%, #f97316 55%, #f59e0b 100%);
+			}
+			@media (prefers-color-scheme: dark) {
+				:root {
+					--canvas: #0d0c0b;
+					--surface: #181715;
+					--ink: #ecebe7;
+					--ink-body: #d6d3cd;
+					--muted: #8f8b84;
+					--subtle: #6d6a64;
+					--line: #2b2926;
+					--line-subtle: #211f1d;
+					--accent: #fb7185;
+					--accent-soft: #2a171b;
+					--accent-line: #4c1d27;
+					--highlight: #4a3a12;
+					--good: #4ade80;
+					--good-soft: #12261a;
+					--bad: #f87171;
+					--bad-soft: #2b1514;
+					--shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+				}
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				background: var(--canvas);
+				color: var(--ink-body);
+				font-family: 'Noto Sans', system-ui, sans-serif;
+				font-size: 14px;
+				line-height: 1.5;
+				-webkit-font-smoothing: antialiased;
+			}
+			button {
+				font: inherit;
+				color: inherit;
+			}
+
+			/* ---------- variant switcher ---------- */
+			.variant-bar {
+				position: sticky;
+				top: 0;
+				z-index: 20;
+				display: flex;
+				gap: 6px;
+				align-items: center;
+				padding: 10px 20px;
+				background: color-mix(in srgb, var(--canvas) 80%, transparent);
+				backdrop-filter: blur(12px);
+				border-bottom: 1px solid var(--line);
+				font-size: 12px;
+			}
+			.variant-bar a {
+				color: var(--muted);
+				text-decoration: none;
+				padding: 5px 12px;
+				border-radius: 999px;
+			}
+			.variant-bar a.active {
+				background: var(--ink);
+				color: var(--surface);
+			}
+			.variant-bar .note {
+				margin-left: auto;
+				color: var(--subtle);
+			}
+
+			.page {
+				max-width: 1040px;
+				margin: 0 auto;
+				padding: 40px 24px 80px;
+			}
+
+			.serif {
+				font-family: 'Fraunces', Georgia, serif;
+				font-weight: 400;
+				letter-spacing: -0.02em;
+			}
+			h1,
+			h2,
+			h3 {
+				color: var(--ink);
+				margin: 0;
+			}
+			h2 {
+				font-size: 15px;
+				font-weight: 600;
+			}
+
+			.card {
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-radius: 18px;
+				box-shadow: var(--shadow);
+			}
+
+			/* ---------- buttons ---------- */
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				padding: 10px 16px;
+				border-radius: 10px;
+				font-weight: 600;
+				font-size: 14px;
+				border: 1px solid transparent;
+				cursor: pointer;
+				text-decoration: none;
+				white-space: nowrap;
+				transition:
+					transform 0.12s ease,
+					background 0.15s ease,
+					border-color 0.15s;
+			}
+			.btn:active {
+				transform: scale(0.98);
+			}
+			.btn-primary {
+				background: var(--ink);
+				color: var(--surface);
+			}
+			.btn-primary:hover {
+				background: color-mix(in srgb, var(--ink) 85%, var(--accent));
+			}
+			.btn-ghost {
+				background: transparent;
+				color: var(--ink);
+				border-color: var(--line);
+			}
+			.btn-ghost:hover {
+				border-color: var(--subtle);
+			}
+			.btn-quiet {
+				background: transparent;
+				color: var(--muted);
+				padding: 8px 10px;
+			}
+			.btn-quiet:hover {
+				color: var(--ink);
+			}
+			.btn-lg {
+				padding: 13px 22px;
+				font-size: 15px;
+				border-radius: 12px;
+			}
+
+			/* ---------- AI markers ---------- */
+			.ai-badge {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				font-size: 11px;
+				font-weight: 600;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				color: var(--accent);
+				padding: 3px 9px 3px 7px;
+				border-radius: 999px;
+				background: var(--accent-soft);
+				border: 1px solid var(--accent-line);
+			}
+			.spark {
+				width: 12px;
+				height: 12px;
+				flex: none;
+				background: var(--ai-grad);
+				-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z'/%3E%3C/svg%3E")
+					center/contain no-repeat;
+				mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z'/%3E%3C/svg%3E")
+					center/contain no-repeat;
+			}
+			.ai-edge {
+				position: relative;
+			}
+			.ai-edge::before {
+				content: '';
+				position: absolute;
+				inset: -1px;
+				border-radius: inherit;
+				padding: 1px;
+				background: var(--ai-grad);
+				opacity: 0.55;
+				-webkit-mask:
+					linear-gradient(#000 0 0) content-box,
+					linear-gradient(#000 0 0);
+				-webkit-mask-composite: xor;
+				mask-composite: exclude;
+				pointer-events: none;
+			}
+
+			/* "thinking" state while text streams in */
+			.thinking {
+				color: var(--subtle);
+				display: inline-flex;
+				gap: 4px;
+				align-items: center;
+			}
+			.thinking i {
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				background: var(--accent);
+				animation: blink 1s infinite ease-in-out;
+			}
+			.thinking i:nth-child(2) {
+				animation-delay: 0.15s;
+			}
+			.thinking i:nth-child(3) {
+				animation-delay: 0.3s;
+			}
+			@keyframes blink {
+				0%,
+				80%,
+				100% {
+					opacity: 0.2;
+					transform: scale(0.8);
+				}
+				40% {
+					opacity: 1;
+					transform: scale(1);
+				}
+			}
+
+			.skeleton {
+				border-radius: 8px;
+				height: 12px;
+				background: linear-gradient(
+					90deg,
+					var(--line-subtle) 0%,
+					var(--line) 50%,
+					var(--line-subtle) 100%
+				);
+				background-size: 200% 100%;
+				animation: shimmer 1.3s infinite linear;
+			}
+			@keyframes shimmer {
+				from {
+					background-position: 200% 0;
+				}
+				to {
+					background-position: -200% 0;
+				}
+			}
+
+			.fade-in {
+				animation: fadeIn 0.45s ease both;
+			}
+			@keyframes fadeIn {
+				from {
+					opacity: 0;
+					transform: translateY(6px);
+				}
+				to {
+					opacity: 1;
+					transform: none;
+				}
+			}
+
+			/* ---------- misc ---------- */
+			.muted {
+				color: var(--muted);
+			}
+			.subtle {
+				color: var(--subtle);
+			}
+			mark {
+				background: var(--highlight);
+				color: inherit;
+				padding: 0 3px;
+				border-radius: 4px;
+			}
+			.word {
+				font-weight: 600;
+				color: var(--ink);
+				border-bottom: 1.5px dotted var(--accent);
+				cursor: help;
+			}
+
+			.chip {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				padding: 6px 12px;
+				border-radius: 999px;
+				background: var(--surface);
+				border: 1px solid var(--line);
+				font-size: 13px;
+				color: var(--ink-body);
+				cursor: pointer;
+				transition:
+					border-color 0.15s,
+					background 0.15s;
+			}
+			.chip:hover {
+				border-color: var(--accent-line);
+				background: var(--accent-soft);
+			}
+
+			.persona {
+				width: 36px;
+				height: 36px;
+				border-radius: 50%;
+				flex: none;
+				display: grid;
+				place-items: center;
+				font-weight: 600;
+				font-size: 13px;
+				color: #fff;
+			}
+			.p-sarah {
+				background: linear-gradient(135deg, #f4a26b, #b45309);
+			}
+			.p-max {
+				background: linear-gradient(135deg, #60a5fa, #1d4ed8);
+			}
+			.p-lena {
+				background: linear-gradient(135deg, #c084fc, #7e22ce);
+			}
+			.p-tom {
+				background: linear-gradient(135deg, #4ade80, #15803d);
+			}
+
+			.link {
+				color: var(--muted);
+				text-decoration: none;
+				font-size: 13px;
+			}
+			.link:hover {
+				color: var(--ink);
+			}
+
+			.annot {
+				margin-top: 56px;
+				padding: 18px 22px;
+				border: 1px dashed var(--line);
+				border-radius: 16px;
+				color: var(--muted);
+				font-size: 13px;
+			}
+			.annot h3 {
+				font-size: 13px;
+				margin-bottom: 8px;
+				display: flex;
+				gap: 8px;
+				align-items: center;
+			}
+			.annot ul {
+				margin: 0;
+				padding-left: 18px;
+			}
+			.annot li {
+				margin: 3px 0;
+			}
+
+			@media (max-width: 760px) {
+				.page {
+					padding: 24px 16px 56px;
+				}
+				.variant-bar {
+					padding: 10px 16px;
+				}
+				.variant-bar .note {
+					display: none;
+				}
+			}
+		</style>
+		<style>
+			.brief {
+				padding: 36px 40px 32px;
+				background:
+					radial-gradient(
+						600px 220px at 100% 0%,
+						color-mix(in srgb, var(--accent) 9%, transparent),
+						transparent 70%
+					),
+					radial-gradient(
+						500px 200px at 0% 100%,
+						color-mix(in srgb, #f59e0b 8%, transparent),
+						transparent 70%
+					),
+					var(--surface);
+			}
+			.brief h1 {
+				font-size: 40px;
+				line-height: 1.1;
+				margin: 14px 0 16px;
+			}
+			.brief .letter {
+				font-size: 17px;
+				line-height: 1.65;
+				color: var(--ink-body);
+				max-width: 640px;
+				min-height: 84px;
+			}
+			.brief .actions {
+				display: flex;
+				gap: 8px;
+				align-items: center;
+				margin-top: 24px;
+				flex-wrap: wrap;
+			}
+			.brief .meta {
+				margin-left: auto;
+				display: flex;
+				gap: 16px;
+				color: var(--muted);
+				font-size: 13px;
+			}
+			.brief .meta b {
+				color: var(--ink);
+			}
+
+			.sec-head {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				margin: 40px 2px 14px;
+			}
+			.sec-head p {
+				margin: 2px 0 0;
+				color: var(--muted);
+				font-size: 13px;
+			}
+
+			.ideas {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 14px;
+			}
+			.idea {
+				padding: 18px;
+				display: flex;
+				flex-direction: column;
+				gap: 12px;
+				cursor: pointer;
+				transition:
+					transform 0.15s ease,
+					border-color 0.15s;
+			}
+			.idea:hover {
+				transform: translateY(-2px);
+				border-color: var(--accent-line);
+			}
+			.idea .who {
+				display: flex;
+				gap: 10px;
+				align-items: center;
+			}
+			.idea .who small {
+				display: block;
+				color: var(--muted);
+				font-size: 12px;
+			}
+			.idea .topic {
+				font-size: 15px;
+				font-weight: 600;
+				color: var(--ink);
+				line-height: 1.35;
+			}
+			.idea .uses {
+				display: flex;
+				gap: 4px;
+				flex-wrap: wrap;
+				margin-top: auto;
+			}
+			.idea .uses span {
+				font-size: 12px;
+				padding: 2px 8px;
+				border-radius: 6px;
+				background: var(--highlight);
+			}
+			.idea .foot {
+				display: flex;
+				justify-content: space-between;
+				font-size: 12px;
+				color: var(--subtle);
+			}
+
+			.bottom {
+				display: grid;
+				grid-template-columns: 1.15fr 1fr;
+				gap: 14px;
+				margin-top: 14px;
+			}
+			.wotd {
+				padding: 24px 26px;
+			}
+			.wotd .w {
+				font-size: 34px;
+				margin: 10px 0 2px;
+				color: var(--ink);
+			}
+			.wotd .tr {
+				color: var(--muted);
+			}
+			.wotd .ex {
+				margin: 16px 0 0;
+				padding: 14px 16px;
+				border-radius: 12px;
+				background: var(--line-subtle);
+				font-size: 15px;
+			}
+			.wotd .tip {
+				margin-top: 12px;
+				font-size: 13px;
+				color: var(--muted);
+				display: flex;
+				gap: 8px;
+			}
+			.wotd .acts {
+				display: flex;
+				gap: 8px;
+				margin-top: 18px;
+			}
+
+			.recent {
+				padding: 8px 0;
+			}
+			.recent .r {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				padding: 12px 20px;
+			}
+			.recent .r + .r {
+				border-top: 1px solid var(--line-subtle);
+			}
+			.recent .r .grow {
+				flex: 1;
+				min-width: 0;
+			}
+			.recent .r b {
+				color: var(--ink);
+				font-weight: 600;
+			}
+			.recent .label {
+				padding: 10px 20px 4px;
+				font-size: 11px;
+				font-weight: 600;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--subtle);
+			}
+			.recent .links {
+				display: flex;
+				gap: 16px;
+				padding: 10px 20px 8px;
+				border-top: 1px solid var(--line-subtle);
+			}
+
+			@media (max-width: 860px) {
+				.ideas,
+				.bottom {
+					grid-template-columns: 1fr;
+				}
+				.brief {
+					padding: 26px 22px;
+				}
+				.brief h1 {
+					font-size: 30px;
+				}
+				.brief .meta {
+					margin-left: 0;
+					width: 100%;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="variant-bar">
+			<a class="active" href="variant-a.html">A · Daily brief</a>
+			<a href="variant-b.html">B · Coach</a>
+			<a href="variant-c.html">C · Practice feed</a>
+			<a href="variant-d.html">D · Blocks</a>
+			<span class="note">Mockup · AI content is simulated</span>
+		</nav>
+
+		<main class="page">
+			<!-- AI-written personal brief: the single entry point -->
+			<section class="card brief ai-edge">
+				<span class="ai-badge"><span class="spark"></span>Your evening brief</span>
+				<h1 class="serif">Good evening, Kacper.</h1>
+				<div class="letter" id="letter"></div>
+				<div class="actions">
+					<a class="btn btn-primary btn-lg" href="#" id="cta">Start tonight’s chat with Sarah →</a>
+					<button class="btn btn-quiet" id="regen">↻ Another idea</button>
+					<div class="meta">
+						<span>🔥 <b>3</b> day streak</span>
+						<span><b>74</b> words</span>
+					</div>
+				</div>
+			</section>
+
+			<!-- AI-generated conversation ideas built from your own words -->
+			<div class="sec-head">
+				<div>
+					<h2>Conversations made for you</h2>
+					<p>Each one weaves in words you’ve recently added.</p>
+				</div>
+				<a class="link" href="#">Create your own →</a>
+			</div>
+			<div class="ideas">
+				<article class="card idea">
+					<div class="who">
+						<span class="persona p-max">M</span>
+						<div><b>Max</b><small>Recruiter · Formal</small></div>
+					</div>
+					<div class="topic">A job interview where the interviewer is suspiciously laconic</div>
+					<div class="uses"><span>laconic</span><span>obfuscate</span></div>
+					<div class="foot"><span>Role-play</span><span>~10 min</span></div>
+				</article>
+				<article class="card idea">
+					<div class="who">
+						<span class="persona p-lena">L</span>
+						<div><b>Lena</b><small>Friend · Casual</small></div>
+					</div>
+					<div class="topic">Planning a trip with a friend whose plans keep changing</div>
+					<div class="uses"><span>capricious</span><span>meticulous</span></div>
+					<div class="foot"><span>Small talk</span><span>~8 min</span></div>
+				</article>
+				<article class="card idea">
+					<div class="who">
+						<span class="persona p-tom">T</span>
+						<div><b>Tom</b><small>Journalist · Neutral</small></div>
+					</div>
+					<div class="topic">Debate: is corporate jargon there to inform or to confuse?</div>
+					<div class="uses"><span>obfuscate</span><span>ubiquitous</span></div>
+					<div class="foot"><span>Debate</span><span>~12 min</span></div>
+				</article>
+			</div>
+
+			<div class="bottom">
+				<!-- Word of the evening: AI example + mnemonic -->
+				<section class="card wotd">
+					<span class="ai-badge"><span class="spark"></span>Word of the evening</span>
+					<div class="w serif">capricious</div>
+					<div class="tr">kapryśny, zmienny · adjective · formal</div>
+					<div class="ex" data-stream="1400">
+						“Sarah said the weather in Kraków is so <mark>capricious</mark> that she packs sunglasses
+						<i>and</i> an umbrella.”
+					</div>
+					<div class="tip">
+						<span class="spark" style="margin-top: 4px"></span
+						><span data-stream="2600"
+							>Memory hook: <b>capri</b> comes from Italian for “goat”. Goats jump around
+							unpredictably.</span
+						>
+					</div>
+					<div class="acts">
+						<button class="btn btn-ghost">✓ I know it</button>
+						<button class="btn btn-quiet">Use it in a chat →</button>
+					</div>
+				</section>
+
+				<!-- Compact recents, demoted -->
+				<section class="card recent">
+					<div class="label">Recently</div>
+					<div class="r">
+						<span class="persona p-sarah">S</span>
+						<div class="grow">
+							<b>Weekend Activities and Hobbies</b>
+							<div class="muted" style="font-size: 13px">Sarah · 9 messages · Sep 19</div>
+						</div>
+						<span class="subtle">›</span>
+					</div>
+					<div class="r">
+						<span class="persona" style="background: var(--line-subtle); color: var(--ink)">Aa</span>
+						<div class="grow">
+							<b>capricious, obfuscate, laconic</b>
+							<div class="muted" style="font-size: 13px">3 words added this week</div>
+						</div>
+						<span class="subtle">›</span>
+					</div>
+					<div class="links">
+						<a class="link" href="#">All conversations</a><a class="link" href="#">All words</a
+						><a class="link" href="#">+ Add word</a>
+					</div>
+				</section>
+			</div>
+
+			<aside class="annot">
+				<h3><span class="spark"></span>Where AI comes in</h3>
+				<ul>
+					<li>
+						<b>Brief:</b> a short, personal letter written from your data (last conversation, newest
+						words, streak). It ends with one concrete suggestion and one CTA. “Another idea” regenerates
+						it.
+					</li>
+					<li>
+						<b>Conversations made for you:</b> 3 ready-made setups (persona + tone + topic) generated from
+						your recently added words. One click starts the chat.
+					</li>
+					<li>
+						<b>Word of the evening:</b> an AI example sentence in the context of your conversations, plus
+						a memory hook.
+					</li>
+					<li>
+						Stats come down to the streak and the word count. Recent items are a small block at the
+						bottom.
+					</li>
+					<li>
+						Backend: one endpoint (e.g. <code>GET /dashboard/brief</code>) generated once a day and
+						cached, so the page doesn’t wait on the LLM every visit.
+					</li>
+				</ul>
+			</aside>
+		</main>
+
+		<script>
+			// Simulates AI streaming: shows "thinking" dots, then reveals the element's HTML word by word.
+			window.streamInto = function (el, html, { delay = 650, speed = 28 } = {}) {
+				return new Promise((resolve) => {
+					el.innerHTML = '<span class="thinking"><i></i><i></i><i></i></span>';
+					const tokens = html.match(/<[^>]+>|[^<\s]+\s*|\s+/g) || [];
+					setTimeout(() => {
+						let i = 0;
+						const tick = () => {
+							// skip over tags instantly so only words "type"
+							while (i < tokens.length && tokens[i].startsWith('<')) i++;
+							i++;
+							el.innerHTML = tokens.slice(0, i).join('');
+							if (i < tokens.length) setTimeout(tick, speed);
+							else resolve();
+						};
+						tick();
+					}, delay);
+				});
+			};
+
+			document.querySelectorAll('[data-stream]').forEach((el, idx) => {
+				const html = el.innerHTML.trim();
+				const delay = Number(el.dataset.stream || 0) || 500 + idx * 350;
+				streamInto(el, html, { delay });
+			});
+
+			// Reveal [data-reveal] blocks after a short skeleton phase.
+			document.querySelectorAll('[data-reveal]').forEach((el) => {
+				const skel = el.previousElementSibling;
+				el.hidden = true;
+				setTimeout(
+					() => {
+						if (skel && skel.classList.contains('skeleton-wrap')) skel.remove();
+						el.hidden = false;
+						el.classList.add('fade-in');
+					},
+					Number(el.dataset.reveal) || 1200
+				);
+			});
+		</script>
+		<script>
+			const briefs = [
+				{
+					text:
+						'It’s been a while since you talked with <b>Sarah</b>. Last time you were great at describing hobbies, but the past tense slipped twice (<i>“I have went”</i>). This week you added three formal adjectives: <mark>capricious</mark>, <mark>laconic</mark> and <mark>obfuscate</mark>. Want to put them to work in a 10-minute chat about weekend plans gone wrong?',
+					cta: 'Start tonight’s chat with Sarah →'
+				},
+				{
+					text:
+						'Quick idea for tonight: a <b>mock job interview with Max</b>. He’ll answer in a <mark>laconic</mark> way, and your job is to get real answers out of him. It’s a good way to practise follow-up questions and polite pushback, two things your last chat didn’t have much of.',
+					cta: 'Start the interview with Max →'
+				},
+				{
+					text:
+						'Short on time? Do a <b>5-minute warm-up</b>: describe your last weekend in five sentences, all in the past tense. I’ll fix them on the fly and slip in <mark>meticulous</mark> where it fits.',
+					cta: 'Start a 5-minute warm-up →'
+				}
+			];
+			let i = 0;
+			const letter = document.getElementById('letter');
+			const cta = document.getElementById('cta');
+			const show = () => {
+				cta.textContent = briefs[i].cta;
+				streamInto(letter, briefs[i].text, { delay: 700, speed: 26 });
+			};
+			document.getElementById('regen').addEventListener('click', () => {
+				i = (i + 1) % briefs.length;
+				show();
+			});
+			show();
+		</script>
+	</body>
+</html>
