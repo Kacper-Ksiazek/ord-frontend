@@ -113,6 +113,27 @@
 		'Geist Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
 		'Segoe UI Symbol', 'Noto Color Emoji';
 
+	/*
+	 * Type scale — one step larger than Tailwind's defaults (12/14/16 → 13/15/17) with roomier
+	 * line heights, so dense screens (conversation threads, coach panel) stay readable.
+	 */
+	--text-xs: 0.8125rem;
+	--text-xs--line-height: 1.25rem;
+	--text-sm: 0.9375rem;
+	--text-sm--line-height: 1.5rem;
+	--text-base: 1.0625rem;
+	--text-base--line-height: 1.75rem;
+	--text-lg: 1.1875rem;
+	--text-lg--line-height: 1.875rem;
+	--text-xl: 1.375rem;
+	--text-xl--line-height: 2rem;
+	--text-2xl: 1.625rem;
+	--text-2xl--line-height: 2.25rem;
+	--text-3xl: 2rem;
+	--text-3xl--line-height: 2.5rem;
+	--text-4xl: 2.5rem;
+	--text-4xl--line-height: 2.875rem;
+
 	/* Radius scale: rounded-chip / rounded-control / rounded-card (+ rounded-full for pills) */
 	--radius-chip: 0.5rem;
 	--radius-control: 0.75rem;

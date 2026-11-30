@@ -45,12 +45,12 @@
 
 	.body {
 		@apply text-base text-ink-body;
-		@apply leading-normal;
+		@apply leading-relaxed;
 	}
 
 	.body-small {
 		@apply text-sm text-ink-body;
-		@apply leading-normal;
+		@apply leading-relaxed;
 	}
 
 	.body-xs {
@@ -60,12 +60,12 @@
 
 	.content-long {
 		@apply text-ink-body;
-		@apply text-base tracking-[0.012em] leading-[1.7];
+		@apply text-base tracking-[0.006em] leading-[1.75];
 	}
 
-	/* Conversation session message bubbles — smaller type, looser lines */
+	/* Conversation session message bubbles — reading-size type, loose lines for inline highlights */
 	.message-body {
-		@apply text-sm text-ink tracking-[0.012em] leading-[1.7];
+		@apply text-base text-ink tracking-[0.004em] leading-[1.75];
 	}
 
 	/* Labels */
