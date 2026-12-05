@@ -13,9 +13,19 @@
 		/** While the sentence is still streaming, audio playback is not offered yet. */
 		streaming?: boolean;
 		dataTestId?: string;
+		/** Smaller, quieter text for dense cards. */
+		compact?: boolean;
 	}
 
-	let { example, phrase, audioId, language, streaming = false, dataTestId }: Props = $props();
+	let {
+		example,
+		phrase,
+		audioId,
+		language,
+		streaming = false,
+		dataTestId,
+		compact = false
+	}: Props = $props();
 
 	const parts = $derived.by((): HighlightPart<'phrase'>[] => {
 		const term = phrase.trim();
@@ -28,7 +38,11 @@
 	class="group flex items-start gap-2 border-l-2 border-line py-0.5 pl-3 transition-colors hover:border-ink/30"
 	data-testid={dataTestId}
 >
-	<span class="message-body min-w-0 flex-1 text-base text-ink">
+	<span
+		class={compact
+			? 'min-w-0 flex-1 text-sm leading-relaxed text-ink-body'
+			: 'message-body min-w-0 flex-1 text-base text-ink'}
+	>
 		{#each parts as part, index (index)}
 			{#if part.highlight}
 				<span class="font-semibold">{part.text}</span>
