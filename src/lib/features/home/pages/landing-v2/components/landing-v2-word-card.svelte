@@ -1,18 +1,22 @@
 <script lang="ts">
-	import { ChevronRight, Sparkles } from 'lucide-svelte';
+	import { ChevronRight, RefreshCw, Sparkles } from 'lucide-svelte';
 	import { PhraseExamplesStream } from '$aiExplainer';
 	import { getWordTypeBadgeColor, getWordTypeLabel } from '$words/shared/constants';
 	import WordExtraMarkBadge from '$words/shared/components/word-extra-mark-badge.svelte';
 	import { Badge } from '$lib/components/utils/badge';
 	import { E2E_TEST_IDS } from '$home/testing/test-ids';
+	import { cn } from '$lib/utils/cn';
 	import type { WordListItem } from '$words';
 	import type { LanguageName } from '$lib/types/core/domain/languages';
 	import * as m from '$lib/paraglide/messages.js';
+	import MasteryPips from './progress-demo/mastery-pips.svelte';
+	import { MASTERY_LEVEL_LABELS, demoMasteryForWord } from './progress-demo/progress-demo-data';
 
 	interface Props {
 		word: WordListItem;
 		language: LanguageName;
-		onExplain: (phrase: string) => void;
+		/** When omitted, the card hides its Explain action. */
+		onExplain?: (phrase: string) => void;
 	}
 
 	let { word, language, onExplain }: Props = $props();
@@ -20,19 +24,33 @@
 	const id = $derived(word.id ?? '');
 	const sourceWord = $derived(word.sourceWord ?? '');
 	const definition = $derived(word.definition?.trim() || word.translation?.trim() || sourceWord);
+
+	// DEMO ONLY: fake mastery until the API exposes masteryLevel / nextReviewAt.
+	const mastery = $derived(demoMasteryForWord(id || sourceWord));
+	const isDue = $derived(mastery.dueInDays <= 0);
+
+	let examples = $state<ReturnType<typeof PhraseExamplesStream> | null>(null);
+
+	const actionClass =
+		'inline-flex items-center gap-1 rounded-lg px-1.5 py-1 text-ink-muted transition-colors hover:bg-accent-soft hover:text-ink';
 </script>
 
 <article
-	class="flex w-full min-w-0 flex-col gap-4 rounded-[10px] border border-line bg-surface p-4"
+	class="flex w-full min-w-0 flex-col gap-4 rounded-card border border-line bg-surface p-5"
 	data-testid={E2E_TEST_IDS.landingV2.recentWordCard(id)}
 >
-	<header class="flex flex-col gap-1.5">
+	<header class="flex flex-col gap-2.5">
 		<div class="flex items-start justify-between gap-3">
-			<h3 class="min-w-0 text-2xl leading-tight font-semibold tracking-tight break-words text-ink">
-				{sourceWord}
-			</h3>
+			<div class="min-w-0">
+				<h3 class="text-lg leading-snug font-semibold tracking-tight break-words text-ink">
+					{sourceWord}
+				</h3>
+				{#if word.translation}
+					<p class="truncate text-sm text-ink-muted">{word.translation}</p>
+				{/if}
+			</div>
 			{#if word.type || word.extraMark}
-				<div class="flex shrink-0 flex-wrap items-center justify-end gap-1.5 pt-1">
+				<div class="flex shrink-0 flex-wrap items-center justify-end gap-1.5 pt-0.5">
 					{#if word.type}
 						<Badge color={getWordTypeBadgeColor(word.type)}>{getWordTypeLabel(word.type)}</Badge>
 					{/if}
@@ -42,31 +60,53 @@
 				</div>
 			{/if}
 		</div>
-		{#if word.translation}
-			<p class="text-sm leading-snug text-ink-muted">{word.translation}</p>
-		{/if}
+
+		<div class="flex items-center justify-between gap-3 text-xs">
+			<span class="flex min-w-0 items-center gap-2 text-ink-muted">
+				<MasteryPips level={mastery.level} />
+				{MASTERY_LEVEL_LABELS[mastery.level]}
+			</span>
+			<span
+				class={cn(
+					'shrink-0 rounded-full px-2 py-0.5 font-medium tabular-nums',
+					isDue ? 'bg-highlight text-ink' : 'bg-accent-soft text-ink-muted'
+				)}
+			>
+				{isDue ? 'Due today' : `Review in ${mastery.dueInDays}d`}
+			</span>
+		</div>
 	</header>
 
 	<div class="flex-1">
-		<PhraseExamplesStream phrase={sourceWord} {language} {definition} />
+		<PhraseExamplesStream bind:this={examples} phrase={sourceWord} {language} {definition} compact />
 	</div>
 
-	<div class="flex items-center justify-between gap-2 border-t border-line-subtle pt-3 text-sm">
-		<a
-			href="/words"
-			class="inline-flex items-center gap-1 text-ink-muted underline-offset-2 hover:text-ink hover:underline"
-		>
+	<footer class="flex items-center justify-between gap-2 border-t border-line-subtle pt-3 text-xs">
+		<a href="/words" class={actionClass}>
 			{m['features.home.landing-v2.word_open']()}
-			<ChevronRight class="size-4 shrink-0" aria-hidden="true" />
+			<ChevronRight class="size-3.5 shrink-0" aria-hidden="true" />
 		</a>
-		<button
-			type="button"
-			class="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-ink-muted transition-colors hover:bg-accent-soft hover:text-ink"
-			data-testid={E2E_TEST_IDS.landingV2.recentWordExplain(id)}
-			onclick={() => onExplain(sourceWord)}
-		>
-			<Sparkles class="size-4 shrink-0" aria-hidden="true" />
-			{m['features.home.landing-v2.word_explain']()}
-		</button>
-	</div>
+		<div class="flex items-center gap-1">
+			<button
+				type="button"
+				class={actionClass}
+				aria-label={m['features.ai-explainer.phrase-examples.regenerate']({ word: sourceWord })}
+				title={m['features.ai-explainer.phrase-examples.regenerate']({ word: sourceWord })}
+				onclick={() => examples?.regenerate()}
+			>
+				<RefreshCw class="size-3.5 shrink-0" aria-hidden="true" />
+			</button>
+			{#if onExplain}
+				<button
+					type="button"
+					class={actionClass}
+					data-testid={E2E_TEST_IDS.landingV2.recentWordExplain(id)}
+					onclick={() => onExplain(sourceWord)}
+				>
+					<Sparkles class="size-3.5 shrink-0" aria-hidden="true" />
+					{m['features.home.landing-v2.word_explain']()}
+				</button>
+			{/if}
+		</div>
+	</footer>
 </article>
