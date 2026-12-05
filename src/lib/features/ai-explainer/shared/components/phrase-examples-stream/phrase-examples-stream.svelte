@@ -15,9 +15,11 @@
 		definition: string;
 		/** How many sentences to show; extra ones from the model are dropped. */
 		maxExamples?: number;
+		/** Drops the "AI examples" header and shrinks the text; the host renders regenerate via `regenerate()`. */
+		compact?: boolean;
 	}
 
-	let { phrase, language, definition, maxExamples = 2 }: Props = $props();
+	let { phrase, language, definition, maxExamples = 2, compact = false }: Props = $props();
 
 	const testIds = E2E_TEST_IDS.phraseExamples;
 	const stream = usePhraseExamplesStream(() => ({ phrase, language, definition }));
@@ -32,6 +34,15 @@
 		isWaiting ? Math.max(0, maxExamples - examples.length - (partial ? 1 : 0)) : 0
 	);
 	const skeletonSlots = $derived(Array.from({ length: placeholderCount }, (_, index) => index));
+
+	/** For compact hosts that render their own regenerate control. */
+	export function regenerate() {
+		void stream.generate();
+	}
+
+	export function isBusy() {
+		return isWaiting;
+	}
 
 	function start() {
 		if (hasStarted) {
@@ -63,38 +74,49 @@
 	});
 </script>
 
-<div bind:this={rootEl} class="flex flex-col gap-2" data-testid={testIds.root}>
-	<div class="flex items-center justify-between gap-2">
-		<span class="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
-			<Sparkles class="size-3.5" aria-hidden="true" />
-			{m['features.ai-explainer.phrase-examples.label']()}
-		</span>
-		<IconButton
-			icon={RefreshCw}
-			ariaLabel={m['features.ai-explainer.phrase-examples.regenerate']({ word: phrase })}
-			tooltip={m['features.ai-explainer.phrase-examples.regenerate']({ word: phrase })}
-			type="OUTLINED"
-			variant="TEXT"
-			disabled={isWaiting}
-			dataTestId={testIds.regenerate}
-			class="size-7 shrink-0 border-none text-ink-muted"
-			iconClass="size-3.5"
-			onClick={stream.generate}
-		/>
-	</div>
+<div
+	bind:this={rootEl}
+	class={compact ? 'flex flex-col' : 'flex flex-col gap-2'}
+	data-testid={testIds.root}
+>
+	{#if !compact}
+		<div class="flex items-center justify-between gap-2">
+			<span class="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+				<Sparkles class="size-3.5" aria-hidden="true" />
+				{m['features.ai-explainer.phrase-examples.label']()}
+			</span>
+			<IconButton
+				icon={RefreshCw}
+				ariaLabel={m['features.ai-explainer.phrase-examples.regenerate']({ word: phrase })}
+				tooltip={m['features.ai-explainer.phrase-examples.regenerate']({ word: phrase })}
+				type="OUTLINED"
+				variant="TEXT"
+				disabled={isWaiting}
+				dataTestId={testIds.regenerate}
+				class="size-7 shrink-0 border-none text-ink-muted"
+				iconClass="size-3.5"
+				onClick={stream.generate}
+			/>
+		</div>
+	{/if}
 
 	{#if stream.hasError && examples.length === 0}
 		<p class="rounded-[10px] bg-accent-soft px-3 py-2.5 text-sm text-ink-muted" role="alert">
 			{m['features.ai-explainer.phrase-examples.error']()}
 		</p>
 	{:else}
-		<ul class="flex flex-col gap-3" aria-live="polite" aria-busy={isWaiting}>
+		<ul
+			class={compact ? 'flex flex-col gap-2.5' : 'flex flex-col gap-3'}
+			aria-live="polite"
+			aria-busy={isWaiting}
+		>
 			{#each examples as example, index (`${index}-${example}`)}
 				<ExampleListItem
 					{example}
 					{phrase}
 					{language}
 					audioId={`phrase-example-${phrase}-${index}`}
+					{compact}
 					dataTestId={testIds.item(index)}
 				/>
 			{/each}
@@ -104,6 +126,7 @@
 					{phrase}
 					{language}
 					audioId={`phrase-example-${phrase}-partial`}
+					{compact}
 					streaming
 				/>
 			{/if}
