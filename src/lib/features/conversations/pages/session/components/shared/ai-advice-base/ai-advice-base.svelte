@@ -73,7 +73,7 @@
 	<div class="flex flex-col gap-4">
 		{#if showCategoryLabel && categoryLabel}
 			<div
-				class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-ink-muted"
+				class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink-muted"
 			>
 				{#if CategoryIcon}
 					<span

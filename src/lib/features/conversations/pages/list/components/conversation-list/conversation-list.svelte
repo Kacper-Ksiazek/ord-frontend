@@ -32,7 +32,7 @@
 {#snippet recencyBucketLabel(section: RecencyBucket)}
 	<h2
 		id="conversations-section-{section}"
-		class="mb-2 text-[11px] font-semibold uppercase tracking-wide text-ink-muted"
+		class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-muted"
 	>
 		{recencyLabel(section)}
 	</h2>

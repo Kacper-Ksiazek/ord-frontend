@@ -2,6 +2,8 @@
 
 Temporary devtools (seed buttons, debug overlays, `*-devtools.svelte` helpers) stay out of shipped feature components. Remove them before merge, or gate behind explicit local-only tooling documented in `dev/` — never leave imports and `data-*-devtools` handlers in production `.svelte` files.
 
+Files outside `src` (mockups, screenshots, local tool config) are covered by `git/no-scratch-artifacts-in-commits.md`.
+
 ## Good
 
 ```text
