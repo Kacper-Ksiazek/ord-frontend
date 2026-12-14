@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import { authStore } from '$auth/stores';
 	import { createWordsQuery } from '$words';
 	import { E2E_TEST_IDS } from '$home/testing/test-ids';
@@ -18,6 +19,10 @@
 	const wordsQuery = createWordsQuery(() => ({ language, page: 0, perPage: RECENT_WORDS_COUNT }));
 	const recentWords = $derived(wordsQuery.data?.data ?? []);
 	const wordsTotal = $derived(wordsQuery.data?.pagination?.totalResults ?? null);
+
+	function explainPhrase(phrase: string) {
+		goto(`/explain?phrase=${encodeURIComponent(phrase)}`);
+	}
 </script>
 
 <svelte:head>
@@ -45,7 +50,12 @@
 							}}
 						/>
 					{:else}
-						<LandingV2RecentWords words={recentWords} {language} isPending={wordsQuery.isPending} />
+						<LandingV2RecentWords
+							words={recentWords}
+							{language}
+							isPending={wordsQuery.isPending}
+							onExplain={explainPhrase}
+						/>
 					{/if}
 				{/snippet}
 			</ProgressDemoSection>

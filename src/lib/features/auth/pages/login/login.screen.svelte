@@ -2,6 +2,7 @@
 	import { AxiosError } from 'axios';
 	import { ArrowRight, Loader2, Mail, ShieldCheck } from 'lucide-svelte';
 	import { onMount } from 'svelte';
+	import { fade } from 'svelte/transition';
 	import { browser } from '$app/env';
 	import { afterNavigate, goto, replaceState } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -18,9 +19,61 @@
 	import { Alert } from '$lib/components/utils/alert';
 	import { m } from '$lib/paraglide/messages.js';
 	import { getLocale } from '$lib/paraglide/runtime';
+	import { AmbientBackground } from '$lib/components/utils/ambient-background';
 	import { loginDeepLinkKey, parseLoginDeepLink } from './utils/parse-login-deep-link';
 
 	const loginCopyIntro = introStagger({ startDelay: 0.28, interval: 0.08 });
+
+	// Crossfade between steps: old step fades out, new one fades in after it.
+	const prefersReducedMotion =
+		browser && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const stepFadeOut = prefersReducedMotion ? 0 : 160;
+	const stepFadeIn = prefersReducedMotion ? 0 : 220;
+	const stepFadeDelay = prefersReducedMotion ? 0 : 160;
+
+	let stepAreaEl: HTMLElement | undefined = $state();
+	let heightFrom: number | null = null;
+	let heightTo: number | null = null;
+
+	// The area is vertically centered, so an instant height change would make everything jump.
+	// Animate it from the leaving step's height to the entering step's height instead.
+	function animateStepAreaHeight() {
+		if (heightFrom === null || heightTo === null || !stepAreaEl) {
+			return;
+		}
+
+		if (heightFrom !== heightTo && !prefersReducedMotion) {
+			stepAreaEl.animate([{ height: `${heightFrom}px` }, { height: `${heightTo}px` }], {
+				duration: 320,
+				easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+			});
+		}
+
+		heightFrom = null;
+		heightTo = null;
+	}
+
+	/** The node type Svelte passes to transition functions. */
+	type TransitionNode = Parameters<typeof fade>[0];
+
+	// Lift the leaving step out of flow so the incoming step doesn't shift while both overlap.
+	function leaveAbsolute(node: TransitionNode, params: { duration: number }) {
+		const el = node as HTMLElement;
+		heightFrom = el.offsetHeight;
+		el.style.position = 'absolute';
+		el.style.inset = '0 0 auto 0';
+		animateStepAreaHeight();
+
+		return fade(el, params);
+	}
+
+	function enterFade(node: TransitionNode, params: { duration: number; delay: number }) {
+		heightTo = (node as HTMLElement).offsetHeight;
+		animateStepAreaHeight();
+
+		return fade(node, params);
+	}
+
 	const initialDeepLink = parseLoginDeepLink(page.url.searchParams);
 
 	let step = $state<'email' | 'otp'>(initialDeepLink.email ? 'otp' : 'email');
@@ -180,7 +233,9 @@
 	<title>{m['auth.login.title']()}</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-sm px-4" data-testid={E2E_TEST_IDS.login.page}>
+<AmbientBackground />
+
+<div class="relative z-10 mx-auto w-full max-w-sm px-4" data-testid={E2E_TEST_IDS.login.page}>
 	<div class="mb-8 flex justify-center">
 		<OrdLogo size="xl" animate id="login-ord-logo" />
 	</div>
@@ -192,7 +247,7 @@
 		>
 			{step === 'email' ? m['auth.login.title']() : m['auth.login.verify_otp_title']()}
 		</h1>
-		<p data-intro class="mb-8 text-center text-[15px] leading-[22px] text-ink-muted">
+		<p data-intro class="mb-8 text-center text-base leading-6 text-ink-muted">
 			{step === 'email' ? m['auth.login.email_subtitle']() : m['auth.login.otp_subtitle']({ email })}
 		</p>
 
@@ -205,79 +260,88 @@
 			</div>
 		{/if}
 
-		<div data-intro>
-			{#if step === 'email'}
-				<form
-					class="flex flex-col gap-4"
-					data-testid={E2E_TEST_IDS.login.emailForm}
-					onsubmit={(e) => {
-						e.preventDefault();
-						void handleEmailSubmit();
-					}}
+		<div data-intro class="relative" bind:this={stepAreaEl}>
+			{#key step}
+				<div
+					in:enterFade={{ duration: stepFadeIn, delay: stepFadeDelay }}
+					out:leaveAbsolute={{ duration: stepFadeOut }}
 				>
-					<Input
-						dataTestId={E2E_TEST_IDS.login.emailInput}
-						type="email"
-						bind:value={email}
-						leftAdornment={Mail}
-						placeholder={m['auth.login.email_placeholder']()}
-						ariaLabel={m['auth.login.email_placeholder']()}
-					/>
+					{#if step === 'email'}
+						<form
+							class="flex flex-col gap-4"
+							data-testid={E2E_TEST_IDS.login.emailForm}
+							onsubmit={(e) => {
+								e.preventDefault();
+								void handleEmailSubmit();
+							}}
+						>
+							<Input
+								dataTestId={E2E_TEST_IDS.login.emailInput}
+								type="email"
+								bind:value={email}
+								leftAdornment={Mail}
+								inputClass="h-12 text-base"
+								adornmentClass="w-5 h-5"
+								placeholder={m['auth.login.email_placeholder']()}
+								ariaLabel={m['auth.login.email_placeholder']()}
+							/>
 
-					<Button
-						class="w-full justify-center"
-						dataTestId={E2E_TEST_IDS.login.emailSubmit}
-						disabled={requestOtpMutation.isPending || !email || !email.includes('@')}
-						onClick={() => void handleEmailSubmit()}
-					>
-						<span class="inline-flex items-center gap-1.5">
-							{requestOtpMutation.isPending
-								? m['auth.login.sending_code']()
-								: m['auth.login.continue_button']()}
-							{#if requestOtpMutation.isPending}
-								<Loader2 class="size-4 shrink-0 animate-spin" aria-hidden="true" />
-							{:else}
-								<ArrowRight class="size-4 shrink-0" aria-hidden="true" />
-							{/if}
-						</span>
-					</Button>
-				</form>
-			{:else}
-				<form
-					class="flex flex-col gap-4"
-					data-testid={E2E_TEST_IDS.login.otpForm}
-					onsubmit={(e) => {
-						e.preventDefault();
-						void handleOtpSubmit();
-					}}
-				>
-					<OtpInput
-						bind:value={otpCode}
-						oncomplete={handleOtpComplete}
-						error={!!error}
-						disabled={isOtpVerificationPending}
-					/>
-					<p class="text-center text-sm text-ink-muted">
-						{m['auth.login.otp_instruction']()}
-					</p>
+							<Button
+								class="h-12 w-full justify-center text-base"
+								dataTestId={E2E_TEST_IDS.login.emailSubmit}
+								disabled={requestOtpMutation.isPending || !email || !email.includes('@')}
+								onClick={() => void handleEmailSubmit()}
+							>
+								<span class="inline-flex items-center gap-1.5">
+									{requestOtpMutation.isPending
+										? m['auth.login.sending_code']()
+										: m['auth.login.continue_button']()}
+									{#if requestOtpMutation.isPending}
+										<Loader2 class="size-4 shrink-0 animate-spin" aria-hidden="true" />
+									{:else}
+										<ArrowRight class="size-4 shrink-0" aria-hidden="true" />
+									{/if}
+								</span>
+							</Button>
+						</form>
+					{:else}
+						<form
+							class="flex flex-col gap-4"
+							data-testid={E2E_TEST_IDS.login.otpForm}
+							onsubmit={(e) => {
+								e.preventDefault();
+								void handleOtpSubmit();
+							}}
+						>
+							<OtpInput
+								bind:value={otpCode}
+								oncomplete={handleOtpComplete}
+								error={!!error}
+								disabled={isOtpVerificationPending}
+							/>
+							<p class="text-center text-base text-ink-muted">
+								{m['auth.login.otp_instruction']()}
+							</p>
 
-					<Button
-						class="w-full justify-center"
-						dataTestId={E2E_TEST_IDS.login.otpSubmit}
-						disabled={isOtpVerificationPending || otpCode.length !== 6}
-						onClick={() => void handleOtpSubmit()}
-					>
-						<span class="inline-flex items-center gap-1.5">
-							{isOtpVerificationPending ? m['auth.login.verifying']() : m['auth.login.verify_button']()}
-							{#if isOtpVerificationPending}
-								<Loader2 class="size-4 shrink-0 animate-spin" aria-hidden="true" />
-							{:else}
-								<ShieldCheck class="size-4 shrink-0" aria-hidden="true" />
-							{/if}
-						</span>
-					</Button>
-				</form>
-			{/if}
+							<Button
+								class="h-12 w-full justify-center text-base"
+								dataTestId={E2E_TEST_IDS.login.otpSubmit}
+								disabled={isOtpVerificationPending || otpCode.length !== 6}
+								onClick={() => void handleOtpSubmit()}
+							>
+								<span class="inline-flex items-center gap-1.5">
+									{isOtpVerificationPending ? m['auth.login.verifying']() : m['auth.login.verify_button']()}
+									{#if isOtpVerificationPending}
+										<Loader2 class="size-4 shrink-0 animate-spin" aria-hidden="true" />
+									{:else}
+										<ShieldCheck class="size-4 shrink-0" aria-hidden="true" />
+									{/if}
+								</span>
+							</Button>
+						</form>
+					{/if}
+				</div>
+			{/key}
 		</div>
 	</div>
 </div>

@@ -22,6 +22,7 @@
 		onfocus,
 		onblur,
 		onInput,
+		ariaKeyShortcuts,
 		dataTestId
 	}: AutoHeightTextareaProps = $props();
 
@@ -144,7 +145,11 @@
 		}
 	}
 
-	export { resetHeight };
+	function focus() {
+		textareaElement?.focus();
+	}
+
+	export { resetHeight, focus };
 </script>
 
 <div
@@ -172,6 +177,7 @@
 		bind:value
 		{disabled}
 		aria-invalid={lengthConstraintActive && !isValid ? true : undefined}
+		aria-keyshortcuts={ariaKeyShortcuts}
 		{onfocus}
 		{onblur}
 		onkeydown={handleKeyDown}

@@ -112,7 +112,7 @@
 {/snippet}
 
 {#snippet bucketHeading(bucket: TimeBucket)}
-	<h2 class="mb-2 text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+	<h2 class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">
 		{bucketLabel(bucket)}
 	</h2>
 {/snippet}
