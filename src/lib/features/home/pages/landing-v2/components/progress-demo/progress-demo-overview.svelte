@@ -101,10 +101,10 @@
 		</div>
 		<button
 			type="button"
-			class="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-canvas transition-colors hover:bg-ink/90"
+			class="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold whitespace-nowrap text-canvas transition-colors hover:bg-ink/90 focus-visible:ring-2 focus-visible:ring-ink/25 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
 		>
 			<Play class="size-4" aria-hidden="true" />
-			Start review game
+			Start review
 		</button>
 	</section>
 </div>

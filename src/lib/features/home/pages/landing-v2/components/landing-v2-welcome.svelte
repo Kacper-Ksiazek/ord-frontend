@@ -16,7 +16,16 @@
 	// DEMO ONLY: hard-coded English copy until the layout is settled; move to paraglide afterwards.
 	const firstName = $derived(name?.trim().split(/\s+/)[0] ?? '');
 	const lead = $derived(firstName ? 'Welcome back,' : 'Welcome back');
-	const leadLetters = $derived([...lead]);
+	/** Letters grouped per word, so a word never breaks mid-letter on narrow screens. */
+	const leadWords = $derived(
+		lead.split(' ').reduce<{ letters: string[]; start: number }[]>((words, word) => {
+			const previous = words.at(-1);
+			const start = previous ? previous.start + previous.letters.length : 0;
+
+			return [...words, { letters: [...word], start }];
+		}, [])
+	);
+	const leadLetterCount = $derived(lead.replaceAll(' ', '').length);
 
 	const today = new Intl.DateTimeFormat('en', {
 		weekday: 'long',
@@ -46,21 +55,16 @@
 			class="text-4xl leading-tight font-semibold tracking-tight text-balance text-ink sm:text-5xl lg:text-6xl"
 			aria-label={firstName ? `${lead} ${firstName}` : lead}
 		>
-			<span aria-hidden="true">
-				{#each leadLetters as letter, index (index)}
-					<span
-						class="welcome-letter inline-block whitespace-pre"
-						style:--delay="{120 + index * LETTER_STAGGER_MS}ms">{letter}</span
-					>
-				{/each}
-				{#if firstName}
-					<span
-						class="welcome-name ml-[0.25em] inline-block"
-						style:--delay="{120 + leadLetters.length * LETTER_STAGGER_MS + 80}ms"
-					>
-						{firstName}
-					</span>
-				{/if}
+			<span class="flex flex-wrap justify-center gap-x-[0.25em]" aria-hidden="true">
+				{#each leadWords as word, wordIndex (wordIndex)}<span class="inline-block whitespace-nowrap"
+						>{#each word.letters as letter, index (index)}<span
+								class="welcome-letter inline-block"
+								style:--delay="{120 + (word.start + index) * LETTER_STAGGER_MS}ms">{letter}</span
+							>{/each}</span
+					>{/each}{#if firstName}<span
+						class="welcome-name inline-block whitespace-nowrap"
+						style:--delay="{120 + leadLetterCount * LETTER_STAGGER_MS + 80}ms">{firstName}</span
+					>{/if}
 			</span>
 		</h1>
 	</div>
@@ -68,7 +72,7 @@
 	{#if children}
 		<div
 			class="welcome-fade w-full"
-			style:--delay="{120 + leadLetters.length * LETTER_STAGGER_MS + 400}ms"
+			style:--delay="{120 + leadLetterCount * LETTER_STAGGER_MS + 400}ms"
 		>
 			{@render children()}
 		</div>
