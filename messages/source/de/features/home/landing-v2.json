@@ -1,5 +1,5 @@
 {
-	"page_title": "Start (v2)",
+	"page_title": "Start",
 	"recent_words_title": "Zuletzt hinzugefügte Wörter",
 	"recent_words_description": "Bei jedem Besuch werden neue Beispielsätze erzeugt.",
 	"recent_words_empty": {
@@ -15,7 +15,8 @@
 	},
 	"load_error": {
 		"header": "Deine letzten Wörter konnten nicht geladen werden",
-		"try_again": "Erneut versuchen"
+		"try_again": "Erneut versuchen",
+		"description_fallback": "Etwas ist schiefgelaufen. Versuch es erneut."
 	},
 	"quick_actions_label": "Schnellzugriffe",
 	"carousel_previous": "Vorherige Wörter",

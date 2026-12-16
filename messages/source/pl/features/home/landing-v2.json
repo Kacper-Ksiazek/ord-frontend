@@ -1,5 +1,5 @@
 {
-	"page_title": "Start (v2)",
+	"page_title": "Start",
 	"recent_words_title": "Ostatnio dodane słówka",
 	"recent_words_description": "Przy każdym wejściu na stronę generujemy nowe przykładowe zdania.",
 	"recent_words_empty": {
@@ -15,7 +15,8 @@
 	},
 	"load_error": {
 		"header": "Nie udało się wczytać ostatnich słówek",
-		"try_again": "Spróbuj ponownie"
+		"try_again": "Spróbuj ponownie",
+		"description_fallback": "Coś poszło nie tak. Spróbuj ponownie."
 	},
 	"quick_actions_label": "Skróty",
 	"carousel_previous": "Poprzednie słówka",

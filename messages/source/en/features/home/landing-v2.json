@@ -1,5 +1,5 @@
 {
-	"page_title": "Home (v2)",
+	"page_title": "Home",
 	"recent_words_title": "Recently added words",
 	"recent_words_description": "Fresh example sentences are generated each time you open this page.",
 	"recent_words_empty": {
@@ -15,7 +15,8 @@
 	},
 	"load_error": {
 		"header": "Could not load your recent words",
-		"try_again": "Try again"
+		"try_again": "Try again",
+		"description_fallback": "Something went wrong. Try again."
 	},
 	"quick_actions_label": "Shortcuts",
 	"carousel_previous": "Previous words",

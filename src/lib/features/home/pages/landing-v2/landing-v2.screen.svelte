@@ -43,7 +43,7 @@
 							variant="error"
 							header={m['features.home.landing-v2.load_error.header']()}
 							description={wordsQuery.error?.message ||
-								m['features.home.home.load_error.description_fallback']()}
+								m['features.home.landing-v2.load_error.description_fallback']()}
 							primaryButton={{
 								label: m['features.home.landing-v2.load_error.try_again'](),
 								onClick: () => wordsQuery.refetch()
