@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { scrollReveal } from '$lib/attachments';
-	import { BookOpen } from 'lucide-svelte';
+	import { BookOpen, CirclePlus } from 'lucide-svelte';
+	import { CaptureWordsPopover } from '$words';
 	import { Carousel } from '$lib/components/navigation/carousel';
 	import { StatusPanel } from '$lib/components/utils/status-panel';
 	import Skeleton from '$lib/components/utils/skeleton.svelte';
@@ -44,10 +44,7 @@
 	Contrast panel: the local `dark` class re-scopes the theme tokens (they are `@theme inline`),
 	so this block and its cards render with the dark palette in both app themes.
 -->
-<div
-	class="dark rounded-card bg-black p-5 text-ink ring-1 ring-white/10 sm:p-6"
-	{@attach scrollReveal({ y: 28, duration: 0.75 })}
->
+<div class="dark rounded-card bg-black p-5 text-ink ring-1 ring-white/10 sm:p-6">
 	{#if isPending || words.length === 0}
 		<section class="flex flex-col gap-3" data-testid={E2E_TEST_IDS.landingV2.recentWordsSection}>
 			{@render heading()}
@@ -68,13 +65,28 @@
 					{/each}
 				</div>
 			{:else}
-				<div data-testid={E2E_TEST_IDS.landingV2.recentWordsEmpty}>
+				<div
+					class="flex flex-col items-center gap-2 pb-6"
+					data-testid={E2E_TEST_IDS.landingV2.recentWordsEmpty}
+				>
 					<StatusPanel
 						variant="information"
-						class="!flex-none !py-10"
+						class="!flex-none !pt-10 !pb-2"
 						header={m['features.home.landing-v2.recent_words_empty.header']()}
 						description={m['features.home.landing-v2.recent_words_empty.description']()}
 					/>
+					<CaptureWordsPopover isSidebarExpanded={false}>
+						{#snippet trigger({ open })}
+							<button
+								type="button"
+								class="inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-canvas transition-colors hover:bg-ink/90 focus-visible:ring-2 focus-visible:ring-ink/25 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
+								onclick={open}
+							>
+								<CirclePlus class="size-4" aria-hidden="true" />
+								{m['features.home.landing-v2.recent_words_empty_action']()}
+							</button>
+						{/snippet}
+					</CaptureWordsPopover>
 				</div>
 			{/if}
 		</section>

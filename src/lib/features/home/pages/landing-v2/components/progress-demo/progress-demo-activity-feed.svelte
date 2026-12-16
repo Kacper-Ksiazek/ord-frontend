@@ -1,8 +1,9 @@
 <script lang="ts">
-	import { scrollReveal } from '$lib/attachments';
 	import { Activity, Award, CirclePlus, Gamepad2, GraduationCap } from 'lucide-svelte';
 	import type { Component } from 'svelte';
 	import { cn } from '$lib/utils/cn';
+	import { getLocale } from '$lib/paraglide/runtime';
+	import * as m from '$lib/paraglide/messages.js';
 	import type { DemoActivityEvent, DemoActivityKind } from './progress-demo-data';
 
 	interface Props {
@@ -25,27 +26,28 @@
 		ACHIEVEMENT_UNLOCKED: 'bg-score-high-soft text-ink'
 	};
 
-	const timeFormat = new Intl.DateTimeFormat('en', {
-		weekday: 'short',
-		hour: '2-digit',
-		minute: '2-digit',
-		timeZone: 'UTC'
-	});
+	const timeFormat = $derived(
+		new Intl.DateTimeFormat(getLocale(), {
+			weekday: 'short',
+			hour: '2-digit',
+			minute: '2-digit',
+			timeZone: 'UTC'
+		})
+	);
 </script>
 
-<section
-	class="flex flex-col gap-3 rounded-card border border-line bg-surface p-5"
-	{@attach scrollReveal({ interval: 0.06 })}
->
-	<header data-reveal class="flex items-start gap-2">
-		<Activity class="mt-0.5 size-5 shrink-0 text-ink-muted" aria-hidden="true" />
-		<h3 class="text-base font-semibold tracking-tight text-ink">Recent activity</h3>
+<section class="flex flex-col gap-3 rounded-card border border-line bg-surface p-5">
+	<header class="flex items-center gap-2">
+		<Activity class="size-5 shrink-0 text-ink-muted" aria-hidden="true" />
+		<h3 class="text-base font-semibold tracking-tight text-ink">
+			{m['features.home.landing-v2.progress.activity_title']()}
+		</h3>
 	</header>
 
 	<ol class="flex flex-col gap-3">
 		{#each events as event (event.id)}
 			{@const Icon = KIND_ICON[event.kind]}
-			<li data-reveal class="flex items-start gap-3">
+			<li class="flex items-start gap-3">
 				<span
 					class={cn(
 						'flex size-8 shrink-0 items-center justify-center rounded-full',
@@ -57,7 +59,7 @@
 				</span>
 				<div class="min-w-0 flex-1">
 					<p class="truncate text-sm font-medium text-ink">{event.title}</p>
-					<p class="truncate text-xs text-ink-muted">
+					<p class="text-xs text-ink-muted">
 						{event.detail} · {timeFormat.format(new Date(event.at))}
 					</p>
 				</div>

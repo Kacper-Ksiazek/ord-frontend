@@ -10,7 +10,8 @@
 	import type { LanguageName } from '$lib/types/core/domain/languages';
 	import * as m from '$lib/paraglide/messages.js';
 	import MasteryPips from './progress-demo/mastery-pips.svelte';
-	import { MASTERY_LEVEL_LABELS, demoMasteryForWord } from './progress-demo/progress-demo-data';
+	import { masteryLevelLabel } from './progress-demo/mastery-labels';
+	import { demoMasteryForWord } from './progress-demo/progress-demo-data';
 
 	interface Props {
 		word: WordListItem;
@@ -64,7 +65,7 @@
 		<div class="flex items-center justify-between gap-3 text-xs">
 			<span class="flex min-w-0 items-center gap-2 text-ink-muted">
 				<MasteryPips level={mastery.level} />
-				{MASTERY_LEVEL_LABELS[mastery.level]}
+				{masteryLevelLabel(mastery.level)}
 			</span>
 			<span
 				class={cn(
@@ -72,7 +73,9 @@
 					isDue ? 'bg-highlight text-ink' : 'bg-accent-soft text-ink-muted'
 				)}
 			>
-				{isDue ? 'Due today' : `Review in ${mastery.dueInDays}d`}
+				{isDue
+					? m['features.home.landing-v2.progress.due_today']()
+					: m['features.home.landing-v2.progress.review_in']({ days: mastery.dueInDays })}
 			</span>
 		</div>
 	</header>

@@ -19,5 +19,54 @@
 	},
 	"quick_actions_label": "Schnellzugriffe",
 	"carousel_previous": "Vorherige Wörter",
-	"carousel_next": "Nächste Wörter"
+	"carousel_next": "Nächste Wörter",
+	"welcome": {
+		"lead_returning": "Willkommen zurück",
+		"lead_first": "Willkommen"
+	},
+	"actions_extra": {
+		"explain_title": "Ausdruck erklären",
+		"games_title": "Spiele",
+		"soon": "Bald",
+		"games_soon_hint": "Spiele kommen bald",
+		"explain_title_short": "Erklären"
+	},
+	"recent_words_empty_action": "Erste Wörter hinzufügen",
+	"progress": {
+		"title": "Dein Fortschritt",
+		"demo_badge": "Demo · statische Daten",
+		"week": "Woche {week}",
+		"level": "Level {level}",
+		"xp_today": "+{xp} XP heute",
+		"xp_total": "{xp} XP gesamt",
+		"xp_to_next": "{current} / {target} XP bis Level {level}",
+		"xp_bar_label": "Fortschritt bis Level {level}",
+		"streak": "{count} Tage in Folge",
+		"streak_best": "Rekord: {count} Tage",
+		"streak_days_label": "Letzte {total} Tage: an {active} aktiv",
+		"review_title": "Als Nächstes wiederholen",
+		"review_due": "Heute fällig: {count}",
+		"review_start": "Wiederholung starten",
+		"review_not_reviewed": "Noch nicht wiederholt",
+		"review_accuracy": "{percent}% richtig",
+		"review_next_in": "Richtig → nächste in {days} T",
+		"mastery_title": "Wortschatz-Beherrschung",
+		"mastery_summary": "{total} Wörter · {percent}% beherrscht · +{week} diese Woche",
+		"mastery_bar_label": "Wörter nach Beherrschungsstufe",
+		"mastery_pips_label": "Stufe {level} von {max}: {label}",
+		"mastery_levels": {
+			"new": "Neu",
+			"seen": "Gesehen",
+			"learning": "Lernend",
+			"familiar": "Vertraut",
+			"strong": "Sicher",
+			"mastered": "Beherrscht"
+		},
+		"due_today": "Heute fällig",
+		"review_in": "Wiederholung in {days} T",
+		"goals_title": "Ziele",
+		"goals_today": "Heute",
+		"goals_this_week": "Diese Woche",
+		"activity_title": "Letzte Aktivität"
+	}
 }

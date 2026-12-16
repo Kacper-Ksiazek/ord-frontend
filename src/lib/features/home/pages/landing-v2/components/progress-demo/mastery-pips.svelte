@@ -1,11 +1,8 @@
 <script lang="ts">
 	import { cn } from '$lib/utils/cn';
-	import {
-		MASTERY_LEVEL_BG,
-		MASTERY_LEVEL_LABELS,
-		MASTERY_MAX_LEVEL,
-		type MasteryLevel
-	} from './progress-demo-data';
+	import * as m from '$lib/paraglide/messages.js';
+	import { masteryLevelLabel } from './mastery-labels';
+	import { MASTERY_LEVEL_BG, MASTERY_MAX_LEVEL, type MasteryLevel } from './progress-demo-data';
 
 	interface Props {
 		level: MasteryLevel;
@@ -20,7 +17,11 @@
 <span
 	class={cn('inline-flex items-center gap-1', className)}
 	role="img"
-	aria-label="Mastery {level} of {MASTERY_MAX_LEVEL}: {MASTERY_LEVEL_LABELS[level]}"
+	aria-label={m['features.home.landing-v2.progress.mastery_pips_label']({
+		level,
+		max: MASTERY_MAX_LEVEL,
+		label: masteryLevelLabel(level)
+	})}
 >
 	{#each pips as pip (pip)}
 		<span

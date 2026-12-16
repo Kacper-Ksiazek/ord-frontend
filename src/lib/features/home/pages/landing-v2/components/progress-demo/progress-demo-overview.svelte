@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { scrollReveal } from '$lib/attachments';
-	import { Flame, Play, RotateCcw, Zap } from 'lucide-svelte';
+	import { Flame, Zap } from 'lucide-svelte';
 	import { cn } from '$lib/utils/cn';
+	import { getLocale } from '$lib/paraglide/runtime';
+	import * as m from '$lib/paraglide/messages.js';
 	import type { DemoProgressOverview } from './progress-demo-data';
 
 	interface Props {
@@ -13,98 +14,112 @@
 	const levelPercent = $derived(
 		Math.round((overview.xp.xpIntoLevel / overview.xp.xpForNextLevel) * 100)
 	);
+	const nextLevel = $derived(overview.xp.level + 1);
 	const maxDayXp = $derived(Math.max(...overview.streak.lastDays.map((day) => day.xp), 1));
-	const numberFormat = new Intl.NumberFormat('en');
+	const activeDays = $derived(overview.streak.lastDays.filter((day) => day.xp > 0).length);
 
-	const cardClass = 'flex flex-col gap-4 rounded-card border border-line bg-surface p-5';
-	const labelClass = 'text-xs font-medium tracking-wide text-ink-muted uppercase';
+	const numberFormat = $derived(new Intl.NumberFormat(getLocale()));
+	const weekdayFormat = $derived(
+		new Intl.DateTimeFormat(getLocale(), { weekday: 'narrow', timeZone: 'UTC' })
+	);
+	const dayFormat = $derived(
+		new Intl.DateTimeFormat(getLocale(), { day: 'numeric', month: 'short', timeZone: 'UTC' })
+	);
+
+	/** Active days get a stronger fill the more XP they earned; idle days stay an outline. */
+	const dayTone = (xp: number) => {
+		if (xp === 0) return 'border border-line bg-transparent';
+
+		const share = xp / maxDayXp;
+
+		if (share > 0.66) return 'bg-score-perfect';
+		if (share > 0.33) return 'bg-score-perfect/70';
+
+		return 'bg-score-perfect/40';
+	};
 </script>
 
-<div class="grid grid-cols-1 gap-4 md:grid-cols-3" {@attach scrollReveal({ interval: 0.1 })}>
-	<!-- XP & level -->
-	<section data-reveal class={cardClass} aria-label="Experience">
-		<div class="flex items-center justify-between">
-			<span class={labelClass}>Level</span>
+<section
+	class="grid grid-cols-1 divide-y divide-line-subtle rounded-card border border-line bg-surface md:grid-cols-2 md:divide-x md:divide-y-0"
+	aria-label={m['features.home.landing-v2.progress.title']()}
+>
+	<!-- Level & XP -->
+	<div class="flex flex-col gap-4 p-5">
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<h3 class="text-xl font-semibold tracking-tight text-ink tabular-nums">
+				{m['features.home.landing-v2.progress.level']({ level: overview.xp.level })}
+			</h3>
 			<span
 				class="inline-flex items-center gap-1 rounded-full bg-highlight px-2 py-0.5 text-xs font-semibold text-ink tabular-nums"
 			>
-				<Zap class="size-3.5" aria-hidden="true" />+{overview.xp.today} XP today
+				<Zap class="size-3.5" aria-hidden="true" />
+				{m['features.home.landing-v2.progress.xp_today']({ xp: overview.xp.today })}
 			</span>
 		</div>
-		<div class="flex items-baseline gap-3">
-			<span class="text-4xl font-bold tracking-tight text-ink tabular-nums">
-				{overview.xp.level}
-			</span>
-			<span class="text-sm text-ink-muted tabular-nums">
-				{numberFormat.format(overview.xp.total)} XP total
-			</span>
-		</div>
-		<div class="flex flex-col gap-1.5">
+		<div class="flex flex-col gap-2">
 			<div
 				class="h-2 w-full overflow-hidden rounded-full bg-accent-soft"
 				role="progressbar"
 				aria-valuemin={0}
 				aria-valuemax={overview.xp.xpForNextLevel}
 				aria-valuenow={overview.xp.xpIntoLevel}
-				aria-label="Progress to level {overview.xp.level + 1}"
+				aria-label={m['features.home.landing-v2.progress.xp_bar_label']({ level: nextLevel })}
 			>
-				<div data-reveal-bar class="h-full rounded-full bg-ink" style:width="{levelPercent}%"></div>
+				<div class="h-full rounded-full bg-ink" style:width="{levelPercent}%"></div>
 			</div>
-			<p class="text-xs text-ink-muted tabular-nums">
-				{overview.xp.xpIntoLevel} / {numberFormat.format(overview.xp.xpForNextLevel)} XP to level
-				{overview.xp.level + 1}
-			</p>
+			<div
+				class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-ink-muted tabular-nums"
+			>
+				<span>
+					{m['features.home.landing-v2.progress.xp_to_next']({
+						current: numberFormat.format(overview.xp.xpIntoLevel),
+						target: numberFormat.format(overview.xp.xpForNextLevel),
+						level: nextLevel
+					})}
+				</span>
+				<span>
+					{m['features.home.landing-v2.progress.xp_total']({
+						xp: numberFormat.format(overview.xp.total)
+					})}
+				</span>
+			</div>
 		</div>
-	</section>
+	</div>
 
-	<!-- Streak -->
-	<section data-reveal class={cardClass} aria-label="Streak">
-		<div class="flex items-center justify-between">
-			<span class={labelClass}>Streak</span>
-			<span class="text-xs text-ink-muted tabular-nums">Best: {overview.streak.longest} days</span>
-		</div>
-		<div class="flex items-baseline gap-2">
-			<Flame
-				class={cn(
-					'size-7 self-center',
-					overview.streak.activeToday ? 'text-accent' : 'text-ink-subtle'
-				)}
-				aria-hidden="true"
-			/>
-			<span class="text-4xl font-bold tracking-tight text-ink tabular-nums">
-				{overview.streak.current}
+	<!-- Streak: a 14-day calendar strip rather than a chart -->
+	<div class="flex flex-col gap-4 p-5">
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<h3 class="flex items-center gap-1.5 text-xl font-semibold tracking-tight text-ink tabular-nums">
+				<Flame
+					class={cn('size-5', overview.streak.activeToday ? 'text-accent' : 'text-ink-subtle')}
+					aria-hidden="true"
+				/>
+				{m['features.home.landing-v2.progress.streak']({ count: overview.streak.current })}
+			</h3>
+			<span class="text-xs text-ink-muted tabular-nums">
+				{m['features.home.landing-v2.progress.streak_best']({ count: overview.streak.longest })}
 			</span>
-			<span class="text-sm text-ink-muted">days in a row</span>
 		</div>
-		<div class="flex h-10 items-end gap-1" aria-label="XP per day, last 14 days">
-			{#each overview.streak.lastDays as day (day.date)}
-				<div
-					class={cn('flex-1 rounded-sm', day.xp === 0 ? 'bg-line-subtle' : 'bg-score-perfect')}
-					style:height={day.xp === 0 ? '4px' : `${Math.max(18, (day.xp / maxDayXp) * 100)}%`}
-					title="{day.date}: {day.xp} XP"
-				></div>
-			{/each}
-		</div>
-	</section>
-
-	<!-- Review queue -->
-	<section data-reveal class={cn(cardClass, 'justify-between')} aria-label="Review queue">
-		<div class="flex items-center justify-between">
-			<span class={labelClass}>Due for review</span>
-			<RotateCcw class="size-4 text-ink-muted" aria-hidden="true" />
-		</div>
-		<div class="flex items-baseline gap-2">
-			<span class="text-4xl font-bold tracking-tight text-ink tabular-nums">
-				{overview.mastery.dueToday}
-			</span>
-			<span class="text-sm text-ink-muted">words waiting today</span>
-		</div>
-		<button
-			type="button"
-			class="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold whitespace-nowrap text-canvas transition-colors hover:bg-ink/90 focus-visible:ring-2 focus-visible:ring-ink/25 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
+		<ol
+			class="grid grid-cols-[repeat(14,minmax(0,1fr))] gap-1"
+			aria-label={m['features.home.landing-v2.progress.streak_days_label']({
+				total: overview.streak.lastDays.length,
+				active: activeDays
+			})}
 		>
-			<Play class="size-4" aria-hidden="true" />
-			Start review
-		</button>
-	</section>
-</div>
+			{#each overview.streak.lastDays as day (day.date)}
+				{@const date = new Date(`${day.date}T00:00:00Z`)}
+				<li class="flex flex-col items-center gap-1">
+					<span
+						class={cn('aspect-square w-full max-w-6 rounded-[5px]', dayTone(day.xp))}
+						title="{dayFormat.format(date)}: {day.xp} XP"
+					></span>
+					<span class="text-[11px] leading-none text-ink-muted" aria-hidden="true">
+						{weekdayFormat.format(date)}
+					</span>
+					<span class="sr-only">{dayFormat.format(date)}: {day.xp} XP</span>
+				</li>
+			{/each}
+		</ol>
+	</div>
+</section>

@@ -32,7 +32,7 @@
 <PageContentContainer class="max-w-[1440px]">
 	<ContentCard data-testid={E2E_TEST_IDS.landingV2.page}>
 		<div class="flex flex-col gap-8">
-			<LandingV2Welcome name={authStore.user?.name}>
+			<LandingV2Welcome name={authStore.user?.name} isFirstVisit={wordsTotal === 0}>
 				<LandingV2QuickActions {wordsTotal} />
 			</LandingV2Welcome>
 

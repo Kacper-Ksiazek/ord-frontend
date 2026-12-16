@@ -237,15 +237,6 @@ export const demoDueWords: DemoDueWord[] = [
 	}
 ];
 
-export const MASTERY_LEVEL_LABELS: Record<MasteryLevel, string> = {
-	0: 'New',
-	1: 'Seen',
-	2: 'Learning',
-	3: 'Familiar',
-	4: 'Strong',
-	5: 'Mastered'
-};
-
 /** Background token per mastery level — reuses the muted score scale from the theme. */
 export const MASTERY_LEVEL_BG: Record<MasteryLevel, string> = {
 	0: 'bg-line',

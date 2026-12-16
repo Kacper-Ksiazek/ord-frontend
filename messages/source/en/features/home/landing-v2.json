@@ -19,5 +19,54 @@
 	},
 	"quick_actions_label": "Shortcuts",
 	"carousel_previous": "Previous words",
-	"carousel_next": "Next words"
+	"carousel_next": "Next words",
+	"welcome": {
+		"lead_returning": "Welcome back",
+		"lead_first": "Welcome"
+	},
+	"actions_extra": {
+		"explain_title": "Explain a phrase",
+		"games_title": "Games",
+		"soon": "Soon",
+		"games_soon_hint": "Games are coming soon",
+		"explain_title_short": "Explain"
+	},
+	"recent_words_empty_action": "Add your first words",
+	"progress": {
+		"title": "Your progress",
+		"demo_badge": "Demo · static data",
+		"week": "Week {week}",
+		"level": "Level {level}",
+		"xp_today": "+{xp} XP today",
+		"xp_total": "{xp} XP total",
+		"xp_to_next": "{current} / {target} XP to level {level}",
+		"xp_bar_label": "Progress to level {level}",
+		"streak": "{count}-day streak",
+		"streak_best": "Best: {count} days",
+		"streak_days_label": "Last {total} days: active on {active}",
+		"review_title": "Up next for review",
+		"review_due": "{count} words due today",
+		"review_start": "Start review",
+		"review_not_reviewed": "Not reviewed yet",
+		"review_accuracy": "{percent}% correct",
+		"review_next_in": "Correct → next in {days}d",
+		"mastery_title": "Vocabulary mastery",
+		"mastery_summary": "{total} words · {percent}% mastered · +{week} this week",
+		"mastery_bar_label": "Words by mastery level",
+		"mastery_pips_label": "Mastery {level} of {max}: {label}",
+		"mastery_levels": {
+			"new": "New",
+			"seen": "Seen",
+			"learning": "Learning",
+			"familiar": "Familiar",
+			"strong": "Strong",
+			"mastered": "Mastered"
+		},
+		"due_today": "Due today",
+		"review_in": "Review in {days}d",
+		"goals_title": "Goals",
+		"goals_today": "Today",
+		"goals_this_week": "This week",
+		"activity_title": "Recent activity"
+	}
 }
