@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { HomeScreen } from '$home/pages/home';
+	import { LandingV2Screen } from '$home/pages/landing-v2';
 </script>
 
-<HomeScreen />
+<LandingV2Screen />
