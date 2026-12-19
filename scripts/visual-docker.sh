@@ -33,11 +33,21 @@ esac
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-PLAYWRIGHT_VERSION="$(node -p "require('./node_modules/playwright/package.json').version" 2>/dev/null || true)"
-PINNED_VERSION="$(grep -o 'playwright:v[0-9.]*-noble' .github/workflows/ci.yml | head -1 | sed -E 's/playwright:v([0-9.]+)-noble/\1/')"
+# The container installs from bun.lock, so that is the version that matters.
+PLAYWRIGHT_VERSION="$(grep -o '"playwright": \["playwright@[0-9][0-9.]*"' bun.lock | head -1 | sed -E 's/.*playwright@([0-9.]+)"/\1/' || true)"
+if [[ -z "$PLAYWRIGHT_VERSION" ]]; then
+	echo "Could not determine the playwright version from bun.lock." >&2
+	exit 1
+fi
 
-if [[ -n "$PLAYWRIGHT_VERSION" && "$PLAYWRIGHT_VERSION" != "$PINNED_VERSION" ]]; then
-	echo "Playwright is $PLAYWRIGHT_VERSION but ci.yml pins image v$PINNED_VERSION. Update the image tag." >&2
+PINNED_VERSION="$(grep -o 'playwright:v[0-9.]*-noble' .github/workflows/ci.yml | head -1 | sed -E 's/playwright:v([0-9.]+)-noble/\1/' || true)"
+if [[ -z "$PINNED_VERSION" ]]; then
+	echo "Could not find the playwright image tag in .github/workflows/ci.yml." >&2
+	exit 1
+fi
+
+if [[ "$PLAYWRIGHT_VERSION" != "$PINNED_VERSION" ]]; then
+	echo "bun.lock has playwright $PLAYWRIGHT_VERSION but ci.yml pins image v$PINNED_VERSION. Update the image tag." >&2
 	exit 1
 fi
 

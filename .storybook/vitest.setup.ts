@@ -40,7 +40,15 @@ if (VISUAL) {
 		const story = (ctx as { story?: { tags: string[]; globals: Record<string, unknown> } }).story;
 		const storyId = ctx.task.meta.storyId as string | undefined;
 
-		if (!story || !storyId || !story.tags.includes('visual')) return;
+		// Fail closed: a missing context means the addon changed, not that the story opted out.
+		if (!story || !storyId) {
+			throw new Error(
+				`Visual regression: no story context for "${ctx.task.name}" (storyId: ${String(storyId)}). ` +
+					'The addon-vitest integration may have changed.'
+			);
+		}
+
+		if (!story.tags.includes('visual')) return;
 
 		const theme = String(story.globals.theme ?? 'light');
 

@@ -66,6 +66,10 @@ does it, so stories need no extra code. Baselines live in one central directory:
 - **Linux only, opt-in.** Baselines are valid only for the pinned Playwright image
   (`mcr.microsoft.com/playwright:v<playwright version>-noble`, `linux/amd64`). The hook is off unless
   `VISUAL=1`, so `bun run test:storybook` on a laptop never compares pixels.
+- **What applies to every run vs only `VISUAL=1`:** always (also `test:storybook`): Chromium runs with
+  `prefers-reduced-motion: reduce` and a fixed 1280x800 viewport (this makes smoke runs more stable
+  too). Only under `VISUAL=1`: the screenshot assertion, the injected freeze CSS (animations,
+  transitions, caret), body shrink-wrapping and the 2-worker cap.
 - **Run / update locally** (Docker wrapper, same image as CI job `visual`): `make test-visual`,
   `make test-visual-update` (`scripts/visual-docker.sh test|update`). Never generate baselines on
   macOS, and never with bare `bun run test:visual:update` outside the image.
