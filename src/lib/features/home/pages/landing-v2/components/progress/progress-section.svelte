@@ -3,6 +3,7 @@
 	import { TrendingUp } from 'lucide-svelte';
 	import type { Snippet } from 'svelte';
 	import { createProgressEventsQuery, createProgressOverviewQuery } from '$home/api-client';
+	import { SectionHeader } from '$lib/components/layout';
 	import { StatusPanel } from '$lib/components/utils/status-panel';
 	import Skeleton from '$lib/components/utils/skeleton.svelte';
 	import * as m from '$lib/paraglide/messages.js';
@@ -36,12 +37,11 @@
 	aria-labelledby="landing-v2-progress-title"
 	data-testid={E2E_TEST_IDS.landingV2.progress.section}
 >
-	<div class="flex min-w-0 items-start gap-2">
-		<TrendingUp class="mt-0.5 size-5 shrink-0 text-ink-muted" aria-hidden="true" />
-		<h2 id="landing-v2-progress-title" class="text-base font-semibold tracking-tight text-ink">
-			{m['features.home.landing-v2.progress.title']()}
-		</h2>
-	</div>
+	<SectionHeader
+		icon={TrendingUp}
+		title={m['features.home.landing-v2.progress.title']()}
+		titleId="landing-v2-progress-title"
+	/>
 
 	{#if overviewQuery.isError}
 		<div data-testid={E2E_TEST_IDS.landingV2.progress.overviewError}>
