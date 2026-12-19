@@ -52,6 +52,18 @@ const preview: Preview = {
 	decorators: [withAppGlobals],
 	parameters: {
 		layout: 'centered',
+		options: {
+			storySort: {
+				order: [
+					'Start here',
+					'Foundations',
+					['Colors', 'Typography', 'Shape & Elevation', 'Spacing & Rhythm', 'Motion'],
+					'Components',
+					'Patterns',
+					'Features'
+				]
+			}
+		},
 		// The canvas follows the app's own `bg-canvas` token through the theme global.
 		backgrounds: { disable: true },
 		a11y: { test: 'error' },

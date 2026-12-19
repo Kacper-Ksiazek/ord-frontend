@@ -27,8 +27,7 @@
 				{ name: 'canvas', usage: 'Page background' },
 				{ name: 'surface', usage: 'Cards, panels, inputs' },
 				{ name: 'message-ai', usage: 'AI message bubble' },
-				{ name: 'accent-soft', usage: 'Hover and subtle fills' },
-				{ name: 'highlight', usage: 'Text highlight' },
+				{ name: 'accent-soft', usage: 'Hover, subtle fills, progress tracks' },
 				{ name: 'scrim', usage: 'Overlay behind dialogs' }
 			]
 		},
@@ -52,8 +51,9 @@
 		{
 			name: 'Accent & status',
 			tokens: [
-				{ name: 'accent', usage: 'The single rose accent' },
+				{ name: 'accent', usage: 'Text links and icon tints only; never fills or focus' },
 				{ name: 'accent-ink', usage: 'Text on accent' },
+				{ name: 'highlight', usage: 'Today / due now / XP gained (small pills only)' },
 				{ name: 'danger', usage: 'Destructive actions, errors' },
 				{ name: 'info', usage: 'Informational states' },
 				{ name: 'chart-series', usage: 'Default chart line' }
@@ -62,7 +62,7 @@
 		{
 			name: 'Scores',
 			tokens: [
-				{ name: 'score-low', usage: 'Score 0–20' },
+				{ name: 'score-low', usage: 'Progress, mastery, quality: 0–20' },
 				{ name: 'score-low-medium', usage: 'Score 20–40' },
 				{ name: 'score-medium', usage: 'Score 40–60' },
 				{ name: 'score-high', usage: 'Score 60–80' },

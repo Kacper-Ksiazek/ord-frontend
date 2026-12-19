@@ -1,0 +1,54 @@
+# Plan: Storybook as the single design-system home
+
+**Date:** 2026-12-19
+**Companion:** [`2026-12-19-ui-consistency-audit.md`](./2026-12-19-ui-consistency-audit.md)
+**Language:** [`design/foundation/visual-language.md`](../design/foundation/visual-language.md)
+
+## Decisions (2026-12-19, chat)
+
+| Topic             | Decision                                                                                                                                                                     |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Storybook infra   | Keep. It was rebuilt on 2026-11-26 (SB 10.6, Svelte CSF v5, addon-vitest in light + dark, axe as error, theme/locale toolbar, CI job). Rebuild the content, not the tooling. |
+| Visual regression | Vitest 4 browser `toMatchScreenshot`, baselines in repo, run in CI on Linux only                                                                                             |
+| Button shape      | Pills everywhere, changed once in the shared `Button` / `IconButton`                                                                                                         |
+| Publishing        | Local only (`storybook dev`, `storybook:build` in CI as a check), not deployed                                                                                               |
+
+## Sidebar structure
+
+- **Start here** (MDX): what ORD's language is in five lines, how to run and test stories, and links
+  to `docs/ai-rules/design/`. It links to the rules and does not copy them, so the rules stay the
+  single source of truth.
+- **Foundations/**: Colors, Typography, Shape & Elevation (updated to the new rules), Spacing &
+  Rhythm (new), Motion (new).
+- **Components/<Group>/<Name>**: Actions, Forms, Navigation, Layout, Data Display, Feedback.
+- **Patterns/**: Page header, Panel with list, Metrics strip, Empty / Loading / Error, Action
+  group, Contrast panel, Reference page (built only from shared primitives with fixtures).
+- **Features/**: only under the existing bar in `testing/storybook-stories.md`.
+
+## Test layers
+
+1. Render smoke + axe, light and dark (exists).
+2. `play` functions for interactive components.
+3. Visual regression via `toMatchScreenshot` (CI on Linux only).
+4. **Story coverage guard:** a server Vitest test that requires a colocated story for every
+   component folder in `$lib/components`, with an allowlist of missing ones that may only shrink.
+5. **Class ratchet guard:** a server Vitest test counting off-scale classes (`rounded-md|lg|xl|2xl`,
+   `rounded-[…]`, `primary-<n>`, `shadow-sm|md`) in `src/**/*.svelte` against a committed baseline;
+   counts may only go down.
+
+## Phases (each one is an ORDUI subtask and its own PR)
+
+| #   | Scope                                                                                                                                                                                                      |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0   | MDX "Start here"; Foundations updated to the new rules + Spacing & Rhythm + Motion; guards 4 and 5 with baselines                                                                                          |
+| 1   | Primitives in the new language: pill `Button` / `IconButton` (+ `href`), `Panel`, `SectionHeader`, `Pill`, `ProgressBar`, `ContentCard` radius, each with stories. This changes the look of the whole app. |
+| 2   | Backfill stories for the remaining `$lib/components`, group by group, fixing token drift along the way                                                                                                     |
+| 3   | Patterns + Reference page                                                                                                                                                                                  |
+| 4   | Visual regression baselines + CI                                                                                                                                                                           |
+| 5   | Screen migration per the audit backlog                                                                                                                                                                     |
+
+## Progress
+
+- **Phase 0: done in the working tree (uncommitted).** `Start here` MDX, Foundations updated
+  (Shape & Elevation, Colors) plus Spacing & Rhythm and Motion, `storySort`, story coverage guard
+  (allowlist of 40) and class ratchet guard (baseline JSON) in `src/lib/design-guards/`.

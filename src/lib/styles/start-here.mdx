@@ -1,0 +1,43 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Start here" />
+
+# ORD design system
+
+This Storybook is the living reference for the ORD UI. The rules themselves live in the repo and
+are the single source of truth; this page only points at them.
+
+## The visual language in five lines
+
+1. **Monochrome base, meaningful color.** Chrome is `canvas` / `surface` / `ink` / `line`; color only carries meaning (`score-*`, `highlight`, `danger`, `accent` for text links).
+2. **Three shapes.** `rounded-full` for actions, pills, chips and progress bars; `rounded-control` for fields and menus; `rounded-card` for panels and dialogs.
+3. **Borders, not shadows.** Resting panels are `border border-line bg-surface`; shadows are for floating layers only.
+4. **Semibold, tight headings.** Use the `heading-*` classes, never `font-bold` on headings; numbers get `tabular-nums`.
+5. **One rhythm, rare motion.** `gap-8` between blocks, `gap-4` between panels, `p-5` inside; at most one entrance moment per screen.
+
+## Run it
+
+- `bun run storybook` (or `make storybook`) starts Storybook on port 6006.
+- `bun run test:storybook` (or `make test-storybook`) runs every story as a render + axe a11y test in light and dark.
+- `bun run storybook:build` (or `make storybook-build`) builds the static site CI checks.
+- Switch theme and locale from the toolbar; do not render the switchers inside stories.
+
+## Sidebar
+
+| Section                     | Contents                                                             |
+| --------------------------- | -------------------------------------------------------------------- |
+| `Start here`                | This page                                                            |
+| `Foundations/<Topic>`       | Colors, Typography, Shape & Elevation, Spacing & Rhythm, Motion      |
+| `Components/<Group>/<Name>` | Shared `$lib/components`: Buttons, Forms, Navigation, Feedback, Data |
+| `Patterns/<Pattern>`        | Compositions from the pattern rules (page layout, states, panels)    |
+| `Features/<Feature>/<Name>` | Feature components with three or more visual states                  |
+
+## Rules (in the repo)
+
+- `docs/ai-rules/design/foundation/visual-language.md`: the language and its principles
+- `docs/ai-rules/design/foundation/tailwind-conventions.md`: tokens, radius, elevation
+- `docs/ai-rules/design/foundation/motion.md`: motion budget and easing
+- `docs/ai-rules/design/patterns/panels-and-section-headers.md`: panels, headers, data rows
+- `docs/ai-rules/design/patterns/page-and-section-layout.md`: page shell and rhythm
+- `docs/ai-rules/design/patterns/forms-and-actions.md`: buttons and action hierarchy
+- `docs/ai-rules/testing/storybook-stories.md`: how to write a story, story coverage and class ratchet guards
