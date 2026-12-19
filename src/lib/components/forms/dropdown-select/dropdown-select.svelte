@@ -50,7 +50,7 @@
 				{@render optionLeading(selectedOption)}
 			{:else if selectedOption?.icon}
 				{@const Icon = selectedOption.icon}
-				<Icon class="w-4 h-4" />
+				<Icon class="size-4" />
 			{/if}
 
 			<span class={cn('text-sm font-medium', isPlaceholder ? 'text-ink-muted' : 'text-ink')}>
@@ -73,8 +73,8 @@
 				<DropdownMenu.Item
 					onSelect={() => handleSelect(option.value)}
 					class={cn(
-						'flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm',
-						'text-ink outline-none hover:bg-accent-soft',
+						'flex w-full cursor-pointer items-center gap-2 rounded-chip px-2 py-1.5 text-sm',
+						'text-ink outline-none hover:bg-accent-soft data-highlighted:bg-accent-soft',
 						isSelected && 'bg-accent-soft font-medium',
 						'form-input-text'
 					)}
@@ -83,7 +83,7 @@
 						{#if optionLeading}
 							{@render optionLeading(option)}
 						{:else if Icon}
-							<Icon class="w-4 h-4" />
+							<Icon class="size-4" />
 						{/if}
 						{option.label}
 					</span>

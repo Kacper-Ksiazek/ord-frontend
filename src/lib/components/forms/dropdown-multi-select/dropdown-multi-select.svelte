@@ -92,8 +92,8 @@
 						toggleValue(option.value);
 					}}
 					class={cn(
-						'flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm',
-						'text-ink outline-none hover:bg-accent-soft',
+						'flex w-full cursor-pointer items-center gap-2 rounded-chip px-2 py-1.5 text-sm',
+						'text-ink outline-none hover:bg-accent-soft data-highlighted:bg-accent-soft',
 						selected && 'bg-accent-soft font-medium',
 						'form-input-text'
 					)}
@@ -104,7 +104,7 @@
 						{#if optionLeading}
 							{@render optionLeading(option)}
 						{:else if Icon}
-							<Icon class="w-4 h-4" />
+							<Icon class="size-4" />
 						{/if}
 
 						<span class="truncate">{option.label}</span>
