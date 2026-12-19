@@ -30,7 +30,7 @@
 
 	const layoutClasses = $derived(
 		cn(
-			'flex items-center py-2 rounded-lg transition-colors transition-opacity w-full',
+			'flex items-center py-2 rounded-full transition-colors transition-opacity w-full',
 			sidebarStore.showsLabels ? 'gap-3 px-3 justify-start' : 'justify-center px-0',
 			classList
 		)

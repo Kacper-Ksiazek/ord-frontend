@@ -12,7 +12,9 @@
 </script>
 
 {#snippet expressionCard(item: SimilarExpression, isPartial: boolean)}
-	<li class="flex min-w-0 items-start gap-2 rounded-xl border border-line bg-surface px-3.5 py-3">
+	<li
+		class="flex min-w-0 items-start gap-2 rounded-control border border-line bg-surface px-3.5 py-3"
+	>
 		<div class="flex min-w-0 flex-1 flex-col gap-1">
 			<p class="min-w-0 leading-snug">
 				<span class="font-semibold text-ink">{item.phrase}</span>

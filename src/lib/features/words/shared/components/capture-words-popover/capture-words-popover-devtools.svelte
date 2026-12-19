@@ -62,7 +62,7 @@
 		<Button
 			type="OUTLINED"
 			variant="TEXT"
-			class="pointer-events-auto !h-8 !px-3 !text-xs shadow-sm"
+			class="pointer-events-auto !h-8 !px-3 !text-xs"
 			onClick={() => {
 				open = !open;
 			}}
@@ -73,7 +73,7 @@
 		{#if open}
 			<div
 				class={cn(
-					'pointer-events-auto overlay-surface w-[min(320px,calc(100vw-2rem))] rounded-control border border-line p-3 shadow-lg',
+					'pointer-events-auto overlay-surface w-[min(320px,calc(100vw-2rem))] rounded-control border border-line p-3',
 					'flex flex-col gap-3'
 				)}
 			>

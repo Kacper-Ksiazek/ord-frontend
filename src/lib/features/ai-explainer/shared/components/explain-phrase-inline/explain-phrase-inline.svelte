@@ -106,11 +106,11 @@
 >
 	{#if loading && !flow.hasResponse}
 		<div
-			class="col-start-1 row-start-1 flex flex-col gap-4 self-center rounded-[10px] border border-line bg-surface px-6 py-8"
+			class="col-start-1 row-start-1 flex flex-col gap-4 self-center rounded-control border border-line bg-surface px-6 py-8"
 			aria-busy="true"
 			in:fade={{ duration: 200 }}
 		>
-			<Skeleton class="h-7 w-2/3 rounded-md" />
+			<Skeleton class="h-7 w-2/3 rounded-chip" />
 			<Skeleton class="h-3 w-full rounded-full" />
 			<Skeleton class="h-3 w-11/12 rounded-full" />
 			<Skeleton class="h-3 w-3/4 rounded-full" />
@@ -118,7 +118,7 @@
 	{:else if !flow.hasResponse}
 		<!-- Composer card: greeting and input, shown until there is an answer. -->
 		<div
-			class="relative col-start-1 row-start-1 grid min-h-[max(32rem,calc(100dvh-4rem))] grid-rows-[1fr_auto_1fr] overflow-hidden rounded-[10px] px-4 py-12"
+			class="relative col-start-1 row-start-1 grid min-h-[max(32rem,calc(100dvh-4rem))] grid-rows-[1fr_auto_1fr] overflow-hidden rounded-control px-4 py-12"
 			in:fade={{ duration: 250, delay: 220 }}
 			out:fade={{ duration: 200 }}
 			{@attach composerIntro}
@@ -163,7 +163,7 @@
 			<div class="min-w-0">
 				{#if flow.errorMessage}
 					<p
-						class="mx-auto mt-4 w-full max-w-2xl rounded-[10px] border border-danger/20 bg-danger/5 px-3 py-2 text-sm text-danger"
+						class="mx-auto mt-4 w-full max-w-2xl rounded-control border border-danger/20 bg-danger/5 px-3 py-2 text-sm text-danger"
 						role="alert"
 					>
 						{flow.errorMessage}
@@ -178,7 +178,7 @@
 		</div>
 	{:else}
 		<div
-			class="relative col-start-1 row-start-1 self-center rounded-[10px] border border-line bg-surface px-4 py-5 sm:px-6"
+			class="relative col-start-1 row-start-1 self-center rounded-control border border-line bg-surface px-4 py-5 sm:px-6"
 			data-testid={testIds.answer}
 			in:fade={{ duration: 250, delay: 220 }}
 			out:fade={{ duration: 200 }}

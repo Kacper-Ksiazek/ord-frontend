@@ -37,14 +37,13 @@ const TailwindColorThemeMap: Partial<Record<TailwindColor, TailwindColorTheme>> 
 		adviceCardBorder: 'border-line',
 		adviceCardHover: 'hover:bg-accent-soft',
 		adviceIconColor: 'text-ink-muted',
-		iconChipBg: 'bg-red-100/80 dark:bg-red-950/35',
+		iconChipBg: 'bg-danger/10',
 		cardBorder: 'border-line',
-		text: 'text-red-700 dark:text-red-400',
-		iconColor: 'text-red-600 dark:text-red-400',
-		highlightedText:
-			'bg-red-50 text-ink hover:bg-red-100/80 dark:bg-red-950/35 dark:hover:bg-red-900/45',
-		highlightSwatch: 'bg-red-200 dark:bg-red-800',
-		chipBorder: 'border-red-200/70 dark:border-red-800/50'
+		text: 'text-danger',
+		iconColor: 'text-danger',
+		highlightedText: 'bg-danger/10 text-ink hover:bg-danger/20',
+		highlightSwatch: 'bg-danger/30',
+		chipBorder: 'border-danger/25'
 	},
 
 	green: {
@@ -53,14 +52,13 @@ const TailwindColorThemeMap: Partial<Record<TailwindColor, TailwindColorTheme>> 
 		adviceCardBorder: 'border-line',
 		adviceCardHover: 'hover:bg-accent-soft',
 		adviceIconColor: 'text-ink-muted',
-		iconChipBg: 'bg-emerald-100/80 dark:bg-emerald-950/35',
+		iconChipBg: 'bg-score-perfect/10',
 		cardBorder: 'border-line',
-		text: 'text-emerald-700 dark:text-emerald-400',
-		iconColor: 'text-emerald-600 dark:text-emerald-400',
-		highlightedText:
-			'bg-emerald-50 text-ink hover:bg-emerald-100/80 dark:bg-emerald-950/35 dark:hover:bg-emerald-900/45',
-		highlightSwatch: 'bg-emerald-200 dark:bg-emerald-800',
-		chipBorder: 'border-emerald-200/70 dark:border-emerald-800/50'
+		text: 'text-score-perfect',
+		iconColor: 'text-score-perfect',
+		highlightedText: 'bg-score-perfect/10 text-ink hover:bg-score-perfect/20',
+		highlightSwatch: 'bg-score-perfect/30',
+		chipBorder: 'border-score-perfect/25'
 	},
 
 	blue: {
@@ -69,14 +67,13 @@ const TailwindColorThemeMap: Partial<Record<TailwindColor, TailwindColorTheme>> 
 		adviceCardBorder: 'border-line',
 		adviceCardHover: 'hover:bg-accent-soft',
 		adviceIconColor: 'text-ink-muted',
-		iconChipBg: 'bg-blue-100/80 dark:bg-blue-950/35',
+		iconChipBg: 'bg-info/10',
 		cardBorder: 'border-line',
-		text: 'text-blue-700 dark:text-blue-400',
-		iconColor: 'text-blue-600 dark:text-blue-400',
-		highlightedText:
-			'bg-blue-50 text-ink hover:bg-blue-100/80 dark:bg-blue-950/35 dark:hover:bg-blue-900/45',
-		highlightSwatch: 'bg-blue-200 dark:bg-blue-800',
-		chipBorder: 'border-blue-200/70 dark:border-blue-800/50'
+		text: 'text-info',
+		iconColor: 'text-info',
+		highlightedText: 'bg-info/10 text-ink hover:bg-info/20',
+		highlightSwatch: 'bg-info/30',
+		chipBorder: 'border-info/25'
 	},
 
 	purple: {

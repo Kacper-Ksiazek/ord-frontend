@@ -21,7 +21,7 @@
 >
 	{#each Array.from({ length: sectionCount }, (_, sectionIndex) => sectionIndex) as sectionIndex (sectionIndex)}
 		<section class="min-w-0">
-			<Skeleton class="mb-2 h-3 w-20 rounded-md bg-accent-soft" />
+			<Skeleton class="mb-2 h-3 w-20 rounded-chip bg-accent-soft" />
 
 			<ul class="flex flex-col gap-2 p-0">
 				{#each Array.from({ length: rowsPerSection }, (_, rowIndex) => rowIndex) as rowIndex (rowIndex)}
@@ -34,7 +34,7 @@
 							<div class="min-w-0 flex-1 space-y-2 pl-3">
 								<Skeleton
 									class={cn(
-										'h-4 rounded-md bg-accent-soft',
+										'h-4 rounded-chip bg-accent-soft',
 										rowWidths[(sectionIndex * rowsPerSection + rowIndex) % rowWidths.length]
 									)}
 								/>
@@ -45,7 +45,7 @@
 								</div>
 							</div>
 
-							<Skeleton class="hidden h-3 w-10 shrink-0 rounded-md bg-accent-soft sm:block" />
+							<Skeleton class="hidden h-3 w-10 shrink-0 rounded-chip bg-accent-soft sm:block" />
 						</div>
 					</li>
 				{/each}

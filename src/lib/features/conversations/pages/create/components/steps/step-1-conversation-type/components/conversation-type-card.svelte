@@ -33,7 +33,7 @@
 	const enableHints = true;
 
 	const comingSoonChipClass = cn(
-		'pointer-events-none absolute right-3 top-3 label-small shrink-0 whitespace-nowrap rounded-md px-2.5 py-1',
+		'pointer-events-none absolute right-3 top-3 label-small shrink-0 whitespace-nowrap rounded-full px-2.5 py-1',
 		'border border-line bg-surface text-ink-muted'
 	);
 </script>
@@ -61,10 +61,7 @@
 			type="OUTLINED"
 			variant="TEXT"
 			class="absolute right-3 top-3 z-10 size-8 shrink-0 p-0"
-			iconClass={cn(
-				'size-4',
-				isPreferredDefault && 'fill-rose-500 text-rose-500 dark:fill-rose-400 dark:text-rose-400'
-			)}
+			iconClass={cn('size-4', isPreferredDefault && 'fill-accent text-accent')}
 			onClick={(e) => {
 				e.stopPropagation();
 				onToggleDefault();

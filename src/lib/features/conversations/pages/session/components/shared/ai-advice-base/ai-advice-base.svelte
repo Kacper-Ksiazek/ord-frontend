@@ -78,7 +78,7 @@
 				{#if CategoryIcon}
 					<span
 						class={cn(
-							'flex size-5 shrink-0 items-center justify-center rounded-md',
+							'flex size-5 shrink-0 items-center justify-center rounded-chip',
 							baseTheme.iconChipBg
 						)}
 					>

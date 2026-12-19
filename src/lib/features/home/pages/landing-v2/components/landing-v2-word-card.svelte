@@ -40,7 +40,7 @@
 	let examples = $state<ReturnType<typeof PhraseExamplesStream> | null>(null);
 
 	const actionClass =
-		'inline-flex items-center gap-1 rounded-lg px-1.5 py-1 text-ink-muted transition-colors hover:bg-accent-soft hover:text-ink';
+		'inline-flex items-center gap-1 rounded-full px-2 py-1 text-ink-muted transition-colors hover:bg-accent-soft hover:text-ink';
 </script>
 
 <article

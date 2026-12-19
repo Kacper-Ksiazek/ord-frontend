@@ -66,7 +66,7 @@
 				<DropdownMenu.Item
 					disabled
 					class={cn(
-						'flex w-full cursor-not-allowed items-center gap-2 rounded-md px-2 py-1.5 text-sm text-ink-subtle opacity-50',
+						'flex w-full cursor-not-allowed items-center gap-2 rounded-chip px-2 py-1.5 text-sm text-ink-subtle opacity-50',
 						'outline-none'
 					)}
 				>
@@ -81,7 +81,7 @@
 						openDeleteConfirm();
 					}}
 					class={cn(
-						'flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm text-danger',
+						'flex w-full cursor-pointer items-center gap-2 rounded-chip px-2 py-1.5 text-sm text-danger',
 						'outline-none hover:bg-accent-soft',
 						isDeleting && 'cursor-wait opacity-50'
 					)}

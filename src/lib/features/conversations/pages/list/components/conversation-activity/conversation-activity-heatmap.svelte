@@ -29,11 +29,11 @@
 			case HeatmapPercentile.P0:
 				return 'bg-line';
 			case HeatmapPercentile.P20:
-				return 'bg-primary-200';
+				return 'bg-ink/20';
 			case HeatmapPercentile.P40:
-				return 'bg-primary-300';
+				return 'bg-ink/40';
 			case HeatmapPercentile.P60:
-				return 'bg-primary-500';
+				return 'bg-ink/65';
 			case HeatmapPercentile.P80:
 				return 'bg-ink';
 			default:

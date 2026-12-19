@@ -141,7 +141,7 @@
 
 	{#if flow.showSimplerContent}
 		<section
-			class="flex flex-col gap-1.5 rounded-xl bg-accent-soft px-4 py-3.5"
+			class="flex flex-col gap-1.5 rounded-control bg-accent-soft px-4 py-3.5"
 			in:fade={{ duration: 200 }}
 		>
 			{@render sectionLabel(m['features.ai-explainer.explain-popover.simpler_section']())}

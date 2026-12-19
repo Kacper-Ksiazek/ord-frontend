@@ -10,7 +10,7 @@
 </script>
 
 <div
-	class="absolute inset-0 z-10 flex flex-col overflow-hidden rounded-xl bg-canvas p-3"
+	class="absolute inset-0 z-10 flex flex-col overflow-hidden rounded-control bg-canvas p-3"
 	data-testid={E2E_TEST_IDS.capturePopover.fillRowOverlay}
 	aria-busy="true"
 	aria-label={ariaLabel}

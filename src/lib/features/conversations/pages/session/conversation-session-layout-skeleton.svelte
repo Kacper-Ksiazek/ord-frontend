@@ -15,8 +15,8 @@
 			<div class="flex items-start gap-4">
 				<Skeleton class="size-12 shrink-0 rounded-full bg-accent-soft" />
 				<div class="min-w-0 flex-1 space-y-2">
-					<Skeleton class="h-4 w-40 rounded-md bg-accent-soft" />
-					<Skeleton class="h-4 w-full max-w-md rounded-md bg-accent-soft" />
+					<Skeleton class="h-4 w-40 rounded-chip bg-accent-soft" />
+					<Skeleton class="h-4 w-full max-w-md rounded-chip bg-accent-soft" />
 					<div class="flex gap-2 pt-1">
 						<Skeleton class="h-5 w-14 rounded-control bg-accent-soft" />
 						<Skeleton class="h-5 w-20 rounded-control bg-accent-soft" />
@@ -40,7 +40,7 @@
 	<div
 		class="hidden min-h-0 w-full shrink-0 border-l border-line-subtle bg-surface p-6 lg:block lg:w-80"
 	>
-		<Skeleton class="mb-4 h-6 w-32 rounded-md bg-accent-soft" />
+		<Skeleton class="mb-4 h-6 w-32 rounded-chip bg-accent-soft" />
 		<Skeleton class="mb-2 h-10 w-full rounded-control bg-accent-soft" />
 		<Skeleton class="h-24 w-full rounded-control bg-accent-soft" />
 	</div>

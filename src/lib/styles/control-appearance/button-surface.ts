@@ -87,7 +87,8 @@ export function getButtonHotkeyChipClasses(
 	variant: ButtonVariant,
 	disabled: boolean
 ): string {
-	const shell = 'size-5 rounded-md flex items-center justify-center font-light leading-none border';
+	const shell =
+		'size-5 rounded-chip flex items-center justify-center font-light leading-none border';
 
 	if (type === 'FILLED' && (variant === 'PRIMARY' || variant === 'DELETE')) {
 		return cn(

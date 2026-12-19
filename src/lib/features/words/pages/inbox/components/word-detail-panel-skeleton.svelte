@@ -15,18 +15,18 @@
 	</div>
 
 	<section class="flex flex-col gap-2.5">
-		<Skeleton class="h-4 w-24 rounded-md bg-accent-soft" />
-		<div class="rounded-xl border border-line-subtle bg-canvas px-4 py-3">
+		<Skeleton class="h-4 w-24 rounded-chip bg-accent-soft" />
+		<div class="rounded-control border border-line-subtle bg-canvas px-4 py-3">
 			<div class="flex flex-col gap-2">
-				<Skeleton class="h-3.5 w-full rounded-md bg-accent-soft" />
-				<Skeleton class="h-3.5 w-[92%] rounded-md bg-accent-soft" />
-				<Skeleton class="h-3.5 w-[78%] rounded-md bg-accent-soft" />
+				<Skeleton class="h-3.5 w-full rounded-chip bg-accent-soft" />
+				<Skeleton class="h-3.5 w-[92%] rounded-chip bg-accent-soft" />
+				<Skeleton class="h-3.5 w-[78%] rounded-chip bg-accent-soft" />
 			</div>
 		</div>
 	</section>
 
 	<section class="flex flex-col gap-2.5">
-		<Skeleton class="h-4 w-28 rounded-md bg-accent-soft" />
+		<Skeleton class="h-4 w-28 rounded-chip bg-accent-soft" />
 		<div class="flex flex-wrap gap-2">
 			<Skeleton class="h-8 w-24 rounded-control bg-accent-soft" />
 			<Skeleton class="h-8 w-20 rounded-control bg-accent-soft" />
@@ -35,11 +35,11 @@
 	</section>
 
 	<section class="flex flex-col gap-3">
-		<Skeleton class="h-4 w-36 rounded-md bg-accent-soft" />
-		<div class="rounded-xl border border-line-subtle bg-canvas px-4 py-3">
-			<Skeleton class="mb-2 h-3 w-20 rounded-md bg-accent-soft" />
-			<Skeleton class="h-3.5 w-full rounded-md bg-accent-soft" />
-			<Skeleton class="mt-2 h-3.5 w-[84%] rounded-md bg-accent-soft" />
+		<Skeleton class="h-4 w-36 rounded-chip bg-accent-soft" />
+		<div class="rounded-control border border-line-subtle bg-canvas px-4 py-3">
+			<Skeleton class="mb-2 h-3 w-20 rounded-chip bg-accent-soft" />
+			<Skeleton class="h-3.5 w-full rounded-chip bg-accent-soft" />
+			<Skeleton class="mt-2 h-3.5 w-[84%] rounded-chip bg-accent-soft" />
 		</div>
 	</section>
 </div>

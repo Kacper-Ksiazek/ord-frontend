@@ -52,10 +52,7 @@
 			type="OUTLINED"
 			variant="TEXT"
 			class="absolute right-3 top-3 z-10 size-8 shrink-0 p-0"
-			iconClass={cn(
-				'size-4',
-				isPreferredDefault && 'fill-rose-500 text-rose-500 dark:fill-rose-400 dark:text-rose-400'
-			)}
+			iconClass={cn('size-4', isPreferredDefault && 'fill-accent text-accent')}
 			onClick={(e) => {
 				e.stopPropagation();
 				onToggleDefault();

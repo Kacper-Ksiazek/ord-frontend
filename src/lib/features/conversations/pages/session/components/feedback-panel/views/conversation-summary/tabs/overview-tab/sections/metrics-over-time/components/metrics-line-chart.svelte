@@ -157,7 +157,7 @@
 						placement: 'top',
 						offset: 8,
 						className:
-							'rounded border border-line bg-surface px-2 py-1 text-xs font-semibold text-ink shadow-sm'
+							'rounded-chip border border-line bg-surface px-2 py-1 text-xs font-semibold text-ink shadow-raised'
 					}
 		});
 	});

@@ -39,7 +39,7 @@
 		aria-label={m['features.ai-explainer.explain-popover.actions.SIMILAR_EXPRESSIONS']()}
 	>
 		{#each [0, 1] as slot (slot)}
-			<li class="rounded-xl border border-line bg-surface px-3.5 py-3">
+			<li class="rounded-control border border-line bg-surface px-3.5 py-3">
 				<AiTextSkeleton size="sm" lines={['45%', '100%', '78%']} />
 			</li>
 		{/each}

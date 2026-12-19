@@ -11,7 +11,7 @@
 	aria-label={m['features.words.inbox.detail.loading_details']()}
 >
 	<section class="flex flex-col gap-2.5">
-		<AiSkeleton class="h-4 w-24 rounded-md" />
+		<AiSkeleton class="h-4 w-24 rounded-chip" />
 		<div class="flex flex-wrap gap-2">
 			<AiSkeleton class="h-7 w-16 rounded-control" />
 			<AiSkeleton class="h-7 w-20 rounded-control" />
@@ -20,10 +20,10 @@
 	</section>
 
 	<section class="flex flex-col gap-3">
-		<AiSkeleton class="h-4 w-36 rounded-md" />
-		<div class="rounded-xl border border-line-subtle bg-canvas px-4 py-3">
-			<AiSkeleton class="h-3.5 w-full rounded-md" />
-			<AiSkeleton class="mt-2 h-3.5 w-[88%] rounded-md" />
+		<AiSkeleton class="h-4 w-36 rounded-chip" />
+		<div class="rounded-control border border-line-subtle bg-canvas px-4 py-3">
+			<AiSkeleton class="h-3.5 w-full rounded-chip" />
+			<AiSkeleton class="mt-2 h-3.5 w-[88%] rounded-chip" />
 		</div>
 	</section>
 </div>

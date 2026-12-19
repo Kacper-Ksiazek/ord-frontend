@@ -23,7 +23,7 @@
 	<p class="analysis-card-text flex items-center gap-1.5">
 		{#if block.Icon}
 			<span
-				class={cn('flex size-5 shrink-0 items-center justify-center rounded-md', block.iconBgClass)}
+				class={cn('flex size-5 shrink-0 items-center justify-center rounded-chip', block.iconBgClass)}
 			>
 				<block.Icon class={cn('size-3.5', block.iconClass)} aria-hidden="true" />
 			</span>

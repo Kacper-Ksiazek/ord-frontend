@@ -217,10 +217,10 @@
 					{:else if isDetailLoading}
 						<div class="mt-1 flex flex-col gap-2.5">
 							<div class="flex items-center gap-2">
-								<Skeleton class="h-8 w-44 rounded-lg bg-accent-soft" />
+								<Skeleton class="h-8 w-44 rounded-chip bg-accent-soft" />
 								<Skeleton class="h-6 w-14 rounded-control bg-accent-soft" />
 							</div>
-							<Skeleton class="h-5 w-36 rounded-lg bg-accent-soft" />
+							<Skeleton class="h-5 w-36 rounded-chip bg-accent-soft" />
 						</div>
 					{/if}
 				</div>
@@ -291,11 +291,11 @@
 								<h3 class="text-sm font-medium text-ink">
 									{m['features.words.inbox.detail.definition']()}
 								</h3>
-								<div class="rounded-xl border border-line-subtle bg-canvas px-4 py-3">
+								<div class="rounded-control border border-line-subtle bg-canvas px-4 py-3">
 									<p class="text-sm leading-relaxed text-ink-muted">
 										{#each parseEmphasisText(word.definition) as part, index (index)}
 											{#if part.emphasized}
-												<span class="rounded-md bg-highlight/90 px-1 py-px font-medium text-ink">
+												<span class="rounded-chip bg-highlight/90 px-1 py-px font-medium text-ink">
 													{part.text}
 												</span>
 											{:else}
@@ -318,7 +318,7 @@
 									<div class="flex flex-col gap-2">
 										{#each details.useCases as useCase (useCase)}
 											<div
-												class="flex items-center gap-2.5 rounded-xl border border-line-subtle bg-canvas px-3.5 py-2.5"
+												class="flex items-center gap-2.5 rounded-control border border-line-subtle bg-canvas px-3.5 py-2.5"
 											>
 												<ArrowRight class="size-3.5 shrink-0 text-ink-subtle" aria-hidden="true" />
 												<p class="min-w-0 flex-1 text-sm leading-relaxed text-ink-muted">
@@ -363,7 +363,7 @@
 									</h3>
 									<div class="flex flex-col gap-3">
 										{#each details.exampleSentences as example, exampleIndex (example.sentence)}
-											<div class="rounded-xl border border-line-subtle bg-canvas px-4 py-3">
+											<div class="rounded-control border border-line-subtle bg-canvas px-4 py-3">
 												<div class="flex items-start gap-2">
 													<div class="min-w-0 flex-1">
 														{#if example.context}
@@ -374,7 +374,7 @@
 														<p class="text-sm leading-relaxed text-ink">
 															{#each parseEmphasisText(example.sentence) as part, index (index)}
 																{#if part.emphasized}
-																	<span class="rounded-md bg-highlight/90 px-1 py-px font-medium">
+																	<span class="rounded-chip bg-highlight/90 px-1 py-px font-medium">
 																		{part.text}
 																	</span>
 																{:else}
@@ -399,7 +399,7 @@
 														<p class="min-w-0 flex-1 text-sm leading-relaxed text-ink-muted">
 															{#each parseEmphasisText(example.translation) as part, index (index)}
 																{#if part.emphasized}
-																	<span class="rounded-md bg-highlight/90 px-1 py-px font-medium text-ink">
+																	<span class="rounded-chip bg-highlight/90 px-1 py-px font-medium text-ink">
 																		{part.text}
 																	</span>
 																{:else}
@@ -422,7 +422,7 @@
 									</h3>
 									<div class="flex flex-col gap-2">
 										{#each details.collocations as collocation (collocation.phrase)}
-											<div class="rounded-xl border border-line-subtle bg-canvas px-3 py-2.5">
+											<div class="rounded-control border border-line-subtle bg-canvas px-3 py-2.5">
 												<span class="text-sm font-medium text-ink">{collocation.phrase}</span>
 												{#if collocation.translation}
 													<span class="px-1 text-ink-subtle" aria-hidden="true">·</span>
@@ -442,11 +442,11 @@
 									<div class="flex flex-col gap-2">
 										{#each details.commonMistakes as mistake (mistake)}
 											<div
-												class="rounded-xl border border-danger/15 bg-danger/5 px-3 py-2.5 text-sm leading-relaxed text-ink-muted"
+												class="rounded-control border border-danger/15 bg-danger/5 px-3 py-2.5 text-sm leading-relaxed text-ink-muted"
 											>
 												{#each parseEmphasisText(mistake) as part, index (index)}
 													{#if part.emphasized}
-														<span class="rounded-md bg-highlight/90 px-1 py-px font-medium text-ink">
+														<span class="rounded-chip bg-highlight/90 px-1 py-px font-medium text-ink">
 															{part.text}
 														</span>
 													{:else}

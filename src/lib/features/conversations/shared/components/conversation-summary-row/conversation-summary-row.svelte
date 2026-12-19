@@ -57,7 +57,7 @@
 >
 	<div class="flex shrink-0 self-center">
 		<span
-			class="flex size-12 shrink-0 items-center justify-center rounded-control bg-accent-soft p-2 text-ink-muted transition-colors group-hover:bg-primary-200 [&_svg]:size-7 [&_svg]:shrink-0"
+			class="flex size-12 shrink-0 items-center justify-center rounded-control bg-accent-soft p-2 text-ink-muted transition-colors group-hover:bg-line [&_svg]:size-7 [&_svg]:shrink-0"
 			aria-hidden="true"
 		>
 			<ConversationTypeIcon {conversationType} class="size-7" />
@@ -94,11 +94,11 @@
 			</div>
 
 			<div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-				<Badge class="transition-colors group-hover:bg-primary-200">
+				<Badge class="transition-colors group-hover:bg-line">
 					{getConversationTypeLabel(conversationType)}
 				</Badge>
 				{#if conversation.aiTone}
-					<Badge class="transition-colors group-hover:bg-primary-200">
+					<Badge class="transition-colors group-hover:bg-line">
 						{getConversationToneLabel(conversation.aiTone)}
 					</Badge>
 				{/if}

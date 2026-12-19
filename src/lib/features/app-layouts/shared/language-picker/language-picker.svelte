@@ -44,7 +44,7 @@
 				<DropdownMenu.Item
 					onSelect={() => handleLanguageSelect(language.code)}
 					class={cn(
-						'flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm text-ink',
+						'flex w-full cursor-pointer items-center gap-2 rounded-chip px-2 py-1.5 text-sm text-ink',
 						'outline-none hover:bg-accent-soft',
 						currentLocale === language.code && 'font-medium'
 					)}
