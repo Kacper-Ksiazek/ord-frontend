@@ -19,15 +19,14 @@
 {#if diffValue !== null && diff !== 0}
 	<span
 		class={cn(
-			'inline-flex items-center gap-0.5 text-sm font-medium',
-			isPositive ? 'text-success' : isNegative ? 'text-error' : '',
+			'inline-flex items-center gap-0.5 text-sm font-medium tabular-nums text-ink-body',
 			className
 		)}
 	>
 		{#if isPositive}
-			<ArrowUp class="w-3.5 h-3.5" />
+			<ArrowUp class="size-3.5 text-score-high" aria-hidden="true" />
 		{:else if isNegative}
-			<ArrowDown class="w-3.5 h-3.5" />
+			<ArrowDown class="size-3.5 text-danger" aria-hidden="true" />
 		{/if}
 		{diffValue}
 	</span>

@@ -1,12 +1,5 @@
 {
 	"off-scale-radius": {
-		"lib/components/cards/line-chart-card/line-chart-card.svelte": 1,
-		"lib/components/scores/rounded-boxes-score/rounded-boxes-score.svelte": 1,
-		"lib/components/utils/ai-skeleton.svelte": 1,
-		"lib/components/utils/loader/loader.svelte": 1,
-		"lib/components/utils/skeleton.svelte": 1,
-		"lib/components/utils/status-panel/status-panel.svelte": 1,
-		"lib/components/utils/toast/toast-item.svelte": 1,
 		"lib/features/ai-explainer/pages/history/history.screen.svelte": 1,
 		"lib/features/ai-explainer/shared/components/explain-history-list/explain-history-list.svelte": 2,
 		"lib/features/ai-explainer/shared/components/explain-phrase-answer/components/common-mistakes-list.svelte": 1,
@@ -48,7 +41,6 @@
 		"lib/features/words/shared/components/word-list-row/word-list-row.svelte": 1
 	},
 	"arbitrary-radius": {
-		"lib/components/utils/remote-image/remote-image.svelte": 1,
 		"lib/features/ai-explainer/pages/history/history.screen.svelte": 1,
 		"lib/features/ai-explainer/shared/components/explain-history-list/explain-history-list.svelte": 2,
 		"lib/features/ai-explainer/shared/components/explain-phrase-compact-composer/explain-phrase-compact-composer.svelte": 1,
@@ -57,9 +49,6 @@
 		"lib/features/words/shared/components/capture-words-popover/capture-words-popover.svelte": 3
 	},
 	"legacy-brand-color": {
-		"lib/components/playback-progress-bar/playback-progress-bar.svelte": 1,
-		"lib/components/utils/loader/loader.svelte": 1,
-		"lib/components/utils/toast/toast-item.svelte": 2,
 		"lib/features/ai-explainer/shared/components/explain-phrase-compact-composer/components/send-button.svelte": 2,
 		"lib/features/ai-explainer/shared/components/explain-phrase-compact-composer/explain-phrase-compact-composer.svelte": 1,
 		"lib/features/conversations/pages/create/components/steps/step-3-conversation-topic/components/selected-conversation-type-card/components/editable-selection-summary-card.svelte": 6,
@@ -70,7 +59,6 @@
 		"lib/features/words/shared/components/capture-words-popover/capture-words-popover.svelte": 4
 	},
 	"off-scale-shadow": {
-		"lib/components/utils/toast/toast-item.svelte": 1,
 		"lib/features/ai-explainer/pages/explain/explain.screen.svelte": 1,
 		"lib/features/conversations/pages/create/components/steps/step-3-conversation-topic/components/topic-picker/components/custom-topic-management.svelte": 1,
 		"lib/features/conversations/pages/session/components/feedback-panel/views/conversation-summary/tabs/overview-tab/sections/metrics-over-time/components/metrics-line-chart.svelte": 1,

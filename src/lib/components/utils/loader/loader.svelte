@@ -8,7 +8,7 @@
 
 	const { barClass = '', wrapperClass = '' }: Props = $props();
 
-	const barBaseClasses = cn('animation-bar w-8 h-32 bg-primary-200 rounded-md', barClass);
+	const barBaseClasses = $derived(cn('animation-bar w-8 h-32 rounded-full bg-line', barClass));
 </script>
 
 <div class={cn('flex items-end gap-2', wrapperClass)}>

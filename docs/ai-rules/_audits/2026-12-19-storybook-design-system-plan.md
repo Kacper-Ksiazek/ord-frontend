@@ -64,3 +64,12 @@
   segmented pill control (`activeColor` deprecated and ignored); menus and kbd chips moved to
   `rounded-chip`; breadcrumb, textarea and multi-step form use semantic tokens. Story allowlist
   38 -> 23; ratchet: off-scale-radius 105 -> 100, legacy-brand-color 52 -> 38.
+- **Phase 2b: done (feedback, data display, media, brand).** Stories for all 23 remaining
+  components (`Components/Feedback`, `Data Display`, `Media`, `Brand`); story allowlist 23 -> 0
+  (mechanism kept, array empty). Toast uses `shadow-overlay`, border only and monochrome AI icon;
+  badges are pills; skeletons, loader, status panel tile on the radius scale; `primary-*` removed from
+  playback bar, loader, toast; score diff indicator fixed (used undefined `text-success` /
+  `text-error`); `ink-subtle` text replaced by `ink-muted` where it failed contrast; light
+  `score-perfect` darkened to pass white-on-green. Line chart card no longer nests two `img` roles.
+  Ratchet: off-scale-radius 100 -> 93, arbitrary-radius 13 -> 12, legacy-brand-color 38 -> 34,
+  off-scale-shadow 8 -> 7. **Phase 2 is done.**

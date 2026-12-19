@@ -111,18 +111,17 @@
 	{...restProps}
 >
 	<div class={cn('text-sm', colors.text)}>{title}</div>
-	<div class={cn('text-2xl font-bold', colors.valueText)}>{value}</div>
+	<div class={cn('text-2xl font-semibold tabular-nums', colors.valueText)}>{value}</div>
 
 	{#if data.length > 0}
 		<div
 			class="h-16 w-full min-w-[4.5rem]"
-			role={chartAriaLabel ? 'img' : undefined}
-			aria-label={chartAriaLabel}
 			aria-hidden={chartAriaLabel ? undefined : true}
+			inert={chartAriaLabel ? undefined : true}
 		>
 			<TanStackChart {definition} ariaLabel={chartAriaLabel ?? title} height={64} initialWidth={120} />
 		</div>
 	{:else}
-		<div class="h-16 w-full min-w-[4.5rem] rounded-md bg-accent-soft" aria-hidden="true"></div>
+		<div class="h-16 w-full min-w-[4.5rem] rounded-chip bg-accent-soft" aria-hidden="true"></div>
 	{/if}
 </div>

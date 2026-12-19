@@ -14,37 +14,13 @@ import { describe, expect, it } from 'vitest';
  * Folders without a direct `.svelte` file (e.g. `scores/constants`) are not components; a folder
  * holding a component is never searched deeper (sub-components are covered by its story).
  *
- * `MISSING_STORY_ALLOWLIST` lists what has no story yet. It may only shrink: adding a story to an
- * allowlisted entry fails this test until the entry is removed.
+ * `MISSING_STORY_ALLOWLIST` is empty: every component has a story. Keep the mechanism for the rare
+ * case where a component must land before its story; entries must be removed as soon as the story exists.
  */
 const COMPONENTS_ROOT = resolve(import.meta.dirname, '../components');
 
 /** Paths relative to `src/lib/components`; folders have no extension, single files end in `.svelte`. */
-const MISSING_STORY_ALLOWLIST: readonly string[] = [
-	'app-logo',
-	'cards/icon-card',
-	'cards/line-chart-card',
-	'charts/tanstack-chart',
-	'ord-logo',
-	'playback-progress-bar',
-	'scores/circular-progress-bar',
-	'scores/rounded-boxes-score',
-	'scores/score-box',
-	'scores/score-diff-indicator',
-	'utils/ai-skeleton.svelte',
-	'utils/ai-text-skeleton',
-	'utils/alert',
-	'utils/ambient-background',
-	'utils/badge',
-	'utils/loader',
-	'utils/play-text-audio',
-	'utils/remote-image',
-	'utils/skeleton.svelte',
-	'utils/spinner',
-	'utils/status-panel',
-	'utils/text-with-three-dots-animation.svelte',
-	'utils/toast'
-];
+const MISSING_STORY_ALLOWLIST: readonly string[] = [];
 
 const isStory = (name: string) => name.endsWith('.stories.svelte');
 const isComponentFile = (name: string) => name.endsWith('.svelte') && !isStory(name);

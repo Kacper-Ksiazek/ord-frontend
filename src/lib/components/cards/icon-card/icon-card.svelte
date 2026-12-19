@@ -70,7 +70,7 @@
 	{...restProps}
 >
 	<div class={cn('text-xs', colors.text)}>{title}</div>
-	<div class={cn('text-lg font-semibold', colors.valueText)}>{value}</div>
+	<div class={cn('text-lg font-semibold tabular-nums', colors.valueText)}>{value}</div>
 
 	<div class="absolute right-1 bottom-1 size-10">
 		{@render icon({

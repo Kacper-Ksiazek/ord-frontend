@@ -67,14 +67,14 @@
 >
 	<div
 		data-intro={introAttr}
-		class={cn('mb-5 grid size-12 place-items-center rounded-xl ring-1 ring-inset', tone.tile)}
+		class={cn('mb-5 grid size-12 place-items-center rounded-control ring-1 ring-inset', tone.tile)}
 	>
 		<tone.icon class={cn('size-5', tone.iconColor)} strokeWidth={2.25} />
 	</div>
 
 	<div data-intro={introAttr} class="flex max-w-sm flex-col items-center">
 		{#if code}
-			<span class="mb-1.5 text-xs font-[650] tracking-[0.04em] text-ink-subtle uppercase">
+			<span class="mb-1.5 text-xs font-[650] tracking-[0.04em] text-ink-muted uppercase">
 				{code}
 			</span>
 		{/if}
