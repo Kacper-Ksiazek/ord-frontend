@@ -20,7 +20,8 @@ const PATTERNS = {
 	'arbitrary-radius': /\brounded-\[[^\]]*\]/g,
 	'legacy-brand-color':
 		/\b(?:bg|text|border|ring|from|to|via|fill|stroke|outline|divide)-(?:primary|secondary)-\d+\b/g,
-	'off-scale-shadow': /\bshadow-(?:sm|md|lg|xl)\b/g
+	'off-scale-shadow': /\bshadow-(?:sm|md|lg|xl)\b/g,
+	'dark-variant': /\bdark:/g
 } as const;
 
 type PatternName = keyof typeof PATTERNS;
