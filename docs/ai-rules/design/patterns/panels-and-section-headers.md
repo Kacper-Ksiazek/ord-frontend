@@ -43,7 +43,7 @@ One shape everywhere: icon + title (+ subtitle) on the left, optional single act
 - Status pills: use `Pill` from `$lib/components/data-display` (`tone="neutral|highlight|score-*"`,
   optional `icon`). It renders `rounded-full px-2 py-0.5 text-xs font-medium`. Use `bg-highlight text-ink` for
   "now / due", `bg-accent-soft text-ink-muted` for neutral, and `score-*-soft` for quality.
-- "Coming soon" / not-yet features: a dashed `border-line` pill plus a `SOON` chip. Never a
+- "Coming soon" / not-yet features: a dashed `border-line` pill plus a `Pill` reading "Coming soon". Never a
   disabled solid button.
 
 ## Good

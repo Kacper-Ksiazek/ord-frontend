@@ -36,7 +36,7 @@
 
 			<div class="min-w-0">
 				<p class="caption">{label}</p>
-				<h3 class="truncate text-base font-semibold text-ink">
+				<h3 class="heading-6 truncate">
 					{title}
 				</h3>
 			</div>

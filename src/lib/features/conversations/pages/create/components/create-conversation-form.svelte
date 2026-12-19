@@ -164,6 +164,7 @@
 	bind:currentStep
 	finalStepPending={isLoading}
 	dataTestIdPrefix="create-conversation"
+	headingLevel={1}
 	onStepChange={handleStepChange}
 	finalStepButtonText={m['features.conversation.create.form.start_conversation_button']()}
 	onFinalStepClick={handleFinalStepClick}

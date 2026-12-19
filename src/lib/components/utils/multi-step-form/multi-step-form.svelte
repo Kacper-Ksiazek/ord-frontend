@@ -18,6 +18,7 @@
 		onFinalStepClick,
 		finalStepPending = false,
 		dataTestIdPrefix,
+		headingLevel = 2,
 		children
 	}: Props = $props();
 
@@ -59,9 +60,9 @@
 	<!-- Step header: compact, left-aligned, thin progress -->
 	<div class="flex flex-col gap-3">
 		<div class="flex flex-col gap-1">
-			<h2 class="heading-3">
+			<svelte:element this={headingLevel === 1 ? 'h1' : 'h2'} class="heading-3">
 				{steps[currentStep].header}
-			</h2>
+			</svelte:element>
 
 			<p class="text-sm text-ink-muted tabular-nums">
 				{m['components.utils.multi-step-form.step_indicator']({
@@ -73,6 +74,11 @@
 
 		<div
 			class="flex h-1.5 w-full items-center gap-1.5"
+			role="group"
+			aria-label={m['components.utils.multi-step-form.step_indicator']({
+				current: currentStep + 1,
+				total: totalSteps
+			})}
 			data-testid={dataTestIdPrefix ? `${dataTestIdPrefix}-stepper` : undefined}
 		>
 			{#each steps as _step, index (index)}

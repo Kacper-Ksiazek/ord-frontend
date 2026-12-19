@@ -27,9 +27,9 @@
 
 	<GenerateAIInterlocutor />
 
-	<h2 class="shrink-0 text-xs font-medium tracking-wide text-ink-muted uppercase">
+	<p class="shrink-0 text-xs font-medium tracking-wide text-ink-muted uppercase">
 		{m['features.conversation.create.step-4.details_section.title']()}
-	</h2>
+	</p>
 
 	<SelectedConversationTypeCard />
 
@@ -39,7 +39,7 @@
 				<p class="caption">
 					{m['features.conversation.create.step-4.selected_topic.label']()}
 				</p>
-				<p class="font-semibold text-ink">{payload.topic}</p>
+				<p class="font-semibold text-ink [overflow-wrap:anywhere]">{payload.topic}</p>
 			</div>
 			<IconButton
 				icon={Pencil}

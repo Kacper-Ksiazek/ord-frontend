@@ -24,4 +24,6 @@ export interface MultiStepFormProps {
 	finalStepPending?: boolean;
 	/** Prefix for `data-testid` on stepper segments and navigation buttons */
 	dataTestIdPrefix?: string;
+	/** Heading level of the step title (`1` when the form is the page's main heading). */
+	headingLevel?: 1 | 2;
 }

@@ -38,7 +38,7 @@
 			conversationType={type}
 			class={cn('size-6 shrink-0 text-ink-muted', isSelected && !disabled && 'text-ink')}
 		/>
-		<h3 class="min-w-0 text-base font-semibold text-ink">{label}</h3>
+		<h3 class="heading-6 min-w-0">{label}</h3>
 	</div>
 {/snippet}
 
