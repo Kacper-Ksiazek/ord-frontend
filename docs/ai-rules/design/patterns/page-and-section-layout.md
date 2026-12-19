@@ -27,6 +27,10 @@ is no hero, no entrance animation, and no boxed icon tile.
 - Toolbars (search, filters) go directly under the header in one `flex flex-wrap gap-2` row, with
   `border-b border-line-subtle pb-4` only when a long list follows.
 
+Visual target: Storybook `Patterns/Reference page` (fullscreen) composes header, metrics strip, list
+panel with side column and one contrast panel with the rhythm above; the other `Patterns/*` stories
+show each piece (`src/lib/components/patterns/`). New and migrated screens should look like it.
+
 ## Home is the exception
 
 Only home gets the centered hero (date line, large greeting, quick-action pills, entrance
