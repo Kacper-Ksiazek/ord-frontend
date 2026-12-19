@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Activity, Award, CirclePlus, Gamepad2, GraduationCap } from 'lucide-svelte';
 	import type { Component } from 'svelte';
+	import { Panel, SectionHeader } from '$lib/components/layout';
 	import { cn } from '$lib/utils/cn';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import * as m from '$lib/paraglide/messages.js';
@@ -36,13 +37,12 @@
 	);
 </script>
 
-<section class="flex flex-col gap-3 rounded-card border border-line bg-surface p-5">
-	<header class="flex items-center gap-2">
-		<Activity class="size-5 shrink-0 text-ink-muted" aria-hidden="true" />
-		<h3 class="text-base font-semibold tracking-tight text-ink">
-			{m['features.home.landing-v2.progress.activity_title']()}
-		</h3>
-	</header>
+<Panel gap="sm">
+	<SectionHeader
+		icon={Activity}
+		level="h3"
+		title={m['features.home.landing-v2.progress.activity_title']()}
+	/>
 
 	<ol class="flex flex-col gap-3">
 		{#each events as event (event.id)}
@@ -71,4 +71,4 @@
 			</li>
 		{/each}
 	</ol>
-</section>
+</Panel>

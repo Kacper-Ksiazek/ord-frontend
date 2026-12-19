@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Flame, Zap } from 'lucide-svelte';
+	import { Pill, ProgressBar } from '$lib/components/data-display';
 	import { cn } from '$lib/utils/cn';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import * as m from '$lib/paraglide/messages.js';
@@ -11,9 +12,6 @@
 
 	let { overview }: Props = $props();
 
-	const levelPercent = $derived(
-		Math.round((overview.xp.xpIntoLevel / overview.xp.xpForNextLevel) * 100)
-	);
 	const nextLevel = $derived(overview.xp.level + 1);
 	const maxDayXp = $derived(Math.max(...overview.streak.lastDays.map((day) => day.xp), 1));
 	const activeDays = $derived(overview.streak.lastDays.filter((day) => day.xp > 0).length);
@@ -49,24 +47,16 @@
 			<h3 class="text-xl font-semibold tracking-tight text-ink tabular-nums">
 				{m['features.home.landing-v2.progress.level']({ level: overview.xp.level })}
 			</h3>
-			<span
-				class="inline-flex items-center gap-1 rounded-full bg-highlight px-2 py-0.5 text-xs font-semibold text-ink tabular-nums"
-			>
-				<Zap class="size-3.5" aria-hidden="true" />
+			<Pill tone="highlight" icon={Zap} class="font-semibold">
 				{m['features.home.landing-v2.progress.xp_today']({ xp: overview.xp.today })}
-			</span>
+			</Pill>
 		</div>
 		<div class="flex flex-col gap-2">
-			<div
-				class="h-2 w-full overflow-hidden rounded-full bg-accent-soft"
-				role="progressbar"
-				aria-valuemin={0}
-				aria-valuemax={overview.xp.xpForNextLevel}
-				aria-valuenow={overview.xp.xpIntoLevel}
-				aria-label={m['features.home.landing-v2.progress.xp_bar_label']({ level: nextLevel })}
-			>
-				<div class="h-full rounded-full bg-ink" style:width="{levelPercent}%"></div>
-			</div>
+			<ProgressBar
+				label={m['features.home.landing-v2.progress.xp_bar_label']({ level: nextLevel })}
+				value={overview.xp.xpIntoLevel}
+				max={overview.xp.xpForNextLevel}
+			/>
 			<div
 				class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-ink-muted tabular-nums"
 			>
@@ -111,10 +101,10 @@
 				{@const date = new Date(`${day.date}T00:00:00Z`)}
 				<li class="flex flex-col items-center gap-1">
 					<span
-						class={cn('aspect-square w-full max-w-6 rounded-[5px]', dayTone(day.xp))}
+						class={cn('aspect-square w-full max-w-6 rounded-chip', dayTone(day.xp))}
 						title="{dayFormat.format(date)}: {day.xp} XP"
 					></span>
-					<span class="text-[11px] leading-none text-ink-muted" aria-hidden="true">
+					<span class="text-xs leading-none text-ink-muted" aria-hidden="true">
 						{weekdayFormat.format(date)}
 					</span>
 					<span class="sr-only">{dayFormat.format(date)}: {day.xp} XP</span>

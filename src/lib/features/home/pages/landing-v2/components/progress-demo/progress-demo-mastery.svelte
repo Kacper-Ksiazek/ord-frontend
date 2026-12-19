@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Panel, SectionHeader } from '$lib/components/layout';
 	import { scrollReveal } from '$lib/attachments';
 	import { GraduationCap } from 'lucide-svelte';
 	import * as m from '$lib/paraglide/messages.js';
@@ -26,27 +27,17 @@
 </script>
 
 <!-- The page's one scroll-driven moment: the mastery strip grows in when it comes into view. -->
-<section
-	class="flex flex-col gap-4 rounded-card border border-line bg-surface p-5"
-	{@attach scrollReveal({ duration: 0.9 })}
->
-	<header class="flex items-start justify-between gap-3">
-		<div class="flex min-w-0 items-start gap-2">
-			<GraduationCap class="mt-0.5 size-5 shrink-0 text-ink-muted" aria-hidden="true" />
-			<div class="min-w-0">
-				<h3 class="text-base font-semibold tracking-tight text-ink">
-					{m['features.home.landing-v2.progress.mastery_title']()}
-				</h3>
-				<p class="text-sm text-ink-muted tabular-nums">
-					{m['features.home.landing-v2.progress.mastery_summary']({
-						total,
-						percent: masteredPercent,
-						week: mastery.masteredThisWeek
-					})}
-				</p>
-			</div>
-		</div>
-	</header>
+<Panel {@attach scrollReveal({ duration: 0.9 })}>
+	<SectionHeader
+		icon={GraduationCap}
+		level="h3"
+		title={m['features.home.landing-v2.progress.mastery_title']()}
+		subtitle={m['features.home.landing-v2.progress.mastery_summary']({
+			total,
+			percent: masteredPercent,
+			week: mastery.masteredThisWeek
+		})}
+	/>
 
 	<div
 		class="h-3 w-full overflow-hidden rounded-full bg-line-subtle"
@@ -80,4 +71,4 @@
 			</div>
 		{/each}
 	</dl>
-</section>
+</Panel>
