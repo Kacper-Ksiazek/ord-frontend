@@ -26,7 +26,7 @@
 		'flex flex-col rounded-card p-5',
 		gap === 'sm' ? 'gap-3' : 'gap-4',
 		padding === 'lg' && 'sm:p-6',
-		contrast ? 'dark bg-canvas text-ink' : 'border border-line bg-surface',
+		contrast ? 'dark border border-line bg-canvas text-ink' : 'border border-line bg-surface',
 		className
 	)}
 >
