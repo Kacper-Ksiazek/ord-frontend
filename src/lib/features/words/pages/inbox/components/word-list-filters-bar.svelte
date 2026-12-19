@@ -296,7 +296,9 @@
 			{@render bankFilter('w-full min-w-0')}
 		</div>
 
-		{@render bookmarkedOnlyToggle()}
-		{@render clearFiltersButton()}
+		<div class="flex shrink-0 items-center gap-2">
+			{@render bookmarkedOnlyToggle()}
+			{@render clearFiltersButton()}
+		</div>
 	</div>
 {/if}

@@ -53,8 +53,8 @@
 				<span class="font-semibold text-ink">{sourceWord}</span>
 
 				{#if item.translation}
-					<span class="px-1 text-ink-subtle" aria-hidden="true">·</span>
-					<span class="text-ink-muted">{item.translation}</span>
+					<span class="hidden px-1 text-ink-subtle sm:inline" aria-hidden="true">·</span>
+					<span class="block text-ink-muted sm:inline">{item.translation}</span>
 				{/if}
 			</p>
 

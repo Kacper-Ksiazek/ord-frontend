@@ -308,13 +308,10 @@
 						/>
 					</div>
 				{:else if word}
-					{@const hasExtendedDetails = Boolean(word.details)}
 					<div
 						class={cn(
 							'flex min-h-0 flex-1 flex-col gap-6 p-5 sm:p-6',
-							hasExtendedDetails || isManualEditing
-								? 'overflow-x-hidden overflow-y-auto'
-								: 'overflow-hidden'
+							'overflow-x-hidden overflow-y-auto'
 						)}
 					>
 						{#if word.extraMark || word.bank?.name || word.progress}
@@ -495,7 +492,7 @@
 							/>
 						{:else}
 							<div
-								class="flex min-h-0 flex-1 flex-col items-center justify-center gap-5"
+								class="flex flex-1 flex-col items-center justify-center gap-5"
 								data-testid={E2E_TEST_IDS.inbox.detailEmptyState}
 							>
 								<StatusPanel
