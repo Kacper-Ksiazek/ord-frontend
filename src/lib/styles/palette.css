@@ -13,11 +13,15 @@
 	--palette-neutral-300: #e0e0e0;
 	--palette-neutral-400: #c2c2c2;
 	--palette-neutral-500: #9a9a9a;
+	/* 550 = ink-subtle: lighter than 600 (ink-muted) yet >= 4.5:1 on canvas/surface/accent-soft */
+	--palette-neutral-550: #707070;
 	--palette-neutral-600: #6b6b6b;
 	--palette-neutral-700: #4a4a4a;
 	--palette-neutral-800: #2a2a2a;
 	--palette-neutral-900: #1a1a1a;
 	--palette-neutral-950: #0d0d0d;
+	/* Dark-theme ink-subtle: dimmer than 500 (ink-muted) yet >= 4.5:1 on canvas/surface/accent-soft */
+	--palette-neutral-550-dark: #939393;
 
 	--palette-rose-50: #fdf3f6;
 	--palette-rose-100: #fbe4ec;

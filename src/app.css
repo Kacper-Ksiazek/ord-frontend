@@ -13,7 +13,7 @@
 	--studio-ink: var(--palette-black);
 	--studio-ink-body: var(--palette-neutral-700);
 	--studio-ink-muted: var(--palette-neutral-600);
-	--studio-ink-subtle: var(--palette-neutral-500);
+	--studio-ink-subtle: var(--palette-neutral-550);
 	--studio-line: var(--palette-neutral-200);
 	--studio-line-subtle: color-mix(in srgb, var(--studio-line) 42%, var(--studio-surface));
 	--studio-message-ai: color-mix(in srgb, var(--studio-surface) 42%, var(--studio-canvas));
@@ -26,7 +26,7 @@
 	--studio-on-ink: var(--palette-white);
 	--studio-scrim: rgb(13 13 13 / 0.42);
 	--studio-shadow: rgb(17 17 17);
-	--studio-chart-series: var(--studio-primary-500);
+	--studio-chart-series: var(--palette-neutral-800);
 
 	/* Score tones: muted traffic light */
 	--studio-score-low: var(--palette-score-low);
@@ -51,18 +51,6 @@
 		var(--studio-score-perfect) 48%,
 		var(--studio-canvas)
 	);
-
-	/* Legacy neutral ramp (light → ink); prefer the semantic tokens above */
-	--studio-primary-50: var(--palette-neutral-100);
-	--studio-primary-100: var(--palette-neutral-200);
-	--studio-primary-200: var(--palette-neutral-300);
-	--studio-primary-300: var(--palette-neutral-400);
-	--studio-primary-400: var(--palette-neutral-600);
-	--studio-primary-500: var(--palette-neutral-800);
-	--studio-primary-600: var(--palette-black);
-	--studio-primary-700: var(--palette-neutral-900);
-	--studio-primary-800: var(--palette-neutral-950);
-	--studio-primary-900: var(--palette-neutral-950);
 }
 
 .dark {
@@ -71,7 +59,7 @@
 	--studio-ink: var(--palette-neutral-300);
 	--studio-ink-body: var(--palette-neutral-400);
 	--studio-ink-muted: var(--palette-neutral-500);
-	--studio-ink-subtle: var(--palette-neutral-600);
+	--studio-ink-subtle: var(--palette-neutral-550-dark);
 	--studio-line: var(--palette-neutral-800);
 	--studio-line-subtle: color-mix(in srgb, var(--studio-line) 55%, var(--studio-surface));
 	--studio-message-ai: color-mix(in srgb, var(--studio-surface) 58%, var(--studio-canvas));
@@ -84,7 +72,7 @@
 	--studio-on-ink: var(--palette-neutral-950);
 	--studio-scrim: rgb(0 0 0 / 0.58);
 	--studio-shadow: rgb(0 0 0 / 0.6);
-	--studio-chart-series: var(--studio-primary-400);
+	--studio-chart-series: var(--palette-neutral-500);
 
 	--studio-score-low: var(--palette-score-low-dark);
 	--studio-score-low-medium: var(--palette-score-low-medium-dark);
@@ -109,21 +97,6 @@
 		var(--studio-score-perfect) 40%,
 		var(--studio-canvas)
 	);
-
-	--studio-primary-50: var(--palette-neutral-900);
-	--studio-primary-100: var(--palette-neutral-800);
-	--studio-primary-200: color-mix(
-		in srgb,
-		var(--palette-neutral-800) 50%,
-		var(--palette-neutral-700)
-	);
-	--studio-primary-300: var(--palette-neutral-700);
-	--studio-primary-400: var(--palette-neutral-500);
-	--studio-primary-500: var(--palette-neutral-400);
-	--studio-primary-600: var(--palette-neutral-300);
-	--studio-primary-700: var(--palette-neutral-200);
-	--studio-primary-800: var(--palette-neutral-100);
-	--studio-primary-900: var(--palette-neutral-50);
 }
 
 @theme {
@@ -193,28 +166,6 @@
 	--color-score-medium-soft: var(--studio-score-medium-soft);
 	--color-score-high-soft: var(--studio-score-high-soft);
 	--color-score-perfect-soft: var(--studio-score-perfect-soft);
-
-	--color-primary-50: var(--studio-primary-50);
-	--color-primary-100: var(--studio-primary-100);
-	--color-primary-200: var(--studio-primary-200);
-	--color-primary-300: var(--studio-primary-300);
-	--color-primary-400: var(--studio-primary-400);
-	--color-primary-500: var(--studio-primary-500);
-	--color-primary-600: var(--studio-primary-600);
-	--color-primary-700: var(--studio-primary-700);
-	--color-primary-800: var(--studio-primary-800);
-	--color-primary-900: var(--studio-primary-900);
-
-	--color-secondary-50: var(--studio-primary-50);
-	--color-secondary-100: var(--studio-primary-100);
-	--color-secondary-200: var(--studio-primary-200);
-	--color-secondary-300: var(--studio-primary-300);
-	--color-secondary-400: var(--studio-primary-400);
-	--color-secondary-500: var(--studio-primary-500);
-	--color-secondary-600: var(--studio-primary-600);
-	--color-secondary-700: var(--studio-primary-700);
-	--color-secondary-800: var(--studio-primary-800);
-	--color-secondary-900: var(--studio-primary-900);
 }
 
 @layer base {
@@ -283,7 +234,7 @@
 }
 
 .generation-in-progress {
-	--generation-color-from: var(--color-primary-200);
+	--generation-color-from: var(--color-line);
 	--generation-color-to: var(--color-surface);
 	animation: generation-in-progress 0.6s infinite alternate linear;
 	color: var(--color-ink-subtle);
@@ -292,13 +243,13 @@
 @keyframes ai-composer-glow {
 	from {
 		box-shadow:
-			0 0 10px 0 color-mix(in srgb, var(--color-primary-400) 22%, transparent),
-			0 0 28px 2px color-mix(in srgb, var(--color-primary-300) 14%, transparent);
+			0 0 10px 0 color-mix(in srgb, var(--color-ink-muted) 22%, transparent),
+			0 0 28px 2px color-mix(in srgb, var(--color-ink-subtle) 14%, transparent);
 	}
 	to {
 		box-shadow:
-			0 0 16px 2px color-mix(in srgb, var(--color-primary-400) 38%, transparent),
-			0 0 40px 8px color-mix(in srgb, var(--color-primary-300) 24%, transparent);
+			0 0 16px 2px color-mix(in srgb, var(--color-ink-muted) 38%, transparent),
+			0 0 40px 8px color-mix(in srgb, var(--color-ink-subtle) 24%, transparent);
 	}
 }
 
