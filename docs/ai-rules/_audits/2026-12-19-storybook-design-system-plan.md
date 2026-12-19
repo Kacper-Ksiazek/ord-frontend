@@ -52,3 +52,8 @@
 - **Phase 0: done in the working tree (uncommitted).** `Start here` MDX, Foundations updated
   (Shape & Elevation, Colors) plus Spacing & Rhythm and Motion, `storySort`, story coverage guard
   (allowlist of 40) and class ratchet guard (baseline JSON) in `src/lib/design-guards/`.
+- **Phase 1: done.** Pill `Button` / `IconButton` (+ `href` link rendering; `AiActionButton`
+  aligned to the pill shape), new `Components/Layout` (`Panel`, `SectionHeader`) and
+  `Components/Data Display` (`Pill`, `ProgressBar`) groups with stories, `ContentCard` on
+  `rounded-card`, landing v2 adopts the primitives. Story allowlist 40 -> 38. Soft score tokens now re-scope in
+  `.dark` (40% mix), so all Pill tones pass axe in both themes.

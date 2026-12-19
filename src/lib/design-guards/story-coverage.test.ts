@@ -23,8 +23,6 @@ const COMPONENTS_ROOT = resolve(import.meta.dirname, '../components');
 const MISSING_STORY_ALLOWLIST: readonly string[] = [
 	'app-logo',
 	'buttons/ai-action-button',
-	'buttons/button',
-	'buttons/icon-button',
 	'cards/icon-card',
 	'cards/line-chart-card',
 	'charts/tanstack-chart',

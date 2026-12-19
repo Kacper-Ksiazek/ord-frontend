@@ -5,6 +5,7 @@
 	import type { IconButtonProps } from './icon-button.types';
 	import { cn } from '$lib/utils/cn';
 	import {
+		buttonShapeClasses,
 		getButtonTypeVariantClasses,
 		getButtonTextColorClasses
 	} from '$lib/styles/control-appearance';
@@ -17,14 +18,15 @@
 		tooltip,
 		disabled = false,
 		class: className = '',
-		iconClass = 'w-4 h-4',
+		iconClass = 'size-4',
 		onClick,
 		dataTestId
 	}: IconButtonProps = $props();
 
 	const baseClasses = $derived.by(() =>
 		cn(
-			'px-2.5 h-[40px] rounded-full border flex items-center justify-center w-[40px] p-0 transition-[background-color,border-color,color,opacity] duration-150',
+			buttonShapeClasses,
+			'inline-flex size-10 shrink-0 items-center justify-center p-0',
 			disabled && 'cursor-not-allowed opacity-50',
 			!disabled && 'cursor-pointer'
 		)

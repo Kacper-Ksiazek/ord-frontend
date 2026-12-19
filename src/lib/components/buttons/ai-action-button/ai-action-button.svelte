@@ -33,20 +33,20 @@
 	});
 </script>
 
-<div class={cn('relative overflow-hidden rounded-control', className)}>
+<div class={cn('relative h-10 overflow-hidden rounded-full', className)}>
 	{#snippet aiButton(opts?: { 'aria-hidden'?: boolean })}
 		<button
 			type="button"
 			data-testid={opts?.['aria-hidden'] ? undefined : dataTestId}
 			class={cn(
-				'flex h-full w-full cursor-pointer items-center justify-center gap-1 rounded-control border border-primary-600 px-3 py-2 whitespace-nowrap',
-				!disabled && 'hover:bg-accent-soft hover:text-primary-600',
+				'flex h-full w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-medium whitespace-nowrap text-ink transition-colors',
+				!disabled && 'hover:bg-accent-soft',
 				disabled && 'cursor-not-allowed border-line bg-accent-soft text-ink-subtle'
 			)}
 			aria-hidden={opts?.['aria-hidden']}
 			onclick={disabled || opts?.['aria-hidden'] ? undefined : rest.onclick}
 		>
-			<Sparkles class="size-4 shrink-0" aria-hidden="true" />
+			<Sparkles class="size-4 shrink-0 text-accent" aria-hidden="true" />
 			<span>{defaultLabel}</span>
 		</button>
 	{/snippet}
@@ -67,13 +67,13 @@
 			<span>{loadingLabel}</span>
 		</Stage>
 	{:else if status === 'success'}
-		<Stage class="bg-emerald-50">
-			<CircleCheck class="h-5 w-5 text-emerald-600" aria-hidden="true" />
+		<Stage class="bg-score-perfect-soft/30">
+			<CircleCheck class="size-4 text-score-perfect" aria-hidden="true" />
 			<span>{successLabel}</span>
 		</Stage>
 	{:else if status === 'failed'}
-		<Stage class="bg-red-50">
-			<CircleX class="h-5 w-5 text-danger" aria-hidden="true" />
+		<Stage class="bg-danger/10">
+			<CircleX class="size-4 text-danger" aria-hidden="true" />
 			<span>{failedLabel}</span>
 		</Stage>
 	{/if}

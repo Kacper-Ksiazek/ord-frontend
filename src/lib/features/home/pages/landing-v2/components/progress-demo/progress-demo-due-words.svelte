@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { Clock, Play } from 'lucide-svelte';
+	import { Button } from '$lib/components/buttons/button';
+	import { Panel, SectionHeader } from '$lib/components/layout';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import * as m from '$lib/paraglide/messages.js';
 	import MasteryPips from './mastery-pips.svelte';
@@ -27,27 +29,20 @@
 		relativeFormat.format(Math.round((Date.parse(iso) - NOW) / 86_400_000), 'day');
 </script>
 
-<section class="flex flex-col gap-3 rounded-card border border-line bg-surface p-5">
-	<header class="flex flex-wrap items-center justify-between gap-3">
-		<div class="flex min-w-0 items-start gap-2">
-			<Clock class="mt-0.5 size-5 shrink-0 text-ink-muted" aria-hidden="true" />
-			<div class="min-w-0">
-				<h3 class="text-base font-semibold tracking-tight text-ink">
-					{m['features.home.landing-v2.progress.review_title']()}
-				</h3>
-				<p class="text-sm text-ink-muted tabular-nums">
-					{m['features.home.landing-v2.progress.review_due']({ count: dueToday })}
-				</p>
-			</div>
-		</div>
-		<button
-			type="button"
-			class="inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold whitespace-nowrap text-canvas transition-colors hover:bg-ink/90 focus-visible:ring-2 focus-visible:ring-ink/25 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
-		>
-			<Play class="size-4" aria-hidden="true" />
-			{m['features.home.landing-v2.progress.review_start']()}
-		</button>
-	</header>
+<Panel gap="sm">
+	<SectionHeader
+		icon={Clock}
+		level="h3"
+		title={m['features.home.landing-v2.progress.review_title']()}
+		subtitle={m['features.home.landing-v2.progress.review_due']({ count: dueToday })}
+	>
+		{#snippet action()}
+			<Button>
+				<Play class="size-4" aria-hidden="true" />
+				{m['features.home.landing-v2.progress.review_start']()}
+			</Button>
+		{/snippet}
+	</SectionHeader>
 
 	<ul class="flex flex-col divide-y divide-line-subtle">
 		{#each words as word (word.id)}
@@ -82,4 +77,4 @@
 			</li>
 		{/each}
 	</ul>
-</section>
+</Panel>

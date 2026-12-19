@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { TrendingUp } from 'lucide-svelte';
+	import { Pill } from '$lib/components/data-display';
+	import { SectionHeader } from '$lib/components/layout';
 	import ProgressDemoOverview from './progress-demo-overview.svelte';
 	import ProgressDemoMastery from './progress-demo-mastery.svelte';
 	import ProgressDemoDueWords from './progress-demo-due-words.svelte';
@@ -19,24 +21,18 @@
 
 <!-- DEMO ONLY: static data illustrating the planned progress API (mastery + XP). -->
 <section class="flex flex-col gap-4" aria-labelledby="landing-v2-progress-title">
-	<div class="flex items-start justify-between gap-3">
-		<div class="flex min-w-0 items-start gap-2">
-			<TrendingUp class="mt-0.5 size-5 shrink-0 text-ink-muted" aria-hidden="true" />
-			<div class="min-w-0">
-				<h2 id="landing-v2-progress-title" class="text-base font-semibold tracking-tight text-ink">
-					{m['features.home.landing-v2.progress.title']()}
-				</h2>
-				<p class="text-sm text-ink-muted tabular-nums">
-					{m['features.home.landing-v2.progress.week']({ week: 48 })}
-				</p>
-			</div>
-		</div>
-		<span
-			class="shrink-0 rounded-full border border-dashed border-line px-2.5 py-0.5 text-xs text-ink-muted"
-		>
-			{m['features.home.landing-v2.progress.demo_badge']()}
-		</span>
-	</div>
+	<SectionHeader
+		icon={TrendingUp}
+		title={m['features.home.landing-v2.progress.title']()}
+		subtitle={m['features.home.landing-v2.progress.week']({ week: 48 })}
+		titleId="landing-v2-progress-title"
+	>
+		{#snippet action()}
+			<Pill class="border border-dashed border-line bg-transparent">
+				{m['features.home.landing-v2.progress.demo_badge']()}
+			</Pill>
+		{/snippet}
+	</SectionHeader>
 
 	<ProgressDemoOverview overview={demoOverview} />
 

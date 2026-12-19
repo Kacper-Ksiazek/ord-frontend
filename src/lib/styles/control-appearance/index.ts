@@ -1,6 +1,7 @@
 export {
 	type ButtonType,
 	type ButtonVariant,
+	buttonShapeClasses,
 	getButtonTypeVariantClasses,
 	getButtonTextColorClasses,
 	getButtonHotkeyChipClasses
