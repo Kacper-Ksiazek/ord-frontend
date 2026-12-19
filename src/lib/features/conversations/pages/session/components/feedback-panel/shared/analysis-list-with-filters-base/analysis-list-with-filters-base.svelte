@@ -135,7 +135,7 @@
 					<button
 						type="button"
 						class={cn(
-							'rounded-chip px-3 py-1.5 text-xs text-ink-muted transition-colors',
+							'rounded-full px-3 py-1.5 text-xs text-ink-muted transition-colors',
 							'hover:bg-accent-soft hover:text-ink',
 							'focus:outline-none focus-visible:ring-2 focus-visible:ring-accent'
 						)}

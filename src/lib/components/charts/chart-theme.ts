@@ -33,7 +33,7 @@ export function getChartInfo(): string {
 
 /** Positive series stroke (score token `score-perfect`). */
 export function getChartPositive(): string {
-	return readStudioCssVar('--studio-score-perfect', '#37844a');
+	return readStudioCssVar('--studio-score-perfect', '#2f7a43');
 }
 
 /** Negative series stroke (token `danger`). */

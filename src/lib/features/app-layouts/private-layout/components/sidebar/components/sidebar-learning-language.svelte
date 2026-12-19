@@ -27,7 +27,7 @@
 	const AVAILABLE_LANGUAGES = Object.keys(LANGUAGE_LABELS) as LanguageName[];
 
 	const menuItemClasses =
-		'flex h-10 w-full cursor-pointer items-center gap-2 rounded-chip px-2 text-sm text-ink outline-none hover:bg-accent-soft';
+		'flex h-10 w-full cursor-pointer items-center gap-2 rounded-control px-2 text-sm text-ink outline-none hover:bg-accent-soft';
 
 	let { language = 'ENGLISH' }: Props = $props();
 

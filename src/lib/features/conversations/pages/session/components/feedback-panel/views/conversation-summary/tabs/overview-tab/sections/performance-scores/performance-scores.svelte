@@ -97,7 +97,7 @@
 					<button
 						type="button"
 						class={cn(
-							'inline-flex items-center gap-1.5 rounded-chip px-2 py-1.5 text-xs text-ink-muted transition-colors',
+							'inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-xs text-ink-muted transition-colors',
 							'hover:bg-accent-soft hover:text-ink-body'
 						)}
 						onclick={() => (isListExpanded = !isListExpanded)}

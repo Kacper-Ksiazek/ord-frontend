@@ -101,8 +101,9 @@
   tokens). `IconCard` / `LineChartCard` use `rounded-card`; line chart accents resolve from `info`,
   `score-perfect`, `danger` (deprecated `purple` maps to the neutral series); `ink-subtle` fixed to
   4.5:1 on canvas, surface and accent-soft (light `#707070`, dark `#939393`); hotkey chip in
-  `button-surface.ts` is `rounded-chip`. `dark:` pairs only remain in `.ts` class maps for the violet
-  (purple) category, which has no token. Baselines: badge colors (light, dark), line chart card states (dark).
+  `button-surface.ts` is `rounded-chip`. No `dark:` remains anywhere in `src` (the `dark-variant` ratchet now scans `.ts` too; the deprecated
+  `purple` theme and word-type IDIOM render neutral); new `arbitrary-shadow` ratchet at 0; light
+  `score-perfect` darkened to #2f7a43 (4.83:1 on accent-soft). Baselines: badge colors (light, dark), line chart card states (dark).
 - **Backlog order (from the UI audit):** 5.1 session summary, 5.2 create wizard, 5.3 words,
   5.4 conversations list, 5.5 explain pages (explain, history), 5.6 login, 5.7 landing v2 debt
   (hand-rolled pills to `Button`, remove `bg-black`, `text-[11px]`, `rounded-[5px]`).

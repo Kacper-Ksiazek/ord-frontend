@@ -128,8 +128,8 @@
 
 <div
 	class={cn(
-		'flex w-full min-h-[52px] shrink-0 items-end gap-2 rounded-card border border-line/90 bg-surface/95 px-4 py-2 shadow-[0_8px_32px_-12px] shadow-ink/12 ring-1 ring-ink/5 backdrop-blur-sm transition-[border-color,box-shadow]',
-		isFocused && 'border-ink/25 shadow-[0_12px_40px_-14px] shadow-ink/20 ring-ink/10'
+		'flex w-full min-h-[52px] shrink-0 items-end gap-2 rounded-card border border-line/90 bg-surface/95 px-4 py-2 ring-1 ring-ink/5 backdrop-blur-sm transition-colors',
+		isFocused && 'border-ink/25 ring-ink/10'
 	)}
 >
 	<div class="relative flex min-h-9 w-full min-w-0 flex-1 items-center">

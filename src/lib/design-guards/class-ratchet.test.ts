@@ -21,29 +21,40 @@ const PATTERNS = {
 	'legacy-brand-color':
 		/\b(?:bg|text|border|ring|from|to|via|fill|stroke|outline|divide)-(?:primary|secondary)-\d+\b/g,
 	'off-scale-shadow': /\bshadow-(?:sm|md|lg|xl)\b/g,
+	'arbitrary-shadow': /\bshadow-\[/g,
 	'dark-variant': /\bdark:/g
 } as const;
 
 type PatternName = keyof typeof PATTERNS;
+
+/** `dark-variant` also scans class maps in `.ts` (not tests); every other pattern is `.svelte` only. */
+const SCANS_TS = new Set<PatternName>(['dark-variant']);
+
 type Baseline = Record<PatternName, Record<string, number>>;
 
-function listSvelteFiles(dir: string): string[] {
+function listSourceFiles(dir: string): string[] {
 	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
 		const path = join(dir, entry.name);
-		if (entry.isDirectory()) return entry.name === 'paraglide' ? [] : listSvelteFiles(path);
+		if (entry.isDirectory()) return entry.name === 'paraglide' ? [] : listSourceFiles(path);
 
-		return entry.name.endsWith('.svelte') ? [path] : [];
+		const isSource =
+			entry.name.endsWith('.svelte') ||
+			(entry.name.endsWith('.ts') && !/\.(test|spec)\.ts$/.test(entry.name));
+
+		return isSource ? [path] : [];
 	});
 }
 
 function measure(): Baseline {
 	const result = Object.fromEntries(Object.keys(PATTERNS).map((name) => [name, {}])) as Baseline;
 
-	for (const file of listSvelteFiles(SRC_ROOT)) {
+	for (const file of listSourceFiles(SRC_ROOT)) {
 		const source = readFileSync(file, 'utf8');
 		const rel = relative(SRC_ROOT, file).split('\\').join('/');
 
 		for (const [name, pattern] of Object.entries(PATTERNS)) {
+			if (file.endsWith('.ts') && !SCANS_TS.has(name as PatternName)) continue;
+
 			const count = source.match(pattern)?.length ?? 0;
 			if (count > 0) result[name as PatternName][rel] = count;
 		}

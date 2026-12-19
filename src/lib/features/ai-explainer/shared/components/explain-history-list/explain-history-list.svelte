@@ -16,7 +16,7 @@
 	let { items, onSelect, onRemove }: Props = $props();
 
 	const menuItemClass =
-		'flex w-full cursor-pointer items-center gap-2 rounded-chip px-2 py-1.5 text-sm text-ink outline-none hover:bg-accent-soft data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50';
+		'flex w-full cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-sm text-ink outline-none hover:bg-accent-soft data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50';
 </script>
 
 {#if items.length > 0}

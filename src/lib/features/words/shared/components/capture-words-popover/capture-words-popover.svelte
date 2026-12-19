@@ -601,7 +601,7 @@
 		data-testid={triggerDataTestId}
 		title={m['features.words.capture-popover.title']()}
 		class={cn(
-			'flex w-full items-center py-2 transition-colors rounded-chip',
+			'flex w-full items-center py-2 transition-colors rounded-full',
 			'cursor-pointer text-ink hover:bg-accent-soft hover:text-ink',
 			isSidebarExpanded ? 'gap-3 px-3 justify-start' : 'justify-center px-0'
 		)}
@@ -679,7 +679,7 @@
 						type="button"
 						aria-label={m['features.words.capture-popover.close']()}
 						class={cn(
-							'shrink-0 rounded-chip p-1.5 text-ink-subtle transition-colors',
+							'shrink-0 rounded-full p-1.5 text-ink-subtle transition-colors',
 							'hover:bg-accent-soft hover:text-ink',
 							saveStatus === 'loading' && 'cursor-not-allowed opacity-50'
 						)}

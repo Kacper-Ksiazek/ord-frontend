@@ -20,7 +20,7 @@ const WORD_TYPE_SWATCH_SURFACE: Record<WordType, string> = {
 	VERB: 'border-danger/25 bg-danger/10',
 	ADJECTIVE: 'border-score-high/30 bg-score-high-soft',
 	ADVERB: 'border-score-low-medium/30 bg-score-low-medium-soft',
-	IDIOM: 'border-violet-200/70 bg-violet-50 dark:border-violet-800/50 dark:bg-violet-950/50',
+	IDIOM: 'border-line bg-line',
 	PHRASE: 'border-line bg-highlight'
 };
 
@@ -29,7 +29,7 @@ const WORD_TYPE_SWATCH_DOT: Record<WordType, string> = {
 	VERB: 'bg-red-500',
 	ADJECTIVE: 'bg-emerald-500',
 	ADVERB: 'bg-orange-500',
-	IDIOM: 'bg-violet-500',
+	IDIOM: 'bg-ink-muted',
 	PHRASE: 'bg-amber-500'
 };
 

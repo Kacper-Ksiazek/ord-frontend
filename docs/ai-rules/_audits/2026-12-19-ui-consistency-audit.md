@@ -19,13 +19,13 @@
 
 ### After phase 5a (current)
 
-| Signal                                          | Now                                                                 |
-| ----------------------------------------------- | ------------------------------------------------------------------- |
-| `rounded-md` / `-lg` / `-xl` / `-2xl` / `-3xl`  | 0 (ratchet `off-scale-radius` empty)                                |
-| `rounded-[…]`                                   | 0                                                                   |
-| `primary-*` / `secondary-*` classes and aliases | 0, aliases removed from `src/app.css`                               |
-| `shadow-sm` / `-md` / `-lg` / `-xl`             | 0                                                                   |
-| `dark:` in `.svelte`                            | 0 (ratchet `dark-variant`); `.ts` class maps keep violet pairs only |
+| Signal                                          | Now                                               |
+| ----------------------------------------------- | ------------------------------------------------- |
+| `rounded-md` / `-lg` / `-xl` / `-2xl` / `-3xl`  | 0 (ratchet `off-scale-radius` empty)              |
+| `rounded-[…]`                                   | 0                                                 |
+| `primary-*` / `secondary-*` classes and aliases | 0, aliases removed from `src/app.css`             |
+| `shadow-sm` / `-md` / `-lg` / `-xl`             | 0                                                 |
+| `dark:` in `.svelte`                            | 0 in `.svelte` and `.ts` (ratchet `dark-variant`) |
 
 ## Screen gaps (from PR #91 screenshots)
 

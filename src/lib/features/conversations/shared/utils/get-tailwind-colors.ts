@@ -77,19 +77,19 @@ const TailwindColorThemeMap: Partial<Record<TailwindColor, TailwindColorTheme>> 
 	},
 
 	purple: {
+		// No violet token by design: the deprecated purple theme renders neutral.
 		twColor: 'purple',
 		adviceCardBg: 'bg-surface',
 		adviceCardBorder: 'border-line',
 		adviceCardHover: 'hover:bg-accent-soft',
 		adviceIconColor: 'text-ink-muted',
-		iconChipBg: 'bg-violet-100/80 dark:bg-violet-950/35',
+		iconChipBg: 'bg-ink/10',
 		cardBorder: 'border-line',
-		text: 'text-violet-700 dark:text-violet-400',
-		iconColor: 'text-violet-600 dark:text-violet-400',
-		highlightedText:
-			'bg-violet-50 text-ink hover:bg-violet-100/80 dark:bg-violet-950/35 dark:hover:bg-violet-900/45',
-		highlightSwatch: 'bg-violet-200 dark:bg-violet-800',
-		chipBorder: 'border-violet-200/70 dark:border-violet-800/50'
+		text: 'text-ink-body',
+		iconColor: 'text-ink-muted',
+		highlightedText: 'bg-ink/10 text-ink hover:bg-ink/15',
+		highlightSwatch: 'bg-ink/25',
+		chipBorder: 'border-line'
 	}
 };
 
