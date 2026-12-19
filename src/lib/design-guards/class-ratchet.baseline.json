@@ -8,7 +8,6 @@
 		"lib/components/navigation/tabs/tabs.svelte": 1,
 		"lib/components/scores/rounded-boxes-score/rounded-boxes-score.svelte": 1,
 		"lib/components/utils/ai-skeleton.svelte": 1,
-		"lib/components/utils/content-card.svelte": 1,
 		"lib/components/utils/loader/loader.svelte": 1,
 		"lib/components/utils/skeleton.svelte": 1,
 		"lib/components/utils/status-panel/status-panel.svelte": 1,
@@ -60,11 +59,9 @@
 		"lib/features/ai-explainer/shared/components/explain-phrase-compact-composer/explain-phrase-compact-composer.svelte": 1,
 		"lib/features/ai-explainer/shared/components/explain-phrase-inline/explain-phrase-inline.svelte": 4,
 		"lib/features/ai-explainer/shared/components/phrase-examples-stream/phrase-examples-stream.svelte": 1,
-		"lib/features/home/pages/landing-v2/components/progress/progress-overview.svelte": 1,
 		"lib/features/words/shared/components/capture-words-popover/capture-words-popover.svelte": 3
 	},
 	"legacy-brand-color": {
-		"lib/components/buttons/ai-action-button/ai-action-button.svelte": 2,
 		"lib/components/navigation/tabs/tabs.svelte": 10,
 		"lib/components/playback-progress-bar/playback-progress-bar.svelte": 1,
 		"lib/components/utils/loader/loader.svelte": 1,
