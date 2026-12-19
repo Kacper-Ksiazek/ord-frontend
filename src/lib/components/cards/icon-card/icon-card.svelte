@@ -45,15 +45,12 @@
 <div
 	class={cn(
 		'flex min-w-0 flex-1 flex-col gap-1 rounded-control border p-3 transition-colors',
-		'focus:outline-none',
 		colors.bg,
 		colors.border,
 		!isActive && !disabled && 'hover:bg-accent-soft',
-		isActive && 'ring-0 focus:ring-0 focus-visible:ring-0',
-		!isActive &&
-			isClickable &&
+		isClickable &&
 			!disabled &&
-			'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink/15',
+			'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink',
 		isClickable && 'cursor-pointer',
 		disabled && 'opacity-50 cursor-not-allowed',
 		customClass
@@ -71,7 +68,7 @@
 >
 	<div class={cn('flex items-center gap-1.5 text-xs font-medium', colors.text)}>
 		{@render icon({ className: cn('size-4 shrink-0 transition-colors', colors.icon) })}
-		<span class="min-w-0 truncate">{title}</span>
+		<span class="min-w-0 truncate" {title}>{title}</span>
 	</div>
 	<div class={cn('text-lg font-semibold tabular-nums', colors.valueText)}>{value}</div>
 </div>

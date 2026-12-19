@@ -70,7 +70,7 @@
 			<div
 				class="order-3 flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2 md:order-none md:w-auto"
 			>
-				<h1 class="heading-6 min-w-0">{conversation.topic}</h1>
+				<h1 class="heading-6 min-w-0 [overflow-wrap:anywhere]">{conversation.topic}</h1>
 
 				<div
 					class="flex flex-wrap items-center gap-1.5"

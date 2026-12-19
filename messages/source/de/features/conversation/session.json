@@ -48,7 +48,19 @@
 				"suggested_action_1": "Vorgeschlagene Aktion 1",
 				"suggested_action_2": "Vorgeschlagene Aktion 2",
 				"coming_soon": "Funktion in Vorbereitung."
-			}
+			},
+			"trend": {
+				"title": "Verlauf",
+				"aria_label": "Diagrammwert auswählen",
+				"x_axis": "Nachricht"
+			},
+			"severity": {
+				"title": "Fehler nach Schweregrad",
+				"total": "{count} insgesamt",
+				"none": "Keine Fehler in dieser Sitzung.",
+				"chart_aria_label": "Fehlerverteilung nach Schweregrad"
+			},
+			"average": "Sitzungsdurchschnitt"
 		}
 	}
 }

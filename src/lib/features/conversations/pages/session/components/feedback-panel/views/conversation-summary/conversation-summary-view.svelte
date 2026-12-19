@@ -4,7 +4,7 @@
 	import { getSidepanelContext } from '../../../../contexts/sidepanel-context.svelte';
 	import { Button } from '$lib/components/buttons/button';
 	import { SectionHeader } from '$lib/components/layout';
-	import { Tabs } from '$lib/components/navigation/tabs';
+	import { Tabs, getTabId, getTabPanelId } from '$lib/components/navigation/tabs';
 	import type { Tab } from '$lib/components/navigation/tabs';
 	import type { SummaryTab } from '../../../../contexts/sidepanel-context.svelte';
 	import { VerdictTab } from './tabs/verdict-tab';
@@ -13,6 +13,8 @@
 	import { ChevronLeft, ClipboardCheck, Lightbulb, MessageSquare } from 'lucide-svelte';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import * as m from '$lib/paraglide/messages.js';
+
+	const SUMMARY_TABS_ID_PREFIX = 'session-summary';
 
 	const messagesContext = getMessagesContext();
 	const sidepanelContext = getSidepanelContext();
@@ -88,6 +90,7 @@
 			dataTestId={E2E_TEST_IDS.session.feedbackSummaryTabs}
 			tabs={mainTabs}
 			bind:activeTab={sidepanelContext.summaryTab}
+			idPrefix={SUMMARY_TABS_ID_PREFIX}
 		/>
 	</div>
 
@@ -97,19 +100,34 @@
 		{/if}
 
 		{#if sidepanelContext.summaryTab === 'verdict'}
-			<div class="flex h-full min-h-0 flex-col overflow-hidden">
+			<div
+				role="tabpanel"
+				id={getTabPanelId(SUMMARY_TABS_ID_PREFIX, 'verdict')}
+				aria-labelledby={getTabId(SUMMARY_TABS_ID_PREFIX, 'verdict')}
+				class="flex h-full min-h-0 flex-col overflow-hidden"
+			>
 				<VerdictTab />
 			</div>
 		{/if}
 
 		{#if sidepanelContext.summaryTab === 'learning-tips'}
-			<div class="flex h-full min-h-0 flex-col overflow-hidden">
+			<div
+				role="tabpanel"
+				id={getTabPanelId(SUMMARY_TABS_ID_PREFIX, 'learning-tips')}
+				aria-labelledby={getTabId(SUMMARY_TABS_ID_PREFIX, 'learning-tips')}
+				class="flex h-full min-h-0 flex-col overflow-hidden"
+			>
 				<LearningTipsTab />
 			</div>
 		{/if}
 
 		{#if sidepanelContext.summaryTab === 'analysis'}
-			<div class="flex h-full min-h-0 flex-col overflow-hidden">
+			<div
+				role="tabpanel"
+				id={getTabPanelId(SUMMARY_TABS_ID_PREFIX, 'analysis')}
+				aria-labelledby={getTabId(SUMMARY_TABS_ID_PREFIX, 'analysis')}
+				class="flex h-full min-h-0 flex-col overflow-hidden"
+			>
 				<UserMessageReviewsTab />
 			</div>
 		{/if}

@@ -23,6 +23,20 @@
 	}}
 />
 
+<Story
+	name="One decimal"
+	play={async ({ canvas }) => {
+		await expect(canvas.getByText('8.0')).toBeVisible();
+	}}
+>
+	{#snippet template()}
+		<div class="flex items-center gap-3">
+			<ScoreBox score={8} fractionDigits={1} />
+			<ScoreBox score={7.46} fractionDigits={1} />
+		</div>
+	{/snippet}
+</Story>
+
 <Story name="Bands">
 	{#snippet template()}
 		<div class="flex items-center gap-3">

@@ -20,6 +20,12 @@ export interface TabsProps {
 	activeColor?: TabsSupportedTailwindColor;
 	variant?: TabsVariant;
 	class?: string;
+	/**
+	 * Opt-in ARIA tabpanel linkage: each tab gets `id` = `getTabId(idPrefix, tab.id)` and
+	 * `aria-controls` = `getTabPanelId(idPrefix, tab.id)`. The consumer renders the active panel with
+	 * `role="tabpanel"`, `id={getTabPanelId(...)}` and `aria-labelledby={getTabId(...)}`.
+	 */
+	idPrefix?: string;
 	/** Stable selector for E2E tests — applied to the tablist container */
 	dataTestId?: string;
 }

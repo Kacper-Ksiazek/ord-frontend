@@ -3,6 +3,7 @@
 	import type { ConversationMessagePerformanceScore } from '$conversations/types';
 	import { TrendingUp } from 'lucide-svelte';
 	import { Panel, SectionHeader } from '$lib/components/layout';
+	import * as m from '$lib/paraglide/messages.js';
 	import { DropdownSelect } from '$lib/components/forms/dropdown-select';
 	import { MetricsLineChart } from '../../overview-tab/sections/metrics-over-time/components';
 	import { getMetricLabel, SCORE_METRICS, type ScoreMetric } from '../utils/verdict-utils';
@@ -42,12 +43,16 @@
 
 {#if userMessages.length > 0}
 	<Panel gap="sm">
-		<SectionHeader icon={TrendingUp} level="h3" title="Trend">
+		<SectionHeader
+			icon={TrendingUp}
+			level="h3"
+			title={m['features.conversation.session.summary.verdict.trend.title']()}
+		>
 			{#snippet action()}
 				<DropdownSelect
 					bind:value={selectedMetric}
 					options={metricOptions}
-					ariaLabel="Wybierz właściwość wykresu"
+					ariaLabel={m['features.conversation.session.summary.verdict.trend.aria_label']()}
 					buttonClass="w-[148px] shrink-0"
 					dropdownClass="w-[148px]"
 				/>
@@ -60,7 +65,7 @@
 			metricLabel={chartData.label}
 			isScoreMetric={true}
 			height={180}
-			xAxisLabel="Wiadomość"
+			xAxisLabel={m['features.conversation.session.summary.verdict.trend.x_axis']()}
 		/>
 	</Panel>
 {/if}

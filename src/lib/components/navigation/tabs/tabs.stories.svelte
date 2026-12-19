@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { BookOpen, Flame, Sparkles } from 'lucide-svelte';
 	import { expect } from 'storybook/test';
-	import { Tabs } from './index';
+	import { Tabs, getTabId, getTabPanelId } from './index';
 
 	const tabs = [
 		{ id: 'overview', label: 'Overview' },
@@ -93,6 +93,32 @@
 	{#snippet template()}
 		<div class="w-72">
 			<Tabs {tabs} />
+		</div>
+	{/snippet}
+</Story>
+
+<Story
+	name="With tabpanel"
+	tags={['!visual']}
+	play={async ({ canvas }) => {
+		const tab = canvas.getByRole('tab', { name: 'Overview' });
+		const panel = canvas.getByRole('tabpanel');
+
+		await expect(tab).toHaveAttribute('aria-controls', panel.id);
+		await expect(panel).toHaveAttribute('aria-labelledby', tab.id);
+	}}
+>
+	{#snippet template()}
+		<div class="flex flex-col gap-3">
+			<Tabs {tabs} idPrefix="demo" activeTab="overview" />
+			<div
+				role="tabpanel"
+				id={getTabPanelId('demo', 'overview')}
+				aria-labelledby={getTabId('demo', 'overview')}
+				class="text-sm text-ink-muted"
+			>
+				Overview content
+			</div>
 		</div>
 	{/snippet}
 </Story>

@@ -48,7 +48,19 @@
 				"suggested_action_1": "Sugerowana akcja 1",
 				"suggested_action_2": "Sugerowana akcja 2",
 				"coming_soon": "Funkcja w przygotowaniu."
-			}
+			},
+			"trend": {
+				"title": "Trend",
+				"aria_label": "Wybierz właściwość wykresu",
+				"x_axis": "Wiadomość"
+			},
+			"severity": {
+				"title": "Błędy wg ważności",
+				"total": "{count} łącznie",
+				"none": "Brak błędów w tej sesji.",
+				"chart_aria_label": "Rozkład błędów wg ważności"
+			},
+			"average": "Średnia sesji"
 		}
 	}
 }

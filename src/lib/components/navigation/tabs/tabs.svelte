@@ -1,13 +1,15 @@
 <script lang="ts">
 	import { cn } from '$lib/utils/cn';
 	import type { TabsProps } from './tabs.types';
+	import { getTabId, getTabPanelId } from './tab-ids';
 
 	let {
 		tabs,
 		activeTab = $bindable(),
 		variant = 'underline',
 		class: className = '',
-		dataTestId
+		dataTestId,
+		idPrefix
 	}: TabsProps = $props();
 
 	// Initialize activeTab if not provided
@@ -79,6 +81,8 @@
 				<button
 					type="button"
 					role="tab"
+					id={idPrefix ? getTabId(idPrefix, tab.id) : undefined}
+					aria-controls={idPrefix ? getTabPanelId(idPrefix, tab.id) : undefined}
 					aria-selected={currentActiveTab === tab.id}
 					tabindex={currentActiveTab === tab.id ? 0 : -1}
 					data-testid={dataTestId ? `${dataTestId}-tab-${tab.id}` : undefined}
@@ -111,6 +115,8 @@
 				<button
 					type="button"
 					role="tab"
+					id={idPrefix ? getTabId(idPrefix, tab.id) : undefined}
+					aria-controls={idPrefix ? getTabPanelId(idPrefix, tab.id) : undefined}
 					aria-selected={currentActiveTab === tab.id}
 					tabindex={currentActiveTab === tab.id ? 0 : -1}
 					data-testid={dataTestId ? `${dataTestId}-tab-${tab.id}` : undefined}
