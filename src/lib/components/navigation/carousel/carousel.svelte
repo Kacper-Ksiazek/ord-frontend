@@ -51,12 +51,16 @@
 			: pageCount - 1;
 	}
 
+	function scrollBehavior(): 'auto' | 'smooth' {
+		return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+	}
+
 	function scrollToPage(page: number) {
-		trackEl?.scrollTo({ left: page * trackEl.clientWidth, behavior: 'smooth' });
+		trackEl?.scrollTo({ left: page * trackEl.clientWidth, behavior: scrollBehavior() });
 	}
 
 	function scrollByPage(direction: -1 | 1) {
-		trackEl?.scrollBy({ left: direction * trackEl.clientWidth, behavior: 'smooth' });
+		trackEl?.scrollBy({ left: direction * trackEl.clientWidth, behavior: scrollBehavior() });
 	}
 
 	$effect(() => {
@@ -115,7 +119,7 @@
 
 	<div
 		bind:this={trackEl}
-		class="-mx-1 flex snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto scroll-smooth px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+		class="-mx-1 flex snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto scroll-smooth px-1 motion-reduce:scroll-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 		onscroll={syncScrollState}
 	>
 		{#each items as item, index (getKey(item, index))}
