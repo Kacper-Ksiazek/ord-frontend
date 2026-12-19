@@ -23,7 +23,8 @@
 	{...rest}
 	data-testid={dataTestId}
 	class={cn(
-		'flex flex-col rounded-card p-5',
+		'flex flex-col rounded-card',
+		padding === 'none' ? 'p-0' : 'p-5',
 		gap === 'sm' ? 'gap-3' : 'gap-4',
 		padding === 'lg' && 'sm:p-6',
 		contrast ? 'dark border border-line bg-canvas text-ink' : 'border border-line bg-surface',

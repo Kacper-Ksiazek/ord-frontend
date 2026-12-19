@@ -7,7 +7,7 @@
 	import { Input } from '$lib/components/forms/input';
 	import { Breadcrumb } from '$lib/components/navigation/breadcrumb';
 	import { Tabs } from '$lib/components/navigation/tabs';
-	import { PATTERN_LEVEL_OPTIONS, PATTERN_VIEW_TABS } from './patterns.fixtures';
+	import { PATTERN_LEVEL_OPTIONS, PATTERN_VIEW_TABS, PATTERN_WORDS } from './patterns.fixtures';
 
 	const { Story } = defineMeta({
 		title: 'Patterns/Page header',
@@ -28,10 +28,6 @@
 		{ label: 'Words', href: '/words' },
 		{ label: 'Ephemeral' }
 	];
-
-	let view = $state<string | number>('all');
-	let search = $state('');
-	let level = $state<string | null>(null);
 </script>
 
 <Story name="Top-level section">
@@ -47,6 +43,14 @@
 			</Button>
 		</div>
 	</header>
+	<ul class="flex max-w-4xl flex-col divide-y divide-line-subtle">
+		{#each PATTERN_WORDS.slice(0, 3) as word (word.id)}
+			<li class="py-3">
+				<p class="truncate font-semibold text-ink">{word.term}</p>
+				<p class="truncate text-sm text-ink-muted">{word.meaning}</p>
+			</li>
+		{/each}
+	</ul>
 </Story>
 
 <Story name="Nested item">
@@ -60,6 +64,14 @@
 			<Button variant="PRIMARY">Practice word</Button>
 		</div>
 	</header>
+	<ul class="flex max-w-4xl flex-col divide-y divide-line-subtle">
+		{#each PATTERN_WORDS.slice(0, 3) as word (word.id)}
+			<li class="py-3">
+				<p class="truncate font-semibold text-ink">{word.term}</p>
+				<p class="truncate text-sm text-ink-muted">{word.meaning}</p>
+			</li>
+		{/each}
+	</ul>
 </Story>
 
 <Story
@@ -89,7 +101,7 @@
 			</Button>
 		</div>
 
-		<Tabs tabs={PATTERN_VIEW_TABS} bind:activeTab={view} />
+		<Tabs tabs={PATTERN_VIEW_TABS} />
 
 		<div class="flex flex-wrap gap-2 border-b border-line-subtle pb-4">
 			<Input
@@ -98,14 +110,21 @@
 				ariaLabel="Search words"
 				placeholder="Search words"
 				leftAdornment={Search}
-				bind:value={search}
 			/>
 			<DropdownSelect
 				ariaLabel="Level"
 				options={PATTERN_LEVEL_OPTIONS}
-				bind:value={level}
+				value={null}
 				buttonClass="w-44"
 			/>
 		</div>
 	</header>
+	<ul class="flex max-w-4xl flex-col divide-y divide-line-subtle">
+		{#each PATTERN_WORDS.slice(0, 3) as word (word.id)}
+			<li class="py-3">
+				<p class="truncate font-semibold text-ink">{word.term}</p>
+				<p class="truncate text-sm text-ink-muted">{word.meaning}</p>
+			</li>
+		{/each}
+	</ul>
 </Story>

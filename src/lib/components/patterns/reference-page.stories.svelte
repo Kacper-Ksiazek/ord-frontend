@@ -57,13 +57,14 @@
 				</header>
 
 				<!-- Metrics strip -->
-				<section
-					class="grid grid-cols-1 divide-y divide-line-subtle rounded-card border border-line bg-surface md:grid-cols-2 md:divide-x md:divide-y-0"
+				<Panel
+					padding="none"
+					class="grid grid-cols-1 gap-0 divide-y divide-line-subtle md:grid-cols-2 md:divide-x md:divide-y-0"
 					aria-label="Your progress"
 				>
 					<div class="flex flex-col gap-4 p-5">
 						<div class="flex flex-wrap items-center justify-between gap-2">
-							<h2 class="text-xl font-semibold tracking-tight text-ink tabular-nums">Level 12</h2>
+							<h2 class="heading-5 tabular-nums">Level 12</h2>
 							<Pill tone="highlight" icon={Zap} class="font-semibold">+45 XP today</Pill>
 						</div>
 						<div class="flex flex-col gap-2">
@@ -78,9 +79,7 @@
 					</div>
 					<div class="flex flex-col gap-4 p-5">
 						<div class="flex flex-wrap items-center justify-between gap-2">
-							<h2
-								class="flex items-center gap-1.5 text-xl font-semibold tracking-tight text-ink tabular-nums"
-							>
+							<h2 class="flex items-center gap-1.5 heading-5 tabular-nums">
 								<Flame class="size-5 text-accent" aria-hidden="true" />
 								9-day streak
 							</h2>
@@ -88,7 +87,7 @@
 						</div>
 						<p class="text-sm text-ink-muted">Practice today to keep it going.</p>
 					</div>
-				</section>
+				</Panel>
 
 				<!-- Main grid: list panel + side column -->
 				<div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
@@ -150,12 +149,7 @@
 							<ol class="flex flex-col gap-3">
 								{#each PATTERN_ACTIVITY as event (event.id)}
 									<li class="flex items-start gap-3">
-										<span
-											class="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-ink"
-											aria-hidden="true"
-										>
-											<event.icon class="size-4" />
-										</span>
+										<event.icon class="mt-0.5 size-5 shrink-0 text-ink-muted" aria-hidden="true" />
 										<div class="min-w-0 flex-1">
 											<p class="truncate text-sm font-medium text-ink">{event.title}</p>
 											<p class="caption">{event.detail} · {event.when}</p>

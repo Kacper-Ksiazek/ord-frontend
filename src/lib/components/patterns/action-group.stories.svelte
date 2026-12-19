@@ -22,7 +22,8 @@
 </script>
 
 {#snippet group()}
-	<nav
+	<div
+		role="group"
 		class="grid w-full grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center"
 		aria-label="Quick actions"
 	>
@@ -47,7 +48,7 @@
 			Games
 			<Pill class="font-semibold tracking-wide uppercase">Soon</Pill>
 		</span>
-	</nav>
+	</div>
 {/snippet}
 
 <Story name="Desktop">

@@ -73,7 +73,7 @@
   `score-perfect` darkened to pass white-on-green. Line chart card no longer nests two `img` roles.
   Ratchet: off-scale-radius 100 -> 93, arbitrary-radius 13 -> 12, legacy-brand-color 38 -> 34,
   off-scale-shadow 8 -> 7. **Phase 2 is done.**
-- **Phase 3: done.** `Patterns/*` stories in `src/lib/components/patterns/` (Page header, Panel
+- **Phase 3: done (review fixes applied; `Panel` gained `padding="none"`).** `Patterns/*` stories in `src/lib/components/patterns/` (Page header, Panel
   with list, Metrics strip, States, Action group, Contrast panel, Reference page) built only from
   shared primitives; fixtures in `patterns.fixtures.ts`. No primitive changes were needed. Reference
   page note added to `page-and-section-layout.md`; Patterns section added to `storybook-stories.md`.

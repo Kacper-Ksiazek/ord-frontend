@@ -3,8 +3,8 @@ import type { HTMLAttributes } from 'svelte/elements';
 
 export type PanelElement = 'section' | 'div' | 'article' | 'aside';
 
-/** `md` = `p-5`; `lg` = `p-5 sm:p-6` for wide panels. */
-export type PanelPadding = 'md' | 'lg';
+/** `md` = `p-5`; `lg` = `p-5 sm:p-6` for wide panels; `none` = no padding, for panels whose children own it (e.g. a divided metrics grid). */
+export type PanelPadding = 'none' | 'md' | 'lg';
 
 /** `md` = `gap-4` (default); `sm` = `gap-3` for list panels. */
 export type PanelGap = 'sm' | 'md';
