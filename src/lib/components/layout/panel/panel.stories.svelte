@@ -12,7 +12,7 @@
 		args: { as: 'section', padding: 'md', gap: 'md', contrast: false },
 		argTypes: {
 			as: { control: 'inline-radio', options: ['section', 'div', 'article', 'aside'] },
-			padding: { control: 'inline-radio', options: ['md', 'lg'] },
+			padding: { control: 'inline-radio', options: ['none', 'md', 'lg'] },
 			gap: { control: 'inline-radio', options: ['sm', 'md'] },
 			contrast: { control: 'boolean' }
 		}

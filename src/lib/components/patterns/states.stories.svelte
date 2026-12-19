@@ -11,6 +11,7 @@
 	const { Story } = defineMeta({
 		title: 'Patterns/States',
 		tags: ['autodocs'],
+		args: { onRetry: fn(), onCreate: fn() },
 		parameters: {
 			layout: 'padded',
 			docs: {
@@ -21,9 +22,6 @@
 			}
 		}
 	});
-
-	const onRetry = fn();
-	const onCreate = fn();
 </script>
 
 {#snippet header(subtitle?: string)}
@@ -70,42 +68,48 @@
 
 <Story
 	name="Empty"
-	play={async ({ canvas, userEvent }) => {
+	play={async ({ canvas, userEvent, args }) => {
+		args.onCreate.mockClear();
 		await userEvent.click(canvas.getByRole('button', { name: 'Add words' }));
-		await expect(onCreate).toHaveBeenCalledTimes(1);
+		await expect(args.onCreate).toHaveBeenCalledTimes(1);
 	}}
 >
-	<div class="max-w-xl">
-		<Panel gap="sm" aria-label="Review queue">
-			{@render header('0 due today')}
-			<StatusPanel
-				variant="information"
-				header="Nothing to review yet"
-				description="Add a few words and they will show up here when they are due."
-				primaryButton={{ label: 'Add words', onClick: onCreate }}
-				class="py-8"
-			/>
-		</Panel>
-	</div>
+	{#snippet template(args)}
+		<div class="max-w-xl">
+			<Panel gap="sm" aria-label="Review queue">
+				{@render header('0 due today')}
+				<StatusPanel
+					variant="information"
+					header="Nothing to review yet"
+					description="Add a few words and they will show up here when they are due."
+					primaryButton={{ label: 'Add words', onClick: args.onCreate }}
+					class="py-8"
+				/>
+			</Panel>
+		</div>
+	{/snippet}
 </Story>
 
 <Story
 	name="Error"
-	play={async ({ canvas, userEvent }) => {
+	play={async ({ canvas, userEvent, args }) => {
+		args.onRetry.mockClear();
 		await userEvent.click(canvas.getByRole('button', { name: 'Try again' }));
-		await expect(onRetry).toHaveBeenCalledTimes(1);
+		await expect(args.onRetry).toHaveBeenCalledTimes(1);
 	}}
 >
-	<div class="max-w-xl">
-		<Panel gap="sm" aria-label="Review queue">
-			{@render header()}
-			<StatusPanel
-				variant="error"
-				header="We could not load your words"
-				description="Check your connection and try again."
-				primaryButton={{ label: 'Try again', onClick: onRetry }}
-				class="py-8"
-			/>
-		</Panel>
-	</div>
+	{#snippet template(args)}
+		<div class="max-w-xl">
+			<Panel gap="sm" aria-label="Review queue">
+				{@render header()}
+				<StatusPanel
+					variant="error"
+					header="We could not load your words"
+					description="Check your connection and try again."
+					primaryButton={{ label: 'Try again', onClick: args.onRetry }}
+					class="py-8"
+				/>
+			</Panel>
+		</div>
+	{/snippet}
 </Story>

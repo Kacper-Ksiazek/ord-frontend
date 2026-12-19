@@ -101,3 +101,9 @@ export const PATTERN_SCORES: { label: string; value: string; tone: PillTone }[] 
 	{ label: 'Grammar', value: '74', tone: 'score-medium' },
 	{ label: 'Vocabulary', value: '58', tone: 'score-low-medium' }
 ];
+
+export const PATTERN_TOTALS = [
+	{ label: 'Words learned', value: '128', meta: '+6 this week' },
+	{ label: 'Conversations', value: '24', meta: '3 this week' },
+	{ label: 'Time practiced', value: '14h 20m', meta: '35m today' }
+];
