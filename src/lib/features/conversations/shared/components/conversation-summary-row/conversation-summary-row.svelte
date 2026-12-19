@@ -80,7 +80,7 @@
 					<span
 						class="inline-flex min-w-0 max-w-full items-center gap-1.5 text-sm leading-snug text-ink-muted sm:text-base"
 					>
-						<span class="text-ink-subtle" aria-hidden="true">·</span>
+						<span class="text-ink-subtle max-sm:hidden" aria-hidden="true">·</span>
 						<span class="relative size-5 shrink-0 overflow-hidden rounded-full ring-1 ring-line">
 							<AiInterlocutorAvatar
 								avatarId={conversation.aiInterlocutorAvatarId as ConversationAIInterlocutorAvatarId}
