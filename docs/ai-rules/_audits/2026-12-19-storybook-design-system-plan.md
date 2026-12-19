@@ -57,3 +57,10 @@
   `Components/Data Display` (`Pill`, `ProgressBar`) groups with stories, `ContentCard` on
   `rounded-card`, landing v2 adopts the primitives. Story allowlist 40 -> 38. Soft score tokens now re-scope in
   `.dark` (40% mix), so all Pill tones pass axe in both themes.
+- **Phase 2a: done (inputs, navigation, layout utils).** Stories for `Input`, `AutoHeightTextarea`,
+  `DropdownSelect`, `DropdownMultiSelect`, `Breadcrumb`, `Carousel`, `Tabs`, `AiActionButton`,
+  `HotkeyKbd`, `ContentCard`, `SelectableCard`, `PageContentContainer`, `Divider`,
+  `ScrollableWrapper`, `MultiStepForm` (layout utils under `Components/Layout`). `Tabs` is now a
+  segmented pill control (`activeColor` deprecated and ignored); menus and kbd chips moved to
+  `rounded-chip`; breadcrumb, textarea and multi-step form use semantic tokens. Story allowlist
+  38 -> 23; ratchet: off-scale-radius 105 -> 100, legacy-brand-color 52 -> 38.
