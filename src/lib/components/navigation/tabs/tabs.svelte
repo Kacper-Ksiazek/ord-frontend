@@ -19,6 +19,35 @@
 
 	const currentActiveTab = $derived(activeTab ?? tabs[0]?.id);
 
+	/** ARIA tabs pattern: arrows/Home/End move focus and select, skipping disabled tabs. */
+	function handleKeydown(event: KeyboardEvent) {
+		const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+
+		if (!keys.includes(event.key)) return;
+
+		const enabled = tabs.filter((tab) => !tab.disabled);
+
+		if (enabled.length === 0) return;
+
+		const index = enabled.findIndex((tab) => tab.id === currentActiveTab);
+		let next = index;
+
+		if (event.key === 'ArrowRight') next = (index + 1) % enabled.length;
+		else if (event.key === 'ArrowLeft') next = (index - 1 + enabled.length) % enabled.length;
+		else if (event.key === 'Home') next = 0;
+		else next = enabled.length - 1;
+
+		event.preventDefault();
+		activeTab = enabled[next].id;
+
+		const buttons =
+			event.currentTarget instanceof HTMLElement
+				? event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]:not(:disabled)')
+				: [];
+
+		buttons[next]?.focus();
+	}
+
 	const TAB_BASE =
 		'flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors';
 </script>
@@ -38,20 +67,26 @@
 		<!-- Segmented pill control: one bordered track, the active tab is a solid ink pill. -->
 		<div
 			role="tablist"
+			tabindex="-1"
+			onkeydown={handleKeydown}
 			data-testid={dataTestId}
-			class={cn('inline-flex gap-1 rounded-full border border-line bg-surface p-1', className)}
+			class={cn(
+				'inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-surface p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+				className
+			)}
 		>
 			{#each tabs as tab (tab.id)}
 				<button
 					type="button"
 					role="tab"
 					aria-selected={currentActiveTab === tab.id}
+					tabindex={currentActiveTab === tab.id ? 0 : -1}
 					data-testid={dataTestId ? `${dataTestId}-tab-${tab.id}` : undefined}
 					onclick={() => !tab.disabled && (activeTab = tab.id)}
 					disabled={tab.disabled}
 					class={cn(
 						TAB_BASE,
-						'px-4 py-1.5',
+						'shrink-0 px-4 py-1.5',
 						tab.disabled
 							? 'cursor-not-allowed text-ink-subtle opacity-50'
 							: currentActiveTab === tab.id
@@ -65,12 +100,19 @@
 		</div>
 	{:else if variant === 'outlined'}
 		<!-- Separate equal-width pills, each with its own border. -->
-		<div role="tablist" data-testid={dataTestId} class={cn('flex gap-2', className)}>
+		<div
+			role="tablist"
+			tabindex="-1"
+			onkeydown={handleKeydown}
+			data-testid={dataTestId}
+			class={cn('flex gap-2', className)}
+		>
 			{#each tabs as tab (tab.id)}
 				<button
 					type="button"
 					role="tab"
 					aria-selected={currentActiveTab === tab.id}
+					tabindex={currentActiveTab === tab.id ? 0 : -1}
 					data-testid={dataTestId ? `${dataTestId}-tab-${tab.id}` : undefined}
 					onclick={() => !tab.disabled && (activeTab = tab.id)}
 					disabled={tab.disabled}

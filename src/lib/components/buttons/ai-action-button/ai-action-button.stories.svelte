@@ -25,6 +25,13 @@
 
 <Story name="Loading" args={{ status: 'loading' }} />
 
-<Story name="Disabled" args={{ disabled: true }} />
+<Story
+	name="Disabled"
+	args={{ disabled: true }}
+	play={async ({ canvas, userEvent, args }) => {
+		await userEvent.click(canvas.getByRole('button', { name: 'Generate' }));
+		await expect(args.onclick).not.toHaveBeenCalled();
+	}}
+/>
 
 <Story name="Custom labels" args={{ labels: { default: 'Suggest topics' } }} />

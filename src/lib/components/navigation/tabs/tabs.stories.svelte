@@ -47,6 +47,26 @@
 
 		await userEvent.click(canvas.getByRole('tab', { name: 'Archive' }));
 		await expect(words).toHaveAttribute('aria-selected', 'true');
+
+		// Roving tabindex + arrow keys; the disabled "Archive" tab is skipped.
+		await expect(words).toHaveAttribute('tabindex', '0');
+		await expect(overview).toHaveAttribute('tabindex', '-1');
+
+		const mistakes = canvas.getByRole('tab', { name: /Mistakes/ });
+
+		words.focus();
+		await userEvent.keyboard('{ArrowRight}');
+		await expect(mistakes).toHaveAttribute('aria-selected', 'true');
+		await expect(mistakes).toHaveFocus();
+
+		await userEvent.keyboard('{ArrowRight}');
+		await expect(overview).toHaveAttribute('aria-selected', 'true');
+		await expect(overview).toHaveFocus();
+
+		await userEvent.keyboard('{End}');
+		await expect(mistakes).toHaveAttribute('aria-selected', 'true');
+		await userEvent.keyboard('{Home}');
+		await expect(overview).toHaveAttribute('aria-selected', 'true');
 	}}
 />
 
@@ -65,6 +85,14 @@
 				<span class="caption">With icons</span>
 				<Tabs tabs={iconTabs} />
 			</div>
+		</div>
+	{/snippet}
+</Story>
+
+<Story name="Narrow container">
+	{#snippet template()}
+		<div class="w-72">
+			<Tabs {tabs} />
 		</div>
 	{/snippet}
 </Story>
