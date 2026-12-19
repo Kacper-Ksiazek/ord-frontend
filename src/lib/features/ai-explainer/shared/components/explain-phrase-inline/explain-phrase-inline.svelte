@@ -106,7 +106,7 @@
 >
 	{#if loading && !flow.hasResponse}
 		<div
-			class="col-start-1 row-start-1 flex flex-col gap-4 self-center rounded-control border border-line bg-surface px-6 py-8"
+			class="col-start-1 row-start-1 flex flex-col gap-4 self-center rounded-card border border-line bg-surface px-6 py-8"
 			aria-busy="true"
 			in:fade={{ duration: 200 }}
 		>
@@ -118,7 +118,7 @@
 	{:else if !flow.hasResponse}
 		<!-- Composer card: greeting and input, shown until there is an answer. -->
 		<div
-			class="relative col-start-1 row-start-1 grid min-h-[max(32rem,calc(100dvh-4rem))] grid-rows-[1fr_auto_1fr] overflow-hidden rounded-control px-4 py-12"
+			class="relative col-start-1 row-start-1 grid min-h-[max(32rem,calc(100dvh-4rem))] grid-rows-[1fr_auto_1fr] overflow-hidden rounded-card px-4 py-12"
 			in:fade={{ duration: 250, delay: 220 }}
 			out:fade={{ duration: 200 }}
 			{@attach composerIntro}
@@ -178,12 +178,12 @@
 		</div>
 	{:else}
 		<div
-			class="relative col-start-1 row-start-1 self-center rounded-control border border-line bg-surface px-4 py-5 sm:px-6"
+			class="relative col-start-1 row-start-1 self-center rounded-card border border-line bg-surface p-5 sm:p-6"
 			data-testid={testIds.answer}
 			in:fade={{ duration: 250, delay: 220 }}
 			out:fade={{ duration: 200 }}
 		>
-			<ExplainPhraseAnswer {flow} {testIds} />
+			<ExplainPhraseAnswer {flow} {testIds} titleTag={greetingTag === 'h1' ? 'h1' : 'h3'} />
 		</div>
 	{/if}
 </section>

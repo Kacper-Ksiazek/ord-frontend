@@ -148,6 +148,16 @@
   inside `Panel`. Row menu trigger is a round ghost button. Activity: heatmap and stats on the card radius,
   heatmap months scroll horizontally inside the card (no page overflow at 390px), `text-xs` labels, summary
   error is a `Panel`. No shared story changed, so no baseline update.
+- **5f Explain pages (done).** History: `heading-3` h1 + subtitle (no icon tile), rows grouped by recency
+  (`heading-5 text-ink-muted` h2 per bucket, new `history_buckets` messages) in one `Panel` with `divide-y` flat
+  rows (round emoji tile, semibold phrase, muted time), skeleton and error/empty `StatusPanel` inside `Panel`,
+  focus moves to the neighbouring row (or the list) after a removal. Explain: back is an `IconButton`, history
+  link is a pill `Button` (`explain-page-history-link`), composer uses the session input look (`rounded-card`,
+  `border-line` to `border-ink` on focus, no ring/blur). Answer: phrase is the page `h1` (was an `h3` with no
+  h1), sections use `SectionHeader` (h2), follow-ups are `Button`s, similar/mistakes tiles are quiet
+  `accent-soft` (no nested bordered boxes), result card on `rounded-card`. Streaming text lost `aria-live`
+  (it re-announced every token); a single `role=status` line announces explaining / explanation ready. No
+  shared story changed, so no baseline update.
 - **Backlog order (from the UI audit):** 5.1 session summary, 5.2 create wizard, 5.3 words,
   5.4 conversations list, 5.5 explain pages (explain, history), 5.6 login, 5.7 landing v2 debt
   (hand-rolled pills to `Button`, remove `bg-black`, `text-[11px]`, `rounded-[5px]`).

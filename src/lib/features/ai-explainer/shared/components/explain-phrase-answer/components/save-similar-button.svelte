@@ -62,7 +62,7 @@
 		type="OUTLINED"
 		variant="TEXT"
 		disabled={flow.savingSimilarKey !== null}
-		class="size-8 shrink-0 border-none text-ink-muted hover:bg-accent-soft hover:text-ink disabled:opacity-60"
+		class="size-8 shrink-0 border-none text-ink-muted hover:bg-line hover:text-ink disabled:opacity-60"
 		iconClass="size-4"
 		onClick={() => {
 			void flow.saveSimilarExpression(item);

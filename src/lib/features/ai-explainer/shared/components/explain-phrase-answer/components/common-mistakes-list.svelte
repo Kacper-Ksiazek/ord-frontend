@@ -14,7 +14,7 @@
 
 <ul class="flex flex-col gap-3">
 	{#each items as item, index (index)}
-		<li class="flex flex-col gap-2 rounded-control border border-line-subtle bg-canvas/40 px-4 py-3">
+		<li class="flex flex-col gap-2 rounded-control bg-accent-soft px-4 py-3">
 			{#if item.wrong}
 				<p class="flex items-start gap-2.5 text-ink-muted">
 					<X class="mt-1 size-4 shrink-0 text-danger" aria-hidden="true" />

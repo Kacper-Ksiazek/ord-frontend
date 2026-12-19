@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { History } from 'lucide-svelte';
 	import { authStore } from '$auth/stores';
+	import { Panel } from '$lib/components/layout';
 	import { Breadcrumb } from '$lib/components/navigation/breadcrumb';
 	import { PageContentContainer } from '$lib/components/utils/page-content-container';
 	import ContentCard from '$lib/components/utils/content-card.svelte';
@@ -32,59 +32,63 @@
 
 <PageContentContainer>
 	<ContentCard data-testid={E2E_TEST_IDS.explainHistoryPage.root}>
-		<Breadcrumb
-			class="mb-6"
-			crumbs={[
-				{ label: m['features.conversation.create.form.breadcrumb.home'](), href: '/' },
-				{ label: m['features.ai-explainer.explain-popover.title'](), href: '/explain' },
-				{ label: m['features.ai-explainer.explain-popover.history_title']() }
-			]}
-		/>
+		<div class="flex flex-col gap-6 pb-6">
+			<Breadcrumb
+				crumbs={[
+					{ label: m['features.conversation.create.form.breadcrumb.home'](), href: '/' },
+					{ label: m['features.ai-explainer.explain-popover.title'](), href: '/explain' },
+					{ label: m['features.ai-explainer.explain-popover.history_title']() }
+				]}
+			/>
 
-		<div class="mb-6 flex items-start gap-3 border-b border-line-subtle pb-6">
-			<div
-				class="flex size-[54px] shrink-0 items-center justify-center rounded-control bg-accent-soft text-ink"
-				aria-hidden="true"
-			>
-				<History class="size-5 shrink-0" />
-			</div>
-			<div class="min-w-0 flex-1">
-				<h1 class="text-2xl font-bold tracking-tight text-ink">
+			<header class="min-w-0">
+				<h1 class="heading-3">
 					{m['features.ai-explainer.explain-popover.history_title']()}
 				</h1>
-				<p class="mt-1 text-sm text-ink-muted">
+				<p class="text-sm text-ink-muted">
 					{m['features.ai-explainer.explain-popover.history_description']()}
 				</p>
-			</div>
+			</header>
 		</div>
 
 		{#if explanationsQuery.isError}
-			<StatusPanel
-				variant="error"
-				header={m['features.ai-explainer.explain-popover.history_load_error']()}
-				description={explanationsQuery.error?.message ?? ''}
-				primaryButton={{
-					label: m['features.ai-explainer.explain-popover.history_try_again'](),
-					onClick: () => explanationsQuery.refetch()
-				}}
-			/>
+			<Panel padding="none" gap="sm" as="div">
+				<StatusPanel
+					variant="error"
+					header={m['features.ai-explainer.explain-popover.history_load_error']()}
+					description={explanationsQuery.error?.message ?? ''}
+					primaryButton={{
+						label: m['features.ai-explainer.explain-popover.history_try_again'](),
+						onClick: () => explanationsQuery.refetch()
+					}}
+				/>
+			</Panel>
 		{:else if explanationsQuery.isPending}
-			<div class="flex flex-col gap-2" aria-busy="true">
-				{#each SKELETON_ROWS as row (row)}
-					<Skeleton class="h-[78px] w-full rounded-control" />
-				{/each}
-			</div>
+			<Panel padding="none" gap="sm" as="div" class="overflow-hidden" aria-busy="true">
+				<ul class="flex flex-col divide-y divide-line-subtle p-0" aria-hidden="true">
+					{#each SKELETON_ROWS as row (row)}
+						<li class="flex items-center gap-3 px-3 py-3">
+							<Skeleton class="size-10 shrink-0 rounded-full bg-accent-soft" />
+							<div class="min-w-0 flex-1 space-y-2">
+								<Skeleton class="h-4 w-1/2 rounded-chip bg-accent-soft" />
+								<Skeleton class="h-3 w-20 rounded-chip bg-accent-soft" />
+							</div>
+						</li>
+					{/each}
+				</ul>
+			</Panel>
 		{:else if items.length === 0}
-			<StatusPanel
-				variant="information"
-				class="!flex-none !py-10"
-				header={m['features.ai-explainer.explain-popover.history_empty_header']()}
-				description={m['features.ai-explainer.explain-popover.history_empty_description']()}
-				primaryButton={{
-					label: m['features.ai-explainer.explain-popover.history_empty_action'](),
-					onClick: () => goto('/explain')
-				}}
-			/>
+			<Panel padding="none" gap="sm" as="div">
+				<StatusPanel
+					variant="information"
+					header={m['features.ai-explainer.explain-popover.history_empty_header']()}
+					description={m['features.ai-explainer.explain-popover.history_empty_description']()}
+					primaryButton={{
+						label: m['features.ai-explainer.explain-popover.history_empty_action'](),
+						onClick: () => goto('/explain')
+					}}
+				/>
+			</Panel>
 		{:else}
 			<ExplainHistoryList
 				{items}

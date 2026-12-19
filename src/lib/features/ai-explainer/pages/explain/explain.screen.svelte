@@ -6,6 +6,8 @@
 	import { goto, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { authStore } from '$auth/stores';
+	import { Button } from '$lib/components/buttons/button';
+	import { IconButton } from '$lib/components/buttons/icon-button';
 	import { AmbientBackground } from '$lib/components/utils/ambient-background';
 	import { PageContentContainer } from '$lib/components/utils/page-content-container';
 	import ContentCard from '$lib/components/utils/content-card.svelte';
@@ -150,17 +152,18 @@
 			in:fade={{ duration: 250, delay: 150 }}
 			out:fade={{ duration: 150 }}
 		>
-			<div class="mx-auto flex h-14 w-full max-w-[1200px] items-center gap-2 px-12">
-				<button
-					type="button"
-					class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-accent-soft focus-visible:ring-2 focus-visible:ring-ink/20 focus-visible:outline-none"
-					aria-label={m['features.ai-explainer.explain-popover.back']()}
-					title={m['features.ai-explainer.explain-popover.back']()}
-					data-testid={E2E_TEST_IDS.explainPage.back}
-					onclick={backToComposer}
-				>
-					<ArrowLeft class="size-5" aria-hidden="true" />
-				</button>
+			<div class="mx-auto flex h-14 w-full max-w-[1200px] items-center gap-2 px-4 md:px-12">
+				<IconButton
+					icon={ArrowLeft}
+					type="OUTLINED"
+					variant="TEXT"
+					class="border-none"
+					iconClass="size-5"
+					ariaLabel={m['features.ai-explainer.explain-popover.back']()}
+					tooltip={m['features.ai-explainer.explain-popover.back']()}
+					dataTestId={E2E_TEST_IDS.explainPage.back}
+					onClick={backToComposer}
+				/>
 				<span class="text-sm font-medium text-ink-muted">
 					{m['features.ai-explainer.explain-popover.title']()}
 				</span>
@@ -181,14 +184,16 @@
 				{#snippet actions()}
 					{#if hasHistory}
 						<div class="flex justify-center">
-							<a
+							<Button
 								href="/explain/history"
-								class="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-5 text-sm font-medium text-ink transition-colors hover:border-ink/30 hover:bg-accent-soft focus-visible:ring-2 focus-visible:ring-ink/20 focus-visible:outline-none"
-								data-testid={E2E_TEST_IDS.explainPage.historyLink}
+								type="OUTLINED"
+								variant="TEXT"
+								class="gap-2"
+								dataTestId={E2E_TEST_IDS.explainPage.historyLink}
 							>
-								<History class="size-4" aria-hidden="true" />
+								<History class="size-4 shrink-0" aria-hidden="true" />
 								{m['features.ai-explainer.explain-popover.history_link']()}
-							</a>
+							</Button>
 						</div>
 					{/if}
 				{/snippet}
