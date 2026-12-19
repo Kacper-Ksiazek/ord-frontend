@@ -71,7 +71,7 @@
 			onkeydown={handleKeydown}
 			data-testid={dataTestId}
 			class={cn(
-				'inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-surface p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+				'inline-flex w-fit max-w-full self-start gap-1 overflow-x-auto rounded-full border border-line bg-surface p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
 				className
 			)}
 		>
