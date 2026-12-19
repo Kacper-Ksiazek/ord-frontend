@@ -1,0 +1,70 @@
+<script module lang="ts">
+	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { BookOpen, Flame, Sparkles } from 'lucide-svelte';
+	import { expect } from 'storybook/test';
+	import { Tabs } from './index';
+
+	const tabs = [
+		{ id: 'overview', label: 'Overview' },
+		{ id: 'words', label: 'Words', count: 24 },
+		{ id: 'mistakes', label: 'Mistakes', count: 3 },
+		{ id: 'archive', label: 'Archive', disabled: true }
+	];
+
+	const iconTabs = [
+		{ id: 'reading', label: 'Reading', icon: BookOpen },
+		{ id: 'streaks', label: 'Streaks', icon: Flame },
+		{ id: 'ai', label: 'AI practice', icon: Sparkles }
+	];
+
+	const { Story } = defineMeta({
+		title: 'Components/Navigation/Tabs',
+		component: Tabs,
+		tags: ['autodocs'],
+		parameters: { layout: 'padded' },
+		args: { tabs, variant: 'underline', dataTestId: 'tabs' },
+		argTypes: {
+			variant: {
+				control: 'inline-radio',
+				options: ['underline', 'outlined'],
+				description: '`underline` is the segmented pill control; `outlined` is separate pills.'
+			},
+			activeTab: { control: 'text' }
+		}
+	});
+</script>
+
+<Story
+	name="Playground"
+	play={async ({ canvas, userEvent }) => {
+		const overview = canvas.getByRole('tab', { name: 'Overview' });
+		const words = canvas.getByRole('tab', { name: /Words/ });
+
+		await expect(overview).toHaveAttribute('aria-selected', 'true');
+		await userEvent.click(words);
+		await expect(words).toHaveAttribute('aria-selected', 'true');
+		await expect(overview).toHaveAttribute('aria-selected', 'false');
+
+		await userEvent.click(canvas.getByRole('tab', { name: 'Archive' }));
+		await expect(words).toHaveAttribute('aria-selected', 'true');
+	}}
+/>
+
+<Story name="Variants">
+	{#snippet template()}
+		<div class="flex flex-col gap-6">
+			<div class="flex flex-col gap-2">
+				<span class="caption">Segmented (variant="underline")</span>
+				<Tabs {tabs} />
+			</div>
+			<div class="flex flex-col gap-2">
+				<span class="caption">Separate pills (variant="outlined")</span>
+				<Tabs {tabs} variant="outlined" />
+			</div>
+			<div class="flex flex-col gap-2">
+				<span class="caption">With icons</span>
+				<Tabs tabs={iconTabs} />
+			</div>
+		</div>
+	{/snippet}
+</Story>

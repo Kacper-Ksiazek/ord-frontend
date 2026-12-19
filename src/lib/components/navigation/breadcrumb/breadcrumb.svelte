@@ -11,17 +11,17 @@
 		{@const isInteractive = crumb.onClick != null || crumb.href != null}
 
 		{#if i > 0}
-			<ChevronRight class="size-4 shrink-0 opacity-40" />
+			<ChevronRight class="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
 		{/if}
 
 		{#if isInteractive && crumb.href}
 			<a
 				href={crumb.href}
-				class="flex items-center gap-1.5 opacity-50 hover:opacity-100 transition-opacity cursor-pointer label"
+				class="label flex cursor-pointer items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
 			>
 				{#if crumb.icon}
 					{@const Icon = crumb.icon}
-					<Icon class="size-4 shrink-0" />
+					<Icon class="size-4 shrink-0" aria-hidden="true" />
 				{/if}
 				{crumb.label}
 			</a>
@@ -29,19 +29,22 @@
 			<button
 				type="button"
 				onclick={crumb.onClick}
-				class="flex items-center gap-1.5 opacity-50 hover:opacity-100 transition-opacity cursor-pointer label"
+				class="label flex cursor-pointer items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
 			>
 				{#if crumb.icon}
 					{@const Icon = crumb.icon}
-					<Icon class="size-4 shrink-0" />
+					<Icon class="size-4 shrink-0" aria-hidden="true" />
 				{/if}
 				{crumb.label}
 			</button>
 		{:else}
-			<span class="flex items-center gap-1.5 font-medium text-sm">
+			<span
+				class="flex items-center gap-1.5 text-sm font-medium text-ink"
+				aria-current={i === crumbs.length - 1 ? 'page' : undefined}
+			>
 				{#if crumb.icon}
 					{@const Icon = crumb.icon}
-					<Icon class="size-4 shrink-0" />
+					<Icon class="size-4 shrink-0" aria-hidden="true" />
 				{/if}
 				{crumb.label}
 			</span>

@@ -16,6 +16,7 @@ export type TabsVariant = 'underline' | 'outlined';
 export interface TabsProps {
 	tabs: Tab[];
 	activeTab?: string | number;
+	/** @deprecated Ignored: tabs use the semantic ink/line tokens. Kept so existing call sites compile. */
 	activeColor?: TabsSupportedTailwindColor;
 	variant?: TabsVariant;
 	class?: string;
