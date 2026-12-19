@@ -23,6 +23,13 @@ also runs as a Vitest browser test (render smoke + axe a11y) in light **and** da
 | `Patterns/<Pattern>`        | Compositions from `design/patterns/` (states, toasts, page layout)                           |
 | `Features/<Feature>/<Name>` | Feature components that meet the bar above                                                   |
 
+`Patterns/*` stories live in `src/lib/components/patterns/` (`<name>.stories.svelte` plus
+`patterns.fixtures.ts` for plain English fixture data). A pattern story belongs there when it
+documents a **composition** of shared `$lib/components` primitives and plain markup per
+`design/patterns/*`; it has no `component` in `defineMeta`, never imports `$lib/features/*`, and the
+folder holds no `.svelte` files besides stories (so the coverage guard ignores it). `Patterns/Reference
+page` is the visual target for screen migrations.
+
 Group membership: **Feedback** = alert, status panel, toast, loader, spinner, skeletons, three-dots
 text; **Data Display** = badge, pill, progress bars, scores, cards, charts; **Media** = remote image,
 ambient background, play-text-audio; **Brand** = app and ORD logos.
