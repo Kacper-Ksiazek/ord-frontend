@@ -27,8 +27,9 @@
 		return () => handle.unregister();
 	});
 
-	function isCharacterALetterOrNumber(char: string) {
-		return /^[a-zA-Z0-9]$/.test(char);
+	/** A lone symbol glyph (e.g. the Mac command key) is drawn larger; any longer label stays text-sized. */
+	function isSingleSymbol(part: string) {
+		return [...part].length === 1 && !/^[a-zA-Z0-9]$/.test(part);
 	}
 </script>
 
@@ -43,11 +44,11 @@
 				hotkeyClass
 					? hotkeyClass
 					: cn(
-							'size-5 rounded-chip flex items-center justify-center font-light leading-none border border-current/50',
+							'h-5 min-w-5 px-1 rounded-chip flex items-center justify-center font-light leading-none whitespace-nowrap border border-current/50',
 							'bg-accent-soft text-ink',
 							disabled && 'opacity-50'
 						),
-				isCharacterALetterOrNumber(part) ? 'text-xs' : 'text-lg'
+				isSingleSymbol(part) ? 'text-lg' : 'text-xs'
 			)}>{part}</span
 		>
 	{/each}

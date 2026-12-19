@@ -4,6 +4,7 @@
 	import { cn } from '$lib/utils/cn';
 	import type { AiAdviceBaseProps } from './ai-advice.types';
 	import { getTailwindColorTheme } from '$conversations/shared/utils/get-tailwind-colors';
+	import { Pill } from '$lib/components/data-display';
 	import BlockRenderer from './blocks/block-renderer.svelte';
 
 	let {
@@ -72,20 +73,8 @@
 >
 	<div class="flex flex-col gap-4">
 		{#if showCategoryLabel && categoryLabel}
-			<div
-				class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink-muted"
-			>
-				{#if CategoryIcon}
-					<span
-						class={cn(
-							'flex size-5 shrink-0 items-center justify-center rounded-chip',
-							baseTheme.iconChipBg
-						)}
-					>
-						<CategoryIcon class={cn('size-3.5 shrink-0', baseTheme.iconColor)} aria-hidden="true" />
-					</span>
-				{/if}
-				<span>{categoryLabel}</span>
+			<div class="flex">
+				<Pill icon={CategoryIcon}>{categoryLabel}</Pill>
 			</div>
 		{/if}
 

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { TriangleAlert } from 'lucide-svelte';
+	import { Panel, SectionHeader } from '$lib/components/layout';
 	import type { MistakeStats } from '../../overview-tab/sections/mistakes-severity/utils/compute-message-stats';
 
 	interface VerdictSeverityBarProps {
@@ -16,11 +18,13 @@
 	);
 </script>
 
-<div class="space-y-2">
-	<div class="flex items-center justify-between gap-2">
-		<h4 class="text-xs font-medium uppercase tracking-wide text-ink-muted">Błędy wg ważności</h4>
-		<span class="text-xs text-ink-muted">{totalMistakes} łącznie</span>
-	</div>
+<Panel gap="sm">
+	<SectionHeader
+		icon={TriangleAlert}
+		level="h3"
+		title="Błędy wg ważności"
+		subtitle={`${totalMistakes} łącznie`}
+	/>
 
 	{#if totalMistakes === 0}
 		<p class="text-sm text-ink-muted">Brak błędów w tej sesji.</p>
@@ -50,4 +54,4 @@
 			{/each}
 		</ul>
 	{/if}
-</div>
+</Panel>

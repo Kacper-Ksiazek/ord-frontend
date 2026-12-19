@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { CompactConversationUserMessage } from '$conversations/types';
 	import type { ConversationMessagePerformanceScore } from '$conversations/types';
+	import { TrendingUp } from 'lucide-svelte';
+	import { Panel, SectionHeader } from '$lib/components/layout';
 	import { DropdownSelect } from '$lib/components/forms/dropdown-select';
 	import { MetricsLineChart } from '../../overview-tab/sections/metrics-over-time/components';
 	import { getMetricLabel, SCORE_METRICS, type ScoreMetric } from '../utils/verdict-utils';
@@ -39,18 +41,18 @@
 </script>
 
 {#if userMessages.length > 0}
-	<div class="space-y-3">
-		<div class="flex flex-wrap items-center justify-between gap-2">
-			<h4 class="text-xs font-medium uppercase tracking-wide text-ink-muted">Trend</h4>
-
-			<DropdownSelect
-				bind:value={selectedMetric}
-				options={metricOptions}
-				ariaLabel="Wybierz właściwość wykresu"
-				buttonClass="w-[148px] shrink-0"
-				dropdownClass="w-[148px]"
-			/>
-		</div>
+	<Panel gap="sm">
+		<SectionHeader icon={TrendingUp} level="h3" title="Trend">
+			{#snippet action()}
+				<DropdownSelect
+					bind:value={selectedMetric}
+					options={metricOptions}
+					ariaLabel="Wybierz właściwość wykresu"
+					buttonClass="w-[148px] shrink-0"
+					dropdownClass="w-[148px]"
+				/>
+			{/snippet}
+		</SectionHeader>
 
 		<MetricsLineChart
 			data={chartData.data}
@@ -60,5 +62,5 @@
 			height={180}
 			xAxisLabel="Wiadomość"
 		/>
-	</div>
+	</Panel>
 {/if}

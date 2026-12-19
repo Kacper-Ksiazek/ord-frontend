@@ -225,13 +225,10 @@ test.describe('Screen tour', () => {
 			await conversationSessionPage.expectLoaded();
 			await conversationSessionPage.waitForAiGreeting();
 
-			const panel = p.getByTestId(CONVERSATIONS_TEST_IDS.session.feedbackPanel);
-
-			if (!(await panel.isVisible())) {
-				await p.getByTestId(CONVERSATIONS_TEST_IDS.session.summaryToggle).click();
-			}
-
-			await panel.waitFor({ state: 'visible' });
+			await conversationSessionPage.openSummary();
+			await p
+				.getByTestId(CONVERSATIONS_TEST_IDS.session.feedbackSummaryTabs)
+				.waitFor({ state: 'visible' });
 		});
 
 		await captureScreen('explain', async (p) => {
