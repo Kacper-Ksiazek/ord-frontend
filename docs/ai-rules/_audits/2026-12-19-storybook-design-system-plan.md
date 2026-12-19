@@ -55,5 +55,5 @@
 - **Phase 1: done.** Pill `Button` / `IconButton` (+ `href` link rendering; `AiActionButton`
   aligned to the pill shape), new `Components/Layout` (`Panel`, `SectionHeader`) and
   `Components/Data Display` (`Pill`, `ProgressBar`) groups with stories, `ContentCard` on
-  `rounded-card`, landing v2 adopts the primitives. Story allowlist 40 -> 38. Known debt: Pill
-  `score-medium` on `text-ink` is 4.48:1 in dark (story a11y marked todo).
+  `rounded-card`, landing v2 adopts the primitives. Story allowlist 40 -> 38. Soft score tokens now re-scope in
+  `.dark` (40% mix), so all Pill tones pass axe in both themes.

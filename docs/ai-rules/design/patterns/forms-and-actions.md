@@ -13,12 +13,12 @@ hand-roll pill classes on `<a>` or `<button>`. When the component cannot do some
 
 Hierarchy, at most one primary per view region:
 
-| Role        | Look                                                                 | `Button`                         |
-| ----------- | -------------------------------------------------------------------- | -------------------------------- |
-| Primary     | solid `bg-ink text-canvas`                                           | `FILLED` + `PRIMARY`             |
-| Secondary   | `border-line bg-surface text-ink`, hover `bg-accent-soft`            | `OUTLINED` + `TEXT`              |
-| Destructive | `danger` outline; solid only inside a confirmation                   | `OUTLINED` / `FILLED` + `DELETE` |
-| Coming soon | dashed `border-line`, `text-ink-muted`, `SOON` chip, `aria-disabled` | — (pattern, not a button)        |
+| Role        | Look                                                                                                       | `Button`                         |
+| ----------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Primary     | solid `bg-ink text-canvas`                                                                                 | `FILLED` + `PRIMARY`             |
+| Secondary   | `border-line bg-surface text-ink`, hover `bg-accent-soft`                                                  | `OUTLINED` + `TEXT`              |
+| Destructive | `danger` outline; solid only inside a confirmation                                                         | `OUTLINED` / `FILLED` + `DELETE` |
+| Coming soon | dashed `border-line`, `text-ink-muted`, `SOON` chip; non-interactive element (no role, no `aria-disabled`) | — (pattern, not a button)        |
 
 - Group actions with `flex flex-wrap items-center gap-2`. On phones, put the primary action on its
   own full-width row.
