@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { cn } from '$lib/utils/cn';
+
 	interface Props {
 		class?: string;
 		orientation?: 'horizontal' | 'vertical';
@@ -6,9 +8,12 @@
 	}
 
 	let { class: customClass = '', orientation = 'horizontal', color = 'bg-line' }: Props = $props();
-
-	const baseClass = orientation === 'horizontal' ? 'h-px w-full my-2' : 'w-px h-full mx-2';
-	const classes = `${baseClass} ${color} ${customClass}`;
 </script>
 
-<div class={classes}></div>
+<div
+	class={cn(
+		orientation === 'horizontal' ? 'my-2 h-px w-full' : 'mx-2 h-full w-px',
+		color,
+		customClass
+	)}
+></div>

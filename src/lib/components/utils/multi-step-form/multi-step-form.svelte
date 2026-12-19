@@ -59,7 +59,7 @@
 	<!-- Step Indicator -->
 	<div class="flex flex-col gap-2">
 		<div class="flex flex-col gap-2">
-			<h2 class="text-2xl font-bold text-ink-body">
+			<h2 class="heading-3">
 				{steps[currentStep].header}
 			</h2>
 
@@ -83,12 +83,13 @@
 					data-testid={dataTestIdPrefix ? `${dataTestIdPrefix}-step-${index}` : undefined}
 					class={cn(
 						'rounded-full transition-all duration-300 ease-in-out',
-						isActive && 'h-2.5 bg-primary-600 dark:bg-primary-500',
+						isActive && 'h-2.5 bg-ink',
 						!isActive && 'h-2',
-						isCompleted && 'bg-primary-200 dark:bg-primary-800',
+						isCompleted && 'bg-ink-muted',
 						!isActive && !isCompleted && 'bg-line'
 					)}
 					style="width: {100 / totalSteps}%"
+					role="img"
 					aria-label={m['components.utils.multi-step-form.step_label']({
 						step: index + 1,
 						total: totalSteps

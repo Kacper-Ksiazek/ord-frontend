@@ -60,14 +60,13 @@
 	class="flex min-h-0 flex-1 flex-col gap-4"
 	data-testid={E2E_TEST_IDS.createConversation.topicPicker}
 >
-	<div class="shrink-0 border-b border-line">
+	<div class="shrink-0">
 		<Tabs
 			dataTestId={E2E_TEST_IDS.createConversation.topicPickerTabs}
 			tabs={topicPickerTabs}
 			bind:activeTab={selectedTopicTab}
-			activeColor="primary"
 			variant="underline"
-			class="!mt-0 min-w-0 !border-0"
+			class="min-w-0"
 		/>
 	</div>
 
