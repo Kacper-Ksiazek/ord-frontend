@@ -83,7 +83,9 @@ jobs:
 
       # Evidence for screen-migration PRs, not a gate: never fails the job (see testing/e2e-tests-playwright.md).
       - name: Run screen tour
-        if: always()
+        # Not on cancelled runs (cancel-in-progress); capped so it can never push the job past its timeout.
+        if: ${{ !cancelled() }}
+        timeout-minutes: 12
         continue-on-error: true
         run: CI=true bun run test:e2e:tour
 
