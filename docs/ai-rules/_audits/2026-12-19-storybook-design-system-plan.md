@@ -77,3 +77,11 @@
   with list, Metrics strip, States, Action group, Contrast panel, Reference page) built only from
   shared primitives; fixtures in `patterns.fixtures.ts`. No primitive changes were needed. Reference
   page note added to `page-and-section-layout.md`; Patterns section added to `storybook-stories.md`.
+- **Phase 4: done.** Vitest browser `toMatchScreenshot` for every story in light and dark via one
+  global `afterEach` in `.storybook/vitest.setup.ts` (opt-in `VISUAL=1`, stories tagged `!visual`
+  skipped). 242 baselines in `.storybook/__screenshots__/<theme>/<story-id>.png`, generated in the
+  pinned `mcr.microsoft.com/playwright:v1.62.1-noble` image (`linux/amd64`) through
+  `make test-visual` / `make test-visual-update` (`scripts/visual-docker.sh`); CI job `visual` runs the
+  same image and uploads diffs as an artifact on failure. Tolerance: pixelmatch threshold 0.2, 0.1%
+  mismatched pixels. Opted out (`!visual`): Carousel Playground, Circular progress bar. Storybook is
+  not deployed.

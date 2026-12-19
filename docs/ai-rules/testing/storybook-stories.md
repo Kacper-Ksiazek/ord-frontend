@@ -3,7 +3,8 @@
 Stories are colocated `<component-name>.stories.svelte` files written in `@storybook/addon-svelte-csf`
 v5 (no legacy template): a `<script module>` calling `defineMeta`, then `<Story>` blocks. Every story
 also runs as a Vitest browser test (render smoke + axe a11y) in light **and** dark
-(`bun run test:storybook`, CI job `storybook`), so a story is a test you can look at.
+(`bun run test:storybook`, CI job `storybook`), so a story is a test you can look at. See
+"Visual regression" below for the screenshot baselines.
 
 ## When a story is required
 
@@ -54,6 +55,38 @@ Both live in `src/lib/design-guards/` as server Vitest tests.
   count also fails, to make you tighten the baseline: run `UPDATE_BASELINE=1 bun run test:server`
   and commit the JSON. `UPDATE_BASELINE=1` refuses to raise a count; `UPDATE_BASELINE=force` writes
   any count and is only for seeding a newly added pattern.
+
+## Visual regression
+
+Every story (light and dark) is also screenshot-compared against a committed baseline using Vitest
+browser `toMatchScreenshot` (`pixelmatch`). One global `afterEach` in `.storybook/vitest.setup.ts`
+does it, so stories need no extra code. Baselines live in one central directory:
+`.storybook/__screenshots__/<theme>/<story-id>.png`.
+
+- **Linux only, opt-in.** Baselines are valid only for the pinned Playwright image
+  (`mcr.microsoft.com/playwright:v<playwright version>-noble`, `linux/amd64`). The hook is off unless
+  `VISUAL=1`, so `bun run test:storybook` on a laptop never compares pixels.
+- **Run / update locally** (Docker wrapper, same image as CI job `visual`): `make test-visual`,
+  `make test-visual-update` (`scripts/visual-docker.sh test|update`). Never generate baselines on
+  macOS, and never with bare `bun run test:visual:update` outside the image.
+- **CI** (job `visual`) runs `bun run test:visual` in the same image; on failure the diff images
+  (`.storybook/__screenshots__-diff/`, git-ignored) are uploaded as the `visual-diffs` artifact.
+- **When to update baselines:** only when the visual change is intended (new story, token or
+  component change, copy change). Run `make test-visual-update`, then review every changed PNG in the
+  diff before committing; baseline changes belong in the same commit as the change that caused them.
+  A baseline diff you cannot explain is a regression: fix the code, do not update.
+- **Reviewing a failure:** open the artifact (or `.storybook/__screenshots__-diff/<theme>/`): it holds
+  the actual and diff images (the reference is the committed baseline).
+- **Tolerance:** `pixelmatch` per-pixel threshold `0.2` (absorbs anti-aliasing) and at most `0.1%`
+  mismatched pixels (`vite.config.ts`). Do not raise it to hide a real change.
+- **Determinism:** animations and transitions are frozen via injected CSS, the browser runs with
+  `prefers-reduced-motion: reduce`, the caret is hidden, `document.fonts.ready` is awaited and the
+  viewport is fixed at 1280x800. Stories must not depend on `Date.now()`, `Math.random()` or network.
+- **Currently opted out:** `Carousel / Playground` (scroll animation after a click) and all
+  `Circular progress bar` stories (JS tween).
+- **Opt out with `tags: ['!visual']`** (on `defineMeta` or a single `<Story>`) for stories that are
+  animation- or time-driven (spinner, loader, toast, tween-based progress). The story still runs as a
+  smoke + a11y test; only the screenshot is skipped. Prefer making the story deterministic first.
 
 ## Story shape
 

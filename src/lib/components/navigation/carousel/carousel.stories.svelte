@@ -49,6 +49,7 @@
 
 <Story
 	name="Playground"
+	tags={['!visual']}
 	play={async ({ canvas, userEvent }) => {
 		const next = await canvas.findByRole('button', { name: 'Next lessons' });
 		const previous = canvas.getByRole('button', { name: 'Previous lessons' });

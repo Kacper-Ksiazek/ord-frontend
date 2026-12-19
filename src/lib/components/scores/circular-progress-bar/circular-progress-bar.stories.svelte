@@ -6,7 +6,8 @@
 	const { Story } = defineMeta({
 		title: 'Components/Data Display/Circular progress bar',
 		component: CircularProgressBar,
-		tags: ['autodocs'],
+		// The score ring tweens in with JS, so its frames are not deterministic.
+		tags: ['autodocs', '!visual'],
 		args: { label: 'Grammar', score: 8.5, maxScore: 10, size: 120, strokeWidth: 6 },
 		argTypes: {
 			score: { control: { type: 'range', min: 0, max: 10, step: 0.5 } },
