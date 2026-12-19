@@ -40,7 +40,7 @@ export const VARIANT_STYLES: IconCardStyles = {
 		border: 'border-transparent',
 		text: 'text-ink-muted',
 		valueText: 'text-ink',
-		icon: 'opacity-[0.2] text-blue-600 dark:text-blue-400'
+		icon: 'opacity-[0.2] text-info'
 	},
 
 	green: {
@@ -48,7 +48,7 @@ export const VARIANT_STYLES: IconCardStyles = {
 		border: 'border-transparent',
 		text: 'text-ink-muted',
 		valueText: 'text-ink',
-		icon: 'opacity-[0.2] text-emerald-600 dark:text-emerald-400'
+		icon: 'opacity-[0.2] text-score-perfect'
 	},
 
 	red: {
@@ -56,7 +56,7 @@ export const VARIANT_STYLES: IconCardStyles = {
 		border: 'border-transparent',
 		text: 'text-ink-muted',
 		valueText: 'text-ink',
-		icon: 'opacity-[0.2] text-red-600 dark:text-red-400'
+		icon: 'opacity-[0.2] text-danger'
 	},
 
 	purple: {
@@ -64,7 +64,7 @@ export const VARIANT_STYLES: IconCardStyles = {
 		border: 'border-transparent',
 		text: 'text-ink-muted',
 		valueText: 'text-ink',
-		icon: 'opacity-[0.2] text-violet-600 dark:text-violet-400'
+		icon: 'opacity-[0.2] text-ink-muted'
 	}
 } as const;
 

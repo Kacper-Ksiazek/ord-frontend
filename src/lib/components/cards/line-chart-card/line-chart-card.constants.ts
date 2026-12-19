@@ -1,14 +1,20 @@
-import { getChartInkMuted, getChartPrimaryLine } from '$lib/components/charts';
+import {
+	getChartDanger,
+	getChartInfo,
+	getChartInkMuted,
+	getChartPositive,
+	getChartPrimaryLine
+} from '$lib/components/charts';
 import type { IconCardVariant } from '../icon-card/icon-card.types';
 
-const ACTIVE_VARIANT_LINE_HEX: Record<
-	Exclude<IconCardVariant, 'inactive' | 'primary' | 'neutral'>,
-	string
-> = {
-	blue: '#3b82f6',
-	green: '#22c55e',
-	red: '#ef4444',
-	purple: '#a855f7'
+type AccentVariant = Exclude<IconCardVariant, 'inactive' | 'primary' | 'neutral'>;
+
+/** Accent variants resolve to design tokens (they follow the active theme). `purple` is deprecated: it maps to the neutral series. */
+const ACTIVE_VARIANT_LINE: Record<AccentVariant, () => string> = {
+	blue: getChartInfo,
+	green: getChartPositive,
+	red: getChartDanger,
+	purple: getChartPrimaryLine
 };
 
 export function getLineColorForVariant(variant: IconCardVariant, isActive: boolean): string {
@@ -19,5 +25,5 @@ export function getLineColorForVariant(variant: IconCardVariant, isActive: boole
 		return getChartPrimaryLine();
 	}
 
-	return ACTIVE_VARIANT_LINE_HEX[variant];
+	return ACTIVE_VARIANT_LINE[variant]();
 }
