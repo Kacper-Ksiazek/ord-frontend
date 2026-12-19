@@ -40,3 +40,15 @@
 		</div>
 	{/snippet}
 </Story>
+
+<Story name="Short content (no fade)">
+	{#snippet template()}
+		<div class="h-64 w-72 rounded-card border border-line bg-surface p-3">
+			<ScrollableWrapper contentClass="gap-2">
+				{#each rows.slice(0, 3) as row (row)}
+					<div class="rounded-control border border-line px-3 py-2 text-sm text-ink">{row}</div>
+				{/each}
+			</ScrollableWrapper>
+		</div>
+	{/snippet}
+</Story>

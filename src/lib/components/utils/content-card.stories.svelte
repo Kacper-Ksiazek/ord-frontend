@@ -24,3 +24,18 @@
 		</div>
 	{/snippet}
 </Story>
+
+<Story name="Variants">
+	{#snippet template()}
+		<div class="flex max-w-md flex-col gap-4">
+			<ContentCard class="gap-1 border border-line bg-surface p-5">
+				<h3 class="heading-6">Bordered panel</h3>
+				<p class="caption">Border and surface from the caller</p>
+			</ContentCard>
+			<ContentCard class="gap-1 bg-accent-soft p-5">
+				<h3 class="heading-6">Soft fill</h3>
+				<p class="caption">No border, accent-soft background</p>
+			</ContentCard>
+		</div>
+	{/snippet}
+</Story>
