@@ -45,8 +45,8 @@
 					? hotkeyClass
 					: cn(
 							'h-5 min-w-5 px-1 rounded-chip flex items-center justify-center font-light leading-none whitespace-nowrap border border-current/50',
-							'bg-accent-soft text-ink',
-							disabled && 'opacity-50'
+							'bg-accent-soft',
+							disabled ? 'text-ink-muted' : 'text-ink'
 						),
 				isSingleSymbol(part) ? 'text-lg' : 'text-xs'
 			)}>{part}</span
