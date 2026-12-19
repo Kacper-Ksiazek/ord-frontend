@@ -63,7 +63,10 @@
 
 <div
 	{@attach intro}
-	class={cn('flex flex-1 flex-col items-center justify-center px-8 py-14 text-center', customClass)}
+	class={cn(
+		'flex min-w-0 flex-1 flex-col items-center justify-center px-8 py-14 text-center',
+		customClass
+	)}
 >
 	<div
 		data-intro={introAttr}
@@ -93,7 +96,10 @@
 	</div>
 
 	{#if primaryButton || secondaryButton}
-		<div data-intro={introAttr} class="mt-6 flex items-center gap-2">
+		<div
+			data-intro={introAttr}
+			class="mt-6 flex max-w-full flex-wrap items-center justify-center gap-2"
+		>
 			{#if secondaryButton}
 				<Button
 					type="OUTLINED"
