@@ -139,6 +139,15 @@
   analytics is one `Panel` with a divided metric strip; recommendations is a dashed coming-soon `Panel` +
   `Pill`. Below `lg` the open detail replaces the list (the 360px split overflowed 390px and made the
   tour step `word-detail` time out: the detail column collapsed to zero width). Baselines: button.
+- **5e Conversations list (done).** Same header as words (`heading-3` h1, no icon tile) with the shared
+  `Tabs` (`conversations-view-toggle-tab-{list,summary}`, linked tabpanel) replacing the hand-rolled
+  toggle, pill `New conversation` button. Filters: search full width on phones, selects in
+  `basis` wrappers, clear is an `IconButton` (reset icon, disabled without active filters) instead of a red
+  trash. List is one `Panel` per recency bucket with `divide-y` flat rows (`ConversationSummaryRow`: round
+  type icon, `Pill` chips, no per-row border or focus ring override), empty/no-matches/error `StatusPanel`s
+  inside `Panel`. Row menu trigger is a round ghost button. Activity: heatmap and stats on the card radius,
+  heatmap months scroll horizontally inside the card (no page overflow at 390px), `text-xs` labels, summary
+  error is a `Panel`. No shared story changed, so no baseline update.
 - **Backlog order (from the UI audit):** 5.1 session summary, 5.2 create wizard, 5.3 words,
   5.4 conversations list, 5.5 explain pages (explain, history), 5.6 login, 5.7 landing v2 debt
   (hand-rolled pills to `Button`, remove `bg-black`, `text-[11px]`, `rounded-[5px]`).

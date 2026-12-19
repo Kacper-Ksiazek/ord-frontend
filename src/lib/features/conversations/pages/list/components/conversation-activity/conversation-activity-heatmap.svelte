@@ -64,8 +64,8 @@
 
 <div
 	class={cn(
-		'min-w-0 rounded-control border border-line bg-surface p-4 text-ink-muted',
-		monthGroups.length > 0 && 'flex items-start'
+		'min-w-0 rounded-card border border-line bg-surface p-5 text-ink-muted',
+		monthGroups.length > 0 && 'flex items-start gap-2'
 	)}
 	role="group"
 	aria-label={m['features.conversation.list.activity.heatmap_aria']()}
@@ -73,24 +73,24 @@
 	{#if monthGroups.length > 0}
 		<div class="flex shrink-0 flex-col gap-2" aria-hidden="true">
 			<!-- Matches month title row height so weekday labels line up with heatmap rows -->
-			<div class="invisible select-none text-[10px] font-medium leading-none text-ink-subtle">
+			<div class="invisible select-none text-xs font-medium leading-none text-ink-subtle">
 				{monthGroups[0].label}
 			</div>
 			<div class="flex flex-col gap-1 pt-px">
 				{#each HEATMAP_WEEKDAY_LABELS as label (label)}
-					<span class="flex h-4 items-center text-[10px] font-medium leading-none text-ink-subtle">
+					<span class="flex h-4 items-center text-xs font-medium leading-none text-ink-subtle">
 						{label}
 					</span>
 				{/each}
 			</div>
 		</div>
 
-		<div class="flex min-w-0 flex-1 gap-4">
+		<div class="flex min-w-0 flex-1 gap-4 overflow-x-auto pb-1">
 			{#each monthGroups as group (group.monthKey)}
 				{@const weekGrid = buildMonthWeekGrid(group.days)}
-				<div class="flex min-w-0 flex-col gap-2 md:shrink-0">
+				<div class="flex shrink-0 flex-col gap-2">
 					<div
-						class="text-[10px] font-medium leading-none text-ink-subtle"
+						class="text-xs font-medium leading-none text-ink-subtle"
 						id="activity-month-{group.monthKey}"
 					>
 						{group.label}
