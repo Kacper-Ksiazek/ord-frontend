@@ -157,6 +157,33 @@
 		}
 	}
 
+	let headingElement = $state<HTMLElement | undefined>();
+	let focusedForWordId: string | null = null;
+
+	/**
+	 * Below `lg` the open detail replaces the list, so the activated row disappears: move focus to
+	 * the word heading. On desktop the row stays visible and keeps focus.
+	 */
+	$effect(() => {
+		const id = wordDetailContext.selectedWordId;
+
+		if (!wordDetailContext.isOpened || !id || !headingElement || focusedForWordId === id) {
+			return;
+		}
+
+		focusedForWordId = id;
+
+		if (!globalThis.matchMedia('(min-width: 1024px)').matches) {
+			headingElement.focus();
+		}
+	});
+
+	$effect(() => {
+		if (!wordDetailContext.isOpened) {
+			focusedForWordId = null;
+		}
+	});
+
 	function handleClose() {
 		resetManualEditing();
 		closeWordDetail(wordDetailContext);
@@ -207,7 +234,9 @@
 
 					{#if word}
 						<div class="mt-1 flex flex-wrap items-center gap-2">
-							<h2 class="heading-4 break-words">{word.sourceWord}</h2>
+							<h2 bind:this={headingElement} tabindex="-1" class="heading-4 break-words">
+								{word.sourceWord}
+							</h2>
 							{#if word.type}
 								<Badge color={getWordTypeBadgeColor(word.type)}>
 									{getWordTypeLabel(word.type)}

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page as appPage } from '$app/state';
 	import { afterNavigate, replaceState } from '$app/navigation';
+	import { tick } from 'svelte';
 	import {
 		createWordsQuery,
 		createWordsSearchQuery,
@@ -160,6 +161,47 @@
 		}
 	}
 
+	let focusedWordId: string | null = null;
+	let wasDetailOpen = false;
+
+	/**
+	 * Closing the detail (X, Escape, popstate, view switch) must not strand keyboard focus: when it
+	 * sat inside the panel (or was lost because the panel became inert), return it to the row of the
+	 * word that was open. Rows stay focused on desktop, so nothing is stolen there.
+	 */
+	$effect(() => {
+		const isOpened = wordDetailContext.isOpened;
+		const selectedId = wordDetailContext.selectedWordId;
+
+		if (isOpened) {
+			focusedWordId = selectedId;
+			wasDetailOpen = true;
+
+			return;
+		}
+
+		if (!wasDetailOpen) {
+			return;
+		}
+
+		wasDetailOpen = false;
+		const rowId = focusedWordId;
+
+		void tick().then(() => {
+			const panel = document.querySelector(`[data-testid="${E2E_TEST_IDS.inbox.detailPanel}"]`);
+			const active = document.activeElement;
+			const focusIsLost = !active || active === document.body || panel?.contains(active);
+
+			if (!rowId || !focusIsLost) {
+				return;
+			}
+
+			document
+				.querySelector<HTMLElement>(`[data-testid="${E2E_TEST_IDS.inbox.row(rowId)}"] [role="button"]`)
+				?.focus();
+		});
+	});
+
 	$effect(() => {
 		if (!canSyncUrl) {
 			return;
@@ -211,6 +253,7 @@
 
 				{#if learningLanguage}
 					<Tabs
+						class="min-w-0"
 						tabs={viewTabs}
 						bind:activeTab={() => viewMode, (id) => handleViewModeChange(id as WordsInboxViewMode)}
 						idPrefix={VIEW_TABS_ID_PREFIX}

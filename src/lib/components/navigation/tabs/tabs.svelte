@@ -84,7 +84,9 @@
 					type="button"
 					role="tab"
 					id={idPrefix ? getTabId(idPrefix, tab.id) : undefined}
-					aria-controls={idPrefix ? getTabPanelId(idPrefix, tab.id) : undefined}
+					aria-controls={idPrefix && currentActiveTab === tab.id
+						? getTabPanelId(idPrefix, tab.id)
+						: undefined}
 					aria-selected={currentActiveTab === tab.id}
 					tabindex={currentActiveTab === tab.id ? 0 : -1}
 					data-testid={dataTestId ? `${dataTestId}-tab-${tab.id}` : undefined}
@@ -119,7 +121,9 @@
 					type="button"
 					role="tab"
 					id={idPrefix ? getTabId(idPrefix, tab.id) : undefined}
-					aria-controls={idPrefix ? getTabPanelId(idPrefix, tab.id) : undefined}
+					aria-controls={idPrefix && currentActiveTab === tab.id
+						? getTabPanelId(idPrefix, tab.id)
+						: undefined}
 					aria-selected={currentActiveTab === tab.id}
 					tabindex={currentActiveTab === tab.id ? 0 : -1}
 					data-testid={dataTestId ? `${dataTestId}-tab-${tab.id}` : undefined}

@@ -251,7 +251,7 @@
 						collisionPadding={16}
 						class="overlay-surface z-50 w-[min(20rem,calc(100vw-2rem))] border border-line p-3"
 					>
-						<h2 class="mb-3 text-sm font-semibold text-ink">
+						<h2 class="heading-6 mb-3">
 							{m['features.words.inbox.filters.popover_title']()}
 						</h2>
 

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { CreateQueryResult } from '@tanstack/svelte-query';
 	import type { WordOverviewResponse } from '$words/types';
-	import { Panel, SectionHeader } from '$lib/components/layout';
+	import { Panel } from '$lib/components/layout';
 	import { StatusPanel } from '$lib/components/utils/status-panel';
-	import { Bookmark, BookOpen, ChartColumn } from 'lucide-svelte';
+	import { Bookmark, BookOpen } from 'lucide-svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import { E2E_TEST_IDS } from '$words/testing/test-ids';
 
@@ -68,16 +68,13 @@
 			/>
 		</Panel>
 	{:else}
-		<Panel gap="sm" padding="lg" aria-labelledby="words-analytics-title">
-			<SectionHeader
-				icon={ChartColumn}
-				level="h2"
-				titleId="words-analytics-title"
-				title={m['features.words.inbox.view.analytics']()}
-			/>
-
+		<Panel
+			gap="sm"
+			padding="lg"
+			aria-label={m['features.words.inbox.header.analytics_description']()}
+		>
 			<dl
-				class="grid grid-cols-1 divide-y divide-line-subtle border-t border-line-subtle sm:grid-cols-2 sm:divide-x sm:divide-y-0"
+				class="grid grid-cols-1 divide-y divide-line-subtle sm:grid-cols-2 sm:divide-x sm:divide-y-0"
 			>
 				{#each metrics as metric (metric.id)}
 					<div
