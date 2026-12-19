@@ -21,6 +21,7 @@
 		"test:server": "vitest --project server --run",
 		"test": "npm run test:unit -- --run --project client --project server",
 		"test:e2e": "PUBLIC_E2E=true playwright test --config e2e/playwright.config.ts",
+		"test:e2e:tour": "SCREEN_TOUR=1 PUBLIC_E2E=true playwright test --config e2e/screen-tour.config.ts",
 		"test:e2e:ui": "PUBLIC_E2E=true playwright test --config e2e/playwright.config.ts --ui",
 		"test:e2e:headed": "PUBLIC_E2E=true playwright test --config e2e/playwright.config.ts --headed",
 		"test:e2e:install": "playwright install chromium",

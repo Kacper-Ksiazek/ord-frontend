@@ -81,6 +81,21 @@ jobs:
           path: e2e/playwright-report/
           retention-days: 7
 
+      # Evidence for screen-migration PRs, not a gate: never fails the job (see testing/e2e-tests-playwright.md).
+      - name: Run screen tour
+        if: always()
+        continue-on-error: true
+        run: CI=true bun run test:e2e:tour
+
+      - name: Upload screen tour
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screen-tour
+          path: e2e/screen-tour/
+          retention-days: 14
+          if-no-files-found: ignore
+
       - name: Tear down E2E backend stack
         if: always()
         run: docker compose -f ord-api/docker-compose.e2e.yml down -v
