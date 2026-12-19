@@ -43,7 +43,7 @@
 				hotkeyClass
 					? hotkeyClass
 					: cn(
-							'size-5 rounded-md flex items-center justify-center font-light leading-none border border-current/50',
+							'size-5 rounded-chip flex items-center justify-center font-light leading-none border border-current/50',
 							'bg-accent-soft text-ink',
 							disabled && 'opacity-50'
 						),
