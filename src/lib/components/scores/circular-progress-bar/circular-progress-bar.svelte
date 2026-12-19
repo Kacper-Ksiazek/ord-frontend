@@ -65,7 +65,7 @@
 		</svg>
 		<!-- Score text in center -->
 		<div class={cn('absolute inset-0 flex flex-col items-center justify-center', colorClasses.value)}>
-			<span class="text-2xl font-bold">{formatScore(score)}</span>
+			<span class="text-2xl font-semibold tabular-nums">{formatScore(score)}</span>
 			<span class="text-xs opacity-70">/ {maxScore}</span>
 		</div>
 	</div>

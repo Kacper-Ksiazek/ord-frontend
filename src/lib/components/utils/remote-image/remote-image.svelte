@@ -76,7 +76,7 @@
 	aria-busy={isLoading ? 'true' : undefined}
 >
 	{#if isLoading}
-		<Skeleton class="absolute inset-0 rounded-[inherit]" />
+		<Skeleton class="absolute inset-0 rounded-none" />
 	{:else if isFailed}
 		<span class="absolute inset-0 bg-line"></span>
 	{/if}

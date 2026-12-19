@@ -164,10 +164,7 @@
 <div
 	bind:this={rootEl}
 	class={cn(
-		'pointer-events-auto flex min-h-[4.25rem] items-center overflow-hidden rounded-control border bg-surface shadow-lg',
-		toast.variant === 'ai-pending'
-			? 'border-primary-200/80 dark:border-primary-300/30'
-			: 'border-line'
+		'pointer-events-auto flex min-h-[4.25rem] items-center overflow-hidden rounded-control border border-line bg-surface shadow-overlay'
 	)}
 	role={toast.variant === 'error' ? 'alert' : 'status'}
 >
@@ -188,7 +185,7 @@
 
 	<button
 		type="button"
-		class="mr-2.5 flex size-8 shrink-0 items-center self-center rounded-md text-ink-subtle transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20 dark:hover:bg-accent-soft/60"
+		class="mr-2.5 flex size-8 shrink-0 items-center self-center justify-center rounded-full text-ink-subtle transition-colors hover:bg-accent-soft hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20"
 		aria-label={m['components.utils.toast.dismiss_aria']()}
 		onclick={() => void dismissToast()}
 	>
