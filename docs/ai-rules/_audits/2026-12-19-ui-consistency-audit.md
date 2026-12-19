@@ -17,6 +17,16 @@
 | distinct `h1`/`h2` class strings            |                                                            ~10 | `heading-*` classes only                           |
 | `ContentCard` radius                        |                                                  `rounded-2xl` | `rounded-card` (or none, it has no chrome)         |
 
+### After phase 5a (current)
+
+| Signal                                          | Now                                                                 |
+| ----------------------------------------------- | ------------------------------------------------------------------- |
+| `rounded-md` / `-lg` / `-xl` / `-2xl` / `-3xl`  | 0 (ratchet `off-scale-radius` empty)                                |
+| `rounded-[…]`                                   | 0                                                                   |
+| `primary-*` / `secondary-*` classes and aliases | 0, aliases removed from `src/app.css`                               |
+| `shadow-sm` / `-md` / `-lg` / `-xl`             | 0                                                                   |
+| `dark:` in `.svelte`                            | 0 (ratchet `dark-variant`); `.ts` class maps keep violet pairs only |
+
 ## Screen gaps (from PR #91 screenshots)
 
 | Screen                                 | Gap vs. reference                                                                                |
@@ -31,7 +41,7 @@
 1. **Primitives:** pill shape in `Button` / `IconButton` (+ link rendering via `href`); `Panel` and
    `SectionHeader` in `$lib/components/layout`; `ContentCard` radius; `Pill` / status chip;
    `ProgressBar`. Each one ships with Storybook stories.
-2. **Token cleanup:** replace `primary-*`, then remove the aliases from `src/app.css`; remove
+2. **Token cleanup (done in 5a):** replace `primary-*`, then remove the aliases from `src/app.css`; remove
    `dark:` pairs that duplicate tokens; replace off-scale radii.
 3. **Screens:** session summary → create wizard → words → conversations list → explain pages →
    login.
