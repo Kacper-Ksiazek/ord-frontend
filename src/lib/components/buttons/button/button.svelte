@@ -75,7 +75,7 @@
 			{hotkey}
 			{disabled}
 			onActivate={handleHotkeyActivate}
-			class="ml-2"
+			class="ml-2 max-sm:hidden"
 			hotkeyClass={hotkeyChipClasses}
 		/>
 	{/if}

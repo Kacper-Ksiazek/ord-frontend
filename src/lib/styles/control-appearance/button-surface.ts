@@ -111,7 +111,7 @@ export function getButtonHotkeyChipClasses(
 	disabled: boolean
 ): string {
 	const shell =
-		'size-5 rounded-chip flex items-center justify-center font-light leading-none border';
+		'h-5 min-w-5 px-1 rounded-chip flex items-center justify-center font-light leading-none whitespace-nowrap border';
 
 	if (isQuietDisabled(type, variant, disabled)) {
 		return cn(shell, 'bg-transparent text-ink-subtle border-line');
