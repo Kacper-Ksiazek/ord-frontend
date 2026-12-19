@@ -15,12 +15,34 @@ also runs as a Vitest browser test (render smoke + axe a11y) in light **and** da
 
 ## Sidebar taxonomy (explicit `title`)
 
-| Prefix                      | For                                                                    |
-| --------------------------- | ---------------------------------------------------------------------- |
-| `Foundations/<Topic>`       | Colors, Typography, Shape & Elevation                                  |
-| `Components/<Group>/<Name>` | `$lib/components` — Buttons, Forms, Navigation, Feedback, Data Display |
-| `Patterns/<Pattern>`        | Compositions from `design/patterns/` (states, toasts, page layout)     |
-| `Features/<Feature>/<Name>` | Feature components that meet the bar above                             |
+| Prefix                      | For                                                                      |
+| --------------------------- | ------------------------------------------------------------------------ |
+| `Start here` (MDX)          | Language in five lines, how to run, links to `design/` rules (no copies) |
+| `Foundations/<Topic>`       | Colors, Typography, Shape & Elevation, Spacing & Rhythm, Motion          |
+| `Components/<Group>/<Name>` | `$lib/components` — Buttons, Forms, Navigation, Feedback, Data Display   |
+| `Patterns/<Pattern>`        | Compositions from `design/patterns/` (states, toasts, page layout)       |
+| `Features/<Feature>/<Name>` | Feature components that meet the bar above                               |
+
+Sidebar order (Start here, Foundations, Components, Patterns, Features) is set by
+`parameters.options.storySort` in `.storybook/preview.ts`; MDX docs live next to the stories they
+describe and are matched by the `.mdx` glob in `.storybook/main.ts`.
+
+## Guards (run in `bun run test`, so in `make ci`)
+
+Both live in `src/lib/design-guards/` as server Vitest tests.
+
+- **Story coverage** (`story-coverage.test.ts`): every component under `src/lib/components` needs a
+  story. A component is a folder `<group>/<name>/` with a `.svelte` file directly inside, or a
+  top-level `<name>/` that contains `<name>.svelte`; it needs a `*.stories.svelte` in that folder; or a loose `<group>/<name>.svelte`, which
+  needs a sibling `<name>.stories.svelte`. Components without a story are listed in
+  `MISSING_STORY_ALLOWLIST` in that file. **The list may only shrink**: adding a story to an entry
+  makes the test fail until you delete the entry; a new component without a story fails outright.
+- **Class ratchet** (`class-ratchet.test.ts`): counts off-scale classes per file in `src/**/*.svelte`
+  (`rounded-md|lg|xl|2xl|3xl`, `rounded-[…]`, `primary|secondary-<n>` colors, `shadow-sm|md|lg|xl`)
+  against `class-ratchet.baseline.json`. A higher count fails (use the on-scale token). A lower
+  count also fails, to make you tighten the baseline: run `UPDATE_BASELINE=1 bun run test:server`
+  and commit the JSON. `UPDATE_BASELINE=1` refuses to raise a count; `UPDATE_BASELINE=force` writes
+  any count and is only for seeding a newly added pattern.
 
 ## Story shape
 
