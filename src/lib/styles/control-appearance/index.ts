@@ -4,7 +4,8 @@ export {
 	buttonShapeClasses,
 	getButtonTypeVariantClasses,
 	getButtonTextColorClasses,
-	getButtonHotkeyChipClasses
+	getButtonHotkeyChipClasses,
+	isQuietDisabled
 } from './button-surface';
 
 export { type InputVariant, getOutlinedInputFieldClasses } from './input-surface';

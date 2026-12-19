@@ -2,6 +2,7 @@
 	import { cn } from '$lib/utils/cn';
 	import { Heart } from 'lucide-svelte';
 	import { IconButton } from '$lib/components/buttons/icon-button';
+	import { Pill } from '$lib/components/data-display';
 	import SelectableCard from '$lib/components/utils/selectable-card.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import type { ConversationType } from '$conversations/types';
@@ -29,74 +30,63 @@
 		label,
 		description
 	}: ConversationTypeCardProps = $props();
-
-	const enableHints = true;
-
-	const comingSoonChipClass = cn(
-		'pointer-events-none absolute right-3 top-3 label-small shrink-0 whitespace-nowrap rounded-full px-2.5 py-1',
-		'border border-line bg-surface text-ink-muted'
-	);
 </script>
 
-<SelectableCard
-	{onclick}
-	{isSelected}
-	{disabled}
-	locked={disabled}
-	data-testid={E2E_TEST_IDS.createConversation.typeCard(type)}
-	class={cn(
-		'relative w-full min-w-0',
-		'px-[clamp(0.75rem,2vw,1rem)] py-[clamp(0.75rem,2.5vh,1.75rem)]'
-	)}
->
-	{#if onToggleDefault}
-		<IconButton
-			icon={Heart}
-			ariaLabel={isPreferredDefault
-				? m['features.conversation.create.step-1.default_type_star_aria_label_remove']()
-				: m['features.conversation.create.step-1.default_type_star_aria_label']()}
-			tooltip={isPreferredDefault
-				? m['features.conversation.create.step-1.default_type_star_tooltip_remove']()
-				: m['features.conversation.create.step-1.default_type_star_tooltip']()}
-			type="OUTLINED"
-			variant="TEXT"
-			class="absolute right-3 top-3 z-10 size-8 shrink-0 p-0"
-			iconClass={cn('size-4', isPreferredDefault && 'fill-accent text-accent')}
-			onClick={(e) => {
-				e.stopPropagation();
-				onToggleDefault();
-			}}
+{#snippet heading()}
+	<div class="flex min-w-0 items-center gap-3">
+		<ConversationTypeIcon
+			conversationType={type}
+			class={cn('size-6 shrink-0 text-ink-muted', isSelected && !disabled && 'text-ink')}
 		/>
-	{/if}
+		<h3 class="min-w-0 text-base font-semibold text-ink">{label}</h3>
+	</div>
+{/snippet}
 
-	{#if disabled}
-		<span class={comingSoonChipClass} role="status">
-			{m['features.conversation.create.step-1.coming_soon_badge']()}
-		</span>
-	{/if}
+{#if disabled}
+	<!--
+		Coming soon: a plain, non-interactive block (no role, no aria-disabled), per the
+		forms-and-actions pattern. It stays readable as content and is skipped by the tab order.
+	-->
+	<div
+		data-testid={E2E_TEST_IDS.createConversation.typeCard(type)}
+		class="flex w-full min-w-0 flex-col gap-1 rounded-control border border-dashed border-line p-4 text-ink-muted"
+	>
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			{@render heading()}
+			<Pill>{m['features.conversation.create.step-1.coming_soon_badge']()}</Pill>
+		</div>
+		<p class="text-sm leading-snug">{description}</p>
+	</div>
+{:else}
+	<SelectableCard
+		{onclick}
+		{isSelected}
+		data-testid={E2E_TEST_IDS.createConversation.typeCard(type)}
+		class="relative w-full min-w-0"
+	>
+		<div class={cn('flex items-center justify-between gap-2', onToggleDefault && 'pr-10')}>
+			{@render heading()}
+		</div>
+		<p class="text-sm leading-snug text-ink-muted">{description}</p>
 
-	<ConversationTypeIcon
-		conversationType={type}
-		class={cn(
-			'mb-1 size-[clamp(2.5rem,6vh,3.5rem)] text-ink-subtle',
-			disabled && 'text-ink-subtle',
-			isSelected && !disabled && 'text-ink'
-		)}
-	/>
-
-	<h3 class={cn('text-base font-medium text-ink sm:text-lg', disabled && 'text-ink-muted')}>
-		{label}
-	</h3>
-
-	{#if enableHints}
-		<p
-			class={cn(
-				'text-center text-xs leading-snug sm:text-sm text-ink-muted',
-				disabled && 'text-ink-subtle',
-				isSelected && !disabled && 'text-ink-muted'
-			)}
-		>
-			{description}
-		</p>
-	{/if}
-</SelectableCard>
+		{#if onToggleDefault}
+			<IconButton
+				icon={Heart}
+				ariaLabel={isPreferredDefault
+					? m['features.conversation.create.step-1.default_type_star_aria_label_remove']()
+					: m['features.conversation.create.step-1.default_type_star_aria_label']()}
+				tooltip={isPreferredDefault
+					? m['features.conversation.create.step-1.default_type_star_tooltip_remove']()
+					: m['features.conversation.create.step-1.default_type_star_tooltip']()}
+				type="OUTLINED"
+				variant="TEXT"
+				class="absolute top-3 right-3 z-10 size-8 shrink-0 border-none p-0"
+				iconClass={cn('size-4', isPreferredDefault && 'fill-accent text-accent')}
+				onClick={(e) => {
+					e.stopPropagation();
+					onToggleDefault();
+				}}
+			/>
+		{/if}
+	</SelectableCard>
+{/if}

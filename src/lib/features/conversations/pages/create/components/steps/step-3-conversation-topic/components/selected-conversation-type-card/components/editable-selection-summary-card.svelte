@@ -2,11 +2,12 @@
 	import type { Snippet } from 'svelte';
 	import { Dialog } from 'bits-ui';
 	import { Pencil } from 'lucide-svelte';
+	import { Panel } from '$lib/components/layout';
 	import { Button } from '$lib/components/buttons/button';
 	import { IconButton } from '$lib/components/buttons/icon-button';
 	import * as m from '$lib/paraglide/messages.js';
 
-	const summaryIconClass = 'size-[clamp(2rem,5vh,3rem)] text-ink-muted';
+	const summaryIconClass = 'size-6 shrink-0 text-ink-muted';
 
 	interface Props {
 		label: string;
@@ -24,35 +25,36 @@
 </script>
 
 <div class="flex min-w-0 flex-1 flex-col">
-	<div
-		class="flex-1 rounded-control border border-line bg-accent-soft px-[clamp(0.75rem,2vw,1rem)] py-[clamp(0.75rem,2vh,1rem)]"
+	<Panel
+		as="div"
+		padding="none"
+		gap="sm"
+		class="flex-1 flex-row items-center justify-between px-4 py-3"
 	>
-		<div class="flex items-start justify-between gap-2">
-			<div class="flex min-w-0 flex-1 items-center gap-3">
-				{@render icon(summaryIconClass)}
+		<div class="flex min-w-0 flex-1 items-center gap-3">
+			{@render icon(summaryIconClass)}
 
-				<div class="min-w-0">
-					<p class="text-xs text-ink-muted">{label}</p>
-					<h3 class="truncate text-base font-bold text-ink sm:text-lg">
-						{title}
-					</h3>
-				</div>
+			<div class="min-w-0">
+				<p class="caption">{label}</p>
+				<h3 class="truncate text-base font-semibold text-ink">
+					{title}
+				</h3>
 			</div>
-
-			<IconButton
-				icon={Pencil}
-				ariaLabel={editAriaLabel}
-				tooltip={editTooltip}
-				type="OUTLINED"
-				variant="TEXT"
-				class="size-8 shrink-0"
-				onClick={(e) => {
-					e.stopPropagation();
-					modalOpen = true;
-				}}
-			/>
 		</div>
-	</div>
+
+		<IconButton
+			icon={Pencil}
+			ariaLabel={editAriaLabel}
+			tooltip={editTooltip}
+			type="OUTLINED"
+			variant="TEXT"
+			class="size-8 shrink-0"
+			onClick={(e) => {
+				e.stopPropagation();
+				modalOpen = true;
+			}}
+		/>
+	</Panel>
 
 	<Dialog.Root bind:open={modalOpen}>
 		<Dialog.Portal>
@@ -60,7 +62,7 @@
 			<Dialog.Content
 				class="overlay-surface fixed top-1/2 left-1/2 z-50 w-[min(720px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 p-6"
 			>
-				<Dialog.Title class="text-lg font-medium text-ink">{modalTitle}</Dialog.Title>
+				<Dialog.Title class="heading-5">{modalTitle}</Dialog.Title>
 				<div class="mt-4">
 					{@render modalBody()}
 				</div>
@@ -68,7 +70,6 @@
 					<Button
 						type="FILLED"
 						variant="PRIMARY"
-						class="min-w-48"
 						onClick={() => {
 							modalOpen = false;
 						}}

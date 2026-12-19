@@ -8,24 +8,13 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { EditableSelectionSummaryCard } from './components';
 
-	interface Props {
-		/** When true, type and tone cards stack vertically (e.g. summary step two-column layout). */
-		stackVertically?: boolean;
-	}
-
-	let { stackVertically = false }: Props = $props();
-
 	const payload = getCreateConversationPayload();
 	const selectedConversationType = $derived(payload.type);
 	const selectedConversationTone = $derived(payload.tone);
 </script>
 
 {#if selectedConversationType || selectedConversationTone}
-	<div
-		class={stackVertically
-			? 'mb-0 grid w-full grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3'
-			: 'mb-6 flex gap-4'}
-	>
+	<div class="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
 		{#if selectedConversationType}
 			<EditableSelectionSummaryCard
 				label={m['features.conversation.create.step-3.selected_type.label']()}

@@ -12,6 +12,18 @@ export const buttonShapeClasses =
 	'h-10 rounded-full border transition-[background-color,border-color,color,opacity] duration-150';
 
 /**
+ * A disabled primary action renders as a quiet flat pill (accent-soft fill, subtle label) instead
+ * of the dimmed solid ink block; every other disabled control keeps the shared `opacity-50`.
+ */
+export function isQuietDisabled(
+	type: ButtonType,
+	variant: ButtonVariant,
+	disabled: boolean
+): boolean {
+	return disabled && type === 'FILLED' && variant === 'PRIMARY';
+}
+
+/**
  * Get the CSS classes for button type and variant combinations.
  * Shared between Button and IconButton. Every action is a pill (see `buttonShapeClasses`).
  * Primary = solid ink (FILLED + PRIMARY), secondary = line border on surface with an
@@ -26,7 +38,10 @@ export function getButtonTypeVariantClasses(
 		case 'FILLED':
 			switch (variant) {
 				case 'PRIMARY':
-					return cn('bg-ink border-ink', !disabled && 'hover:opacity-90', buttonFocusRing());
+					return cn(
+						disabled ? 'bg-accent-soft border-line' : 'bg-ink border-ink hover:opacity-90',
+						buttonFocusRing()
+					);
 				case 'TEXT':
 					return cn(
 						'bg-accent-soft border-accent-soft',
@@ -56,7 +71,15 @@ export function getButtonTypeVariantClasses(
  * Get text color classes for buttons based on type and variant.
  * Used by Button and IconButton.
  */
-export function getButtonTextColorClasses(type: ButtonType, variant: ButtonVariant): string {
+export function getButtonTextColorClasses(
+	type: ButtonType,
+	variant: ButtonVariant,
+	disabled = false
+): string {
+	if (isQuietDisabled(type, variant, disabled)) {
+		return 'text-ink-subtle';
+	}
+
 	if (type === 'FILLED') {
 		switch (variant) {
 			case 'PRIMARY':
@@ -89,6 +112,10 @@ export function getButtonHotkeyChipClasses(
 ): string {
 	const shell =
 		'size-5 rounded-chip flex items-center justify-center font-light leading-none border';
+
+	if (isQuietDisabled(type, variant, disabled)) {
+		return cn(shell, 'bg-transparent text-ink-subtle border-line');
+	}
 
 	if (type === 'FILLED' && (variant === 'PRIMARY' || variant === 'DELETE')) {
 		return cn(

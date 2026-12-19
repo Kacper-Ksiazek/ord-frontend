@@ -7,7 +7,8 @@
 	import {
 		buttonShapeClasses,
 		getButtonTypeVariantClasses,
-		getButtonTextColorClasses
+		getButtonTextColorClasses,
+		isQuietDisabled
 	} from '$lib/styles/control-appearance';
 
 	let {
@@ -27,13 +28,14 @@
 		cn(
 			buttonShapeClasses,
 			'inline-flex size-10 shrink-0 items-center justify-center p-0',
-			disabled && 'cursor-not-allowed opacity-50',
+			disabled && 'cursor-not-allowed',
+			disabled && !isQuietDisabled(type, variant, disabled) && 'opacity-50',
 			!disabled && 'cursor-pointer'
 		)
 	);
 
 	const typeVariantClasses = $derived(getButtonTypeVariantClasses(type, variant, disabled));
-	const iconColorClasses = $derived(getButtonTextColorClasses(type, variant));
+	const iconColorClasses = $derived(getButtonTextColorClasses(type, variant, disabled));
 </script>
 
 {#snippet button()}

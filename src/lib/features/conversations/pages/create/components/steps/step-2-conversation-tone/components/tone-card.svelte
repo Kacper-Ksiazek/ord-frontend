@@ -27,19 +27,23 @@
 		label,
 		description
 	}: ToneCardProps = $props();
-
-	const enableHints = true;
 </script>
 
 <SelectableCard
 	{onclick}
 	{isSelected}
 	data-testid={E2E_TEST_IDS.createConversation.toneCard(tone)}
-	class={cn(
-		'relative w-full min-w-0',
-		'px-[clamp(0.75rem,2vw,1rem)] py-[clamp(0.75rem,2.5vh,1.75rem)]'
-	)}
+	class="relative w-full min-w-0"
 >
+	<div class={cn('flex min-w-0 items-center gap-3', onToggleDefault && 'pr-10')}>
+		<ConversationToneIcon
+			{tone}
+			class={cn('size-6 shrink-0 text-ink-muted', isSelected && 'text-ink')}
+		/>
+		<h3 class="min-w-0 text-base font-semibold text-ink">{label}</h3>
+	</div>
+	<p class="text-sm leading-snug text-ink-muted">{description}</p>
+
 	{#if onToggleDefault}
 		<IconButton
 			icon={Heart}
@@ -51,32 +55,12 @@
 				: m['features.conversation.create.step-2.default_tone_star_tooltip']()}
 			type="OUTLINED"
 			variant="TEXT"
-			class="absolute right-3 top-3 z-10 size-8 shrink-0 p-0"
+			class="absolute top-3 right-3 z-10 size-8 shrink-0 border-none p-0"
 			iconClass={cn('size-4', isPreferredDefault && 'fill-accent text-accent')}
 			onClick={(e) => {
 				e.stopPropagation();
 				onToggleDefault();
 			}}
 		/>
-	{/if}
-
-	<ConversationToneIcon
-		{tone}
-		class={cn('mb-1 size-[clamp(2.5rem,6vh,3.5rem)] text-ink-subtle', isSelected && 'text-ink')}
-	/>
-
-	<h3 class="text-base font-bold text-ink sm:text-lg">
-		{label}
-	</h3>
-
-	{#if enableHints}
-		<p
-			class={cn(
-				'text-center text-xs leading-snug text-ink-muted sm:text-sm',
-				isSelected && 'text-ink-body'
-			)}
-		>
-			{description}
-		</p>
 	{/if}
 </SelectableCard>

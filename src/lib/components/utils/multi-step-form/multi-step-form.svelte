@@ -56,40 +56,34 @@
 </script>
 
 <div class="flex min-h-0 flex-1 flex-col gap-6">
-	<!-- Step Indicator -->
-	<div class="flex flex-col gap-2">
-		<div class="flex flex-col gap-2">
+	<!-- Step header: compact, left-aligned, thin progress -->
+	<div class="flex flex-col gap-3">
+		<div class="flex flex-col gap-1">
 			<h2 class="heading-3">
 				{steps[currentStep].header}
 			</h2>
 
-			<span class="text-sm font-light text-ink-muted">
+			<p class="text-sm text-ink-muted tabular-nums">
 				{m['components.utils.multi-step-form.step_indicator']({
 					current: currentStep + 1,
 					total: totalSteps
 				})}
-			</span>
+			</p>
 		</div>
 
 		<div
-			class="flex items-center w-full gap-2 h-2.5"
+			class="flex h-1.5 w-full items-center gap-1.5"
 			data-testid={dataTestIdPrefix ? `${dataTestIdPrefix}-stepper` : undefined}
 		>
 			{#each steps as _step, index (index)}
-				{@const isActive = index === currentStep}
-				{@const isCompleted = index < currentStep}
-
 				<div
 					data-testid={dataTestIdPrefix ? `${dataTestIdPrefix}-step-${index}` : undefined}
 					class={cn(
-						'rounded-full transition-all duration-300 ease-in-out',
-						isActive && 'h-2.5 bg-ink',
-						!isActive && 'h-2',
-						isCompleted && 'bg-ink-muted',
-						!isActive && !isCompleted && 'bg-line'
+						'h-full flex-1 rounded-full transition-colors duration-300 ease-in-out',
+						index <= currentStep ? 'bg-ink' : 'bg-accent-soft'
 					)}
-					style="width: {100 / totalSteps}%"
 					role="img"
+					aria-current={index === currentStep ? 'step' : undefined}
 					aria-label={m['components.utils.multi-step-form.step_label']({
 						step: index + 1,
 						total: totalSteps
@@ -108,25 +102,30 @@
 		{/key}
 	</div>
 
-	<!-- Navigation Buttons -->
-	<div class="flex items-center gap-2 pt-4">
+	<!--
+		Navigation: one row on wide screens; on phones the primary action takes its own full-width
+		row above Previous (col-reverse) so nothing overflows 390px.
+	-->
+	<div
+		class="flex flex-col-reverse gap-2 border-t border-line-subtle pt-4 sm:flex-row sm:items-center sm:justify-between"
+	>
 		{#if canGoPrevious}
-			<div transition:fade={{ duration: 150 }}>
+			<div class="w-full sm:w-auto" transition:fade={{ duration: 150 }}>
 				<Button
 					type="OUTLINED"
-					variant="PRIMARY"
+					variant="TEXT"
 					onClick={previousStep}
 					disabled={finalStepPending}
 					hotkey={hotkeyPrevious}
 					dataTestId={dataTestIdPrefix ? `${dataTestIdPrefix}-previous` : undefined}
-					class="min-w-64"
+					class="w-full sm:w-auto sm:min-w-40"
 				>
 					{m['components.utils.multi-step-form.previous']()}
 				</Button>
 			</div>
 		{/if}
 
-		<div class="ml-auto">
+		<div class="w-full sm:ml-auto sm:w-auto">
 			{#if currentStep < totalSteps - 1}
 				<Button
 					type="FILLED"
@@ -135,7 +134,7 @@
 					disabled={!canGoNext || finalStepPending}
 					hotkey={hotkeyNext}
 					dataTestId={dataTestIdPrefix ? `${dataTestIdPrefix}-next` : undefined}
-					class="min-w-64"
+					class="w-full sm:w-auto sm:min-w-40"
 				>
 					{m['components.utils.multi-step-form.next']()}
 				</Button>
@@ -153,7 +152,7 @@
 					disabled={!canGoNext || finalStepPending}
 					hotkey={hotkeyComplete}
 					dataTestId={dataTestIdPrefix ? `${dataTestIdPrefix}-start` : undefined}
-					class="min-w-64"
+					class="w-full sm:w-auto sm:min-w-40"
 				>
 					{finalStepButtonText}
 				</Button>

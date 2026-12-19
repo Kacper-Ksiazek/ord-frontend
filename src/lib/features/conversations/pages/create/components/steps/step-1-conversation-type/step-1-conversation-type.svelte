@@ -53,13 +53,15 @@
 	}
 </script>
 
-<div class="flex h-full min-h-0 flex-col overflow-y-auto">
-	<p class="mb-4 shrink-0 text-sm text-ink-muted">
+<div class="-m-2 flex h-full min-h-0 flex-col gap-4 overflow-y-auto p-2">
+	<p class="shrink-0 text-sm text-ink-muted">
 		{m['features.conversation.create.step-1.description']()}
 	</p>
 
 	<section
-		class="grid w-full grid-cols-2 gap-2 content-start sm:grid-cols-3 sm:gap-3"
+		role="group"
+		aria-label={m['features.conversation.create.step-1.header']()}
+		class="grid w-full grid-cols-1 content-start gap-3 sm:grid-cols-2 lg:grid-cols-3"
 		data-testid={E2E_TEST_IDS.createConversation.stepType}
 	>
 		{#each CONVERSATION_TYPES as type (type)}

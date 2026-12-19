@@ -70,11 +70,11 @@
 		/>
 	</div>
 
-	<div class="relative min-h-0 flex-1 overflow-hidden">
+	<div class="relative min-h-0 flex-1">
 		{#key selectedTopicTab}
 			{#if selectedTopicTab === 'create'}
 				<div
-					class="absolute inset-0 flex min-h-0 flex-col gap-4 overflow-y-auto overflow-x-hidden"
+					class="absolute -inset-2 flex min-h-0 flex-col gap-4 overflow-x-hidden overflow-y-auto p-2"
 					data-testid={E2E_TEST_IDS.createConversation.topicPickerCreatePanel}
 				>
 					<GenerateTopicsSuggestionsButton
@@ -92,13 +92,13 @@
 						/>
 					{:else}
 						<div class="flex min-h-0 flex-col gap-2">
-							<p class="text-sm font-medium text-ink-muted">
+							<p class="text-xs font-medium tracking-wide text-ink-muted uppercase">
 								{m['features.conversation.create.step-3.topic_picker.suggested_section_title']()}
 							</p>
 							<ScrollableWrapper
 								bind:scrollContainer={topicListScrollEl}
-								wrapperClass="max-h-[min(28rem,52vh)]"
-								contentClass="gap-2"
+								wrapperClass="-m-2 max-h-[min(28rem,52vh)]"
+								contentClass="gap-2 p-2"
 							>
 								{#each topicBuckets.unpinned as topic, i (topic)}
 									{@const payload = getCreateConversationPayload()}
@@ -125,7 +125,7 @@
 				</div>
 			{:else if selectedTopicTab === 'saved'}
 				<div
-					class="absolute inset-0 flex min-h-0 flex-col gap-2 overflow-y-auto overflow-x-hidden"
+					class="absolute -inset-2 flex min-h-0 flex-col gap-2 overflow-x-hidden overflow-y-auto p-2"
 					data-testid={E2E_TEST_IDS.createConversation.topicPickerSavedPanel}
 				>
 					{#if topicBuckets.pinned.length === 0}
@@ -137,7 +137,7 @@
 							descriptionClass="content-long"
 						/>
 					{:else}
-						<ScrollableWrapper wrapperClass="min-h-0 flex-1" contentClass="gap-2">
+						<ScrollableWrapper wrapperClass="-m-2 min-h-0 flex-1" contentClass="gap-2 p-2">
 							{#each topicBuckets.pinned as topic, i (topic)}
 								{@const payload = getCreateConversationPayload()}
 								<TopicRow

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Pencil } from 'lucide-svelte';
+	import { Panel } from '$lib/components/layout';
 	import { IconButton } from '$lib/components/buttons/icon-button';
 	import { GenerateAIInterlocutor } from './components';
 	import { SelectedConversationTypeCard } from '../step-3-conversation-topic/components';
@@ -17,57 +18,41 @@
 </script>
 
 <div
-	class="flex h-full min-h-0 w-full flex-col gap-3 overflow-y-auto md:gap-4"
+	class="-m-2 flex h-full min-h-0 w-full flex-col gap-4 overflow-y-auto p-2"
 	data-testid={E2E_TEST_IDS.createConversation.stepSummary}
 >
 	<p class="shrink-0 text-sm text-ink-muted">
 		{m['features.conversation.create.step-4.description']()}
 	</p>
 
-	<div
-		class="flex min-h-0 min-w-0 flex-1 flex-col gap-4 md:flex-row md:items-start md:gap-6 lg:gap-8"
-	>
-		<div
-			class="flex w-full shrink-0 flex-col items-center md:w-auto md:max-w-[min(40%,clamp(10rem,22vw,18rem))] md:items-start"
-		>
-			<GenerateAIInterlocutor />
-		</div>
+	<GenerateAIInterlocutor />
 
-		<div class="flex min-h-0 min-w-0 w-full flex-1 flex-col gap-3 md:gap-4">
-			<h2
-				class="shrink-0 border-b border-line pb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted"
-			>
-				{m['features.conversation.create.step-4.details_section.title']()}
-			</h2>
+	<h2 class="shrink-0 text-xs font-medium tracking-wide text-ink-muted uppercase">
+		{m['features.conversation.create.step-4.details_section.title']()}
+	</h2>
 
-			<SelectedConversationTypeCard stackVertically />
+	<SelectedConversationTypeCard />
 
-			{#if payload.topic}
-				<div
-					class="rounded-control border border-line bg-accent-soft px-[clamp(0.75rem,2vw,1rem)] py-[clamp(0.75rem,2vh,1rem)]"
-				>
-					<div class="flex items-start justify-between gap-3">
-						<div class="flex min-w-0 flex-1 flex-col gap-0.5">
-							<p class="text-xs text-ink-muted">
-								{m['features.conversation.create.step-4.selected_topic.label']()}
-							</p>
-							<p class="text-base font-semibold text-ink">{payload.topic}</p>
-						</div>
-						<IconButton
-							icon={Pencil}
-							ariaLabel={m['features.conversation.create.step-4.selected_topic.edit.aria_label']()}
-							tooltip={m['features.conversation.create.step-4.selected_topic.edit.tooltip']()}
-							type="OUTLINED"
-							variant="TEXT"
-							class="size-8 shrink-0"
-							onClick={(e) => {
-								e.stopPropagation();
-								onEditTopic();
-							}}
-						/>
-					</div>
-				</div>
-			{/if}
-		</div>
-	</div>
+	{#if payload.topic}
+		<Panel as="div" padding="none" gap="sm" class="flex-row items-start justify-between px-4 py-3">
+			<div class="flex min-w-0 flex-1 flex-col gap-0.5">
+				<p class="caption">
+					{m['features.conversation.create.step-4.selected_topic.label']()}
+				</p>
+				<p class="font-semibold text-ink">{payload.topic}</p>
+			</div>
+			<IconButton
+				icon={Pencil}
+				ariaLabel={m['features.conversation.create.step-4.selected_topic.edit.aria_label']()}
+				tooltip={m['features.conversation.create.step-4.selected_topic.edit.tooltip']()}
+				type="OUTLINED"
+				variant="TEXT"
+				class="size-8 shrink-0"
+				onClick={(e) => {
+					e.stopPropagation();
+					onEditTopic();
+				}}
+			/>
+		</Panel>
+	{/if}
 </div>

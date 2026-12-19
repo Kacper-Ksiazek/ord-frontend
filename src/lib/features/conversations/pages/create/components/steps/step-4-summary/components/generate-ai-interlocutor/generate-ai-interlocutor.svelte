@@ -7,7 +7,9 @@
 	import AIInterlocutorAvatar from '$conversations/shared/components/ai-interlocutor-avatar.svelte';
 	import type { ConversationAIInterlocutorAvatarId } from '$conversations/types';
 	import Skeleton from '$lib/components/utils/skeleton.svelte';
+	import { Button } from '$lib/components/buttons/button';
 	import { IconButton } from '$lib/components/buttons/icon-button';
+	import { Panel } from '$lib/components/layout';
 	import {
 		getRecentInterlocutorsFromLocalStorage,
 		saveNewInterlocutorToLocalStorage
@@ -78,22 +80,10 @@
 </script>
 
 {#snippet generated_avatar()}
-	<div class="relative mx-auto flex w-full flex-col items-center gap-2">
-		<IconButton
-			icon={RefreshCw}
-			ariaLabel={m['features.conversation.create.step-4.ai_interlocutor.regenerate_aria_label']()}
-			tooltip={m['features.conversation.create.step-4.ai_interlocutor.regenerate_tooltip']()}
-			disabled={!canGenerate || isGenerating}
-			onClick={generateInterlocutor}
-			variant="TEXT"
-			type="OUTLINED"
-			dataTestId={E2E_TEST_IDS.createConversation.regenerateInterlocutor}
-			class="absolute right-0 top-0 z-10 shrink-0"
-		/>
-
+	<div class="flex w-full items-center gap-4">
 		<div
 			class={cn(
-				'avatar-regen-shell relative size-[clamp(8rem,min(22vw,22vh),16rem)] shrink-0 overflow-hidden rounded-full pt-2',
+				'avatar-regen-shell relative size-24 shrink-0 overflow-hidden rounded-full sm:size-28',
 				isGenerating && 'avatar-regen-shell--busy'
 			)}
 			aria-busy={isGenerating}
@@ -105,44 +95,52 @@
 			/>
 		</div>
 
-		<h3 class="heading-5 w-full truncate text-center">
+		<h3 class="heading-5 min-w-0 flex-1 truncate">
 			{payload.aiInterlocutorName}
 		</h3>
+
+		<IconButton
+			icon={RefreshCw}
+			ariaLabel={m['features.conversation.create.step-4.ai_interlocutor.regenerate_aria_label']()}
+			tooltip={m['features.conversation.create.step-4.ai_interlocutor.regenerate_tooltip']()}
+			disabled={!canGenerate || isGenerating}
+			onClick={generateInterlocutor}
+			variant="TEXT"
+			type="OUTLINED"
+			dataTestId={E2E_TEST_IDS.createConversation.regenerateInterlocutor}
+			class="shrink-0"
+		/>
 	</div>
 {/snippet}
 
 {#snippet generating_in_progress()}
-	<div class="mx-auto flex w-full flex-col items-center gap-2">
-		<Skeleton class="size-[clamp(8rem,min(22vw,22vh),16rem)] rounded-full" />
-		<div class="flex min-h-8 w-full items-center justify-center px-2 text-center">
-			<p class="caption">
-				{m['features.conversation.create.step-4.ai_interlocutor.generating']()}
-			</p>
-		</div>
+	<div class="flex w-full items-center gap-4">
+		<Skeleton class="size-24 shrink-0 rounded-full sm:size-28" />
+		<p class="caption">
+			{m['features.conversation.create.step-4.ai_interlocutor.generating']()}
+		</p>
 	</div>
 {/snippet}
 
 {#snippet generation_error_screen()}
-	<div class="mx-auto flex w-full flex-col items-center gap-2">
-		<div class="flex min-h-8 w-full flex-col items-center justify-center gap-2 px-2 text-center">
-			<p class="body-small text-error">
-				{m['features.conversation.create.step-4.ai_interlocutor.failed']()}
-			</p>
-			{#if canGenerate}
-				<button
-					type="button"
-					disabled={isGenerating}
-					class="link body-small font-semibold disabled:cursor-not-allowed disabled:opacity-50"
-					onclick={() => generateInterlocutor()}
-				>
-					{m['features.conversation.create.step-4.ai_interlocutor.retry']()}
-				</button>
-			{/if}
-		</div>
+	<div class="flex w-full flex-wrap items-center justify-between gap-3">
+		<p class="text-sm text-danger">
+			{m['features.conversation.create.step-4.ai_interlocutor.failed']()}
+		</p>
+		{#if canGenerate}
+			<Button
+				type="OUTLINED"
+				variant="TEXT"
+				disabled={isGenerating}
+				onClick={() => generateInterlocutor()}
+			>
+				{m['features.conversation.create.step-4.ai_interlocutor.retry']()}
+			</Button>
+		{/if}
 	</div>
 {/snippet}
 
-<section class="flex w-full flex-col items-center gap-2">
+<Panel as="section" gap="sm">
 	{#if hasGeneratedInterlocutor}
 		{@render generated_avatar()}
 	{:else if isGenerating}
@@ -150,7 +148,7 @@
 	{:else if generationFailed || !canGenerate}
 		{@render generation_error_screen()}
 	{/if}
-</section>
+</Panel>
 
 <style>
 	@keyframes avatar-regen-pulse {

@@ -103,7 +103,7 @@
 
 		// Validate required fields
 		if (!payload.type || !payload.topic || !payload.language) {
-			error = 'Please complete all required fields';
+			error = m['features.conversation.create.form.error.incomplete']();
 
 			return;
 		}
@@ -129,9 +129,9 @@
 			}
 		} catch (err: unknown) {
 			if (err instanceof AxiosError) {
-				error = err.response?.data?.message || 'Failed to create conversation';
+				error = err.response?.data?.message || m['features.conversation.create.form.error.failed']();
 			} else {
-				error = 'An unexpected error occurred';
+				error = m['features.conversation.create.form.error.unexpected']();
 			}
 			console.error('Failed to create conversation:', err);
 		}
@@ -140,7 +140,8 @@
 
 {#if error}
 	<div
-		class="mb-4 p-4 rounded-control border border-danger/20 bg-danger/5"
+		class="mb-4 rounded-control border border-danger/20 bg-danger/5 p-4"
+		role="alert"
 		data-testid={E2E_TEST_IDS.createConversation.error}
 	>
 		<p class="text-sm text-danger">{error}</p>

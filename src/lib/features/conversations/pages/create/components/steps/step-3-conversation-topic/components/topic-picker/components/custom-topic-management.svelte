@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { Switch } from 'bits-ui';
+	import { Panel } from '$lib/components/layout';
 	import { AutoHeightTextarea } from '$lib/components/forms/auto-height-textarea';
 	import {
 		getCreateConversationPayload,
@@ -61,7 +62,7 @@
 	});
 </script>
 
-<div class="rounded-control border border-line bg-surface px-4 py-4">
+<Panel as="div" padding="none" gap="sm" class="px-4 py-4">
 	<div class="flex min-w-0 flex-col gap-3">
 		<label class="flex shrink-0 items-center gap-3">
 			<Switch.Root
@@ -71,7 +72,7 @@
 				class="inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-line bg-accent-soft p-0.5 transition-colors data-[state=checked]:bg-ink"
 			>
 				<Switch.Thumb
-					class="block size-4 rounded-full bg-white transition-transform data-[state=checked]:translate-x-4"
+					class="block size-4 rounded-full bg-surface transition-transform data-[state=checked]:translate-x-4"
 				/>
 			</Switch.Root>
 			<span class="text-sm font-medium text-ink">
@@ -98,4 +99,4 @@
 			</div>
 		{/if}
 	</div>
-</div>
+</Panel>
