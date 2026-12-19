@@ -6,6 +6,9 @@ too. Language and tokens: [`visual-language.md`](../foundation/visual-language.m
 
 ## Panel
 
+Use `Panel` from `$lib/components/layout` (`<Panel gap="sm" padding="lg" contrast as="div">`); it
+renders the shell below as a `section` by default. Never hand-roll the classes.
+
 - Shell: `flex flex-col gap-4 rounded-card border border-line bg-surface p-5` (`sm:p-6` on wide
   panels). Use `gap-3` for list panels.
 - No shadow, no colored background, no nested panel inside a panel. Inside a panel, group with
@@ -19,6 +22,9 @@ too. Language and tokens: [`visual-language.md`](../foundation/visual-language.m
 
 ## Section header
 
+Use `SectionHeader` from `$lib/components/layout` (`icon`, `title`, `subtitle`, `level="h2|h3"`,
+`titleId`, `action` snippet). It renders the shape below.
+
 One shape everywhere: icon + title (+ subtitle) on the left, optional single action on the right.
 
 - Icon: lucide, `size-5 shrink-0 text-ink-muted`, `aria-hidden`, `mt-0.5` when a subtitle follows.
@@ -27,18 +33,15 @@ One shape everywhere: icon + title (+ subtitle) on the left, optional single act
 - Action: one primary `Button` at most; extra status goes in a pill.
 - Sub-group labels inside a panel: `text-xs font-medium tracking-wide text-ink-muted uppercase`.
 
-Inline this markup until the shared `SectionHeader` and `Panel` primitives land in
-`$lib/components` (see `docs/ai-rules/_audits/2026-12-19-ui-consistency-audit.md`). Once they
-exist, use them instead.
-
 ## Data rows and small data
 
 - List row: `flex items-center gap-x-4 py-3`; primary text `font-semibold text-ink truncate`,
   secondary `text-sm text-ink-muted truncate`, trailing meta right-aligned `caption tabular-nums`.
 - Metadata joins with `·`, e.g. `67% correct · 3 days ago`.
-- Progress bar: track `h-1.5`–`h-2 rounded-full bg-accent-soft`, fill `bg-ink` (or `bg-score-*`
+- Progress bar: use `ProgressBar` from `$lib/components/data-display`. Track `h-1.5`–`h-2 rounded-full bg-accent-soft`, fill `bg-ink` (or `bg-score-*`
   when it means quality). Always `role="progressbar"` with `aria-value*`.
-- Status pills: `rounded-full px-2 py-0.5 text-xs font-medium`. Use `bg-highlight text-ink` for
+- Status pills: use `Pill` from `$lib/components/data-display` (`tone="neutral|highlight|score-*"`,
+  optional `icon`). It renders `rounded-full px-2 py-0.5 text-xs font-medium`. Use `bg-highlight text-ink` for
   "now / due", `bg-accent-soft text-ink-muted` for neutral, and `score-*-soft` for quality.
 - "Coming soon" / not-yet features: a dashed `border-line` pill plus a `SOON` chip. Never a
   disabled solid button.
@@ -46,24 +49,24 @@ exist, use them instead.
 ## Good
 
 ```svelte
-<section class="flex flex-col gap-3 rounded-card border border-line bg-surface p-5">
-	<header class="flex flex-wrap items-center justify-between gap-3">
-		<div class="flex min-w-0 items-start gap-2">
-			<Clock class="mt-0.5 size-5 shrink-0 text-ink-muted" aria-hidden="true" />
-			<div class="min-w-0">
-				<h3 class="heading-6">{m['…review_title']()}</h3>
-				<p class="text-sm text-ink-muted tabular-nums">{m['…review_due']({ count })}</p>
-			</div>
-		</div>
-		<Button variant="PRIMARY" onClick={startReview}>{m['…review_start']()}</Button>
-	</header>
+<Panel gap="sm">
+	<SectionHeader
+		icon={Clock}
+		level="h3"
+		title={m['…review_title']()}
+		subtitle={m['…review_due']({ count })}
+	>
+		{#snippet action()}
+			<Button variant="PRIMARY" onClick={startReview}>{m['…review_start']()}</Button>
+		{/snippet}
+	</SectionHeader>
 
 	<ul class="flex flex-col divide-y divide-line-subtle">
 		{#each words as word (word.id)}
 			<li class="flex items-center gap-x-4 py-3">…</li>
 		{/each}
 	</ul>
-</section>
+</Panel>
 ```
 
 ## Bad
