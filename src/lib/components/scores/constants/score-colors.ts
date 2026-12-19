@@ -23,15 +23,15 @@ const SCORE_CHIP: Record<Exclude<ScoreBand, 'null'>, ScoreChipClasses> = {
 	},
 	high: {
 		bg: 'bg-score-high',
-		text: 'text-on-ink'
+		text: 'text-on-score'
 	},
 	medium: {
 		bg: 'bg-score-medium',
-		text: 'text-on-ink'
+		text: 'text-on-score'
 	},
 	lowMedium: {
 		bg: 'bg-score-low-medium',
-		text: 'text-on-ink'
+		text: 'text-on-score'
 	},
 	low: {
 		bg: 'bg-score-low',
@@ -50,31 +50,31 @@ const SCORE_COLORS: Record<ScoreBand, ScoreColorClasses> = {
 		stroke: 'stroke-score-perfect',
 		bg: 'stroke-score-perfect-soft',
 		text: 'text-ink-muted',
-		value: 'text-score-perfect'
+		value: 'text-score-perfect-text'
 	},
 	high: {
 		stroke: 'stroke-score-high',
 		bg: 'stroke-score-high-soft',
 		text: 'text-ink-muted',
-		value: 'text-score-high'
+		value: 'text-score-high-text'
 	},
 	medium: {
 		stroke: 'stroke-score-medium',
 		bg: 'stroke-score-medium-soft',
 		text: 'text-ink-muted',
-		value: 'text-score-medium'
+		value: 'text-score-medium-text'
 	},
 	lowMedium: {
 		stroke: 'stroke-score-low-medium',
 		bg: 'stroke-score-low-medium-soft',
 		text: 'text-ink-muted',
-		value: 'text-score-low-medium'
+		value: 'text-score-low-medium-text'
 	},
 	low: {
 		stroke: 'stroke-score-low',
 		bg: 'stroke-score-low-soft',
 		text: 'text-ink-muted',
-		value: 'text-score-low'
+		value: 'text-score-low-text'
 	}
 };
 

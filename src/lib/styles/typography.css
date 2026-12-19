@@ -142,11 +142,11 @@
 	}
 
 	.text-success {
-		@apply text-score-high;
+		@apply text-score-high-text;
 	}
 
 	.text-warning {
-		@apply text-score-medium;
+		@apply text-score-medium-text;
 	}
 
 	/* Same name as the `info` color utility; kept for existing markup */
