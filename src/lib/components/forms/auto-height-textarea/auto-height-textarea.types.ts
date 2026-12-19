@@ -23,6 +23,8 @@ export interface AutoHeightTextareaProps {
 	onblur?: (e: FocusEvent) => void;
 	onkeydown?: (e: KeyboardEvent) => void;
 	onInput?: (event: Event) => void;
+	/** Accessible name when there is no visible `<label>` (the placeholder is not a name). */
+	ariaLabel?: string;
 	/** Announces a shortcut that focuses this field (`aria-keyshortcuts`), e.g. from a `HotkeyKbd`. */
 	ariaKeyShortcuts?: string;
 	/** Stable selector for E2E tests (`data-testid`) */

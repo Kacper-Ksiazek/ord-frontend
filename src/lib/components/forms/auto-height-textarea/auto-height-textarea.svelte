@@ -23,6 +23,7 @@
 		onblur,
 		onInput,
 		ariaKeyShortcuts,
+		ariaLabel,
 		dataTestId
 	}: AutoHeightTextareaProps = $props();
 
@@ -176,6 +177,7 @@
 		data-testid={dataTestId}
 		bind:value
 		{disabled}
+		aria-label={ariaLabel}
 		aria-invalid={lengthConstraintActive && !isValid ? true : undefined}
 		aria-keyshortcuts={ariaKeyShortcuts}
 		{onfocus}
@@ -190,13 +192,10 @@
 			'custom-scrollbar',
 			formField
 				? 'min-h-[20px] border-0 bg-transparent p-0 py-2.5 leading-5 shadow-none ring-0 hover:bg-transparent focus:bg-transparent focus:outline-none focus:ring-0 placeholder:font-normal placeholder:text-ink-subtle'
-				: 'rounded-lg border-none bg-transparent px-3 py-1.5 hover:bg-transparent focus:bg-transparent focus:border-none focus:outline-none focus:ring-0 placeholder:text-ink-subtle',
+				: 'rounded-control border-none bg-transparent px-3 py-1.5 hover:bg-transparent focus:bg-transparent focus:border-none focus:outline-none focus:ring-0 placeholder:text-ink-subtle',
 			formField && 'text-sm font-medium text-ink',
 			textareaClass,
-			!formField &&
-				lengthConstraintActive &&
-				!isValid &&
-				'ring-2 ring-inset ring-red-600/60 dark:ring-red-400/60'
+			!formField && lengthConstraintActive && !isValid && 'ring-2 ring-inset ring-danger/60'
 		)}
 		style={formField
 			? `min-height: ${formFieldMinHeightPx}px; max-height: ${formFieldMaxHeightPx}px;`
@@ -214,18 +213,18 @@
 		}
 
 		textarea.custom-scrollbar::-webkit-scrollbar-thumb {
-			background: rgb(203 213 225);
+			background: var(--color-line);
 			border-radius: 4px;
 			transition: background 0.2s ease;
 		}
 
 		textarea.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-			background: rgb(148 163 184);
+			background: var(--color-ink-subtle);
 		}
 
 		textarea.custom-scrollbar {
 			scrollbar-width: thin;
-			scrollbar-color: rgb(203 213 225) transparent;
+			scrollbar-color: var(--color-line) transparent;
 		}
 	</style>
 </div>
