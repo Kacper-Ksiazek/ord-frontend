@@ -18,7 +18,7 @@ renders the shell below as a `section` by default. Never hand-roll the classes.
 - Several related metrics share **one** panel split by dividers
   (`grid divide-y divide-line-subtle md:grid-cols-2 md:divide-x md:divide-y-0`), not one card each.
 - A contrast (dark) panel adds a local `dark` class to the panel itself:
-  `dark rounded-card bg-canvas p-5 text-ink`. Use at most one per screen.
+  `dark rounded-card border border-line bg-canvas p-5 text-ink` (the border keeps it visible when the app is already in dark mode). Use at most one per screen.
 
 ## Section header
 
