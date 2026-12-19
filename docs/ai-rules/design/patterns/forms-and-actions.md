@@ -6,8 +6,24 @@ see [`tailwind-conventions.md`](../foundation/tailwind-conventions.md).
 
 ## Actions
 
-- **Primary** action: `Button` with `variant="PRIMARY"` (filled ink/surface pattern from design system).
-- **Secondary / ghost**: existing `variant` values — do not invent new button CSS per screen.
+Every action is a **pill** (`rounded-full`, `h-10`, `text-sm font-medium`, icon `size-4` before
+the label), as on the home screen. The shape comes from the shared `Button` / `IconButton`. Never
+hand-roll pill classes on `<a>` or `<button>`. When the component cannot do something yet (link
+rendering, pill shape), extend the component, not the screen. Until the shared `Button` is switched
+to the pill shape, keep using it as it is: one component change then updates every screen at once.
+
+Hierarchy, at most one primary per view region:
+
+| Role        | Look                                                                 | `Button` today                   |
+| ----------- | -------------------------------------------------------------------- | -------------------------------- |
+| Primary     | solid `bg-ink text-canvas`                                           | `FILLED` + `PRIMARY`             |
+| Secondary   | `border-line bg-surface text-ink`, hover `bg-accent-soft`            | `OUTLINED` + `TEXT`              |
+| Destructive | `danger` outline; solid only inside a confirmation                   | `OUTLINED` / `FILLED` + `DELETE` |
+| Coming soon | dashed `border-line`, `text-ink-muted`, `SOON` chip, `aria-disabled` | — (pattern, not a button)        |
+
+- Group actions with `flex flex-wrap items-center gap-2`. On phones, put the primary action on its
+  own full-width row.
+- Never color a button with `accent`, and never add per-button `focus:ring-*`: focus is global.
 - **Loading submit:** set `disabled` on the button; keep the label readable. Avoid **`Spinner`**
   inside buttons on new work — see [`loading-empty-error-states.md`](./states/loading-empty-error-states.md).
 - **Destructive** flows: reuse existing patterns (danger tokens, confirmation dialogs via bits-ui

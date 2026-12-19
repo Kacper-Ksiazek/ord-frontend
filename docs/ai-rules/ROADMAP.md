@@ -72,13 +72,14 @@ Covers: `src/lib/components`, `src/lib/features/**/components`.
 
 Covers: `src/app.css`, `$lib/styles`, `$lib/components`, new screens, Storybook reference layouts.
 
-- **`foundation/`** — `cn`, Tailwind 4, dark mode, bits-ui, TanStack Charts
-- **`patterns/`** — page shell, forms, lists; **`patterns/states/`** — skeletons, empty/error, toasts + AI progress
+- **`foundation/`** — visual language (landing v2 reference), `cn`, Tailwind 4, dark mode, motion, bits-ui, TanStack Charts
+- **`patterns/`** — page shell + page header, panels + section headers, forms + action pills, lists; **`patterns/states/`** — skeletons, empty/error, toasts + AI progress
 - **`features/`** — e.g. conversation coach session (thread vs summary panel)
 
-- [x] Foundation rules (5 files under `design/foundation/`)
+- [x] Foundation rules (7 files under `design/foundation/`, incl. `visual-language.md`, `motion.md`)
 - [x] Pattern rules (`design/patterns/` + `design/patterns/states/` incl. toasts)
 - [x] Feature UX (`design/features/conversation-coach-surfaces.md`)
+- [ ] UI consistency migration to the landing v2 language (`_audits/2026-12-19-ui-consistency-audit.md`)
 
 ### api-design/ — API client & data fetching
 

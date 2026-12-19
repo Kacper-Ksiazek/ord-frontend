@@ -1,19 +1,36 @@
 # Page and section layout
 
-New screens should reuse the same **page shell** as existing list and form flows so spacing,
-hierarchy, and dark mode stay consistent. Build on shared layout primitives in `$lib/components`;
-see Storybook (`Utils/PageContentContainer`, `Utils/ContentCard`, `Navigation/Breadcrumb`).
+New screens reuse the same **page shell** so spacing, hierarchy, and dark mode stay consistent
+with the home screen (the reference for [`visual-language.md`](../foundation/visual-language.md)).
+Build on shared layout primitives in `$lib/components` (Storybook: `Components/Layout/*`,
+`Components/Navigation/Breadcrumb`).
 
 ## Page shell
 
-- **`PageContentContainer`** — outer padding and max width for authenticated app pages.
-- **`ContentCard`** — primary surface (`border-line`, `bg-surface`, rounded chrome) for the main
-  block of a page.
-- **`Breadcrumb`** — wayfinding when the screen sits under home → section (see conversations list).
-- **Title block** — page `<h1>` with `text-2xl font-bold tracking-tight text-ink`; supporting copy
-  with `text-ink-muted` / `body-small` from `src/lib/styles/typography.css`.
-- **Section dividers** — `border-b border-line-subtle` between header/toolbars and body when the
-  list already uses that rhythm.
+- **`PageContentContainer`** sets outer padding and max width (`narrow` 1200px default, `wide` for
+  dashboards and grids).
+- **`ContentCard`** is the page's content column (layout wrapper, no chrome of its own). Content
+  inside it is a stack of panels: `flex flex-col gap-8` between major blocks, `gap-4` between
+  panels. See [`panels-and-section-headers.md`](./panels-and-section-headers.md).
+- **`Breadcrumb`** handles wayfinding on screens below a section (home → section → item). Leave it
+  out on top-level sections and on home.
+
+## Page header (every screen except home)
+
+Compact and left-aligned, then the content starts. People open these screens every day, so there
+is no hero, no entrance animation, and no boxed icon tile.
+
+- `<h1 class="heading-3">` with an optional one-line `text-sm text-ink-muted tabular-nums` subtitle
+  that states a count or status, not a description.
+- Actions on the right of the title row (`flex flex-wrap items-center justify-between gap-4`): at
+  most one primary pill. View switches use the shared `Tabs`.
+- Toolbars (search, filters) go directly under the header in one `flex flex-wrap gap-2` row, with
+  `border-b border-line-subtle pb-4` only when a long list follows.
+
+## Home is the exception
+
+Only home gets the centered hero (date line, large greeting, quick-action pills, entrance
+motion). Do not reproduce it on other screens.
 
 Full-page failures (failed TanStack Query on first load) use **`StatusPanel`** instead of an empty
 card — see [`loading-empty-error-states.md`](./states/loading-empty-error-states.md).
@@ -31,7 +48,10 @@ summary content stays **session-level**; live per-item detail stays in the prima
 <PageContentContainer>
 	<ContentCard data-testid={E2E_TEST_IDS.conversations.page}>
 		<Breadcrumb class="mb-6" crumbs={[/* home, section */]} />
-		<h1 class="text-2xl font-bold tracking-tight text-ink">{m['…page_title']()}</h1>
+		<div class="flex flex-wrap items-center justify-between gap-4">
+			<h1 class="heading-3">{m['…page_title']()}</h1>
+			<Button variant="PRIMARY" onClick={create}>{m['…new']()}</Button>
+		</div>
 		<!-- filters + body -->
 	</ContentCard>
 </PageContentContainer>
@@ -46,4 +66,12 @@ summary content stays **session-level**; live per-item detail stays in the prima
 	</div>
 </div>
 <!-- ad-hoc grays, no shared shell, English hard-coded title -->
+
+<div class="flex items-center gap-4">
+	<div class="flex size-14 items-center justify-center rounded-xl bg-accent-soft">
+		<MessageSquare />
+	</div>
+	<h1 class="text-2xl font-bold">Conversations</h1>
+</div>
+<!-- boxed icon tile, off-scale radius, bold title instead of heading-3 -->
 ```

@@ -1,0 +1,39 @@
+# UI consistency audit: landing v2 as the reference
+
+**Date:** 2026-12-19
+**Reference:** PR #91 (`feat/progress-demo`), `src/lib/features/home/pages/landing-v2/`
+**Rules written:** `design/foundation/visual-language.md`, `design/foundation/motion.md`,
+`design/patterns/panels-and-section-headers.md`. Amended: `tailwind-conventions.md`,
+`forms-and-actions.md`, `page-and-section-layout.md`.
+
+## Drift measured in `src/lib` (`*.svelte`, at `2de33a43`)
+
+| Signal                                      |                                                          Count | Target                                             |
+| ------------------------------------------- | -------------------------------------------------------------: | -------------------------------------------------- |
+| `rounded-md`                                |                                                             88 | 0, mapped to `rounded-full` / `-control` / `-card` |
+| `rounded-xl` / `rounded-lg` / `rounded-2xl` |                                                    20 / 18 / 3 | 0                                                  |
+| `primary-[0-9]` (legacy neutral aliases)    | 73 (components 37, conversations 16, words 15, ai-explainer 5) | 0, then drop the aliases                           |
+| `dark:` overrides                           |                                                             76 | only for untokenized colors                        |
+| distinct `h1`/`h2` class strings            |                                                            ~10 | `heading-*` classes only                           |
+| `ContentCard` radius                        |                                                  `rounded-2xl` | `rounded-card` (or none, it has no chrome)         |
+
+## Screen gaps (from PR #91 screenshots)
+
+| Screen                                 | Gap vs. reference                                                                                |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Conversations list                     | boxed icon tile in header; rectangular `Button`; rows are separate cards                         |
+| Create conversation (wizard)           | rectangular "Coming soon" badges; disabled grey solid `Next`; centered illustration cards        |
+| Session + summary panel                | rectangular outlined tabs; stat tiles with large ghost icons; uppercase category labels per card |
+| Words, explain, explain history, login | not yet reviewed                                                                                 |
+
+## Migration backlog (order matters: primitives first, screens second)
+
+1. **Primitives:** pill shape in `Button` / `IconButton` (+ link rendering via `href`); `Panel` and
+   `SectionHeader` in `$lib/components/layout`; `ContentCard` radius; `Pill` / status chip;
+   `ProgressBar`. Each one ships with Storybook stories.
+2. **Token cleanup:** replace `primary-*`, then remove the aliases from `src/app.css`; remove
+   `dark:` pairs that duplicate tokens; replace off-scale radii.
+3. **Screens:** session summary → create wizard → words → conversations list → explain pages →
+   login.
+4. **Landing v2 debt:** replace its hand-rolled pills with `Button` once it supports them; remove
+   `bg-black`, `text-[11px]`, `rounded-[5px]`.
