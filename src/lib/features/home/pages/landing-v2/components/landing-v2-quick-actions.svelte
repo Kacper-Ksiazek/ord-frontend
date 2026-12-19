@@ -73,7 +73,6 @@
 	<!-- Not-yet feature: a dashed pill plus a SOON chip, never a disabled solid button. -->
 	<span
 		class="inline-flex h-10 min-w-0 cursor-not-allowed items-center justify-center gap-2 rounded-full border border-dashed border-line px-3 text-sm font-medium whitespace-nowrap text-ink-muted sm:px-4"
-		aria-disabled="true"
 		title={m['features.home.landing-v2.actions_extra.games_soon_hint']()}
 	>
 		<Gamepad2 class={iconClass} aria-hidden="true" />
