@@ -26,6 +26,8 @@ export interface TabsProps {
 	 * `role="tabpanel"`, `id={getTabPanelId(...)}` and `aria-labelledby={getTabId(...)}`.
 	 */
 	idPrefix?: string;
+	/** Accessible name of the tablist (use when the tabs are not labelled by nearby visible text) */
+	ariaLabel?: string;
 	/** Stable selector for E2E tests — applied to the tablist container */
 	dataTestId?: string;
 }

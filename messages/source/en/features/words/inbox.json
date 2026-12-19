@@ -10,7 +10,8 @@
 		"recommend_description": "Suggestions for new words to learn."
 	},
 	"recommend": {
-		"placeholder": "Word recommendations will appear here soon."
+		"placeholder": "Word recommendations will appear here soon.",
+		"coming_soon": "Coming soon"
 	},
 	"view": {
 		"aria_label": "Words view",

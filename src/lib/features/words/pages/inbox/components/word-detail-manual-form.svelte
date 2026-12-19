@@ -47,12 +47,9 @@
 	}
 </script>
 
-<div
-	class="flex min-h-0 flex-1 flex-col gap-4 px-6 py-5"
-	data-testid={E2E_TEST_IDS.inbox.detailManualForm}
->
+<div class="flex min-h-0 flex-1 flex-col gap-4" data-testid={E2E_TEST_IDS.inbox.detailManualForm}>
 	<div class="space-y-1">
-		<h3 class="text-sm font-medium text-ink">
+		<h3 class="heading-6">
 			{m['features.words.inbox.detail.manual_form_title']()}
 		</h3>
 		<p class="text-sm text-ink-muted">
@@ -71,10 +68,11 @@
 		</label>
 
 		<div class="space-y-2">
-			<label class="text-sm font-medium text-ink" for="word-manual-use-cases">
+			<p class="text-sm font-medium text-ink" aria-hidden="true">
 				{m['features.words.inbox.detail.manual_use_cases_label']()}
-			</label>
+			</p>
 			<AutoHeightTextarea
+				ariaLabel={m['features.words.inbox.detail.manual_use_cases_label']()}
 				bind:value={useCases}
 				placeholder={m['features.words.inbox.detail.manual_use_cases_placeholder']()}
 				{disabled}

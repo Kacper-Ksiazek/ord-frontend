@@ -5,7 +5,7 @@
 </script>
 
 <div
-	class="flex flex-col gap-6 rounded-control border border-line bg-accent-soft/50 px-4 py-4"
+	class="flex flex-col gap-6"
 	data-testid={E2E_TEST_IDS.inbox.detailAiSkeleton}
 	aria-busy="true"
 	aria-label={m['features.words.inbox.detail.generate_with_ai_loading']()}
@@ -18,14 +18,14 @@
 	</div>
 
 	<div class="flex flex-wrap items-center gap-2">
-		<AiSkeleton class="h-6 w-16 rounded-control" />
-		<AiSkeleton class="h-6 w-24 rounded-control" />
-		<AiSkeleton class="h-6 w-20 rounded-control" />
+		<AiSkeleton class="h-6 w-16 rounded-full" />
+		<AiSkeleton class="h-6 w-24 rounded-full" />
+		<AiSkeleton class="h-6 w-20 rounded-full" />
 	</div>
 
 	<section class="flex flex-col gap-2.5">
 		<AiSkeleton class="h-4 w-24 rounded-chip" />
-		<div class="rounded-control border border-line bg-surface/70 px-4 py-3">
+		<div class="flex flex-col gap-2">
 			<div class="flex flex-col gap-2">
 				<AiSkeleton class="h-3.5 w-full rounded-chip" />
 				<AiSkeleton class="h-3.5 w-[92%] rounded-chip" />
@@ -37,15 +37,15 @@
 	<section class="flex flex-col gap-2.5">
 		<AiSkeleton class="h-4 w-28 rounded-chip" />
 		<div class="flex flex-wrap gap-2">
-			<AiSkeleton class="h-8 w-24 rounded-control" />
-			<AiSkeleton class="h-8 w-20 rounded-control" />
-			<AiSkeleton class="h-8 w-28 rounded-control" />
+			<AiSkeleton class="h-8 w-24 rounded-full" />
+			<AiSkeleton class="h-8 w-20 rounded-full" />
+			<AiSkeleton class="h-8 w-28 rounded-full" />
 		</div>
 	</section>
 
 	<section class="flex flex-col gap-3">
 		<AiSkeleton class="h-4 w-36 rounded-chip" />
-		<div class="rounded-control border border-line bg-surface/70 px-4 py-3">
+		<div class="flex flex-col gap-2">
 			<AiSkeleton class="mb-2 h-3 w-20 rounded-chip" />
 			<AiSkeleton class="h-3.5 w-full rounded-chip" />
 			<AiSkeleton class="mt-2 h-3.5 w-[84%] rounded-chip" />

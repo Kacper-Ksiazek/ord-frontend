@@ -48,8 +48,8 @@
 	type="button"
 	data-testid={dataTestId}
 	class={cn(
-		'inline-flex size-9 shrink-0 items-center justify-center rounded-control transition-colors',
-		'hover:bg-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20',
+		'inline-flex size-9 shrink-0 items-center justify-center rounded-full transition-colors',
+		'hover:bg-accent-soft',
 		bookmarked ? 'text-score-low hover:text-score-low' : 'text-ink-muted hover:text-ink',
 		disabled && 'cursor-not-allowed opacity-50'
 	)}

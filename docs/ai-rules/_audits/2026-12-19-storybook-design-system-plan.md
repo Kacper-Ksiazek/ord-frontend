@@ -129,6 +129,16 @@
   Previous/Start (`MultiStepForm` `finalStepNavigationInFooter={false}`) in a two-column summary, Start
   disabled until the interlocutor exists, name skeleton while generating, `Skeleton` forwards aria.
   Only #75's own tabs component was dropped (shared `Tabs` covers it).
+- **5d Words screens (done).** Compact header (`heading-3` h1, count-free subtitle, no icon tile) with the
+  shared segmented `Tabs` (new optional `ariaLabel`; tabpanel linked via `idPrefix`) replacing the
+  hand-rolled view toggle. Toolbar uses `Button` (new `pressed` prop = `aria-pressed`, selected look
+  `border-ink bg-accent-soft`) for "bookmarked only", `IconButton` for clear, shared pill classes for the
+  popover trigger; per-button focus rings removed. List is one `Panel` per time bucket with
+  `divide-y` rows (selected row: `border-ink` bar + accent-soft), bank chips are `Pill`. Detail
+  panel is a `Panel` with `SectionHeader` blocks, no nested boxes, `Pill` for synonyms/antonyms/bank/progress;
+  analytics is one `Panel` with a divided metric strip; recommendations is a dashed coming-soon `Panel` +
+  `Pill`. Below `lg` the open detail replaces the list (the 360px split overflowed 390px and made the
+  tour step `word-detail` time out: the detail column collapsed to zero width). Baselines: button.
 - **Backlog order (from the UI audit):** 5.1 session summary, 5.2 create wizard, 5.3 words,
   5.4 conversations list, 5.5 explain pages (explain, history), 5.6 login, 5.7 landing v2 debt
   (hand-rolled pills to `Button`, remove `bg-black`, `text-[11px]`, `rounded-[5px]`).

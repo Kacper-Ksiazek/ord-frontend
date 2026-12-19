@@ -9,6 +9,8 @@
 	import { AiActionButton } from '$lib/components/buttons/ai-action-button';
 	import { Button } from '$lib/components/buttons/button';
 	import { Badge } from '$lib/components/utils/badge';
+	import { Pill } from '$lib/components/data-display';
+	import { Panel, SectionHeader } from '$lib/components/layout';
 	import { IconButton } from '$lib/components/buttons/icon-button';
 	import Skeleton from '$lib/components/utils/skeleton.svelte';
 	import { PlayTextAudio } from '$lib/components/utils/play-text-audio';
@@ -20,7 +22,19 @@
 	import BankGroupColorDot from '$words/shared/components/bank-group-color-dot.svelte';
 	import WordExtraMarkBadge from '$words/shared/components/word-extra-mark-badge.svelte';
 	import * as m from '$lib/paraglide/messages.js';
-	import { ArrowRight, CornerDownRight, PenLine, X } from 'lucide-svelte';
+	import {
+		ArrowRight,
+		BookOpen,
+		CornerDownRight,
+		Equal,
+		EqualNot,
+		Link2,
+		ListChecks,
+		MessageSquareQuote,
+		PenLine,
+		TriangleAlert,
+		X
+	} from 'lucide-svelte';
 	import { closeWordDetail, getWordDetailContext } from '../contexts/word-detail-context.svelte';
 	import WordDetailManualForm from './word-detail-manual-form.svelte';
 	import WordBookmarkButton from './word-bookmark-button.svelte';
@@ -163,26 +177,37 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
+{#snippet emphasized(text: string, class_ = '')}
+	{#each parseEmphasisText(text) as part, index (index)}
+		{#if part.emphasized}
+			<span class={cn('rounded-chip bg-highlight/90 px-1 py-px font-medium', class_)}>
+				{part.text}
+			</span>
+		{:else}
+			{part.text}
+		{/if}
+	{/each}
+{/snippet}
+
 <div
 	class="flex h-full min-h-0 w-full flex-col overflow-hidden"
 	data-testid={E2E_TEST_IDS.inbox.detailPanel}
 	aria-hidden={!wordDetailContext.isOpened}
+	inert={!wordDetailContext.isOpened}
 >
 	{#if wordDetailContext.selectedWordId}
-		<div
-			class="flex h-full min-h-0 w-full min-w-0 flex-col overflow-hidden rounded-control border border-line bg-surface"
-		>
+		<Panel as="div" padding="none" gap="sm" class="h-full min-h-0 w-full min-w-0 overflow-hidden">
 			<div
-				class="flex w-full shrink-0 items-start justify-between gap-3 rounded-t-control border-b border-line bg-surface px-6 py-5"
+				class="flex w-full shrink-0 items-start justify-between gap-3 border-b border-line-subtle p-5 sm:px-6"
 			>
 				<div class="min-w-0 flex-1">
-					<p class="text-xs font-medium uppercase tracking-wide text-ink-subtle">
+					<p class="text-xs font-medium tracking-wide text-ink-muted uppercase">
 						{m['features.words.inbox.detail.title']()}
 					</p>
 
 					{#if word}
 						<div class="mt-1 flex flex-wrap items-center gap-2">
-							<h2 class="text-2xl font-semibold text-ink">{word.sourceWord}</h2>
+							<h2 class="heading-4 break-words">{word.sourceWord}</h2>
 							{#if word.type}
 								<Badge color={getWordTypeBadgeColor(word.type)}>
 									{getWordTypeLabel(word.type)}
@@ -217,8 +242,8 @@
 					{:else if isDetailLoading}
 						<div class="mt-1 flex flex-col gap-2.5">
 							<div class="flex items-center gap-2">
-								<Skeleton class="h-8 w-44 rounded-chip bg-accent-soft" />
-								<Skeleton class="h-6 w-14 rounded-control bg-accent-soft" />
+								<Skeleton class="h-7 w-44 rounded-chip bg-accent-soft" />
+								<Skeleton class="h-6 w-14 rounded-full bg-accent-soft" />
 							</div>
 							<Skeleton class="h-5 w-36 rounded-chip bg-accent-soft" />
 						</div>
@@ -240,7 +265,7 @@
 				{#if isDetailLoading}
 					<WordDetailPanelSkeleton />
 				{:else if wordQuery.isError}
-					<div class="flex flex-1 items-center px-6 py-5">
+					<div class="flex flex-1 items-center p-5 sm:p-6">
 						<StatusPanel
 							class="w-full"
 							variant="error"
@@ -257,9 +282,9 @@
 					{@const hasExtendedDetails = Boolean(word.details)}
 					<div
 						class={cn(
-							'flex min-h-0 flex-1 flex-col gap-6 px-6 py-5 pb-6',
+							'flex min-h-0 flex-1 flex-col gap-6 p-5 sm:p-6',
 							hasExtendedDetails || isManualEditing
-								? 'overflow-y-auto overflow-x-hidden'
+								? 'overflow-x-hidden overflow-y-auto'
 								: 'overflow-hidden'
 						)}
 					>
@@ -269,41 +294,31 @@
 									<WordExtraMarkBadge mark={word.extraMark} />
 								{/if}
 								{#if word.bank?.name}
-									<span
-										class="inline-flex items-center gap-1.5 rounded-control bg-accent-soft px-2 py-0.5 text-xs font-medium text-ink-muted"
-									>
+									<Pill>
 										<BankGroupColorDot color={word.bank.bankGroup?.color} />
 										{word.bank.name}
-									</span>
+									</Pill>
 								{/if}
 								{#if word.progress?.masteredAt}
-									<Badge color="green">{m['features.words.inbox.detail.progress_completed']()}</Badge>
+									<Pill tone="score-high">{m['features.words.inbox.detail.progress_completed']()}</Pill>
 								{:else if word.progress?.masteryLevel !== undefined}
-									<Badge color="gray">
+									<Pill>
 										{m['features.words.inbox.detail.progress_level']({ level: word.progress.masteryLevel })}
-									</Badge>
+									</Pill>
 								{/if}
 							</div>
 						{/if}
 
 						{#if word.definition}
-							<section class="flex flex-col gap-2.5">
-								<h3 class="text-sm font-medium text-ink">
-									{m['features.words.inbox.detail.definition']()}
-								</h3>
-								<div class="rounded-control border border-line-subtle bg-canvas px-4 py-3">
-									<p class="text-sm leading-relaxed text-ink-muted">
-										{#each parseEmphasisText(word.definition) as part, index (index)}
-											{#if part.emphasized}
-												<span class="rounded-chip bg-highlight/90 px-1 py-px font-medium text-ink">
-													{part.text}
-												</span>
-											{:else}
-												{part.text}
-											{/if}
-										{/each}
-									</p>
-								</div>
+							<section class="flex flex-col gap-3">
+								<SectionHeader
+									icon={BookOpen}
+									level="h3"
+									title={m['features.words.inbox.detail.definition']()}
+								/>
+								<p class="text-sm leading-relaxed text-ink-muted">
+									{@render emphasized(word.definition, 'text-ink')}
+								</p>
 							</section>
 						{/if}
 
@@ -311,76 +326,74 @@
 							{@const details = word.details}
 
 							{#if details.useCases?.length}
-								<section class="flex flex-col gap-2.5">
-									<h3 class="text-sm font-medium text-ink">
-										{m['features.words.inbox.detail.use_cases']()}
-									</h3>
-									<div class="flex flex-col gap-2">
+								<section class="flex flex-col gap-3">
+									<SectionHeader
+										icon={ListChecks}
+										level="h3"
+										title={m['features.words.inbox.detail.use_cases']()}
+									/>
+									<ul class="flex flex-col divide-y divide-line-subtle">
 										{#each details.useCases as useCase (useCase)}
-											<div
-												class="flex items-center gap-2.5 rounded-control border border-line-subtle bg-canvas px-3.5 py-2.5"
-											>
-												<ArrowRight class="size-3.5 shrink-0 text-ink-subtle" aria-hidden="true" />
+											<li class="flex items-center gap-2.5 py-2.5 first:pt-0 last:pb-0">
+												<ArrowRight class="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
 												<p class="min-w-0 flex-1 text-sm leading-relaxed text-ink-muted">
 													{capitalizeFirstLetter(useCase)}
 												</p>
-											</div>
+											</li>
 										{/each}
-									</div>
+									</ul>
 								</section>
 							{/if}
 
 							{#if details.synonyms?.length}
-								<section class="flex flex-col gap-2.5" data-testid={E2E_TEST_IDS.inbox.detailSynonyms}>
-									<h3 class="text-sm font-medium text-ink">
-										{m['features.words.inbox.detail.synonyms']()}
-									</h3>
-									<div class="flex flex-wrap gap-2">
+								<section class="flex flex-col gap-3" data-testid={E2E_TEST_IDS.inbox.detailSynonyms}>
+									<SectionHeader
+										icon={Equal}
+										level="h3"
+										title={m['features.words.inbox.detail.synonyms']()}
+									/>
+									<ul class="flex flex-wrap gap-2">
 										{#each details.synonyms as synonym (synonym)}
-											<Badge color="blue" class="px-2.5 py-1">{synonym}</Badge>
+											<li><Pill class="px-2.5 py-1">{synonym}</Pill></li>
 										{/each}
-									</div>
+									</ul>
 								</section>
 							{/if}
 
 							{#if details.antonyms?.length}
-								<section class="flex flex-col gap-2.5">
-									<h3 class="text-sm font-medium text-ink">
-										{m['features.words.inbox.detail.antonyms']()}
-									</h3>
-									<div class="flex flex-wrap gap-2">
+								<section class="flex flex-col gap-3">
+									<SectionHeader
+										icon={EqualNot}
+										level="h3"
+										title={m['features.words.inbox.detail.antonyms']()}
+									/>
+									<ul class="flex flex-wrap gap-2">
 										{#each details.antonyms as antonym (antonym)}
-											<Badge color="red" class="px-2.5 py-1">{antonym}</Badge>
+											<li><Pill class="px-2.5 py-1">{antonym}</Pill></li>
 										{/each}
-									</div>
+									</ul>
 								</section>
 							{/if}
 
 							{#if details.exampleSentences?.length}
 								<section class="flex flex-col gap-3">
-									<h3 class="text-sm font-medium text-ink">
-										{m['features.words.inbox.detail.example_sentences']()}
-									</h3>
-									<div class="flex flex-col gap-3">
+									<SectionHeader
+										icon={MessageSquareQuote}
+										level="h3"
+										title={m['features.words.inbox.detail.example_sentences']()}
+									/>
+									<ul class="flex flex-col divide-y divide-line-subtle">
 										{#each details.exampleSentences as example, exampleIndex (example.sentence)}
-											<div class="rounded-control border border-line-subtle bg-canvas px-4 py-3">
+											<li class="py-3 first:pt-0 last:pb-0">
 												<div class="flex items-start gap-2">
 													<div class="min-w-0 flex-1">
 														{#if example.context}
-															<p class="mb-1 text-xs font-medium uppercase tracking-wide text-ink-subtle">
+															<p class="mb-1 text-xs font-medium tracking-wide text-ink-muted uppercase">
 																{example.context}
 															</p>
 														{/if}
 														<p class="text-sm leading-relaxed text-ink">
-															{#each parseEmphasisText(example.sentence) as part, index (index)}
-																{#if part.emphasized}
-																	<span class="rounded-chip bg-highlight/90 px-1 py-px font-medium">
-																		{part.text}
-																	</span>
-																{:else}
-																	{part.text}
-																{/if}
-															{/each}
+															{@render emphasized(example.sentence)}
 														</p>
 													</div>
 													<PlayTextAudio
@@ -391,71 +404,54 @@
 													/>
 												</div>
 												{#if example.translation}
-													<div class="mt-2 flex items-start gap-2 border-l border-line-subtle pl-3">
-														<CornerDownRight
-															class="mt-0.5 size-3.5 shrink-0 text-ink-subtle"
-															aria-hidden="true"
-														/>
+													<div class="mt-2 flex items-start gap-2 border-l border-line pl-3">
+														<CornerDownRight class="mt-0.5 size-3.5 shrink-0 text-ink-muted" aria-hidden="true" />
 														<p class="min-w-0 flex-1 text-sm leading-relaxed text-ink-muted">
-															{#each parseEmphasisText(example.translation) as part, index (index)}
-																{#if part.emphasized}
-																	<span class="rounded-chip bg-highlight/90 px-1 py-px font-medium text-ink">
-																		{part.text}
-																	</span>
-																{:else}
-																	{part.text}
-																{/if}
-															{/each}
+															{@render emphasized(example.translation, 'text-ink')}
 														</p>
 													</div>
 												{/if}
-											</div>
+											</li>
 										{/each}
-									</div>
+									</ul>
 								</section>
 							{/if}
 
 							{#if details.collocations?.length}
-								<section class="flex flex-col gap-2.5">
-									<h3 class="text-sm font-medium text-ink">
-										{m['features.words.inbox.detail.collocations']()}
-									</h3>
-									<div class="flex flex-col gap-2">
+								<section class="flex flex-col gap-3">
+									<SectionHeader
+										icon={Link2}
+										level="h3"
+										title={m['features.words.inbox.detail.collocations']()}
+									/>
+									<ul class="flex flex-col divide-y divide-line-subtle">
 										{#each details.collocations as collocation (collocation.phrase)}
-											<div class="rounded-control border border-line-subtle bg-canvas px-3 py-2.5">
-												<span class="text-sm font-medium text-ink">{collocation.phrase}</span>
+											<li class="py-2.5 first:pt-0 last:pb-0">
+												<span class="text-sm font-semibold text-ink">{collocation.phrase}</span>
 												{#if collocation.translation}
-													<span class="px-1 text-ink-subtle" aria-hidden="true">·</span>
+													<span class="px-1 text-ink-muted" aria-hidden="true">·</span>
 													<span class="text-sm text-ink-muted">{collocation.translation}</span>
 												{/if}
-											</div>
+											</li>
 										{/each}
-									</div>
+									</ul>
 								</section>
 							{/if}
 
 							{#if details.commonMistakes?.length}
-								<section class="flex flex-col gap-2.5">
-									<h3 class="text-sm font-medium text-ink">
-										{m['features.words.inbox.detail.common_mistakes']()}
-									</h3>
-									<div class="flex flex-col gap-2">
+								<section class="flex flex-col gap-3">
+									<SectionHeader
+										icon={TriangleAlert}
+										level="h3"
+										title={m['features.words.inbox.detail.common_mistakes']()}
+									/>
+									<ul class="flex flex-col divide-y divide-line-subtle">
 										{#each details.commonMistakes as mistake (mistake)}
-											<div
-												class="rounded-control border border-danger/15 bg-danger/5 px-3 py-2.5 text-sm leading-relaxed text-ink-muted"
-											>
-												{#each parseEmphasisText(mistake) as part, index (index)}
-													{#if part.emphasized}
-														<span class="rounded-chip bg-highlight/90 px-1 py-px font-medium text-ink">
-															{part.text}
-														</span>
-													{:else}
-														{part.text}
-													{/if}
-												{/each}
-											</div>
+											<li class="py-2.5 text-sm leading-relaxed text-ink-muted first:pt-0 last:pb-0">
+												{@render emphasized(mistake, 'text-ink')}
+											</li>
 										{/each}
-									</div>
+									</ul>
 								</section>
 							{/if}
 						{:else if isAiGeneratingDetails}
@@ -470,7 +466,7 @@
 							/>
 						{:else}
 							<div
-								class="flex min-h-0 flex-1 flex-col items-center justify-center gap-5 px-6 py-8"
+								class="flex min-h-0 flex-1 flex-col items-center justify-center gap-5"
 								data-testid={E2E_TEST_IDS.inbox.detailEmptyState}
 							>
 								<StatusPanel
@@ -482,7 +478,7 @@
 
 								<div class="flex w-full max-w-md flex-col gap-2 sm:flex-row sm:justify-center">
 									<AiActionButton
-										class="h-10 w-full sm:min-w-44 sm:w-auto"
+										class="h-10 w-full sm:w-auto sm:min-w-44"
 										dataTestId={E2E_TEST_IDS.inbox.detailGenerateWithAi}
 										bind:status={aiButtonStatus}
 										disabled={isManualBusy || !word.sourceWord || !word.language}
@@ -498,7 +494,7 @@
 									<Button
 										type="OUTLINED"
 										variant="TEXT"
-										class="h-10 w-full sm:min-w-44 sm:w-auto"
+										class="w-full sm:w-auto sm:min-w-44"
 										disabled={isManualBusy}
 										dataTestId={E2E_TEST_IDS.inbox.detailFillManually}
 										onClick={() => {
@@ -514,6 +510,6 @@
 					</div>
 				{/if}
 			</div>
-		</div>
+		</Panel>
 	{/if}
 </div>

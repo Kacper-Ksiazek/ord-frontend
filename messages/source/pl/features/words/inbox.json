@@ -10,7 +10,8 @@
 		"recommend_description": "Sugestie nowych słówek do nauki."
 	},
 	"recommend": {
-		"placeholder": "Rekomendacje słówek pojawią się tutaj wkrótce."
+		"placeholder": "Rekomendacje słówek pojawią się tutaj wkrótce.",
+		"coming_soon": "Wkrótce"
 	},
 	"view": {
 		"aria_label": "Widok słów",

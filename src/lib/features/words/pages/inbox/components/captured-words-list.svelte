@@ -5,6 +5,7 @@
 		createWordsSearchQuery
 	} from '$words/api-client';
 	import { StatusPanel } from '$lib/components/utils/status-panel';
+	import { Panel } from '$lib/components/layout';
 	import type { WordListItem } from '$words/types';
 	import * as m from '$lib/paraglide/messages.js';
 	import { WordListRow } from '$words/shared/components/word-list-row';
@@ -70,9 +71,11 @@
 	<li class="list-none">
 		<div
 			class={cn(
-				'flex w-full items-stretch gap-2 rounded-control border border-line bg-surface transition-colors',
-				isDetailPanelOpen ? 'px-3 py-2.5' : 'px-3 py-3',
-				isDetailSelected(itemId) ? 'bg-highlight/35' : 'hover:bg-accent-soft'
+				'flex w-full items-center gap-2 border-l-2 pr-3 pl-2 transition-colors',
+				isDetailPanelOpen ? 'py-2.5' : 'py-3',
+				isDetailSelected(itemId)
+					? 'border-ink bg-accent-soft'
+					: 'border-transparent hover:bg-accent-soft'
 			)}
 			data-testid={E2E_TEST_IDS.inbox.row(itemId)}
 		>
@@ -93,7 +96,7 @@
 			{/if}
 
 			<div
-				class="min-w-0 flex-1 cursor-pointer"
+				class="min-w-0 flex-1 cursor-pointer rounded-control"
 				role="button"
 				tabindex="0"
 				aria-pressed={isDetailSelected(itemId)}
@@ -112,39 +115,45 @@
 {/snippet}
 
 {#snippet bucketHeading(bucket: TimeBucket)}
-	<h2 class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">
+	<h2 class="mb-2 text-xs font-medium tracking-wide text-ink-muted uppercase">
 		{bucketLabel(bucket)}
 	</h2>
 {/snippet}
 
 {#if !hasLearningLanguage}
-	<StatusPanel
-		variant="information"
-		header={m['features.words.inbox.empty.header']()}
-		description={m['features.words.capture-popover.save_no_language']()}
-	/>
+	<Panel padding="none" gap="sm" as="div">
+		<StatusPanel
+			variant="information"
+			header={m['features.words.inbox.empty.header']()}
+			description={m['features.words.capture-popover.save_no_language']()}
+		/>
+	</Panel>
 {:else if wordsQuery.isLoading}
 	<CapturedWordsListSkeleton compact={isDetailPanelOpen} />
 {:else if wordsQuery.isError}
-	<StatusPanel
-		variant="error"
-		header={m['features.words.inbox.load_error.header']()}
-		description={wordsQuery.error?.message || m['features.words.inbox.load_error.description']()}
-		primaryButton={{
-			label: m['features.words.inbox.load_error.try_again'](),
-			onClick: () => wordsQuery.refetch()
-		}}
-	/>
+	<Panel padding="none" gap="sm" as="div">
+		<StatusPanel
+			variant="error"
+			header={m['features.words.inbox.load_error.header']()}
+			description={wordsQuery.error?.message || m['features.words.inbox.load_error.description']()}
+			primaryButton={{
+				label: m['features.words.inbox.load_error.try_again'](),
+				onClick: () => wordsQuery.refetch()
+			}}
+		/>
+	</Panel>
 {:else if items.length === 0}
-	<StatusPanel
-		variant="information"
-		header={hasActiveFilters
-			? m['features.words.inbox.empty.filtered_header']()
-			: m['features.words.inbox.empty.header']()}
-		description={hasActiveFilters
-			? m['features.words.inbox.empty.filtered_description']()
-			: m['features.words.inbox.empty.description']()}
-	/>
+	<Panel padding="none" gap="sm" as="div">
+		<StatusPanel
+			variant="information"
+			header={hasActiveFilters
+				? m['features.words.inbox.empty.filtered_header']()
+				: m['features.words.inbox.empty.header']()}
+			description={hasActiveFilters
+				? m['features.words.inbox.empty.filtered_description']()
+				: m['features.words.inbox.empty.description']()}
+		/>
+	</Panel>
 {:else}
 	<div
 		class="flex flex-col gap-6"
@@ -154,11 +163,13 @@
 		{#each bucketGroups as group (group.bucket)}
 			<section class="min-w-0">
 				{@render bucketHeading(group.bucket)}
-				<ul class="flex flex-col gap-2 p-0">
-					{#each group.items as item (item.id)}
-						{@render wordRow(item)}
-					{/each}
-				</ul>
+				<Panel padding="none" gap="sm" as="div" class="overflow-hidden">
+					<ul class="flex flex-col divide-y divide-line-subtle p-0">
+						{#each group.items as item (item.id)}
+							{@render wordRow(item)}
+						{/each}
+					</ul>
+				</Panel>
 			</section>
 		{/each}
 	</div>

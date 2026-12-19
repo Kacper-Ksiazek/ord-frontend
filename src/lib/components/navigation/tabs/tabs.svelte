@@ -9,7 +9,8 @@
 		variant = 'underline',
 		class: className = '',
 		dataTestId,
-		idPrefix
+		idPrefix,
+		ariaLabel
 	}: TabsProps = $props();
 
 	// Initialize activeTab if not provided
@@ -69,6 +70,7 @@
 		<!-- Segmented pill control: one bordered track, the active tab is a solid ink pill. -->
 		<div
 			role="tablist"
+			aria-label={ariaLabel}
 			tabindex="-1"
 			onkeydown={handleKeydown}
 			data-testid={dataTestId}
@@ -106,6 +108,7 @@
 		<!-- Separate equal-width pills, each with its own border. -->
 		<div
 			role="tablist"
+			aria-label={ariaLabel}
 			tabindex="-1"
 			onkeydown={handleKeydown}
 			data-testid={dataTestId}

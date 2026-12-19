@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Badge } from '$lib/components/utils/badge';
+	import { Pill } from '$lib/components/data-display';
 	import { parseEmphasisTextForHeadword } from '$lib/utils/text/parse-emphasis-text';
 	import { getWordTypeBadgeColor, getWordTypeLabel } from '$words/shared/constants';
 	import BankGroupColorDot from '$words/shared/components/bank-group-color-dot.svelte';
@@ -68,12 +69,11 @@
 			{#if showTrailingMeta}
 				<div class="ml-auto flex max-w-full flex-wrap items-center justify-end gap-1.5">
 					{#if item.bank?.name}
-						<span
-							class="inline-flex max-w-full items-center gap-1.5 rounded-control bg-accent-soft px-2 py-0.5 text-xs font-medium text-ink-muted"
-							title={item.bank.bankGroup?.name ?? undefined}
-						>
-							<BankGroupColorDot color={item.bank.bankGroup?.color} />
-							<span class="truncate">{item.bank.name}</span>
+						<span class="inline-flex max-w-full" title={item.bank.bankGroup?.name ?? undefined}>
+							<Pill class="max-w-full">
+								<BankGroupColorDot color={item.bank.bankGroup?.color} />
+								<span class="truncate">{item.bank.name}</span>
+							</Pill>
 						</span>
 					{/if}
 				</div>

@@ -13,6 +13,8 @@ export interface ButtonProps {
 	/** Native `aria-label` for icon-only or abbreviated buttons */
 	ariaLabel?: string;
 	title?: string;
+	/** Toggle button state (`aria-pressed`); omit for plain actions. Ignored when `href` is set. */
+	pressed?: boolean;
 	/** When set, renders an `<a>` with identical styling instead of a `<button>` */
 	href?: string;
 	/** Link only: `target` attribute (e.g. `_blank`) */

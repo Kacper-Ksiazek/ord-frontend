@@ -20,6 +20,7 @@
 		onClick,
 		ariaLabel,
 		title,
+		pressed,
 		href,
 		target,
 		rel,
@@ -61,6 +62,8 @@
 
 	const typeVariantClasses = $derived(getButtonTypeVariantClasses(type, variant, disabled));
 	const textColorClasses = $derived(getButtonTextColorClasses(type, variant, disabled));
+	/** Selected toggle: `border-ink` + accent-soft fill, same selection language as the cards. */
+	const pressedClasses = $derived(pressed && type === 'OUTLINED' ? 'border-ink bg-accent-soft' : '');
 	const resolvedRel = $derived(rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined));
 	const hotkeyChipClasses = $derived(getButtonHotkeyChipClasses(type, variant, disabled));
 </script>
@@ -110,9 +113,10 @@
 		{disabled}
 		type="button"
 		aria-label={ariaLabel}
+		aria-pressed={pressed}
 		aria-keyshortcuts={ariaKeyShortcuts}
 		{title}
-		class={cn(baseClasses, typeVariantClasses, textColorClasses, className)}
+		class={cn(baseClasses, typeVariantClasses, pressedClasses, textColorClasses, className)}
 		onclick={onClick}
 	>
 		{@render content()}

@@ -10,12 +10,13 @@
 	import { PageContentContainer } from '$lib/components/utils/page-content-container';
 	import ContentCard from '$lib/components/utils/content-card.svelte';
 	import { Breadcrumb } from '$lib/components/navigation/breadcrumb';
-	import { StatusPanel } from '$lib/components/utils/status-panel';
+	import { Pill } from '$lib/components/data-display';
+	import { Panel, SectionHeader } from '$lib/components/layout';
 	import CapturedWordsList from './components/captured-words-list.svelte';
 	import WordDetailPanel from './components/word-detail-panel.svelte';
 	import WordListFiltersBar from './components/word-list-filters-bar.svelte';
 	import WordsAnalyticsPanel from './components/words-analytics-panel.svelte';
-	import WordsViewToggle from './components/words-view-toggle.svelte';
+	import { Tabs, getTabId, getTabPanelId } from '$lib/components/navigation/tabs';
 	import { WordsListFiltersState } from './state/words-list-filters-state.svelte';
 	import { buildWordsInboxQueryString, parseWordsInboxUrl } from './state/words-inbox-url-state';
 	import { preserveModalQueryParam } from '$lib/utils/url/modal-query';
@@ -28,11 +29,11 @@
 	import type { WordsInboxViewMode } from '$words/types';
 	import * as m from '$lib/paraglide/messages.js';
 	import { E2E_TEST_IDS } from '$words/testing/test-ids';
-	import { BookOpen } from 'lucide-svelte';
+	import { ChartColumn, LayoutList, Sparkles } from 'lucide-svelte';
 	import { cn } from '$lib/utils/cn';
 
 	const LEARNING_PER_PAGE = 500;
-	const LIST_COLUMN_WIDTH_PX = 360;
+	const VIEW_TABS_ID_PREFIX = 'words-inbox-view';
 
 	const initialUrlState = parseWordsInboxUrl(appPage.url.searchParams);
 
@@ -48,6 +49,12 @@
 	if (initialUrlState.wordId && initialUrlState.viewMode === 'list') {
 		openWordDetail(wordDetailContext, initialUrlState.wordId);
 	}
+
+	const viewTabs = $derived([
+		{ id: 'list', label: m['features.words.inbox.view.list'](), icon: LayoutList },
+		{ id: 'analytics', label: m['features.words.inbox.view.analytics'](), icon: ChartColumn },
+		{ id: 'recommend', label: m['features.words.inbox.view.recommend'](), icon: Sparkles }
+	]);
 
 	const headerDescription = $derived.by(() => {
 		if (viewMode === 'analytics') {
@@ -184,101 +191,115 @@
 
 <PageContentContainer class="min-h-0" contentClass="flex min-h-0 flex-1 flex-col">
 	<ContentCard class="flex min-h-0 flex-1 flex-col" data-testid={E2E_TEST_IDS.inbox.page}>
-		<div class="shrink-0">
+		<div class="flex shrink-0 flex-col gap-6 pb-6">
 			<Breadcrumb
-				class="mb-6"
 				crumbs={[
 					{ label: m['features.conversation.create.form.breadcrumb.home'](), href: '/' },
 					{ label: m['features.words.inbox.breadcrumb.words']() }
 				]}
 			/>
 
-			<div
-				class="mb-6 flex flex-col gap-3 border-b border-line-subtle pb-6 sm:flex-row sm:items-end sm:justify-between"
-			>
-				<div class="flex min-w-0 items-start gap-3">
-					<div
-						class="flex size-[54px] shrink-0 items-center justify-center rounded-control bg-accent-soft text-ink"
-						aria-hidden="true"
-					>
-						<BookOpen class="size-5 shrink-0" />
-					</div>
-					<div class="min-w-0 flex-1">
-						<h1
-							class="text-2xl font-bold tracking-tight text-ink"
-							data-testid={E2E_TEST_IDS.inbox.heading}
-						>
-							{m['features.words.inbox.header.title']()}
-						</h1>
-						<p class="mt-1 text-sm text-ink-muted">
-							{headerDescription}
-						</p>
-					</div>
+			<header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+				<div class="min-w-0">
+					<h1 class="heading-3" data-testid={E2E_TEST_IDS.inbox.heading}>
+						{m['features.words.inbox.header.title']()}
+					</h1>
+					<p class="text-sm text-ink-muted">
+						{headerDescription}
+					</p>
 				</div>
 
 				{#if learningLanguage}
-					<WordsViewToggle {viewMode} onViewModeChange={handleViewModeChange} />
+					<Tabs
+						tabs={viewTabs}
+						bind:activeTab={() => viewMode, (id) => handleViewModeChange(id as WordsInboxViewMode)}
+						idPrefix={VIEW_TABS_ID_PREFIX}
+						dataTestId={E2E_TEST_IDS.inbox.viewToggle}
+						ariaLabel={m['features.words.inbox.view.aria_label']()}
+					/>
 				{/if}
-			</div>
+			</header>
 		</div>
 
-		{#if viewMode === 'analytics'}
-			<div class="flex min-h-0 flex-1 flex-col">
+		<div
+			role={learningLanguage ? 'tabpanel' : undefined}
+			id={learningLanguage ? getTabPanelId(VIEW_TABS_ID_PREFIX, viewMode) : undefined}
+			aria-labelledby={learningLanguage ? getTabId(VIEW_TABS_ID_PREFIX, viewMode) : undefined}
+			class="flex min-h-0 flex-1 flex-col"
+		>
+			{#if viewMode === 'analytics'}
 				<WordsAnalyticsPanel
 					overviewQuery={wordOverviewQuery}
 					hasLearningLanguage={learningLanguage !== undefined}
 				/>
-			</div>
-		{:else if viewMode === 'recommend'}
-			<StatusPanel
-				variant="information"
-				class="w-full shrink-0 rounded-control border border-dashed border-line bg-surface py-10"
-				header={m['features.words.inbox.header.recommend_new']()}
-				description={m['features.words.inbox.recommend.placeholder']()}
-				descriptionClass="content-long"
-			/>
-		{:else}
-			<div class="flex min-h-0 flex-1 gap-6 overflow-hidden">
-				<div
-					class="flex min-h-0 shrink-0 flex-col overflow-hidden transition-[width] duration-300 ease-in-out"
-					style:width={wordDetailContext.isOpened ? `${LIST_COLUMN_WIDTH_PX}px` : '100%'}
+			{:else if viewMode === 'recommend'}
+				<Panel
+					gap="sm"
+					padding="lg"
+					class="shrink-0 border-dashed bg-transparent"
+					aria-labelledby="words-recommend-title"
 				>
-					{#if learningLanguage}
-						<div class="shrink-0">
-							<WordListFiltersBar
-								{filtersState}
-								isSplitView={wordDetailContext.isOpened}
-								{bookmarkedCount}
-							/>
-						</div>
-					{/if}
+					<SectionHeader
+						icon={Sparkles}
+						level="h2"
+						titleId="words-recommend-title"
+						title={m['features.words.inbox.header.recommend_new']()}
+					>
+						{#snippet action()}
+							<Pill>{m['features.words.inbox.recommend.coming_soon']()}</Pill>
+						{/snippet}
+					</SectionHeader>
 
-					<div bind:this={listScrollContainer} class="min-h-0 flex-1 overflow-y-auto">
-						<CapturedWordsList
-							wordsQuery={activeWordsQuery}
-							hasActiveFilters={filtersState.hasActiveFilters}
-							bookmarkedOnlyFilter={filtersState.filters.bookmarkedOnly}
-							hasLearningLanguage={learningLanguage !== undefined}
-						/>
-					</div>
-				</div>
-
-				<div
-					class={cn(
-						'flex min-h-0 min-w-0 flex-col overflow-hidden transition-[flex-grow,width] duration-300 ease-in-out',
-						wordDetailContext.isOpened ? 'flex-1' : 'w-0 flex-none pointer-events-none'
-					)}
-				>
+					<p class="text-sm leading-relaxed text-ink-muted">
+						{m['features.words.inbox.recommend.placeholder']()}
+					</p>
+				</Panel>
+			{:else}
+				<div class="flex min-h-0 flex-1 gap-6 overflow-hidden">
+					<!-- Below lg the open detail replaces the list instead of squeezing next to it. -->
 					<div
 						class={cn(
-							'h-full w-full transition-transform duration-300 ease-in-out',
-							wordDetailContext.isOpened ? 'translate-x-0' : 'translate-x-full'
+							'flex min-h-0 flex-col overflow-hidden transition-[width] duration-300 ease-in-out',
+							wordDetailContext.isOpened ? 'hidden w-full shrink-0 lg:flex lg:w-90' : 'w-full'
 						)}
 					>
-						<WordDetailPanel bookmarkedOnlyFilter={filtersState.filters.bookmarkedOnly} />
+						{#if learningLanguage}
+							<div class="shrink-0">
+								<WordListFiltersBar
+									{filtersState}
+									isSplitView={wordDetailContext.isOpened}
+									{bookmarkedCount}
+								/>
+							</div>
+						{/if}
+
+						<div bind:this={listScrollContainer} class="min-h-0 flex-1 overflow-y-auto">
+							<CapturedWordsList
+								wordsQuery={activeWordsQuery}
+								hasActiveFilters={filtersState.hasActiveFilters}
+								bookmarkedOnlyFilter={filtersState.filters.bookmarkedOnly}
+								hasLearningLanguage={learningLanguage !== undefined}
+							/>
+						</div>
+					</div>
+
+					<div
+						class={cn(
+							'flex min-h-0 min-w-0 flex-col overflow-hidden transition-[flex-grow,width] duration-300 ease-in-out',
+							wordDetailContext.isOpened ? 'flex-1' : 'pointer-events-none w-0 flex-none'
+						)}
+					>
+						<div
+							class={cn(
+								'h-full w-full transition-transform duration-300 ease-in-out',
+								wordDetailContext.isOpened ? 'translate-x-0' : 'translate-x-full'
+							)}
+						>
+							<WordDetailPanel bookmarkedOnlyFilter={filtersState.filters.bookmarkedOnly} />
+						</div>
 					</div>
 				</div>
-			</div>
-		{/if}
+			{/if}
+		</div>
 	</ContentCard>
 </PageContentContainer>
