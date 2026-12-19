@@ -31,10 +31,7 @@
 </script>
 
 {#snippet recencyBucketLabel(section: RecencyBucket)}
-	<h2
-		id="conversations-section-{section}"
-		class="mb-2 text-xs font-medium tracking-wide text-ink-muted uppercase"
-	>
+	<h2 id="conversations-section-{section}" class="heading-5 mb-2 text-ink-muted">
 		{recencyLabel(section)}
 	</h2>
 {/snippet}

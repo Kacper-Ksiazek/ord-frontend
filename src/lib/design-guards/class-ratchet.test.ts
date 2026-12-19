@@ -16,7 +16,8 @@ const SRC_ROOT = resolve(import.meta.dirname, '../..');
 const BASELINE_PATH = resolve(import.meta.dirname, 'class-ratchet.baseline.json');
 
 const PATTERNS = {
-	'off-scale-radius': /\brounded-(?:md|lg|xl|2xl|3xl)\b/g,
+	'off-scale-radius':
+		/\brounded(?:-(?:t|r|b|l|s|e|tl|tr|bl|br|ss|se|es|ee))?-(?:xs|sm|md|lg|xl|2xl|3xl)\b/g,
 	'arbitrary-radius': /\brounded-\[[^\]]*\]/g,
 	'legacy-brand-color':
 		/\b(?:bg|text|border|ring|from|to|via|fill|stroke|outline|divide)-(?:primary|secondary)-\d+\b/g,

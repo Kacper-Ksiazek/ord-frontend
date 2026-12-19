@@ -39,7 +39,10 @@
 	<div class={cn('flex items-center gap-0.5', isInline && 'shrink-0')}>
 		{#each [0, 1, 2] as i (i)}
 			<div
-				class={cn('h-1.5 w-1.5 rounded-sm', hasMistakes && severityLevel > i ? 'bg-danger' : 'bg-line')}
+				class={cn(
+					'h-1.5 w-1.5 rounded-chip',
+					hasMistakes && severityLevel > i ? 'bg-danger' : 'bg-line'
+				)}
 			></div>
 		{/each}
 	</div>

@@ -56,7 +56,7 @@
 		leftAdornment={SearchIcon}
 	/>
 
-	<div class="min-w-0 flex-1 basis-[10rem] sm:w-[220px] sm:flex-none">
+	<div class="min-w-0 flex-1 basis-[7rem] sm:w-[220px] sm:flex-none">
 		<DropdownSelect
 			dataTestId={E2E_TEST_IDS.conversations.filterRecency}
 			bind:value={filtersState.filters.recencyBucket}
@@ -70,7 +70,7 @@
 		</DropdownSelect>
 	</div>
 
-	<div class="min-w-0 flex-1 basis-[10rem] sm:w-[320px] sm:flex-none">
+	<div class="min-w-0 flex-1 basis-[7rem] sm:w-[320px] sm:flex-none">
 		<DropdownSelect
 			dataTestId={E2E_TEST_IDS.conversations.filterType}
 			bind:value={filtersState.filters.type}

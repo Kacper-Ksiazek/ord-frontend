@@ -15,7 +15,7 @@
 		<Skeleton class="mb-3 h-4 w-32 rounded-chip bg-accent-soft" />
 		<div class="grid grid-cols-7 gap-1.5">
 			{#each Array.from({ length: 28 }, (_, index) => index) as index (index)}
-				<Skeleton class="aspect-square rounded-sm bg-accent-soft" />
+				<Skeleton class="aspect-square rounded-chip bg-accent-soft" />
 			{/each}
 		</div>
 	</div>
