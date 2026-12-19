@@ -124,7 +124,7 @@
 	}
 
 	.toast-icon--ai .toast-icon__pulse {
-		background: color-mix(in srgb, var(--color-primary-300) 28%, var(--color-surface));
+		background: color-mix(in srgb, var(--color-ink) 12%, var(--color-surface));
 	}
 
 	.toast-icon__badge-ring {
@@ -144,7 +144,7 @@
 	}
 
 	.toast-icon--ai .toast-icon__badge-ring {
-		box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary-400) 42%, transparent);
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ink) 30%, transparent);
 	}
 
 	.toast-icon__badge {
@@ -181,11 +181,11 @@
 	}
 
 	.toast-icon--ai .toast-icon__badge {
-		color: var(--color-primary-700);
-		background: color-mix(in srgb, var(--color-primary-200) 42%, var(--color-surface));
+		color: var(--color-ink);
+		background: color-mix(in srgb, var(--color-ink) 8%, var(--color-surface));
 		box-shadow:
-			0 0 0 1px color-mix(in srgb, var(--color-primary-300) 28%, var(--color-surface)),
-			0 0 0 0 color-mix(in srgb, var(--color-primary-400) 24%, transparent);
+			0 0 0 1px color-mix(in srgb, var(--color-ink) 12%, var(--color-surface)),
+			0 0 0 0 color-mix(in srgb, var(--color-ink) 18%, transparent);
 		animation:
 			toast-icon-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards,
 			toast-icon-badge-glow-ai 2.1s ease-in-out 0.42s infinite;
@@ -321,14 +321,14 @@
 		0%,
 		100% {
 			box-shadow:
-				0 0 0 1px color-mix(in srgb, var(--color-primary-300) 24%, var(--color-surface)),
-				0 0 0 0 color-mix(in srgb, var(--color-primary-400) 18%, transparent);
+				0 0 0 1px color-mix(in srgb, var(--color-ink) 14%, var(--color-surface)),
+				0 0 0 0 color-mix(in srgb, var(--color-ink) 14%, transparent);
 		}
 
 		50% {
 			box-shadow:
-				0 0 0 1px color-mix(in srgb, var(--color-primary-400) 32%, var(--color-surface)),
-				0 0 14px 3px color-mix(in srgb, var(--color-primary-300) 36%, transparent);
+				0 0 0 1px color-mix(in srgb, var(--color-ink) 22%, var(--color-surface)),
+				0 0 14px 3px color-mix(in srgb, var(--color-ink) 26%, transparent);
 		}
 	}
 
@@ -404,7 +404,7 @@
 		}
 
 		.toast-icon--ai .toast-icon__badge {
-			box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-primary-300) 24%, var(--color-surface));
+			box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink) 14%, var(--color-surface));
 		}
 
 		.toast-icon__spark--main,

@@ -28,7 +28,7 @@
 		aria-label="Playback progress"
 	>
 		<div
-			class="h-full w-full origin-left rounded-full bg-primary-600 will-change-transform transition-transform duration-300 ease-linear"
+			class="h-full w-full origin-left rounded-full bg-ink will-change-transform transition-transform duration-300 ease-linear"
 			style:transform="scaleX({progressPercent / 100})"
 		></div>
 	</div>
