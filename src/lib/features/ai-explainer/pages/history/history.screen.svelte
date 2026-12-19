@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { authStore } from '$auth/stores';
 	import { Panel } from '$lib/components/layout';
@@ -13,6 +14,24 @@
 	import { explainRoute } from '$aiExplainer/shared/utils/explain-route';
 	import { E2E_TEST_IDS } from '$aiExplainer/testing/test-ids';
 	import { ExplainHistoryList } from '$aiExplainer/shared/components/explain-history-list';
+
+	let emptyStateEl = $state<HTMLElement | null>(null);
+	let focusEmptyStatePending = $state(false);
+
+	/** Removing the last row unmounts the focused menu; once the list is empty, focus lands on the empty state heading. */
+	$effect(() => {
+		if (!focusEmptyStatePending || items.length > 0 || explanationsQuery.isPending) {
+			return;
+		}
+
+		focusEmptyStatePending = false;
+		void tick().then(() => {
+			const heading = emptyStateEl?.querySelector<HTMLElement>('h2');
+
+			heading?.setAttribute('tabindex', '-1');
+			heading?.focus();
+		});
+	});
 
 	const SKELETON_ROWS = [0, 1, 2, 3];
 
@@ -78,22 +97,25 @@
 				</ul>
 			</Panel>
 		{:else if items.length === 0}
-			<Panel padding="none" gap="sm" as="div">
-				<StatusPanel
-					variant="information"
-					header={m['features.ai-explainer.explain-popover.history_empty_header']()}
-					description={m['features.ai-explainer.explain-popover.history_empty_description']()}
-					primaryButton={{
-						label: m['features.ai-explainer.explain-popover.history_empty_action'](),
-						onClick: () => goto('/explain')
-					}}
-				/>
-			</Panel>
+			<div bind:this={emptyStateEl}>
+				<Panel padding="none" gap="sm" as="div">
+					<StatusPanel
+						variant="information"
+						header={m['features.ai-explainer.explain-popover.history_empty_header']()}
+						description={m['features.ai-explainer.explain-popover.history_empty_description']()}
+						primaryButton={{
+							label: m['features.ai-explainer.explain-popover.history_empty_action'](),
+							onClick: () => goto('/explain')
+						}}
+					/>
+				</Panel>
+			</div>
 		{:else}
 			<ExplainHistoryList
 				{items}
 				onSelect={(item) => goto(explainRoute(item.id))}
 				onRemove={(ids) => deleteExplanations.mutate(ids)}
+				onEmptied={() => (focusEmptyStatePending = true)}
 			/>
 		{/if}
 	</ContentCard>

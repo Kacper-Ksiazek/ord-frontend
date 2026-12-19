@@ -5,10 +5,7 @@
 	import { E2E_TEST_IDS } from '$aiExplainer/testing/test-ids';
 	import type { SavedExplanation } from '$aiExplainer/types';
 	import { Panel } from '$lib/components/layout';
-	import {
-		groupExplanationsByTimeBucket,
-		type ExplanationTimeBucket
-	} from '$aiExplainer/shared/utils/group-explanations-by-time-bucket';
+	import { groupByTimeBucket, type TimeBucket } from '$lib/utils/group-by-time-bucket';
 	import { formatRelativeOrMediumDate } from '$lib/utils/format-relative-or-medium-date';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -16,9 +13,11 @@
 		items: SavedExplanation[];
 		onSelect: (item: SavedExplanation) => void;
 		onRemove: (ids: string[]) => void;
+		/** The removal leaves no neighbouring row to focus; the list is about to give way to the empty state. */
+		onEmptied?: () => void;
 	}
 
-	let { items, onSelect, onRemove }: Props = $props();
+	let { items, onSelect, onRemove, onEmptied }: Props = $props();
 
 	let listEl = $state<HTMLElement | null>(null);
 
@@ -39,10 +38,15 @@
 				)
 			: null;
 
-		(target ?? listEl)?.focus();
+		if (target) {
+			target.focus();
+		} else {
+			listEl?.focus();
+			onEmptied?.();
+		}
 	}
 
-	const groups = $derived(groupExplanationsByTimeBucket(items));
+	const groups = $derived(groupByTimeBucket(items));
 
 	/** "Remove all below" follows the on-screen order, which is the list order. */
 	function idsBelow(id: string): string[] {
@@ -55,7 +59,7 @@
 		'flex w-full cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-sm text-ink outline-none hover:bg-accent-soft data-[highlighted]:bg-accent-soft data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50';
 </script>
 
-{#snippet bucketLabel(bucket: ExplanationTimeBucket)}
+{#snippet bucketLabel(bucket: TimeBucket)}
 	{#if bucket === 'today'}
 		{m['features.ai-explainer.explain-popover.history_buckets.today']()}
 	{:else if bucket === 'yesterday'}
@@ -86,6 +90,7 @@
 					<ul class="flex flex-col divide-y divide-line-subtle p-0">
 						{#each bucketItems as item (item.id)}
 							<li class="group flex items-center gap-1 pr-2 transition-colors hover:bg-accent-soft">
+								<!-- Negative outline offset keeps the focus ring inside the Panel, whose overflow-hidden would clip it. -->
 								<button
 									type="button"
 									class="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-control py-3 pr-2 pl-3 text-left focus-visible:outline-offset-[-3px]"
@@ -119,7 +124,12 @@
 									</DropdownMenu.Trigger>
 
 									<DropdownMenu.Portal>
-										<DropdownMenu.Content class="overlay-surface z-50 w-48 p-1" align="end" sideOffset={4}>
+										<DropdownMenu.Content
+											class="overlay-surface z-50 w-48 p-1"
+											align="end"
+											sideOffset={4}
+											onCloseAutoFocus={(event) => event.preventDefault()}
+										>
 											<DropdownMenu.Item
 												class={menuItemClass}
 												onSelect={() => remove([item.id], item.id)}

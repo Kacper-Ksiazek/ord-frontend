@@ -69,15 +69,6 @@
 {/snippet}
 
 <article class="flex flex-col gap-6">
-	<!-- Streaming text is not a live region (it would re-announce on every token); this announces start and end once. -->
-	<p class="sr-only" role="status">
-		{#if flow.isStreaming}
-			{m['features.ai-explainer.explain-popover.explaining']()}
-		{:else if flow.view.explanation}
-			{m['features.ai-explainer.explain-popover.answer_ready']()}
-		{/if}
-	</p>
-
 	{#if phrase}
 		<header>
 			<svelte:element this={titleTag} class="heading-3 min-w-0 break-words">

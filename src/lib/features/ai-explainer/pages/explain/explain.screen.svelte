@@ -148,7 +148,7 @@
 
 	{#if showingAnswer || routeId}
 		<header
-			class="sticky top-0 z-20 border-b border-line-subtle bg-canvas/85 backdrop-blur-sm"
+			class="sticky top-14 z-20 border-b md:top-0 border-line-subtle bg-canvas/85 backdrop-blur-sm"
 			in:fade={{ duration: 250, delay: 150 }}
 			out:fade={{ duration: 150 }}
 		>

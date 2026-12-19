@@ -104,12 +104,27 @@
 	data-testid={testIds.root}
 	aria-label={m['features.ai-explainer.explain-popover.title']()}
 >
+	<!-- Always mounted so screen readers see the region before it changes: announces start and end once (streamed
+		text itself is not a live region, it would re-announce on every token). -->
+	<p class="sr-only" role="status">
+		{#if flow.isStreaming}
+			{m['features.ai-explainer.explain-popover.explaining']()}
+		{:else if flow.hasResponse && flow.view.explanation}
+			{m['features.ai-explainer.explain-popover.answer_ready']()}
+		{/if}
+	</p>
+
 	{#if loading && !flow.hasResponse}
 		<div
 			class="col-start-1 row-start-1 flex flex-col gap-4 self-center rounded-card border border-line bg-surface px-6 py-8"
 			aria-busy="true"
 			in:fade={{ duration: 200 }}
 		>
+			{#if greetingTag !== 'p'}
+				<svelte:element this={greetingTag} class="sr-only">
+					{m['features.ai-explainer.explain-popover.title']()}
+				</svelte:element>
+			{/if}
 			<Skeleton class="h-7 w-2/3 rounded-chip" />
 			<Skeleton class="h-3 w-full rounded-full" />
 			<Skeleton class="h-3 w-11/12 rounded-full" />
@@ -183,7 +198,7 @@
 			in:fade={{ duration: 250, delay: 220 }}
 			out:fade={{ duration: 200 }}
 		>
-			<ExplainPhraseAnswer {flow} {testIds} titleTag={greetingTag === 'h1' ? 'h1' : 'h3'} />
+			<ExplainPhraseAnswer {flow} {testIds} titleTag={greetingTag === 'p' ? 'h3' : greetingTag} />
 		</div>
 	{/if}
 </section>
