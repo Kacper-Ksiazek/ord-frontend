@@ -91,6 +91,24 @@
 	--studio-score-medium: var(--palette-score-medium-dark);
 	--studio-score-high: var(--palette-score-high-dark);
 	--studio-score-perfect: var(--palette-score-perfect-dark);
+	/* Re-declared so the soft tints re-scope inside a local `.dark` panel (40% keeps text-ink >= 4.5:1). */
+	--studio-score-low-soft: color-mix(in srgb, var(--studio-score-low) 40%, var(--studio-canvas));
+	--studio-score-low-medium-soft: color-mix(
+		in srgb,
+		var(--studio-score-low-medium) 40%,
+		var(--studio-canvas)
+	);
+	--studio-score-medium-soft: color-mix(
+		in srgb,
+		var(--studio-score-medium) 40%,
+		var(--studio-canvas)
+	);
+	--studio-score-high-soft: color-mix(in srgb, var(--studio-score-high) 40%, var(--studio-canvas));
+	--studio-score-perfect-soft: color-mix(
+		in srgb,
+		var(--studio-score-perfect) 40%,
+		var(--studio-canvas)
+	);
 
 	--studio-primary-50: var(--palette-neutral-900);
 	--studio-primary-100: var(--palette-neutral-800);
