@@ -104,6 +104,14 @@
   `button-surface.ts` is `rounded-chip`. No `dark:` remains anywhere in `src` (the `dark-variant` ratchet now scans `.ts` too; the deprecated
   `purple` theme and word-type IDIOM render neutral); new `arbitrary-shadow` ratchet at 0; light
   `score-perfect` darkened to #2f7a43 (4.83:1 on accent-soft). Baselines: badge colors (light, dark), line chart card states (dark).
+- **5b Session screen + summary panel (done).** HUD uses `Button` / `IconButton` pills and `Pill`
+  chips; summary header is `SectionHeader` + close `Button`, tabs are the shared segmented `Tabs`;
+  verdict tab is `Panel` + `SectionHeader` blocks (score strip with `ScoreBox`, trend, severity,
+  dashed coming-soon panel). `IconCard` lost its ghost icon (small leading icon, `border-ink` when
+  active); card category eyebrows are `Pill`. Fixed `HotkeyKbd` chip overflow (multi-character
+  labels such as `Ctrl+K` overlapped the send button). Screen tour step 10 now opens the summary via
+  `ConversationSessionPage.openSummary()` (panel is always mounted at 1px width). Baselines: icon
+  card, line chart card states, hotkey kbd, input with hotkey.
 - **Backlog order (from the UI audit):** 5.1 session summary, 5.2 create wizard, 5.3 words,
   5.4 conversations list, 5.5 explain pages (explain, history), 5.6 login, 5.7 landing v2 debt
   (hand-rolled pills to `Button`, remove `bg-black`, `text-[11px]`, `rounded-[5px]`).
