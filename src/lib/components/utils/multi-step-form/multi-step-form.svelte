@@ -19,6 +19,7 @@
 		finalStepPending = false,
 		dataTestIdPrefix,
 		headingLevel = 2,
+		finalStepNavigationInFooter = true,
 		children
 	}: Props = $props();
 
@@ -33,6 +34,7 @@
 	});
 
 	const canGoPrevious = $derived(currentStep > 0);
+	const showFooterNavigation = $derived(currentStep < totalSteps - 1 || finalStepNavigationInFooter);
 
 	function nextStep() {
 		if (currentStep < totalSteps - 1 && canGoNext) {
@@ -112,57 +114,59 @@
 		Navigation: one row on wide screens; on phones the primary action takes its own full-width
 		row above Previous (col-reverse) so nothing overflows 390px.
 	-->
-	<div
-		class="flex flex-col-reverse gap-2 border-t border-line-subtle pt-4 sm:flex-row sm:items-center sm:justify-between"
-	>
-		{#if canGoPrevious}
-			<div class="w-full sm:w-auto" transition:fade={{ duration: 150 }}>
-				<Button
-					type="OUTLINED"
-					variant="TEXT"
-					onClick={previousStep}
-					disabled={finalStepPending}
-					hotkey={hotkeyPrevious}
-					dataTestId={dataTestIdPrefix ? `${dataTestIdPrefix}-previous` : undefined}
-					class="w-full sm:w-auto sm:min-w-40"
-				>
-					{m['components.utils.multi-step-form.previous']()}
-				</Button>
-			</div>
-		{/if}
-
-		<div class="w-full sm:ml-auto sm:w-auto">
-			{#if currentStep < totalSteps - 1}
-				<Button
-					type="FILLED"
-					variant="PRIMARY"
-					onClick={nextStep}
-					disabled={!canGoNext || finalStepPending}
-					hotkey={hotkeyNext}
-					dataTestId={dataTestIdPrefix ? `${dataTestIdPrefix}-next` : undefined}
-					class="w-full sm:w-auto sm:min-w-40"
-				>
-					{m['components.utils.multi-step-form.next']()}
-				</Button>
-			{:else if finalStepButtonText}
-				<Button
-					type="FILLED"
-					variant="PRIMARY"
-					onClick={() => {
-						if (onFinalStepClick) {
-							onFinalStepClick();
-						} else {
-							nextStep();
-						}
-					}}
-					disabled={!canGoNext || finalStepPending}
-					hotkey={hotkeyComplete}
-					dataTestId={dataTestIdPrefix ? `${dataTestIdPrefix}-start` : undefined}
-					class="w-full sm:w-auto sm:min-w-40"
-				>
-					{finalStepButtonText}
-				</Button>
+	{#if showFooterNavigation}
+		<div
+			class="flex flex-col-reverse gap-2 border-t border-line-subtle pt-4 sm:flex-row sm:items-center sm:justify-between"
+		>
+			{#if canGoPrevious}
+				<div class="w-full sm:w-auto" transition:fade={{ duration: 150 }}>
+					<Button
+						type="OUTLINED"
+						variant="TEXT"
+						onClick={previousStep}
+						disabled={finalStepPending}
+						hotkey={hotkeyPrevious}
+						dataTestId={dataTestIdPrefix ? `${dataTestIdPrefix}-previous` : undefined}
+						class="w-full sm:w-auto sm:min-w-40"
+					>
+						{m['components.utils.multi-step-form.previous']()}
+					</Button>
+				</div>
 			{/if}
+
+			<div class="w-full sm:ml-auto sm:w-auto">
+				{#if currentStep < totalSteps - 1}
+					<Button
+						type="FILLED"
+						variant="PRIMARY"
+						onClick={nextStep}
+						disabled={!canGoNext || finalStepPending}
+						hotkey={hotkeyNext}
+						dataTestId={dataTestIdPrefix ? `${dataTestIdPrefix}-next` : undefined}
+						class="w-full sm:w-auto sm:min-w-40"
+					>
+						{m['components.utils.multi-step-form.next']()}
+					</Button>
+				{:else if finalStepButtonText}
+					<Button
+						type="FILLED"
+						variant="PRIMARY"
+						onClick={() => {
+							if (onFinalStepClick) {
+								onFinalStepClick();
+							} else {
+								nextStep();
+							}
+						}}
+						disabled={!canGoNext || finalStepPending}
+						hotkey={hotkeyComplete}
+						dataTestId={dataTestIdPrefix ? `${dataTestIdPrefix}-start` : undefined}
+						class="w-full sm:w-auto sm:min-w-40"
+					>
+						{finalStepButtonText}
+					</Button>
+				{/if}
+			</div>
 		</div>
-	</div>
+	{/if}
 </div>
