@@ -12,7 +12,7 @@
 	import ContentCard from '$lib/components/utils/content-card.svelte';
 	import { Breadcrumb } from '$lib/components/navigation/breadcrumb';
 	import { Pill } from '$lib/components/data-display';
-	import { Panel, SectionHeader } from '$lib/components/layout';
+	import { PageHeader, Panel, SectionHeader } from '$lib/components/layout';
 	import CapturedWordsList from './components/captured-words-list.svelte';
 	import WordDetailPanel from './components/word-detail-panel.svelte';
 	import WordListFiltersBar from './components/word-list-filters-bar.svelte';
@@ -30,7 +30,7 @@
 	import type { WordsInboxViewMode } from '$words/types';
 	import * as m from '$lib/paraglide/messages.js';
 	import { E2E_TEST_IDS } from '$words/testing/test-ids';
-	import { ChartColumn, LayoutList, Sparkles } from 'lucide-svelte';
+	import { BookOpen, ChartColumn, LayoutList, Sparkles } from 'lucide-svelte';
 	import { cn } from '$lib/utils/cn';
 
 	const LEARNING_PER_PAGE = 500;
@@ -241,27 +241,25 @@
 				]}
 			/>
 
-			<header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-				<div class="min-w-0">
-					<h1 class="heading-3" data-testid={E2E_TEST_IDS.inbox.heading}>
-						{m['features.words.inbox.header.title']()}
-					</h1>
-					<p class="text-sm text-ink-muted">
-						{headerDescription}
-					</p>
-				</div>
-
-				{#if learningLanguage}
-					<Tabs
-						class="min-w-0"
-						tabs={viewTabs}
-						bind:activeTab={() => viewMode, (id) => handleViewModeChange(id as WordsInboxViewMode)}
-						idPrefix={VIEW_TABS_ID_PREFIX}
-						dataTestId={E2E_TEST_IDS.inbox.viewToggle}
-						ariaLabel={m['features.words.inbox.view.aria_label']()}
-					/>
-				{/if}
-			</header>
+			<PageHeader
+				icon={BookOpen}
+				title={m['features.words.inbox.header.title']()}
+				subtitle={headerDescription}
+				headingTestId={E2E_TEST_IDS.inbox.heading}
+			>
+				{#snippet actions()}
+					{#if learningLanguage}
+						<Tabs
+							class="min-w-0"
+							tabs={viewTabs}
+							bind:activeTab={() => viewMode, (id) => handleViewModeChange(id as WordsInboxViewMode)}
+							idPrefix={VIEW_TABS_ID_PREFIX}
+							dataTestId={E2E_TEST_IDS.inbox.viewToggle}
+							ariaLabel={m['features.words.inbox.view.aria_label']()}
+						/>
+					{/if}
+				{/snippet}
+			</PageHeader>
 		</div>
 
 		<div
