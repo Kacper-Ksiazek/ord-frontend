@@ -47,6 +47,22 @@
 	{/snippet}
 </Story>
 
+<Story
+	name="Toggle"
+	play={async ({ canvas, userEvent }) => {
+		const toggle = canvas.getByRole('button', { name: 'Bookmarked' });
+		await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+		await userEvent.click(canvas.getByRole('button', { name: 'Archived' }));
+	}}
+>
+	{#snippet template()}
+		<div class="flex flex-wrap items-center gap-2">
+			<Button type="OUTLINED" variant="TEXT" pressed={true}>Bookmarked</Button>
+			<Button type="OUTLINED" variant="TEXT" pressed={false}>Archived</Button>
+		</div>
+	{/snippet}
+</Story>
+
 <Story name="Variants">
 	{#snippet template()}
 		<div class="flex flex-col gap-4">

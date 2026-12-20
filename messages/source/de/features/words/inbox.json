@@ -10,7 +10,8 @@
 		"recommend_description": "Vorschläge für neue Wörter zum Lernen."
 	},
 	"recommend": {
-		"placeholder": "Wortempfehlungen erscheinen hier bald."
+		"placeholder": "Wortempfehlungen erscheinen hier bald.",
+		"coming_soon": "Demnächst"
 	},
 	"view": {
 		"aria_label": "Wortansicht",

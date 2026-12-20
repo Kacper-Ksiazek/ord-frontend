@@ -9,7 +9,8 @@
 		variant = 'underline',
 		class: className = '',
 		dataTestId,
-		idPrefix
+		idPrefix,
+		ariaLabel
 	}: TabsProps = $props();
 
 	// Initialize activeTab if not provided
@@ -69,6 +70,7 @@
 		<!-- Segmented pill control: one bordered track, the active tab is a solid ink pill. -->
 		<div
 			role="tablist"
+			aria-label={ariaLabel}
 			tabindex="-1"
 			onkeydown={handleKeydown}
 			data-testid={dataTestId}
@@ -82,7 +84,9 @@
 					type="button"
 					role="tab"
 					id={idPrefix ? getTabId(idPrefix, tab.id) : undefined}
-					aria-controls={idPrefix ? getTabPanelId(idPrefix, tab.id) : undefined}
+					aria-controls={idPrefix && currentActiveTab === tab.id
+						? getTabPanelId(idPrefix, tab.id)
+						: undefined}
 					aria-selected={currentActiveTab === tab.id}
 					tabindex={currentActiveTab === tab.id ? 0 : -1}
 					data-testid={dataTestId ? `${dataTestId}-tab-${tab.id}` : undefined}
@@ -106,6 +110,7 @@
 		<!-- Separate equal-width pills, each with its own border. -->
 		<div
 			role="tablist"
+			aria-label={ariaLabel}
 			tabindex="-1"
 			onkeydown={handleKeydown}
 			data-testid={dataTestId}
@@ -116,7 +121,9 @@
 					type="button"
 					role="tab"
 					id={idPrefix ? getTabId(idPrefix, tab.id) : undefined}
-					aria-controls={idPrefix ? getTabPanelId(idPrefix, tab.id) : undefined}
+					aria-controls={idPrefix && currentActiveTab === tab.id
+						? getTabPanelId(idPrefix, tab.id)
+						: undefined}
 					aria-selected={currentActiveTab === tab.id}
 					tabindex={currentActiveTab === tab.id ? 0 : -1}
 					data-testid={dataTestId ? `${dataTestId}-tab-${tab.id}` : undefined}

@@ -1,6 +1,13 @@
 <script lang="ts">
 	import { Popover } from 'bits-ui';
 	import { Button } from '$lib/components/buttons/button';
+	import { IconButton } from '$lib/components/buttons/icon-button';
+	import { Pill } from '$lib/components/data-display';
+	import {
+		buttonShapeClasses,
+		getButtonTextColorClasses,
+		getButtonTypeVariantClasses
+	} from '$lib/styles/control-appearance';
 	import Input from '$lib/components/forms/input/input.svelte';
 	import { Divider } from '$lib/components/utils/divider';
 	import { DropdownMultiSelect } from '$lib/components/forms/dropdown-multi-select';
@@ -54,10 +61,6 @@
 
 	function formatCount(count: number): string {
 		return count > 99 ? '99+' : String(count);
-	}
-
-	function bookmarkedBadgeClass(isActive: boolean): string {
-		return isActive ? 'bg-surface text-ink' : 'bg-accent-soft text-ink-muted';
 	}
 
 	function bookmarkedHeartClass(isActive: boolean): string {
@@ -144,62 +147,48 @@
 {/snippet}
 
 {#snippet bookmarkedOnlyToggle(fullWidth = false)}
-	<button
-		type="button"
-		role="switch"
-		aria-checked={filtersState.filters.bookmarkedOnly}
-		aria-label={m['features.words.inbox.filters.bookmarked_only_aria']()}
-		data-testid={E2E_TEST_IDS.inbox.filterBookmarkedOnly}
-		class={cn(
-			'inline-flex h-[40px] items-center gap-2 rounded-control border px-2.5 text-sm font-medium transition-colors',
-			fullWidth ? 'w-full justify-between' : 'shrink-0',
-			filtersState.filters.bookmarkedOnly
-				? 'border-line bg-accent-soft text-ink'
-				: 'border-line bg-surface text-ink-muted hover:bg-accent-soft hover:text-ink'
-		)}
-		onclick={() => {
+	<Button
+		type="OUTLINED"
+		variant="TEXT"
+		pressed={filtersState.filters.bookmarkedOnly}
+		ariaLabel={m['features.words.inbox.filters.bookmarked_only_aria']()}
+		dataTestId={E2E_TEST_IDS.inbox.filterBookmarkedOnly}
+		class={fullWidth ? 'w-full justify-between' : 'shrink-0'}
+		onClick={() => {
 			filtersState.filters.bookmarkedOnly = !filtersState.filters.bookmarkedOnly;
 		}}
 	>
-		<span class="inline-flex min-w-0 items-center gap-2">
-			<Heart
-				class={cn('size-4 shrink-0', bookmarkedHeartClass(filtersState.filters.bookmarkedOnly))}
-				aria-hidden="true"
-			/>
-			<span class="whitespace-nowrap">{m['features.words.inbox.filters.bookmarked_only']()}</span>
-		</span>
+		<Heart
+			class={cn('size-4 shrink-0', bookmarkedHeartClass(filtersState.filters.bookmarkedOnly))}
+			aria-hidden="true"
+		/>
+		{m['features.words.inbox.filters.bookmarked_only']()}
 		{#if bookmarkedCount > 0}
-			<span
-				class={cn(
-					'inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-xs font-semibold tabular-nums',
-					bookmarkedBadgeClass(filtersState.filters.bookmarkedOnly)
-				)}
-				data-testid={E2E_TEST_IDS.inbox.filterBookmarkedCount}
-			>
-				{formatCount(bookmarkedCount)}
+			<span data-testid={E2E_TEST_IDS.inbox.filterBookmarkedCount}>
+				<Pill
+					class={cn(
+						'min-w-5 justify-center tabular-nums',
+						filtersState.filters.bookmarkedOnly && 'bg-surface'
+					)}
+				>
+					{formatCount(bookmarkedCount)}
+				</Pill>
 			</span>
 		{/if}
-	</button>
+	</Button>
 {/snippet}
 
 {#snippet clearFiltersButton()}
-	<button
-		type="button"
-		data-testid={E2E_TEST_IDS.inbox.filterClear}
-		aria-label={m['features.words.inbox.filters.clear']()}
-		title={m['features.words.inbox.filters.clear']()}
+	<IconButton
+		type="OUTLINED"
+		variant="TEXT"
+		icon={RotateCcw}
+		ariaLabel={m['features.words.inbox.filters.clear']()}
+		tooltip={m['features.words.inbox.filters.clear']()}
+		dataTestId={E2E_TEST_IDS.inbox.filterClear}
 		disabled={!filtersState.hasActiveFilters}
-		class={cn(
-			'inline-flex size-[40px] shrink-0 items-center justify-center rounded-control border transition-colors',
-			'border-line bg-surface text-ink-muted hover:bg-accent-soft hover:text-ink',
-			'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20',
-			!filtersState.hasActiveFilters &&
-				'cursor-not-allowed opacity-40 hover:bg-surface hover:text-ink-muted'
-		)}
-		onclick={() => filtersState.clearFilters()}
-	>
-		<RotateCcw class="size-4 shrink-0" aria-hidden="true" />
-	</button>
+		onClick={() => filtersState.clearFilters()}
+	/>
 {/snippet}
 
 {#snippet clearFiltersTextButton()}
@@ -239,14 +228,16 @@
 							aria-label={m['features.words.inbox.filters.open_aria']()}
 							title={m['features.words.inbox.filters.open_aria']()}
 							class={cn(
-								'inline-flex size-[40px] shrink-0 items-center justify-center rounded-control border transition-colors',
-								'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20',
-								filtersState.hasActiveFilters
-									? 'border-line bg-accent-soft text-ink'
-									: 'border-line bg-surface text-ink-muted hover:bg-accent-soft hover:text-ink'
+								buttonShapeClasses,
+								'inline-flex size-10 shrink-0 cursor-pointer items-center justify-center p-0',
+								getButtonTypeVariantClasses('OUTLINED', 'TEXT', false),
+								filtersState.hasActiveFilters && 'border-ink bg-accent-soft'
 							)}
 						>
-							<ListFilter class="size-4 shrink-0" aria-hidden="true" />
+							<ListFilter
+								class={cn('size-4 shrink-0', getButtonTextColorClasses('OUTLINED', 'TEXT', false))}
+								aria-hidden="true"
+							/>
 						</button>
 					{/snippet}
 				</Popover.Trigger>
@@ -260,9 +251,9 @@
 						collisionPadding={16}
 						class="overlay-surface z-50 w-[min(20rem,calc(100vw-2rem))] border border-line p-3"
 					>
-						<h3 class="mb-3 text-sm font-semibold text-ink">
+						<h2 class="heading-6 mb-3">
 							{m['features.words.inbox.filters.popover_title']()}
-						</h3>
+						</h2>
 
 						<div class="flex flex-col gap-2">
 							{@render wordTypeFilter('w-full min-w-0')}
@@ -289,23 +280,25 @@
 			bind:value={filtersState.filters.search}
 			type="search"
 			placeholder={m['features.words.inbox.filters.search_placeholder']()}
-			class="min-w-[12rem] flex-1 basis-[16rem]"
+			class="w-full sm:min-w-[12rem] sm:flex-1 sm:basis-[16rem]"
 			leftAdornment={SearchIcon}
 		/>
 
-		<div class="w-[180px] min-w-0 shrink-0">
+		<div class="min-w-0 flex-1 basis-[10rem] sm:w-[180px] sm:flex-none">
 			{@render wordTypeFilter('w-full min-w-0')}
 		</div>
 
-		<div class="w-[200px] min-w-0 shrink-0">
+		<div class="min-w-0 flex-1 basis-[10rem] sm:w-[200px] sm:flex-none">
 			{@render extraMarkFilter('w-full min-w-0')}
 		</div>
 
-		<div class="w-[180px] min-w-0 shrink-0">
+		<div class="min-w-0 flex-1 basis-[10rem] sm:w-[180px] sm:flex-none">
 			{@render bankFilter('w-full min-w-0')}
 		</div>
 
-		{@render bookmarkedOnlyToggle()}
-		{@render clearFiltersButton()}
+		<div class="flex shrink-0 items-center gap-2">
+			{@render bookmarkedOnlyToggle()}
+			{@render clearFiltersButton()}
+		</div>
 	</div>
 {/if}

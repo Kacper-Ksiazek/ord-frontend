@@ -22,10 +22,12 @@ export interface TabsProps {
 	class?: string;
 	/**
 	 * Opt-in ARIA tabpanel linkage: each tab gets `id` = `getTabId(idPrefix, tab.id)` and
-	 * `aria-controls` = `getTabPanelId(idPrefix, tab.id)`. The consumer renders the active panel with
+	 * `aria-controls` (selected tab only, since inactive panels are not rendered) = `getTabPanelId(idPrefix, tab.id)`. The consumer renders the active panel with
 	 * `role="tabpanel"`, `id={getTabPanelId(...)}` and `aria-labelledby={getTabId(...)}`.
 	 */
 	idPrefix?: string;
+	/** Accessible name of the tablist (use when the tabs are not labelled by nearby visible text) */
+	ariaLabel?: string;
 	/** Stable selector for E2E tests — applied to the tablist container */
 	dataTestId?: string;
 }
