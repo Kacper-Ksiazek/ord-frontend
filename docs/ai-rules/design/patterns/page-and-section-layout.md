@@ -18,12 +18,17 @@ Build on shared layout primitives in `$lib/components` (Storybook: `Components/L
 ## Page header (every screen except home)
 
 Compact and left-aligned, then the content starts. People open these screens every day, so there
-is no hero, no entrance animation, and no boxed icon tile.
+is no hero and no entrance animation.
 
-- `<h1 class="heading-3">` with an optional one-line `text-sm text-ink-muted tabular-nums` subtitle
-  that states a count or status, not a description.
-- Actions on the right of the title row (`flex flex-wrap items-center justify-between gap-4`): at
-  most one primary pill. View switches use the shared `Tabs`.
+- Use **`PageHeader`** (`$lib/components/layout`, Storybook `Components/Layout/Page Header`): a
+  `heading-3` title (`h1`; `headingLevel={2}` only when another h1 exists) with an optional
+  one-line `text-sm text-ink-muted tabular-nums` subtitle that states a count or status, not a
+  description.
+- Pass an identifying `icon` (Lucide) on every app page: a small `size-12 rounded-control
+bg-accent-soft` tile that helps tell pages apart. It shows from `sm` up and is hidden on phones to
+  save space. Not on home, login, or the session HUD.
+- Actions go in the `actions` snippet on the right of the title row: at most one primary button.
+  View switches use the shared `Tabs`.
 - Toolbars (search, filters) go directly under the header in one `flex flex-wrap gap-2` row, with
   `border-b border-line-subtle pb-4` only when a long list follows.
 
@@ -52,10 +57,11 @@ summary content stays **session-level**; live per-item detail stays in the prima
 <PageContentContainer>
 	<ContentCard data-testid={E2E_TEST_IDS.conversations.page}>
 		<Breadcrumb class="mb-6" crumbs={[/* home, section */]} />
-		<div class="flex flex-wrap items-center justify-between gap-4">
-			<h1 class="heading-3">{m['…page_title']()}</h1>
-			<Button variant="PRIMARY" onClick={create}>{m['…new']()}</Button>
-		</div>
+		<PageHeader icon={MessageSquare} title={m['…page_title']()}>
+			{#snippet actions()}
+				<Button variant="PRIMARY" onClick={create}>{m['…new']()}</Button>
+			{/snippet}
+		</PageHeader>
 		<!-- filters + body -->
 	</ContentCard>
 </PageContentContainer>
@@ -77,5 +83,5 @@ summary content stays **session-level**; live per-item detail stays in the prima
 	</div>
 	<h1 class="text-2xl font-bold">Conversations</h1>
 </div>
-<!-- boxed icon tile, off-scale radius, bold title instead of heading-3 -->
+<!-- hand-rolled header: off-scale tile size and radius, tile on phones, bold title instead of heading-3; use PageHeader -->
 ```

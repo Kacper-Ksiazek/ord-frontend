@@ -17,9 +17,9 @@
 	import { Breadcrumb } from '$lib/components/navigation/breadcrumb';
 	import * as m from '$lib/paraglide/messages.js';
 	import { Button } from '$lib/components/buttons/button';
-	import { Panel } from '$lib/components/layout';
+	import { PageHeader, Panel } from '$lib/components/layout';
 	import { Tabs, getTabId, getTabPanelId } from '$lib/components/navigation/tabs';
-	import { LayoutList, Plus, Sparkles } from 'lucide-svelte';
+	import { LayoutList, MessageSquare, Plus, Sparkles } from 'lucide-svelte';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import { preserveModalQueryParam } from '$lib/utils/url/modal-query';
 	import ConversationActivitySectionSkeleton from './components/conversation-activity/conversation-activity-section-skeleton.svelte';
@@ -111,17 +111,13 @@
 					]}
 				/>
 
-				<header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-					<div class="min-w-0">
-						<h1 class="heading-3" data-testid={E2E_TEST_IDS.conversations.heading}>
-							{m['features.conversation.list.heading']()}
-						</h1>
-						<p class="text-sm text-ink-muted">
-							{headerDescription}
-						</p>
-					</div>
-
-					<div class="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
+				<PageHeader
+					icon={MessageSquare}
+					title={m['features.conversation.list.heading']()}
+					subtitle={headerDescription}
+					headingTestId={E2E_TEST_IDS.conversations.heading}
+				>
+					{#snippet actions()}
 						<Tabs
 							class="min-w-0"
 							tabs={viewTabs}
@@ -141,8 +137,8 @@
 							<Plus class="size-4 shrink-0" aria-hidden="true" />
 							{m['features.conversation.list.new_conversation']()}
 						</Button>
-					</div>
-				</header>
+					{/snippet}
+				</PageHeader>
 			</div>
 
 			<div

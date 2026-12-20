@@ -129,7 +129,7 @@
   Previous/Start (`MultiStepForm` `finalStepNavigationInFooter={false}`) in a two-column summary, Start
   disabled until the interlocutor exists, name skeleton while generating, `Skeleton` forwards aria.
   Only #75's own tabs component was dropped (shared `Tabs` covers it).
-- **5d Words screens (done).** Compact header (`heading-3` h1, count-free subtitle, no icon tile) with the
+- **5d Words screens (done).** Compact header (`heading-3` h1, count-free subtitle; icon tile restored via `PageHeader`, see 5h) with the
   shared segmented `Tabs` (new optional `ariaLabel`; tabpanel linked via `idPrefix`) replacing the
   hand-rolled view toggle. Toolbar uses `Button` (new `pressed` prop = `aria-pressed`, selected look
   `border-ink bg-accent-soft`) for "bookmarked only", `IconButton` for clear, shared pill classes for the
@@ -139,7 +139,7 @@
   analytics is one `Panel` with a divided metric strip; recommendations is a dashed coming-soon `Panel` +
   `Pill`. Below `lg` the open detail replaces the list (the 360px split overflowed 390px and made the
   tour step `word-detail` time out: the detail column collapsed to zero width). Baselines: button.
-- **5e Conversations list (done).** Same header as words (`heading-3` h1, no icon tile) with the shared
+- **5e Conversations list (done).** Same header as words (`heading-3` h1; icon tile restored via `PageHeader`, see 5h) with the shared
   `Tabs` (`conversations-view-toggle-tab-{list,summary}`, linked tabpanel) replacing the hand-rolled
   toggle, pill `New conversation` button. Filters: search full width on phones, selects in
   `basis` wrappers, clear is an `IconButton` (reset icon, disabled without active filters) instead of a red
@@ -148,7 +148,7 @@
   inside `Panel`. Row menu trigger is a round ghost button. Activity: heatmap and stats on the card radius,
   heatmap months scroll horizontally inside the card (no page overflow at 390px), `text-xs` labels, summary
   error is a `Panel`. No shared story changed, so no baseline update.
-- **5f Explain pages (done).** History: `heading-3` h1 + subtitle (no icon tile), rows grouped by recency
+- **5f Explain pages (done).** History: `heading-3` h1 + subtitle (icon tile restored via `PageHeader`, see 5h), rows grouped by recency
   (`heading-5 text-ink-muted` h2 per bucket, new `history_buckets` messages) in one `Panel` with `divide-y` flat
   rows (round emoji tile, semibold phrase, muted time), skeleton and error/empty `StatusPanel` inside `Panel`,
   focus moves to the neighbouring row (or the list) after a removal. Explain: back is an `IconButton`, history
@@ -158,6 +158,13 @@
   `accent-soft` (no nested bordered boxes), result card on `rounded-card`. Streaming text lost `aria-live`
   (it re-announced every token); a single `role=status` line announces explaining / explanation ready. No
   shared story changed, so no baseline update.
+
+- **5h Page header icon + login subtitle (done, PR review).** Owner preferred the old headers with an identifying
+  icon. New shared `PageHeader` (`Components/Layout/Page Header`): `heading-3` title, muted subtitle, `actions`
+  snippet, `size-12 rounded-control bg-accent-soft` icon tile shown from `sm` up and hidden on phones. Adopted on
+  words inbox (BookOpen), conversations list (MessageSquare), explain history (History) and the create wizard
+  (MultiStepForm `icon` prop, MessageSquare). Not applied: home hero, login, session HUD, explain answer (its h1 is
+  the phrase, not a page title), error screen. Login subtitle lost `text-balance` (back to `leading-6`, wide lines).
 - **5g Login, landing v2 debt, i18n leftovers (done).** Login: `heading-2` h1 (was arbitrary 32px), the
   error container has an id and is referenced by `aria-describedby` on the email input and the OTP group
   (`OtpInput` gained an optional `ariaDescribedBy`, `aria-invalid` on digits when in error), OTP group and

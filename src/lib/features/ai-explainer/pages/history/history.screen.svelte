@@ -2,7 +2,8 @@
 	import { tick } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { authStore } from '$auth/stores';
-	import { Panel } from '$lib/components/layout';
+	import { History } from 'lucide-svelte';
+	import { PageHeader, Panel } from '$lib/components/layout';
 	import { Breadcrumb } from '$lib/components/navigation/breadcrumb';
 	import { PageContentContainer } from '$lib/components/utils/page-content-container';
 	import ContentCard from '$lib/components/utils/content-card.svelte';
@@ -60,14 +61,11 @@
 				]}
 			/>
 
-			<header class="min-w-0">
-				<h1 class="heading-3">
-					{m['features.ai-explainer.explain-popover.history_title']()}
-				</h1>
-				<p class="text-sm text-ink-muted">
-					{m['features.ai-explainer.explain-popover.history_description']()}
-				</p>
-			</header>
+			<PageHeader
+				icon={History}
+				title={m['features.ai-explainer.explain-popover.history_title']()}
+				subtitle={m['features.ai-explainer.explain-popover.history_description']()}
+			/>
 		</div>
 
 		{#if explanationsQuery.isError}
