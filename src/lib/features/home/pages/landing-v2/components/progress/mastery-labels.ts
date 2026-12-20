@@ -1,5 +1,5 @@
 import * as m from '$lib/paraglide/messages.js';
-import type { MasteryLevel } from './progress-demo-data';
+import type { MasteryLevel } from './mastery';
 
 const LABELS: Record<MasteryLevel, () => string> = {
 	0: m['features.home.landing-v2.progress.mastery_levels.new'],

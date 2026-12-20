@@ -3,10 +3,10 @@
 	import { cn } from '$lib/utils/cn';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import * as m from '$lib/paraglide/messages.js';
-	import type { DemoProgressOverview } from './progress-demo-data';
+	import type { ProgressOverviewView } from './normalize-progress-overview';
 
 	interface Props {
-		overview: DemoProgressOverview;
+		overview: Pick<ProgressOverviewView, 'xp' | 'streak'>;
 	}
 
 	let { overview }: Props = $props();

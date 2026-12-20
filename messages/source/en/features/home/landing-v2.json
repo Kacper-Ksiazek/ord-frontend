@@ -35,7 +35,6 @@
 	"recent_words_empty_action": "Add your first words",
 	"progress": {
 		"title": "Your progress",
-		"demo_badge": "Demo · static data",
 		"week": "Week {week}",
 		"level": "Level {level}",
 		"xp_today": "+{xp} XP today",
@@ -45,12 +44,7 @@
 		"streak": "{count}-day streak",
 		"streak_best": "Best: {count} days",
 		"streak_days_label": "Last {total} days: active on {active}",
-		"review_title": "Up next for review",
 		"review_due": "{count} words due today",
-		"review_start": "Start review",
-		"review_not_reviewed": "Not reviewed yet",
-		"review_accuracy": "{percent}% correct",
-		"review_next_in": "Correct → next in {days}d",
 		"mastery_title": "Vocabulary mastery",
 		"mastery_summary": "{total} words · {percent}% mastered · +{week} this week",
 		"mastery_bar_label": "Words by mastery level",
@@ -68,6 +62,30 @@
 		"goals_title": "Goals",
 		"goals_today": "Today",
 		"goals_this_week": "This week",
-		"activity_title": "Recent activity"
+		"activity_title": "Recent activity",
+		"achievements": {
+			"words_added_daily_10": "Add 10 words today",
+			"words_mastered_daily_10": "Master 10 words today",
+			"words_added_weekly_50": "Add 50 words this week",
+			"words_mastered_weekly_30": "Master 30 words this week"
+		},
+		"activity": {
+			"game_words_typing": "Words typing",
+			"game_crossword": "Crossword",
+			"game_sentences_writing": "Sentences writing",
+			"difficulty_easy": "Easy",
+			"difficulty_medium": "Medium",
+			"difficulty_hard": "Hard",
+			"game_completed": "{game} completed",
+			"game_detail": "Grade {grade} · {difficulty}",
+			"word_mastered": "Mastered “{word}”",
+			"word_mastered_detail": "After {reviews} reviews in {days} days",
+			"words_added": "Added {count} words",
+			"achievement_detail": "Goal unlocked · {period}"
+		},
+		"activity_empty": "No activity yet. Add words or play a game to earn XP.",
+		"load_error": "Could not load your progress.",
+		"retry": "Try again",
+		"activity_error": "Could not load recent activity."
 	}
 }

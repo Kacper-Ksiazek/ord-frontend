@@ -9,9 +9,9 @@
 	import type { WordListItem } from '$words';
 	import type { LanguageName } from '$lib/types/core/domain/languages';
 	import * as m from '$lib/paraglide/messages.js';
-	import MasteryPips from './progress-demo/mastery-pips.svelte';
-	import { masteryLevelLabel } from './progress-demo/mastery-labels';
-	import { demoMasteryForWord } from './progress-demo/progress-demo-data';
+	import MasteryPips from './progress/mastery-pips.svelte';
+	import { masteryLevelLabel } from './progress/mastery-labels';
+	import { toMasteryLevel } from './progress/mastery';
 
 	interface Props {
 		word: WordListItem;
@@ -26,9 +26,16 @@
 	const sourceWord = $derived(word.sourceWord ?? '');
 	const definition = $derived(word.definition?.trim() || word.translation?.trim() || sourceWord);
 
-	// DEMO ONLY: fake mastery until the API exposes masteryLevel / nextReviewAt.
-	const mastery = $derived(demoMasteryForWord(id || sourceWord));
-	const isDue = $derived(mastery.dueInDays <= 0);
+	const MS_PER_DAY = 86_400_000;
+
+	// Words without spaced-repetition progress yet count as new and due. Due-ness is derived from
+	// `nextReviewAt`: the API serializes the flag as `isDue`, which the generated types call `due`.
+	const masteryLevel = $derived(toMasteryLevel(word.progress?.masteryLevel));
+	const msUntilReview = $derived(
+		word.progress?.nextReviewAt ? Date.parse(word.progress.nextReviewAt) - Date.now() : 0
+	);
+	const isDue = $derived(msUntilReview <= 0);
+	const dueInDays = $derived(Math.max(1, Math.ceil(msUntilReview / MS_PER_DAY)));
 
 	let examples = $state<ReturnType<typeof PhraseExamplesStream> | null>(null);
 
@@ -64,8 +71,8 @@
 
 		<div class="flex items-center justify-between gap-3 text-xs">
 			<span class="flex min-w-0 items-center gap-2 text-ink-muted">
-				<MasteryPips level={mastery.level} />
-				{masteryLevelLabel(mastery.level)}
+				<MasteryPips level={masteryLevel} />
+				{masteryLevelLabel(masteryLevel)}
 			</span>
 			<span
 				class={cn(
@@ -75,7 +82,7 @@
 			>
 				{isDue
 					? m['features.home.landing-v2.progress.due_today']()
-					: m['features.home.landing-v2.progress.review_in']({ days: mastery.dueInDays })}
+					: m['features.home.landing-v2.progress.review_in']({ days: dueInDays })}
 			</span>
 		</div>
 	</header>

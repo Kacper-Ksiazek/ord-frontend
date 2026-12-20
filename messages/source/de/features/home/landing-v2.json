@@ -35,7 +35,6 @@
 	"recent_words_empty_action": "Erste Wörter hinzufügen",
 	"progress": {
 		"title": "Dein Fortschritt",
-		"demo_badge": "Demo · statische Daten",
 		"week": "Woche {week}",
 		"level": "Level {level}",
 		"xp_today": "+{xp} XP heute",
@@ -45,12 +44,7 @@
 		"streak": "{count} Tage in Folge",
 		"streak_best": "Rekord: {count} Tage",
 		"streak_days_label": "Letzte {total} Tage: an {active} aktiv",
-		"review_title": "Als Nächstes wiederholen",
 		"review_due": "Heute fällig: {count}",
-		"review_start": "Wiederholung starten",
-		"review_not_reviewed": "Noch nicht wiederholt",
-		"review_accuracy": "{percent}% richtig",
-		"review_next_in": "Richtig → nächste in {days} T",
 		"mastery_title": "Wortschatz-Beherrschung",
 		"mastery_summary": "{total} Wörter · {percent}% beherrscht · +{week} diese Woche",
 		"mastery_bar_label": "Wörter nach Beherrschungsstufe",
@@ -68,6 +62,30 @@
 		"goals_title": "Ziele",
 		"goals_today": "Heute",
 		"goals_this_week": "Diese Woche",
-		"activity_title": "Letzte Aktivität"
+		"activity_title": "Letzte Aktivität",
+		"achievements": {
+			"words_added_daily_10": "Füge heute 10 Wörter hinzu",
+			"words_mastered_daily_10": "Meistere heute 10 Wörter",
+			"words_added_weekly_50": "Füge diese Woche 50 Wörter hinzu",
+			"words_mastered_weekly_30": "Meistere diese Woche 30 Wörter"
+		},
+		"activity": {
+			"game_words_typing": "Wörter tippen",
+			"game_crossword": "Kreuzworträtsel",
+			"game_sentences_writing": "Sätze schreiben",
+			"difficulty_easy": "Leicht",
+			"difficulty_medium": "Mittel",
+			"difficulty_hard": "Schwer",
+			"game_completed": "{game} abgeschlossen",
+			"game_detail": "Note {grade} · {difficulty}",
+			"word_mastered": "„{word}“ gemeistert",
+			"word_mastered_detail": "Nach {reviews} Wiederholungen in {days} Tagen",
+			"words_added": "{count} Wörter hinzugefügt",
+			"achievement_detail": "Ziel erreicht · {period}"
+		},
+		"activity_empty": "Noch keine Aktivität. Füge Wörter hinzu oder spiele ein Spiel, um XP zu sammeln.",
+		"load_error": "Fortschritt konnte nicht geladen werden.",
+		"retry": "Erneut versuchen",
+		"activity_error": "Letzte Aktivität konnte nicht geladen werden."
 	}
 }

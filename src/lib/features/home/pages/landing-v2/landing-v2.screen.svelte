@@ -10,7 +10,7 @@
 	import LandingV2RecentWords from './components/landing-v2-recent-words.svelte';
 	import LandingV2QuickActions from './components/landing-v2-quick-actions.svelte';
 	import LandingV2Welcome from './components/landing-v2-welcome.svelte';
-	import ProgressDemoSection from './components/progress-demo/progress-demo-section.svelte';
+	import ProgressSection from './components/progress/progress-section.svelte';
 
 	/** The words list is ordered newest first, so the first page holds the latest words. */
 	const RECENT_WORDS_COUNT = 6;
@@ -36,7 +36,7 @@
 				<LandingV2QuickActions {wordsTotal} />
 			</LandingV2Welcome>
 
-			<ProgressDemoSection>
+			<ProgressSection {language}>
 				{#snippet afterOverview()}
 					{#if wordsQuery.isError}
 						<StatusPanel
@@ -58,7 +58,7 @@
 						/>
 					{/if}
 				{/snippet}
-			</ProgressDemoSection>
+			</ProgressSection>
 		</div>
 	</ContentCard>
 </PageContentContainer>

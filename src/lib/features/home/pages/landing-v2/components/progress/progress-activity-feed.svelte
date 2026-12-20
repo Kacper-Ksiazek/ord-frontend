@@ -4,22 +4,26 @@
 	import { cn } from '$lib/utils/cn';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import * as m from '$lib/paraglide/messages.js';
-	import type { DemoActivityEvent, DemoActivityKind } from './progress-demo-data';
+	import type { ActivityEvent } from '$home/types';
+	import { describeActivityEvent } from './describe-activity-event';
 
 	interface Props {
-		events: DemoActivityEvent[];
+		events: ActivityEvent[];
+		/** Set when the feed request failed, so an empty list is not mistaken for "no activity". */
+		isError?: boolean;
+		onRetry?: () => void;
 	}
 
-	let { events }: Props = $props();
+	let { events, isError = false, onRetry }: Props = $props();
 
-	const KIND_ICON: Record<DemoActivityKind, Component<{ class?: string }>> = {
+	const KIND_ICON: Record<NonNullable<ActivityEvent['kind']>, Component<{ class?: string }>> = {
 		GAME_COMPLETED: Gamepad2 as unknown as Component<{ class?: string }>,
 		WORD_MASTERED: GraduationCap as unknown as Component<{ class?: string }>,
 		WORD_ADDED: CirclePlus as unknown as Component<{ class?: string }>,
 		ACHIEVEMENT_UNLOCKED: Award as unknown as Component<{ class?: string }>
 	};
 
-	const KIND_BUBBLE: Record<DemoActivityKind, string> = {
+	const KIND_BUBBLE: Record<NonNullable<ActivityEvent['kind']>, string> = {
 		GAME_COMPLETED: 'bg-accent-soft text-ink',
 		WORD_MASTERED: 'bg-score-perfect-soft text-ink',
 		WORD_ADDED: 'bg-highlight/70 text-ink',
@@ -30,8 +34,7 @@
 		new Intl.DateTimeFormat(getLocale(), {
 			weekday: 'short',
 			hour: '2-digit',
-			minute: '2-digit',
-			timeZone: 'UTC'
+			minute: '2-digit'
 		})
 	);
 </script>
@@ -44,26 +47,46 @@
 		</h3>
 	</header>
 
+	{#if isError}
+		<div class="flex flex-wrap items-center justify-between gap-2 text-sm text-ink-muted">
+			<p>{m['features.home.landing-v2.progress.activity_error']()}</p>
+			{#if onRetry}
+				<button
+					type="button"
+					class="font-medium text-ink underline underline-offset-2"
+					onclick={onRetry}
+				>
+					{m['features.home.landing-v2.progress.retry']()}
+				</button>
+			{/if}
+		</div>
+	{:else if events.length === 0}
+		<p class="text-sm text-ink-muted">
+			{m['features.home.landing-v2.progress.activity_empty']()}
+		</p>
+	{/if}
+
 	<ol class="flex flex-col gap-3">
 		{#each events as event (event.id)}
-			{@const Icon = KIND_ICON[event.kind]}
+			{@const kind = event.kind ?? 'GAME_COMPLETED'}
+			{@const Icon = KIND_ICON[kind]}
+			{@const description = describeActivityEvent(event)}
 			<li class="flex items-start gap-3">
 				<span
-					class={cn(
-						'flex size-8 shrink-0 items-center justify-center rounded-full',
-						KIND_BUBBLE[event.kind]
-					)}
+					class={cn('flex size-8 shrink-0 items-center justify-center rounded-full', KIND_BUBBLE[kind])}
 					aria-hidden="true"
 				>
 					<Icon class="size-4" />
 				</span>
 				<div class="min-w-0 flex-1">
-					<p class="truncate text-sm font-medium text-ink">{event.title}</p>
-					<p class="text-xs text-ink-muted">
-						{event.detail} · {timeFormat.format(new Date(event.at))}
+					<p class="truncate text-sm font-medium text-ink">{description.title}</p>
+					<p class="text-xs break-words text-ink-muted">
+						{[description.detail, event.at ? timeFormat.format(new Date(event.at)) : '']
+							.filter(Boolean)
+							.join(' · ')}
 					</p>
 				</div>
-				{#if event.xp > 0}
+				{#if (event.xp ?? 0) > 0}
 					<span class="shrink-0 pt-0.5 text-sm font-semibold text-ink tabular-nums">
 						+{event.xp} XP
 					</span>

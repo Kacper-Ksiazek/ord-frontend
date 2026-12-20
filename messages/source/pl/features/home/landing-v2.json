@@ -35,7 +35,6 @@
 	"recent_words_empty_action": "Dodaj pierwsze słówka",
 	"progress": {
 		"title": "Twoje postępy",
-		"demo_badge": "Demo · dane statyczne",
 		"week": "Tydzień {week}",
 		"level": "Poziom {level}",
 		"xp_today": "+{xp} XP dziś",
@@ -45,12 +44,7 @@
 		"streak": "Seria: {count} dni",
 		"streak_best": "Rekord: {count} dni",
 		"streak_days_label": "Ostatnie {total} dni: aktywność w {active}",
-		"review_title": "Do powtórki",
 		"review_due": "Do powtórki dziś: {count}",
-		"review_start": "Zacznij powtórkę",
-		"review_not_reviewed": "Jeszcze nie powtarzane",
-		"review_accuracy": "{percent}% poprawnych",
-		"review_next_in": "Poprawnie → kolejna za {days} d",
 		"mastery_title": "Opanowanie słownictwa",
 		"mastery_summary": "Słówka: {total} · opanowane {percent}% · +{week} w tym tygodniu",
 		"mastery_bar_label": "Słówka według poziomu opanowania",
@@ -68,6 +62,30 @@
 		"goals_title": "Cele",
 		"goals_today": "Dziś",
 		"goals_this_week": "W tym tygodniu",
-		"activity_title": "Ostatnia aktywność"
+		"activity_title": "Ostatnia aktywność",
+		"achievements": {
+			"words_added_daily_10": "Dodaj dziś 10 słówek",
+			"words_mastered_daily_10": "Opanuj dziś 10 słówek",
+			"words_added_weekly_50": "Dodaj 50 słówek w tym tygodniu",
+			"words_mastered_weekly_30": "Opanuj 30 słówek w tym tygodniu"
+		},
+		"activity": {
+			"game_words_typing": "Wpisywanie słówek",
+			"game_crossword": "Krzyżówka",
+			"game_sentences_writing": "Pisanie zdań",
+			"difficulty_easy": "Łatwy",
+			"difficulty_medium": "Średni",
+			"difficulty_hard": "Trudny",
+			"game_completed": "Ukończono: {game}",
+			"game_detail": "Ocena {grade} · {difficulty}",
+			"word_mastered": "Opanowano „{word}”",
+			"word_mastered_detail": "Po {reviews} powtórkach w {days} dni",
+			"words_added": "Dodano słówek: {count}",
+			"achievement_detail": "Cel osiągnięty · {period}"
+		},
+		"activity_empty": "Brak aktywności. Dodaj słówka lub zagraj w grę, aby zdobyć XP.",
+		"load_error": "Nie udało się wczytać postępów.",
+		"retry": "Spróbuj ponownie",
+		"activity_error": "Nie udało się wczytać ostatniej aktywności."
 	}
 }

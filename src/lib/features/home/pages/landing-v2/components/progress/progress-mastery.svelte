@@ -3,21 +3,20 @@
 	import { GraduationCap } from 'lucide-svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import { masteryLevelLabel } from './mastery-labels';
-	import {
-		MASTERY_LEVEL_BG,
-		type DemoProgressOverview,
-		type MasteryLevel
-	} from './progress-demo-data';
+	import { MASTERY_LEVEL_BG, type MasteryLevel } from './mastery';
+	import type { ProgressOverviewView } from './normalize-progress-overview';
 
 	interface Props {
-		mastery: DemoProgressOverview['mastery'];
+		mastery: ProgressOverviewView['mastery'];
 	}
 
 	let { mastery }: Props = $props();
 
 	const levels = [0, 1, 2, 3, 4, 5] as const satisfies readonly MasteryLevel[];
 	const total = $derived(mastery.distribution.reduce((sum, count) => sum + count, 0));
-	const masteredPercent = $derived(Math.round((mastery.masteredTotal / total) * 100));
+	const masteredPercent = $derived(
+		total === 0 ? 0 : Math.round((mastery.masteredTotal / total) * 100)
+	);
 	const barLabel = $derived(
 		`${m['features.home.landing-v2.progress.mastery_bar_label']()}: ${levels
 			.map((level) => `${masteryLevelLabel(level)} ${mastery.distribution[level]}`)
@@ -43,6 +42,9 @@
 						percent: masteredPercent,
 						week: mastery.masteredThisWeek
 					})}
+				</p>
+				<p class="text-sm text-ink-muted tabular-nums">
+					{m['features.home.landing-v2.progress.review_due']({ count: mastery.dueToday })}
 				</p>
 			</div>
 		</div>

@@ -2,7 +2,7 @@
 	import { cn } from '$lib/utils/cn';
 	import * as m from '$lib/paraglide/messages.js';
 	import { masteryLevelLabel } from './mastery-labels';
-	import { MASTERY_LEVEL_BG, MASTERY_MAX_LEVEL, type MasteryLevel } from './progress-demo-data';
+	import { MASTERY_LEVEL_BG, MASTERY_MAX_LEVEL, type MasteryLevel } from './mastery';
 
 	interface Props {
 		level: MasteryLevel;
