@@ -22,6 +22,7 @@
 	import { AmbientBackground } from '$lib/components/utils/ambient-background';
 	import { loginDeepLinkKey, parseLoginDeepLink } from './utils/parse-login-deep-link';
 
+	const errorId = 'login-error';
 	const loginCopyIntro = introStagger({ startDelay: 0.28, interval: 0.08 });
 
 	// Crossfade between steps: old step fades out, new one fades in after it.
@@ -236,23 +237,20 @@
 <AmbientBackground />
 
 <div class="relative z-10 mx-auto w-full max-w-sm px-4" data-testid={E2E_TEST_IDS.login.page}>
-	<div class="mb-8 flex justify-center">
+	<div class="mb-6 flex justify-center">
 		<OrdLogo size="xl" animate id="login-ord-logo" />
 	</div>
 
 	<div {@attach loginCopyIntro}>
-		<h1
-			data-intro
-			class="mb-2 text-center text-[32px] font-medium leading-10 tracking-tight text-ink"
-		>
+		<h1 data-intro class="heading-2 mb-2 text-center">
 			{step === 'email' ? m['auth.login.title']() : m['auth.login.verify_otp_title']()}
 		</h1>
-		<p data-intro class="mb-8 text-center text-base leading-6 text-ink-muted">
+		<p data-intro class="mb-8 text-center text-base text-balance text-ink-muted">
 			{step === 'email' ? m['auth.login.email_subtitle']() : m['auth.login.otp_subtitle']({ email })}
 		</p>
 
 		{#if error}
-			<div class="mb-4" data-testid={E2E_TEST_IDS.login.error}>
+			<div class="mb-4" id={errorId} data-testid={E2E_TEST_IDS.login.error}>
 				<Alert>
 					<span class="font-medium">{m['auth.login.error_prefix']()}</span>
 					{error}
@@ -284,6 +282,7 @@
 								adornmentClass="w-5 h-5"
 								placeholder={m['auth.login.email_placeholder']()}
 								ariaLabel={m['auth.login.email_placeholder']()}
+								ariaDescribedBy={error ? errorId : undefined}
 							/>
 
 							<Button
@@ -317,6 +316,7 @@
 								bind:value={otpCode}
 								oncomplete={handleOtpComplete}
 								error={!!error}
+								ariaDescribedBy={error ? errorId : undefined}
 								disabled={isOtpVerificationPending}
 							/>
 							<p class="text-center text-base text-ink-muted">

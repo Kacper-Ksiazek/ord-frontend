@@ -4,4 +4,6 @@ export interface OtpInputProps {
 	oncomplete?: (value: string) => void;
 	disabled?: boolean;
 	error?: boolean;
+	/** Id of the element describing the group (e.g. the login error). */
+	ariaDescribedBy?: string;
 }

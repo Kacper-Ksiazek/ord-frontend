@@ -3,13 +3,15 @@
 	import type { OtpInputProps } from './otp-input.interface';
 	import { E2E_TEST_IDS } from '$auth/testing/test-ids';
 	import { cn } from '$lib/utils/cn';
+	import { m } from '$lib/paraglide/messages.js';
 
 	let {
 		value = $bindable(''),
 		onchange,
 		oncomplete,
 		disabled = false,
-		error = false
+		error = false,
+		ariaDescribedBy
 	}: OtpInputProps = $props();
 
 	const LENGTH = 6;
@@ -115,9 +117,10 @@
 </script>
 
 <div
-	class="flex gap-2 justify-center"
+	class="flex justify-center gap-2"
 	role="group"
-	aria-label="OTP Input"
+	aria-label={m['auth.login.otp_group_label']()}
+	aria-describedby={ariaDescribedBy}
 	data-testid={E2E_TEST_IDS.login.otpInput}
 >
 	{#each digits as digit, index (index)}
@@ -134,16 +137,17 @@
 			onfocus={handleFocus}
 			{disabled}
 			class={cn(
-				'h-14 w-12 rounded-control border text-center text-2xl font-medium outline-none transition-colors',
-				'text-ink',
+				'h-14 w-12 min-w-0 flex-1 max-w-12 rounded-control border text-center text-2xl font-medium transition-colors',
+				'text-ink focus-visible:outline-2 focus-visible:outline-offset-2',
 				error
-					? 'border-danger focus:border-danger focus:ring-2 focus:ring-danger/25'
-					: 'border-line focus:border-ink focus:ring-2 focus:ring-ink/20',
+					? 'border-danger focus-visible:outline-danger'
+					: 'border-line focus:border-ink focus-visible:outline-ink',
 				disabled && 'cursor-not-allowed bg-accent-soft opacity-60',
 				!disabled && (digit ? 'bg-surface' : 'bg-accent-soft'),
 				digit && !error && 'border-ink/40'
 			)}
-			aria-label="Digit {index + 1}"
+			aria-label={m['auth.login.otp_digit_label']({ index: index + 1 })}
+			aria-invalid={error ? true : undefined}
 		/>
 	{/each}
 </div>
