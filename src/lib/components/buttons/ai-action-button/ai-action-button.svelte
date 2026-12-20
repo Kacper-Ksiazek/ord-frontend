@@ -43,7 +43,9 @@
 				!disabled && 'hover:bg-accent-soft',
 				disabled && 'cursor-not-allowed border-line bg-accent-soft text-ink-subtle'
 			)}
+			{disabled}
 			aria-hidden={opts?.['aria-hidden']}
+			tabindex={opts?.['aria-hidden'] ? -1 : undefined}
 			onclick={disabled || opts?.['aria-hidden'] ? undefined : rest.onclick}
 		>
 			<Sparkles class="size-4 shrink-0 text-accent" aria-hidden="true" />

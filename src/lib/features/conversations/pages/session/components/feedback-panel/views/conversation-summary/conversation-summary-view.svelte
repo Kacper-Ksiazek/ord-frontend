@@ -87,7 +87,6 @@
 			dataTestId={E2E_TEST_IDS.session.feedbackSummaryTabs}
 			tabs={mainTabs}
 			bind:activeTab={sidepanelContext.summaryTab}
-			activeColor="primary"
 			variant="outlined"
 			class="mb-6 flex-wrap"
 		/>

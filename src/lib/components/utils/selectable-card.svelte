@@ -51,6 +51,7 @@
 	role="button"
 	tabindex={disabled ? -1 : 0}
 	aria-disabled={disabled}
+	aria-pressed={isSelected}
 	onclick={(e) => {
 		if (disabled || isFromNestedButton(e.target)) return;
 		onclick();

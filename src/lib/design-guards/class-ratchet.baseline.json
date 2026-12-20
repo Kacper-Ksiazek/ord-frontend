@@ -1,11 +1,6 @@
 {
 	"off-scale-radius": {
 		"lib/components/cards/line-chart-card/line-chart-card.svelte": 1,
-		"lib/components/forms/auto-height-textarea/auto-height-textarea.svelte": 1,
-		"lib/components/forms/dropdown-multi-select/dropdown-multi-select.svelte": 1,
-		"lib/components/forms/dropdown-select/dropdown-select.svelte": 1,
-		"lib/components/keyboard/hotkey-kbd/hotkey-kbd.svelte": 1,
-		"lib/components/navigation/tabs/tabs.svelte": 1,
 		"lib/components/scores/rounded-boxes-score/rounded-boxes-score.svelte": 1,
 		"lib/components/utils/ai-skeleton.svelte": 1,
 		"lib/components/utils/loader/loader.svelte": 1,
@@ -62,10 +57,8 @@
 		"lib/features/words/shared/components/capture-words-popover/capture-words-popover.svelte": 3
 	},
 	"legacy-brand-color": {
-		"lib/components/navigation/tabs/tabs.svelte": 10,
 		"lib/components/playback-progress-bar/playback-progress-bar.svelte": 1,
 		"lib/components/utils/loader/loader.svelte": 1,
-		"lib/components/utils/multi-step-form/multi-step-form.svelte": 4,
 		"lib/components/utils/toast/toast-item.svelte": 2,
 		"lib/features/ai-explainer/shared/components/explain-phrase-compact-composer/components/send-button.svelte": 2,
 		"lib/features/ai-explainer/shared/components/explain-phrase-compact-composer/explain-phrase-compact-composer.svelte": 1,
