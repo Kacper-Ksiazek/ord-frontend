@@ -2,8 +2,6 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { E2E_TEST_IDS } from '@e2e/conversations/test-ids';
 import { clickTtsAndWaitForSpeak } from '@e2e/shared/helpers/click-tts';
 
-const AI_THINKING_PREFIX = 'Myśli';
-
 export class ConversationSessionPage {
 	readonly pathPrefix = '/conversations/';
 
@@ -81,15 +79,11 @@ export class ConversationSessionPage {
 
 		await message.waitFor({ state: 'visible' });
 
-		await expect
-			.poll(
-				async () => {
-					const text = (await message.innerText()).trim();
+		const thinking = message.getByTestId(E2E_TEST_IDS.session.aiMessageThinking(index));
 
-					return text.length > 0 && !text.startsWith(AI_THINKING_PREFIX);
-				},
-				{ timeout: 45_000 }
-			)
+		await expect(thinking).toHaveCount(0, { timeout: 45_000 });
+		await expect
+			.poll(async () => (await message.innerText()).trim().length > 0, { timeout: 45_000 })
 			.toBe(true);
 	}
 

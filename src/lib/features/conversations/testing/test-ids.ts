@@ -53,6 +53,7 @@ export const E2E_TEST_IDS = {
 		messageInput: 'session-message-input',
 		sendButton: 'session-send-button',
 		aiMessage: (index: number) => `ai-message-${index}`,
+		aiMessageThinking: (index: number) => `ai-message-thinking-${index}`,
 		userMessage: (index: number) => `user-message-${index}`,
 		messageTtsButton: (index: number) => `message-tts-button-${index}`,
 		messageTutorCommentToggle: (index: number) => `message-tutor-comment-toggle-${index}`,

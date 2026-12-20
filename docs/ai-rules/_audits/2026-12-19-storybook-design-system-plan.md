@@ -158,6 +158,38 @@
   `accent-soft` (no nested bordered boxes), result card on `rounded-card`. Streaming text lost `aria-live`
   (it re-announced every token); a single `role=status` line announces explaining / explanation ready. No
   shared story changed, so no baseline update.
-- **Backlog order (from the UI audit):** 5.1 session summary, 5.2 create wizard, 5.3 words,
-  5.4 conversations list, 5.5 explain pages (explain, history), 5.6 login, 5.7 landing v2 debt
-  (hand-rolled pills to `Button`, remove `bg-black`, `text-[11px]`, `rounded-[5px]`).
+- **5g Login, landing v2 debt, i18n leftovers (done).** Login: `heading-2` h1 (was arbitrary 32px), the
+  error container has an id and is referenced by `aria-describedby` on the email input and the OTP group
+  (`OtpInput` gained an optional `ariaDescribedBy`, `aria-invalid` on digits when in error), OTP group and
+  digit labels are now paraglide (`auth.login.otp_group_label`, `otp_digit_label`; were hard-coded English),
+  digit boxes shrink (`flex-1 max-w-12`) so six fit below 360px, focus uses the shared `outline-ink` /
+  `outline-danger` instead of a ring. Disabled Continue / Verify uses the quiet primary from 5c. Behavior,
+  copy, test ids and flow unchanged. Landing v2: the word card footer's hand-rolled link and buttons (no
+  visible focus state) are `Button` / `IconButton` pills (compact `h-8`), `data-testid`s kept; the old
+  `bg-black` / `text-[11px]` / `rounded-[5px]` debt had already been removed, so the visual-language "known
+  debt" section now only notes the hero glow blobs. i18n: session message toolbar, analysis / tips badges,
+  "thinking" and "preparing" labels, "show next N" and the message filter banner moved to
+  `features.conversation.session.message_toolbar.*` (en / pl / de); the e2e AI-thinking check accepts all
+  three locales. A fix pass then gave the AI thinking indicator its own `data-testid` (e2e waits on it instead of
+  a locale word), a separate DOM id for the login error, and added the `Features/Auth/OTP input` story (states
+  plus a play test for typing, backspace and paste) with new baselines.
+- **Backlog order (from the UI audit):** 5.1 to 5.7 all done.
+
+## Epic status (closed 2026-12-20)
+
+**Done:** token foundation and ratchets (all 0), Quiet studio tokens, shared primitives with stories
+(`Button` / `IconButton` pills, `Panel`, `SectionHeader`, `Pill`, `ProgressBar`, `StatusPanel`, tabs),
+story coverage guard (allowlist empty), visual baselines in Docker, and every screen aligned with landing
+v2: session and summary, create wizard, words, conversations list and activity, explain and history, login.
+Landing v2 debt and the known hard-coded Polish strings are gone.
+
+**Remains (follow-ups):**
+
+- Three arbitrary `text-[Npx]` sizes (count chips in `capture-words-popover`, the compact explain composer
+  and `tutor-comment-thread-reply`); not in the ratchet, add a `text-2xs` token or a `Pill` size.
+- Add `text-[Npx]` and hard-coded-string (non-ASCII outside `paraglide`) patterns to the guards.
+- Authenticated screens (session, words, explain) are not covered by screenshot baselines, only by tours;
+  consider seeded Storybook page stories or Playwright visual tests.
+- Login screen has no e2e a11y check; verify could announce its status with `aria-live`.
+- `AmbientBackground` blobs are heavy on phones; evaluate `prefers-reduced-data` / static fallback.
+- Remaining tour findings from earlier phases that were intentionally deferred (see each phase above).

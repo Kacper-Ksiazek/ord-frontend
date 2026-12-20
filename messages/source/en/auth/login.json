@@ -14,5 +14,7 @@
 	"error_send_otp": "Failed to send verification code. Please try again.",
 	"error_invalid_otp": "Please enter a valid 6-digit code",
 	"error_verify_otp": "Invalid code. Please try again.",
-	"error_generic": "An unexpected error occurred. Please try again."
+	"error_generic": "An unexpected error occurred. Please try again.",
+	"otp_group_label": "Verification code",
+	"otp_digit_label": "Digit {index} of 6"
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '$lib/paraglide/messages.js';
 	import AiInterlocutorAvatar from '$conversations/shared/components/ai-interlocutor-avatar.svelte';
 	import type { ConversationAIInterlocutorAvatarId } from '$conversations/types';
 	import type { AIMessageLearningTips } from '$conversations/types';
@@ -68,7 +69,11 @@
 				{message}
 			{/if}
 		{:else}
-			<TextWithThreeDotsAnimation text="Myśli" />
+			<div data-testid={E2E_TEST_IDS.session.aiMessageThinking(messageIndex)}>
+				<TextWithThreeDotsAnimation
+					text={m['features.conversation.session.message_toolbar.thinking']()}
+				/>
+			</div>
 		{/if}
 	{/snippet}
 

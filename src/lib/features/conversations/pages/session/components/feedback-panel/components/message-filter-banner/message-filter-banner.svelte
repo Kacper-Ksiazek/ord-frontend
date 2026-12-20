@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '$lib/paraglide/messages.js';
 	import { Button } from '$lib/components/buttons/button';
 	import { X } from 'lucide-svelte';
 	import {
@@ -23,7 +24,10 @@
 			return null;
 		}
 
-		const label = message.sender === 'USER' ? 'Twoja wiadomość' : 'Odpowiedź AI';
+		const label =
+			message.sender === 'USER'
+				? m['features.conversation.session.message_toolbar.filter_user_message']()
+				: m['features.conversation.session.message_toolbar.filter_ai_message']();
 		const preview =
 			message.content.length > 72 ? `${message.content.slice(0, 72)}…` : message.content;
 
@@ -37,14 +41,18 @@
 		role="status"
 	>
 		<div class="min-w-0 flex-1">
-			<p class="text-xs font-medium text-ink-muted">Filtr: {filteredPreview.label}</p>
+			<p class="text-xs font-medium text-ink-muted">
+				{m['features.conversation.session.message_toolbar.filter_prefix']({
+					label: filteredPreview.label
+				})}
+			</p>
 			<p class="text-sm text-ink">{filteredPreview.preview}</p>
 		</div>
 
 		<Button
 			type="OUTLINED"
 			variant="TEXT"
-			ariaLabel="Wyczyść filtr wiadomości"
+			ariaLabel={m['features.conversation.session.message_toolbar.filter_clear']()}
 			onClick={() => clearSummaryMessageFilter(sidepanelContext)}
 			class="h-8! min-h-8 shrink-0 border-none px-2 hover:bg-accent-soft"
 		>

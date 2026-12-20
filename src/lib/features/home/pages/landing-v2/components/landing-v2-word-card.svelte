@@ -3,6 +3,8 @@
 	import { PhraseExamplesStream } from '$aiExplainer';
 	import { getWordTypeBadgeColor, getWordTypeLabel } from '$words/shared/constants';
 	import WordExtraMarkBadge from '$words/shared/components/word-extra-mark-badge.svelte';
+	import { Button } from '$lib/components/buttons/button';
+	import { IconButton } from '$lib/components/buttons/icon-button';
 	import { Badge } from '$lib/components/utils/badge';
 	import { E2E_TEST_IDS } from '$home/testing/test-ids';
 	import { cn } from '$lib/utils/cn';
@@ -39,8 +41,8 @@
 
 	let examples = $state<ReturnType<typeof PhraseExamplesStream> | null>(null);
 
-	const actionClass =
-		'inline-flex items-center gap-1 rounded-full px-2 py-1 text-ink-muted transition-colors hover:bg-accent-soft hover:text-ink';
+	/** Compact pill for the card footer (shared `Button` shape, smaller than the default `h-10`). */
+	const actionClass = 'h-8 px-3 text-xs';
 </script>
 
 <article
@@ -91,31 +93,33 @@
 		<PhraseExamplesStream bind:this={examples} phrase={sourceWord} {language} {definition} compact />
 	</div>
 
-	<footer class="flex items-center justify-between gap-2 border-t border-line-subtle pt-3 text-xs">
-		<a href="/words" class={actionClass}>
+	<footer class="flex items-center justify-between gap-2 border-t border-line-subtle pt-3">
+		<Button href="/words" type="OUTLINED" variant="TEXT" class={actionClass}>
 			{m['features.home.landing-v2.word_open']()}
 			<ChevronRight class="size-3.5 shrink-0" aria-hidden="true" />
-		</a>
+		</Button>
 		<div class="flex items-center gap-1">
-			<button
-				type="button"
-				class={actionClass}
-				aria-label={m['features.ai-explainer.phrase-examples.regenerate']({ word: sourceWord })}
-				title={m['features.ai-explainer.phrase-examples.regenerate']({ word: sourceWord })}
-				onclick={() => examples?.regenerate()}
-			>
-				<RefreshCw class="size-3.5 shrink-0" aria-hidden="true" />
-			</button>
+			<IconButton
+				icon={RefreshCw}
+				iconClass="size-3.5"
+				type="OUTLINED"
+				variant="TEXT"
+				class="size-8"
+				ariaLabel={m['features.ai-explainer.phrase-examples.regenerate']({ word: sourceWord })}
+				tooltip={m['features.ai-explainer.phrase-examples.regenerate']({ word: sourceWord })}
+				onClick={() => examples?.regenerate()}
+			/>
 			{#if onExplain}
-				<button
-					type="button"
+				<Button
+					type="OUTLINED"
+					variant="TEXT"
 					class={actionClass}
-					data-testid={E2E_TEST_IDS.landingV2.recentWordExplain(id)}
-					onclick={() => onExplain(sourceWord)}
+					dataTestId={E2E_TEST_IDS.landingV2.recentWordExplain(id)}
+					onClick={() => onExplain(sourceWord)}
 				>
 					<Sparkles class="size-3.5 shrink-0" aria-hidden="true" />
 					{m['features.home.landing-v2.word_explain']()}
-				</button>
+				</Button>
 			{/if}
 		</div>
 	</footer>

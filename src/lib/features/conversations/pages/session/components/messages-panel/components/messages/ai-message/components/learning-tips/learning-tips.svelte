@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '$lib/paraglide/messages.js';
 	import type { AIMessageLearningTips } from '$conversations/types';
 	import { compact } from 'es-toolkit';
 	import { size } from 'es-toolkit/compat';
@@ -43,17 +44,17 @@
 			grammarTipsCount > 0 && {
 				category: 'GRAMMAR' as LearningTipCategory,
 				count: grammarTipsCount,
-				label: 'Gramatyka'
+				label: m['features.conversation.session.scores.grammar']()
 			},
 			vocabularyTipsCount > 0 && {
 				category: 'VOCABULARY' as LearningTipCategory,
 				count: vocabularyTipsCount,
-				label: 'Słownictwo'
+				label: m['features.conversation.session.scores.vocabulary']()
 			},
 			phraseTipsCount > 0 && {
 				category: 'PHRASES' as LearningTipCategory,
 				count: phraseTipsCount,
-				label: 'Frazy'
+				label: m['features.conversation.session.message_toolbar.phrases']()
 			}
 		]) satisfies {
 			category: LearningTipCategory;
@@ -65,7 +66,7 @@
 
 <AiPostProcessActionBase
 	dataTestId={E2E_TEST_IDS.session.messageLearningTips(messageIndex)}
-	label="Wskazówki"
+	label={m['features.conversation.session.message_toolbar.tips']()}
 	isGenerating={isGeneratingTips}
 	{isSelected}
 	onPreviewContentClick={(e) => {
@@ -105,7 +106,10 @@
 
 	{#if isGeneratingTips}
 		<div class="text-xs text-ink-muted">
-			<TextWithThreeDotsAnimation text="Przygotowywanie wskazówek" dotsWrapperClass="mb-0.5" />
+			<TextWithThreeDotsAnimation
+				text={m['features.conversation.session.message_toolbar.preparing_tips']()}
+				dotsWrapperClass="mb-0.5"
+			/>
 		</div>
 	{/if}
 </AiPostProcessActionBase>

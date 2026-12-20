@@ -17,7 +17,7 @@
 | distinct `h1`/`h2` class strings            |                                                            ~10 | `heading-*` classes only                           |
 | `ContentCard` radius                        |                                                  `rounded-2xl` | `rounded-card` (or none, it has no chrome)         |
 
-### After phase 5a (current)
+### After phase 5a
 
 | Signal                                          | Now                                               |
 | ----------------------------------------------- | ------------------------------------------------- |
@@ -26,6 +26,20 @@
 | `primary-*` / `secondary-*` classes and aliases | 0, aliases removed from `src/app.css`             |
 | `shadow-sm` / `-md` / `-lg` / `-xl`             | 0                                                 |
 | `dark:` in `.svelte`                            | 0 in `.svelte` and `.ts` (ratchet `dark-variant`) |
+
+### Final (after phase 5g, epic closed)
+
+| Signal                                          | Now                                                                                |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `rounded-md` / `-lg` / `-xl` / `-2xl` / `-3xl`  | 0                                                                                  |
+| `rounded-[…]`, `bg-black`                       | 0                                                                                  |
+| `primary-*` / `secondary-*` classes and aliases | 0                                                                                  |
+| `shadow-sm` / `-md` / `-lg` / `-xl`             | 0                                                                                  |
+| `dark:` in `.svelte` / `.ts`                    | 0                                                                                  |
+| `text-[Npx]` arbitrary sizes                    | 3 (two tiny count chips and the compact composer chip; not covered by the ratchet) |
+| Landing v2 hand-rolled `<a>` / `<button>` pills | 0 (word card footer uses `Button` / `IconButton`)                                  |
+| Components without a story                      | 0 (`MISSING_STORY_ALLOWLIST` empty)                                                |
+| Hard-coded Polish UI strings (session panel)    | 0 (moved to `message_toolbar` messages in en / pl / de)                            |
 
 ## Screen gaps (from PR #91 screenshots)
 
@@ -36,7 +50,7 @@
 | Session + summary panel      | done in phase 5b (see storybook-design-system-plan): segmented `Tabs`, `IconCard` without ghost icon, `Pill` category labels                                                                                                                                                                                                                                                                      |
 | Words                        | done in phase 5d (see storybook-design-system-plan). Was: boxed icon tile and `font-bold` h1, hand-rolled `rounded-control` toggle/clear/filter buttons with per-button focus rings, one bordered card per row, nested `bg-canvas` boxes and `Badge` colors in the detail panel, `IconCard` metrics, dashed `StatusPanel` as coming-soon, split view unusable at 390px                            |
 | Explain, explain history     | done in phase 5f (see storybook-design-system-plan). Was: boxed icon tile and `font-bold` h1 on history, one bordered card per row, no recency grouping, hand-rolled back/history/follow-up buttons with per-button focus rings, answer title an `h3` with no page h1, uppercase `<p>` section labels, nested bordered tiles, `aria-live` on streaming text, composer with ring and backdrop blur |
-| Login                        | not yet reviewed                                                                                                                                                                                                                                                                                                                                                                                  |
+| Login                        | done in phase 5g (see storybook-design-system-plan). Was: arbitrary `text-[32px] font-medium leading-10` h1 instead of `heading-2`, error `Alert` not linked to the email field or OTP group (no `aria-describedby`), hard-coded English OTP group and digit labels, OTP boxes fixed at `w-12` (overflow below 360px), `ring-2` focus glow instead of the shared outline                          |
 
 ## Migration backlog (order matters: primitives first, screens second)
 
@@ -45,7 +59,7 @@
    `ProgressBar`. Each one ships with Storybook stories.
 2. **Token cleanup (done in 5a):** replace `primary-*`, then remove the aliases from `src/app.css`; remove
    `dark:` pairs that duplicate tokens; replace off-scale radii.
-3. **Screens:** session summary → create wizard → words → conversations list → explain pages →
-   login.
-4. **Landing v2 debt:** replace its hand-rolled pills with `Button` once it supports them; remove
-   `bg-black`, `text-[11px]`, `rounded-[5px]`.
+3. **Screens (done in 5b–5g):** session summary → create wizard → words → conversations list →
+   explain pages → login.
+4. **Landing v2 debt (done in 5g):** hand-rolled pills replaced with `Button` / `IconButton`;
+   `bg-black`, `text-[11px]`, `rounded-[5px]` were already gone.

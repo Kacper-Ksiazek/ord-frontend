@@ -44,14 +44,11 @@ Consistency comes from using fewer of them, the same way everywhere.
 | Motion                        | [`motion.md`](./motion.md)                                                   |
 | Living reference              | Storybook `Foundations/*` and `Patterns/*`                                   |
 
-## Known debt in the reference itself
+## Not to copy from the reference
 
-The landing v2 code also contains things that must **not** be copied:
-
-- hand-rolled `<a>` / `<button>` pill classes (with a copied `focus-visible:ring-*` string) instead
-  of the shared `Button`
-- magic values: `bg-black`, `text-[11px]`, `rounded-[5px]`
-- the decorative blurred glow blobs behind the hero, which belong to the home hero only
+The landing v2 code is clean of hand-rolled pill classes and magic values (fixed in phase 5g). One
+thing in it is still specific to the home hero and must not be reused elsewhere: the decorative
+blurred glow blobs behind the hero. Other screens use `AmbientBackground` or nothing.
 
 ## Good
 

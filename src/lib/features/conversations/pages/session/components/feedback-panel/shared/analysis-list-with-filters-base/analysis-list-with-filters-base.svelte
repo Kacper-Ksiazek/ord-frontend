@@ -11,6 +11,7 @@
 		TFilters extends FilterBase<TCategory, TSubcategory>
 	"
 >
+	import * as m from '$lib/paraglide/messages.js';
 	import { Inbox, RotateCcwIcon } from 'lucide-svelte';
 	import type { AnalysisListWithFiltersBaseProps } from './types/props';
 	import type { FilterableItem } from './types/utility-types';
@@ -141,7 +142,9 @@
 						)}
 						onclick={showMoreItems}
 					>
-						Pokaż kolejne {Math.min(hiddenItemCount, PAGE_SIZE)}
+						{m['features.conversation.session.message_toolbar.show_next']({
+							count: Math.min(hiddenItemCount, PAGE_SIZE)
+						})}
 					</button>
 				</div>
 			{/if}
