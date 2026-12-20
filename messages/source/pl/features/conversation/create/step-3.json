@@ -1,6 +1,5 @@
 {
 	"header": "Wybierz temat rozmowy",
-	"description": "Wybierz temat rozmowy - albo wygenerowany przez AI, albo wpiasany własnoręcznie",
 	"selected_type": {
 		"label": "Wybrany typ rozmowy"
 	},
@@ -19,10 +18,6 @@
 		"done_button": "Gotowe"
 	},
 	"topic_picker": {
-		"placeholder": "Wprowadź temat...",
-		"selected_topic": "Wybrany temat",
-		"no_topic_selected": "Nie wybrano tematu",
-		"pinned_section_title": "Zapisane na później",
 		"suggested_section_title": "Sugerowane tematy",
 		"tabs": {
 			"create": "Utwórz temat",
@@ -32,21 +27,32 @@
 			"header": "Brak zapisanych tematów",
 			"description": "Zapisz sugerowany temat na później, aby wrócić do niego w dowolnym momencie."
 		},
+		"suggested_empty": {
+			"header": "Lista jest pusta",
+			"description": "Użyj „Sugeruj”, by uzupełnić listę, lub wybierz własny temat. Wystarczy jedno z tych, żeby przejść dalej."
+		},
 		"topic_row": {
 			"pin_tooltip": "Zapisz na później",
 			"unpin_tooltip": "Usuń z zapisanych na później",
 			"remove_tooltip": "Usuń temat z listy"
 		},
 		"custom_topic": {
+			"section_title": "Własny temat",
 			"label": "Niestandardowy temat",
 			"input_placeholder": "Wprowadź własny temat",
 			"use_own_topic": "Użyj własnego tematu"
 		},
 		"generate_suggestions": {
-			"button": "Wpisz dodatkowa instrukcje, by spersonalizować sugerowane tematy ( opcjonalne )",
+			"action_label": "Sugeruj",
+			"button": "Opcjonalna instrukcja, by doprecyzować sugerowane tematy",
 			"generating": "Generowanie sugestii...",
 			"success": "Sugestie wygenerowane",
 			"failed": "Nie udało się wygenerować sugestii"
-		}
-	}
+		},
+		"placeholder": "Wprowadź temat...",
+		"selected_topic": "Wybrany temat",
+		"no_topic_selected": "Nie wybrano tematu",
+		"pinned_section_title": "Zapisane na później"
+	},
+	"description": "Wybierz temat rozmowy - albo wygenerowany przez AI, albo wpiasany własnoręcznie"
 }
