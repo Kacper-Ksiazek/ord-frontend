@@ -133,7 +133,7 @@
 	/* Code & Monospace */
 	.code {
 		@apply font-mono text-sm bg-accent-soft text-ink;
-		@apply px-1.5 py-0.5 rounded-md ring-1 ring-inset ring-line;
+		@apply px-1.5 py-0.5 rounded-chip ring-1 ring-inset ring-line;
 	}
 
 	/* Error & Success States */
@@ -142,11 +142,11 @@
 	}
 
 	.text-success {
-		@apply text-score-high;
+		@apply text-score-high-text;
 	}
 
 	.text-warning {
-		@apply text-score-medium;
+		@apply text-score-medium-text;
 	}
 
 	/* Same name as the `info` color utility; kept for existing markup */

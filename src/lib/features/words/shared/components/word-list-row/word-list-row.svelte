@@ -91,7 +91,7 @@
 			>
 				{#each parseEmphasisTextForHeadword(item.definition, sourceWord) as part, index (index)}
 					{#if part.emphasized}
-						<span class="rounded-md bg-highlight/90 px-1 py-px font-medium text-ink">{part.text}</span>
+						<span class="rounded-chip bg-highlight/90 px-1 py-px font-medium text-ink">{part.text}</span>
 					{:else}
 						{part.text}
 					{/if}

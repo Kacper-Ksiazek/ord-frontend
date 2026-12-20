@@ -12,7 +12,7 @@
 	const { label, class: className, value, Icon }: ConversationMetadataCardProps = $props();
 </script>
 
-<div class={cn('p-4 rounded-lg border border-line bg-canvas', className)}>
+<div class={cn('p-4 rounded-chip border border-line bg-canvas', className)}>
 	<div class="flex items-center gap-3">
 		{@render Icon({
 			className: 'size-10 text-ink-muted'

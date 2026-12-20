@@ -16,7 +16,7 @@
 {#if count > 0}
 	<span
 		class={cn(
-			'inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs border border-line',
+			'inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs border border-line',
 			'bg-canvas caption'
 		)}
 	>

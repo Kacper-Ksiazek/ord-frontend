@@ -93,6 +93,17 @@
   word detail, conversations list, create wizard (type, tone, topic, summary), session, session with
   summary panel, explain, explain result, explain history, login; light and dark, desktop and phone.
   Use it for before/after evidence in every PR below.
+- **5a Token cleanup (done).** Class ratchet at zero for `off-scale-radius` (93 -> 0),
+  `arbitrary-radius` (12 -> 0), `legacy-brand-color` (34 -> 0), `off-scale-shadow` (7 -> 0) across
+  `src/lib/features/**`; new 5th pattern `dark-variant` (`dark:` in `.svelte`) seeded at 0. Legacy
+  `--color-primary-*`, `--color-secondary-*` and `--studio-primary-*` removed from `src/app.css`
+  (`--studio-chart-series` and the `.generation-*` / `.ai-composer-glow` CSS now use palette/semantic
+  tokens). `IconCard` / `LineChartCard` use `rounded-card`; line chart accents resolve from `info`,
+  `score-perfect`, `danger` (deprecated `purple` maps to the neutral series); `ink-subtle` fixed to
+  4.5:1 on canvas, surface and accent-soft (light `#707070`, dark `#939393`); hotkey chip in
+  `button-surface.ts` is `rounded-chip`. No `dark:` remains anywhere in `src` (the `dark-variant` ratchet now scans `.ts` too; the deprecated
+  `purple` theme and word-type IDIOM render neutral); new `arbitrary-shadow` ratchet at 0; light
+  `score-perfect` darkened to #2f7a43 (4.83:1 on accent-soft). Baselines: badge colors (light, dark), line chart card states (dark).
 - **Backlog order (from the UI audit):** 5.1 session summary, 5.2 create wizard, 5.3 words,
   5.4 conversations list, 5.5 explain pages (explain, history), 5.6 login, 5.7 landing v2 debt
   (hand-rolled pills to `Button`, remove `bg-black`, `text-[11px]`, `rounded-[5px]`).

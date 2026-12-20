@@ -16,11 +16,11 @@ export function getWordTypeBadgeColor(type: WordType): TabsSupportedTailwindColo
 }
 
 const WORD_TYPE_SWATCH_SURFACE: Record<WordType, string> = {
-	NOUN: 'border-blue-200/70 bg-blue-50 dark:border-blue-800/50 dark:bg-blue-950/50',
-	VERB: 'border-red-200/70 bg-danger/10',
-	ADJECTIVE: 'border-emerald-200/70 bg-emerald-50 dark:border-emerald-800/50 dark:bg-emerald-950/50',
-	ADVERB: 'border-orange-200/70 bg-orange-50 dark:border-orange-800/50 dark:bg-orange-950/50',
-	IDIOM: 'border-violet-200/70 bg-violet-50 dark:border-violet-800/50 dark:bg-violet-950/50',
+	NOUN: 'border-info/25 bg-info/10',
+	VERB: 'border-danger/25 bg-danger/10',
+	ADJECTIVE: 'border-score-high/30 bg-score-high-soft',
+	ADVERB: 'border-score-low-medium/30 bg-score-low-medium-soft',
+	IDIOM: 'border-line bg-line',
 	PHRASE: 'border-line bg-highlight'
 };
 
@@ -29,7 +29,7 @@ const WORD_TYPE_SWATCH_DOT: Record<WordType, string> = {
 	VERB: 'bg-red-500',
 	ADJECTIVE: 'bg-emerald-500',
 	ADVERB: 'bg-orange-500',
-	IDIOM: 'bg-violet-500',
+	IDIOM: 'bg-ink-muted',
 	PHRASE: 'bg-amber-500'
 };
 

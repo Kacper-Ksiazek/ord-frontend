@@ -38,16 +38,16 @@
 					label: 'Phrase',
 					text: mistake.phrase ?? '',
 					Icon: X,
-					iconClass: 'text-red-600 dark:text-red-400',
-					iconBgClass: 'bg-red-100/80 dark:bg-red-950/35'
+					iconClass: 'text-danger',
+					iconBgClass: 'bg-danger/10'
 				},
 				{
 					type: 'text',
 					label: 'Correct form',
 					text: mistake.correctForm ?? '',
 					Icon: Check,
-					iconClass: 'text-emerald-600 dark:text-emerald-400',
-					iconBgClass: 'bg-emerald-100/80 dark:bg-emerald-950/35'
+					iconClass: 'text-score-perfect',
+					iconBgClass: 'bg-score-perfect/10'
 				}
 			],
 			bodyBlocks: [

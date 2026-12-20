@@ -140,10 +140,10 @@
 
 {#if error}
 	<div
-		class="mb-4 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg"
+		class="mb-4 p-4 rounded-control border border-danger/20 bg-danger/5"
 		data-testid={E2E_TEST_IDS.createConversation.error}
 	>
-		<p class="text-sm text-red-800 dark:text-red-200">{error}</p>
+		<p class="text-sm text-danger">{error}</p>
 	</div>
 {/if}
 <Breadcrumb

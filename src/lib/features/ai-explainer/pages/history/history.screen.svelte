@@ -43,7 +43,7 @@
 
 		<div class="mb-6 flex items-start gap-3 border-b border-line-subtle pb-6">
 			<div
-				class="flex size-[54px] shrink-0 items-center justify-center rounded-lg bg-accent-soft text-ink"
+				class="flex size-[54px] shrink-0 items-center justify-center rounded-control bg-accent-soft text-ink"
 				aria-hidden="true"
 			>
 				<History class="size-5 shrink-0" />
@@ -71,7 +71,7 @@
 		{:else if explanationsQuery.isPending}
 			<div class="flex flex-col gap-2" aria-busy="true">
 				{#each SKELETON_ROWS as row (row)}
-					<Skeleton class="h-[78px] w-full rounded-[10px]" />
+					<Skeleton class="h-[78px] w-full rounded-control" />
 				{/each}
 			</div>
 		{:else if items.length === 0}

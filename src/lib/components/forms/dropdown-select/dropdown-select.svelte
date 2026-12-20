@@ -73,7 +73,7 @@
 				<DropdownMenu.Item
 					onSelect={() => handleSelect(option.value)}
 					class={cn(
-						'flex w-full cursor-pointer items-center gap-2 rounded-chip px-2 py-1.5 text-sm',
+						'flex w-full cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-sm',
 						'text-ink outline-none hover:bg-accent-soft data-highlighted:bg-accent-soft',
 						isSelected && 'bg-accent-soft font-medium',
 						'form-input-text'

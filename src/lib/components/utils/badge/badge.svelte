@@ -15,11 +15,11 @@
 		primary: 'bg-accent-soft text-ink',
 		gray: 'bg-accent-soft text-ink-muted',
 		red: 'bg-danger/10 text-danger',
-		blue: 'bg-blue-50 text-blue-800 dark:bg-blue-950/50 dark:text-blue-200',
-		green: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200',
-		purple: 'bg-violet-50 text-violet-800 dark:bg-violet-950/50 dark:text-violet-200',
+		blue: 'bg-info/10 text-info',
+		green: 'bg-score-high-soft text-ink',
+		purple: 'bg-line text-ink',
 		yellow: 'bg-highlight text-ink',
-		orange: 'bg-orange-50 text-orange-800 dark:bg-orange-950/50 dark:text-orange-200'
+		orange: 'bg-score-low-medium-soft text-ink'
 	};
 </script>
 

@@ -27,8 +27,8 @@
 		/>
 	{:else if overviewQuery.isLoading}
 		<div class="grid gap-4 sm:grid-cols-2">
-			<div class="h-28 animate-pulse rounded-2xl bg-surface-muted"></div>
-			<div class="h-28 animate-pulse rounded-2xl bg-surface-muted"></div>
+			<div class="h-28 animate-pulse rounded-card bg-line-subtle"></div>
+			<div class="h-28 animate-pulse rounded-card bg-line-subtle"></div>
 		</div>
 	{:else if overviewQuery.isError}
 		<StatusPanel

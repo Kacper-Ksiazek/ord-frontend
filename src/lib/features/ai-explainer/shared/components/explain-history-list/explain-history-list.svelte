@@ -16,7 +16,7 @@
 	let { items, onSelect, onRemove }: Props = $props();
 
 	const menuItemClass =
-		'flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm text-ink outline-none hover:bg-accent-soft data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50';
+		'flex w-full cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-sm text-ink outline-none hover:bg-accent-soft data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50';
 </script>
 
 {#if items.length > 0}
@@ -24,17 +24,17 @@
 		<ul class="flex flex-col gap-2">
 			{#each items as item, index (item.id)}
 				<li
-					class="group flex items-center gap-1 rounded-[10px] border border-line bg-surface pr-2 transition-colors hover:border-ink/30 hover:bg-accent-soft"
+					class="group flex items-center gap-1 rounded-control border border-line bg-surface pr-2 transition-colors hover:border-ink/30 hover:bg-accent-soft"
 				>
 					<button
 						type="button"
-						class="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-[10px] py-3.5 pr-2 pl-5 text-left focus-visible:ring-2 focus-visible:ring-ink/20 focus-visible:outline-none"
+						class="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-control py-3.5 pr-2 pl-5 text-left focus-visible:ring-2 focus-visible:ring-ink/20 focus-visible:outline-none"
 						data-testid={E2E_TEST_IDS.explainPage.historyItem(item.id)}
 						onclick={() => onSelect(item)}
 					>
 						<!-- Emoji gets its own column so the text lines up across rows, with or without one. -->
 						<span
-							class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-xl leading-none"
+							class="flex size-10 shrink-0 items-center justify-center rounded-chip bg-accent-soft text-xl leading-none"
 							aria-hidden="true"
 						>
 							{item.emoji ?? ''}

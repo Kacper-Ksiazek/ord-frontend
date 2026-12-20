@@ -128,9 +128,8 @@
 
 <div
 	class={cn(
-		'flex w-full min-h-[52px] shrink-0 items-end gap-2 rounded-[27px] border border-line/90 bg-surface/95 px-4 py-2 shadow-[0_8px_32px_-12px] shadow-ink/12 ring-1 ring-ink/5 backdrop-blur-sm transition-[border-color,box-shadow]',
-		isFocused &&
-			'border-ink/25 shadow-[0_12px_40px_-14px] shadow-primary-600/20 ring-primary-600/10 dark:shadow-primary-400/15'
+		'flex w-full min-h-[52px] shrink-0 items-end gap-2 rounded-card border border-line/90 bg-surface/95 px-4 py-2 ring-1 ring-ink/5 backdrop-blur-sm transition-colors',
+		isFocused && 'border-ink/25 ring-ink/10'
 	)}
 >
 	<div class="relative flex min-h-9 w-full min-w-0 flex-1 items-center">
@@ -143,7 +142,7 @@
 				<span class="invisible">{phraseInput}</span><span class="text-ink-subtle">{suggestion}</span>
 				{#if suggestionHintLabel}
 					<span
-						class="ml-1.5 inline-flex -translate-y-px items-center rounded border border-line px-1 align-middle text-[10px] leading-4 font-medium text-ink-subtle uppercase"
+						class="ml-1.5 inline-flex -translate-y-px items-center rounded-chip border border-line px-1 align-middle text-[10px] leading-4 font-medium text-ink-subtle uppercase"
 					>
 						{suggestionHintLabel}
 					</span>

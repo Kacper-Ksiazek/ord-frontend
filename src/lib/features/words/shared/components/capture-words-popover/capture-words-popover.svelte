@@ -601,7 +601,7 @@
 		data-testid={triggerDataTestId}
 		title={m['features.words.capture-popover.title']()}
 		class={cn(
-			'flex w-full items-center py-2 transition-colors rounded-lg',
+			'flex w-full items-center py-2 transition-colors rounded-full',
 			'cursor-pointer text-ink hover:bg-accent-soft hover:text-ink',
 			isSidebarExpanded ? 'gap-3 px-3 justify-start' : 'justify-center px-0'
 		)}
@@ -637,7 +637,7 @@
 			class={cn(
 				'overlay-surface fixed top-1/2 left-1/2 z-50 flex max-h-[min(90dvh,calc(100vh-2rem))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden',
 				modalWidthClass,
-				'border border-line shadow-lg'
+				'border border-line shadow-overlay'
 			)}
 			onInteractOutside={(event) => {
 				if (!(event.target instanceof HTMLElement)) return;
@@ -654,7 +654,7 @@
 					{#if !isSaveErrorVisible}
 						<div class="flex min-w-0 flex-1 items-start gap-3">
 							<div
-								class="flex size-[54px] shrink-0 items-center justify-center rounded-[10px] bg-primary-50 text-primary-600 dark:bg-primary-900/25 dark:text-primary-400"
+								class="flex size-[54px] shrink-0 items-center justify-center rounded-control bg-accent-soft text-ink"
 								aria-hidden="true"
 							>
 								<BookOpen class="size-6" />
@@ -679,7 +679,7 @@
 						type="button"
 						aria-label={m['features.words.capture-popover.close']()}
 						class={cn(
-							'shrink-0 rounded-lg p-1.5 text-ink-subtle transition-colors',
+							'shrink-0 rounded-full p-1.5 text-ink-subtle transition-colors',
 							'hover:bg-accent-soft hover:text-ink',
 							saveStatus === 'loading' && 'cursor-not-allowed opacity-50'
 						)}
@@ -694,7 +694,7 @@
 					<div class="mt-3 space-y-2">
 						{#if fillGlobalError}
 							<p
-								class="rounded-[10px] border border-danger/20 bg-danger/5 px-3 py-2 text-sm text-danger"
+								class="rounded-control border border-danger/20 bg-danger/5 px-3 py-2 text-sm text-danger"
 								role="alert"
 							>
 								{fillGlobalError}
@@ -703,7 +703,7 @@
 
 						{#if saveValidationError}
 							<p
-								class="rounded-[10px] border border-danger/20 bg-danger/5 px-3 py-2 text-sm text-danger"
+								class="rounded-control border border-danger/20 bg-danger/5 px-3 py-2 text-sm text-danger"
 								role="alert"
 							>
 								{saveValidationError}
@@ -742,10 +742,8 @@
 						{#each captureWordsPopoverStore.values as wordRecord, index (`${formResetKey}-${index}`)}
 							<article
 								class={cn(
-									'relative rounded-xl border p-3',
-									wordRecord.aiError
-										? 'border-danger/25 bg-danger/5'
-										: 'border-line bg-accent-soft/30 dark:border-line-subtle dark:bg-canvas'
+									'relative rounded-control border p-3',
+									wordRecord.aiError ? 'border-danger/25 bg-danger/5' : 'border-line bg-accent-soft/30'
 								)}
 								aria-label={m['features.words.capture-popover.row_label']({ index: index + 1 })}
 							>

@@ -101,7 +101,7 @@
 	{/if}
 
 	{#if stream.hasError && examples.length === 0}
-		<p class="rounded-[10px] bg-accent-soft px-3 py-2.5 text-sm text-ink-muted" role="alert">
+		<p class="rounded-control bg-accent-soft px-3 py-2.5 text-sm text-ink-muted" role="alert">
 			{m['features.ai-explainer.phrase-examples.error']()}
 		</p>
 	{:else}

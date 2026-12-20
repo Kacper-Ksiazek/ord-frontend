@@ -183,7 +183,7 @@
 						<div class="flex justify-center">
 							<a
 								href="/explain/history"
-								class="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-5 text-sm font-medium text-ink shadow-sm transition-colors hover:border-ink/30 hover:bg-accent-soft focus-visible:ring-2 focus-visible:ring-ink/20 focus-visible:outline-none"
+								class="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-5 text-sm font-medium text-ink transition-colors hover:border-ink/30 hover:bg-accent-soft focus-visible:ring-2 focus-visible:ring-ink/20 focus-visible:outline-none"
 								data-testid={E2E_TEST_IDS.explainPage.historyLink}
 							>
 								<History class="size-4" aria-hidden="true" />

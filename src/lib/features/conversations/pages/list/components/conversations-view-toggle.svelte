@@ -27,7 +27,7 @@
 </script>
 
 <div
-	class="flex w-full rounded-xl border border-line bg-surface p-1 sm:inline-flex sm:w-auto"
+	class="flex w-full rounded-full border border-line bg-surface p-1 sm:inline-flex sm:w-auto"
 	role="tablist"
 	aria-label={m['features.conversation.list.view.aria_label']()}
 	data-testid={E2E_TEST_IDS.conversations.viewToggle}
@@ -39,7 +39,7 @@
 			type="button"
 			role="tab"
 			class={cn(
-				'inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium whitespace-nowrap transition-colors sm:flex-none sm:gap-2 sm:px-4',
+				'inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-2 text-sm font-medium whitespace-nowrap transition-colors sm:flex-none sm:gap-2 sm:px-4',
 				isSelected && 'bg-accent-soft text-ink',
 				!isSelected && 'text-ink-muted hover:text-ink'
 			)}

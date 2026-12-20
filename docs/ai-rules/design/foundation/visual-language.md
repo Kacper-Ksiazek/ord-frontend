@@ -13,9 +13,10 @@ Consistency comes from using fewer of them, the same way everywhere.
    - `highlight` — "today" / "due now" / XP gained (small pills only)
    - `accent` (rose) — text links and the occasional icon tint; never fills, buttons, or focus
    - `danger` — destructive actions and errors only
-2. **Three shapes.** `rounded-full` for everything clickable and every chip/pill,
-   `rounded-card` for panels, `rounded-control` for fields and menus. Nothing else — no
-   `rounded-md` / `-lg` / `-xl` / `-2xl` / `-3xl` / `rounded-[…]`.
+2. **Shapes.** `rounded-full` for everything clickable and every chip/pill/status tag,
+   `rounded-card` for panels, `rounded-control` for fields, menus and menu/list rows,
+   `rounded-chip` only for small non-interactive inline marks (`kbd`, skeleton bars, tiny tiles).
+   Nothing else — no `rounded-md` / `-lg` / `-xl` / `-2xl` / `-3xl` / `rounded-[…]`.
 3. **Borders, not shadows, separate surfaces.** Panels are `border border-line bg-surface`.
    Shadows (`shadow-raised`, `shadow-overlay`) are only for things that float: menus, popovers,
    dialogs, toasts.

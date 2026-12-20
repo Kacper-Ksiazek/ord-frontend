@@ -49,7 +49,7 @@
 				>
 					{#each skeletonSlots as slot (slot)}
 						<div class="flex flex-col gap-4 rounded-card border border-line bg-surface p-5">
-							<Skeleton class="h-7 w-1/2 rounded-md" />
+							<Skeleton class="h-7 w-1/2 rounded-chip" />
 							<Skeleton class="h-3 w-1/3 rounded-full" />
 							<Skeleton class="mt-3 h-2.5 w-full rounded-full" />
 							<Skeleton class="h-2.5 w-4/5 rounded-full" />

@@ -20,7 +20,7 @@
 	aria-hidden="true"
 >
 	<section class="min-w-0">
-		<Skeleton class="mb-2 h-3 w-16 rounded-md bg-accent-soft" />
+		<Skeleton class="mb-2 h-3 w-16 rounded-chip bg-accent-soft" />
 		<ul class="flex flex-col gap-2 p-0">
 			{#each Array.from({ length: rowCount }, (_, index) => index) as index (index)}
 				<li class="list-none">
@@ -36,7 +36,7 @@
 							<div class="flex min-w-0 items-center gap-2">
 								<Skeleton
 									class={cn(
-										'h-4 rounded-md bg-accent-soft',
+										'h-4 rounded-chip bg-accent-soft',
 										rowWidths[index % rowWidths.length],
 										compact && 'h-3.5'
 									)}
@@ -45,10 +45,10 @@
 							</div>
 
 							{#if compact}
-								<Skeleton class="h-3.5 w-28 rounded-md bg-accent-soft" />
+								<Skeleton class="h-3.5 w-28 rounded-chip bg-accent-soft" />
 							{:else}
-								<Skeleton class="h-3.5 w-[88%] rounded-md bg-accent-soft" />
-								<Skeleton class="h-3.5 w-[72%] rounded-md bg-accent-soft" />
+								<Skeleton class="h-3.5 w-[88%] rounded-chip bg-accent-soft" />
+								<Skeleton class="h-3.5 w-[72%] rounded-chip bg-accent-soft" />
 							{/if}
 						</div>
 					</div>

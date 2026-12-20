@@ -106,7 +106,7 @@
 			>
 				<div class="flex min-w-0 items-start gap-3">
 					<div
-						class="flex size-[54px] shrink-0 items-center justify-center rounded-lg bg-accent-soft text-ink"
+						class="flex size-[54px] shrink-0 items-center justify-center rounded-control bg-accent-soft text-ink"
 						aria-hidden="true"
 					>
 						<MessageSquare class="size-5 shrink-0" />

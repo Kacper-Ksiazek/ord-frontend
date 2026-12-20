@@ -27,7 +27,7 @@
 	const AVAILABLE_LANGUAGES = Object.keys(LANGUAGE_LABELS) as LanguageName[];
 
 	const menuItemClasses =
-		'flex h-10 w-full cursor-pointer items-center gap-2 rounded-md px-2 text-sm text-ink outline-none hover:bg-accent-soft';
+		'flex h-10 w-full cursor-pointer items-center gap-2 rounded-control px-2 text-sm text-ink outline-none hover:bg-accent-soft';
 
 	let { language = 'ENGLISH' }: Props = $props();
 
@@ -37,7 +37,7 @@
 
 	const triggerClasses = $derived(
 		cn(
-			'flex h-12 w-full shrink-0 items-center rounded-lg border border-line bg-surface px-2 text-left transition-colors',
+			'flex h-12 w-full shrink-0 items-center rounded-control border border-line bg-surface px-2 text-left transition-colors',
 			'hover:bg-accent-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/20',
 			isExpanded ? 'gap-2 justify-start' : 'justify-center'
 		)
