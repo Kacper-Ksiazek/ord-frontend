@@ -24,7 +24,7 @@
 	aria-label={label}
 >
 	{#if label}
-		<span class="mb-2 inline-flex items-center gap-1.5 text-xs font-medium text-ink-subtle">
+		<span class="mb-2 inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
 			<Sparkles class="ai-text-skeleton-spark size-3.5" aria-hidden="true" />
 			{label}
 		</span>
@@ -47,7 +47,7 @@
 			90deg,
 			var(--color-line-subtle) 0%,
 			color-mix(in srgb, var(--color-highlight) 45%, var(--color-line-subtle)) 45%,
-			color-mix(in srgb, var(--color-primary-200) 35%, var(--color-line-subtle)) 55%,
+			color-mix(in srgb, var(--color-line) 60%, var(--color-line-subtle)) 55%,
 			var(--color-line-subtle) 100%
 		);
 		background-size: 250% 100%;

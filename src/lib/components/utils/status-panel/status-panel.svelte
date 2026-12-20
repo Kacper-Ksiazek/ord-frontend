@@ -63,18 +63,21 @@
 
 <div
 	{@attach intro}
-	class={cn('flex flex-1 flex-col items-center justify-center px-8 py-14 text-center', customClass)}
+	class={cn(
+		'flex min-w-0 flex-1 flex-col items-center justify-center px-8 py-14 text-center',
+		customClass
+	)}
 >
 	<div
 		data-intro={introAttr}
-		class={cn('mb-5 grid size-12 place-items-center rounded-xl ring-1 ring-inset', tone.tile)}
+		class={cn('mb-5 grid size-12 place-items-center rounded-control ring-1 ring-inset', tone.tile)}
 	>
 		<tone.icon class={cn('size-5', tone.iconColor)} strokeWidth={2.25} />
 	</div>
 
 	<div data-intro={introAttr} class="flex max-w-sm flex-col items-center">
 		{#if code}
-			<span class="mb-1.5 text-xs font-[650] tracking-[0.04em] text-ink-subtle uppercase">
+			<span class="mb-1.5 text-xs font-[650] tracking-[0.04em] text-ink-muted uppercase">
 				{code}
 			</span>
 		{/if}
@@ -93,7 +96,10 @@
 	</div>
 
 	{#if primaryButton || secondaryButton}
-		<div data-intro={introAttr} class="mt-6 flex items-center gap-2">
+		<div
+			data-intro={introAttr}
+			class="mt-6 flex max-w-full flex-wrap items-center justify-center gap-2"
+		>
 			{#if secondaryButton}
 				<Button
 					type="OUTLINED"

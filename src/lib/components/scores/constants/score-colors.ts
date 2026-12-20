@@ -43,8 +43,8 @@ const SCORE_COLORS: Record<ScoreBand, ScoreColorClasses> = {
 	null: {
 		stroke: 'stroke-line',
 		bg: 'stroke-line',
-		text: 'text-ink-subtle',
-		value: 'text-ink-subtle'
+		text: 'text-ink-muted',
+		value: 'text-ink-muted'
 	},
 	perfect: {
 		stroke: 'stroke-score-perfect',

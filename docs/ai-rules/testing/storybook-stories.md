@@ -15,13 +15,17 @@ also runs as a Vitest browser test (render smoke + axe a11y) in light **and** da
 
 ## Sidebar taxonomy (explicit `title`)
 
-| Prefix                      | For                                                                            |
-| --------------------------- | ------------------------------------------------------------------------------ |
-| `Start here` (MDX)          | Language in five lines, how to run, links to `design/` rules (no copies)       |
-| `Foundations/<Topic>`       | Colors, Typography, Shape & Elevation, Spacing & Rhythm, Motion                |
-| `Components/<Group>/<Name>` | `$lib/components` — Buttons, Forms, Layout, Navigation, Feedback, Data Display |
-| `Patterns/<Pattern>`        | Compositions from `design/patterns/` (states, toasts, page layout)             |
-| `Features/<Feature>/<Name>` | Feature components that meet the bar above                                     |
+| Prefix                      | For                                                                                          |
+| --------------------------- | -------------------------------------------------------------------------------------------- |
+| `Start here` (MDX)          | Language in five lines, how to run, links to `design/` rules (no copies)                     |
+| `Foundations/<Topic>`       | Colors, Typography, Shape & Elevation, Spacing & Rhythm, Motion                              |
+| `Components/<Group>/<Name>` | `$lib/components` — Buttons, Forms, Layout, Navigation, Feedback, Data Display, Media, Brand |
+| `Patterns/<Pattern>`        | Compositions from `design/patterns/` (states, toasts, page layout)                           |
+| `Features/<Feature>/<Name>` | Feature components that meet the bar above                                                   |
+
+Group membership: **Feedback** = alert, status panel, toast, loader, spinner, skeletons, three-dots
+text; **Data Display** = badge, pill, progress bars, scores, cards, charts; **Media** = remote image,
+ambient background, play-text-audio; **Brand** = app and ORD logos.
 
 Sidebar order (Start here, Foundations, Components, Patterns, Features) is set by
 `parameters.options.storySort` in `.storybook/preview.ts`; MDX docs live next to the stories they
@@ -35,7 +39,7 @@ Both live in `src/lib/design-guards/` as server Vitest tests.
   story. A component is a folder `<group>/<name>/` with a `.svelte` file directly inside, or a
   top-level `<name>/` that contains `<name>.svelte`; it needs a `*.stories.svelte` in that folder; or a loose `<group>/<name>.svelte`, which
   needs a sibling `<name>.stories.svelte`. Components without a story are listed in
-  `MISSING_STORY_ALLOWLIST` in that file. **The list may only shrink**: adding a story to an entry
+  `MISSING_STORY_ALLOWLIST` in that file (currently empty: keep it that way, the guard stays). **The list may only shrink**: adding a story to an entry
   makes the test fail until you delete the entry; a new component without a story fails outright.
 - **Class ratchet** (`class-ratchet.test.ts`): counts off-scale classes per file in `src/**/*.svelte`
   (`rounded-md|lg|xl|2xl|3xl`, `rounded-[…]`, `primary|secondary-<n>` colors, `shadow-sm|md|lg|xl`)
