@@ -246,7 +246,7 @@
 		<h1 data-intro class="heading-2 mb-2 text-center">
 			{step === 'email' ? m['auth.login.title']() : m['auth.login.verify_otp_title']()}
 		</h1>
-		<p data-intro class="mb-8 text-center text-base text-balance text-ink-muted">
+		<p data-intro class="mb-8 text-center text-base leading-6 text-ink-muted">
 			{step === 'email' ? m['auth.login.email_subtitle']() : m['auth.login.otp_subtitle']({ email })}
 		</p>
 
