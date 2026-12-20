@@ -17,6 +17,8 @@
 		type: ConversationType;
 		label: string;
 		description: string;
+		/** Hides the description visually (kept for screen readers) for a denser card. */
+		compact?: boolean;
 		onclick: () => void;
 	};
 
@@ -28,7 +30,8 @@
 		onToggleDefault,
 		type,
 		label,
-		description
+		description,
+		compact = false
 	}: ConversationTypeCardProps = $props();
 </script>
 
@@ -55,19 +58,22 @@
 			{@render heading()}
 			<Pill>{m['features.conversation.create.step-1.coming_soon_badge']()}</Pill>
 		</div>
-		<p class="text-sm leading-snug">{description}</p>
+		<p class={cn('text-sm leading-snug', compact && 'sr-only')}>{description}</p>
 	</div>
 {:else}
 	<SelectableCard
 		{onclick}
 		{isSelected}
 		data-testid={E2E_TEST_IDS.createConversation.typeCard(type)}
-		class="relative w-full min-w-0"
+		class={cn(
+			'relative w-full min-w-0',
+			!isSelected && 'bg-accent-soft/50 hover:border-ink hover:bg-surface'
+		)}
 	>
 		<div class={cn('flex items-center justify-between gap-2', onToggleDefault && 'pr-10')}>
 			{@render heading()}
 		</div>
-		<p class="text-sm leading-snug text-ink-muted">{description}</p>
+		<p class={cn('text-sm leading-snug text-ink-muted', compact && 'sr-only')}>{description}</p>
 
 		{#if onToggleDefault}
 			<IconButton

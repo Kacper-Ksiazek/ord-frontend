@@ -15,6 +15,8 @@
 		tone: ConversationAITone;
 		label: string;
 		description: string;
+		/** Hides the description visually (kept for screen readers) for a denser card. */
+		compact?: boolean;
 		onclick: () => void;
 	};
 
@@ -25,7 +27,8 @@
 		onToggleDefault,
 		tone,
 		label,
-		description
+		description,
+		compact = false
 	}: ToneCardProps = $props();
 </script>
 
@@ -33,7 +36,10 @@
 	{onclick}
 	{isSelected}
 	data-testid={E2E_TEST_IDS.createConversation.toneCard(tone)}
-	class="relative w-full min-w-0"
+	class={cn(
+		'relative w-full min-w-0',
+		!isSelected && 'bg-accent-soft/50 hover:border-ink hover:bg-surface'
+	)}
 >
 	<div class={cn('flex min-w-0 items-center gap-3', onToggleDefault && 'pr-10')}>
 		<ConversationToneIcon
@@ -42,7 +48,7 @@
 		/>
 		<h3 class="heading-6 min-w-0">{label}</h3>
 	</div>
-	<p class="text-sm leading-snug text-ink-muted">{description}</p>
+	<p class={cn('text-sm leading-snug text-ink-muted', compact && 'sr-only')}>{description}</p>
 
 	{#if onToggleDefault}
 		<IconButton

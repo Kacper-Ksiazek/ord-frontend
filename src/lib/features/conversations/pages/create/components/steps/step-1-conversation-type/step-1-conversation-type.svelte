@@ -16,11 +16,13 @@
 		readDefaultConversationTypeFromStorage,
 		writeDefaultConversationTypeToStorage
 	} from '$conversations/pages/create/utils/default-conversation-type-storage';
+	import CompactViewToggle from '$conversations/pages/create/components/compact-view-toggle.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import { getConversationTypeMessages } from '$conversations/shared/utils';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 
 	const selectedType = $derived(getCreateConversationPayload());
+	let compactView = $state(true);
 
 	let preferredType = $state<ConversationType | null>(
 		browser ? readDefaultConversationTypeFromStorage() : null
@@ -54,9 +56,17 @@
 </script>
 
 <div class="-m-2 flex h-full min-h-0 flex-col gap-4 overflow-y-auto p-2">
-	<p class="shrink-0 text-sm text-ink-muted">
-		{m['features.conversation.create.step-1.description']()}
-	</p>
+	<div class="flex shrink-0 flex-wrap items-center justify-between gap-3">
+		<p class="min-w-0 text-sm text-ink-muted">
+			{m['features.conversation.create.step-1.description']()}
+		</p>
+
+		<CompactViewToggle
+			bind:checked={compactView}
+			label={m['features.conversation.create.step-1.compact_view_label']()}
+			ariaLabel={m['features.conversation.create.step-1.compact_view_aria_label']()}
+		/>
+	</div>
 
 	<section
 		role="group"
@@ -74,6 +84,7 @@
 				{label}
 				{description}
 				{disabled}
+				compact={compactView}
 				{isSelected}
 				isPreferredDefault={preferredType === type}
 				onToggleDefault={disabled ? undefined : () => handleToggleDefault(type)}
