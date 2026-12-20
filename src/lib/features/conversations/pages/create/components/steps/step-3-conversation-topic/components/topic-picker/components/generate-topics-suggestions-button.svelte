@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { AiActionButton } from '$lib/components/buttons/ai-action-button';
 	import type { AiActionButtonStatus } from '$lib/components/buttons/ai-action-button/ai-action-button.types';
+	import { Panel } from '$lib/components/layout';
 	import { Input } from '$lib/components/forms/input';
 	import {
 		getCreateConversationPayload,
@@ -55,26 +56,37 @@
 	}
 </script>
 
-<div
-	class="flex items-center gap-3 rounded-control border border-line bg-surface px-4 py-3"
-	data-testid={E2E_TEST_IDS.createConversation.topicGenerateButton}
+<Panel
+	as="div"
+	padding="none"
+	gap="sm"
+	class="flex-row flex-wrap items-center px-4 py-3 sm:flex-nowrap"
+	dataTestId={E2E_TEST_IDS.createConversation.topicGenerateButton}
 >
 	<div class="shrink-0">
 		<AiActionButton
 			status={generateButtonStatus}
 			onclick={generateTopics}
-			disabled={topicPickerStore.useOwnTopic || !isClueForGenerationValid}
+			disabled={!isClueForGenerationValid}
+			labels={{
+				default:
+					m['features.conversation.create.step-3.topic_picker.generate_suggestions.action_label'](),
+				loading:
+					m['features.conversation.create.step-3.topic_picker.generate_suggestions.generating'](),
+				success: m['features.conversation.create.step-3.topic_picker.generate_suggestions.success'](),
+				failed: m['features.conversation.create.step-3.topic_picker.generate_suggestions.failed']()
+			}}
 		/>
 	</div>
 
 	<Input
 		dataTestId={E2E_TEST_IDS.createConversation.topicGenerateClueInput}
 		placeholder={m['features.conversation.create.step-3.topic_picker.generate_suggestions.button']()}
-		class="min-w-0 flex-1"
+		class="min-w-0 flex-1 basis-48"
 		leftAdornment={TextQuote}
 		bind:value={clueForGeneration}
-		disabled={generateButtonStatus === 'loading' || topicPickerStore.useOwnTopic}
+		disabled={generateButtonStatus === 'loading'}
 		maxLength={128}
 		bind:isValid={isClueForGenerationValid}
 	/>
-</div>
+</Panel>

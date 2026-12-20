@@ -6,5 +6,11 @@
 	},
 	"continue_button": "Kontynuuj",
 	"start_conversation_button": "Rozpocznij rozmowę",
-	"loading": "Generowanie Twojej rozmowy..."
+	"loading": "Generowanie Twojej rozmowy...",
+	"page_title": "Nowa rozmowa",
+	"error": {
+		"incomplete": "Uzupełnij wszystkie wymagane pola",
+		"failed": "Nie udało się utworzyć rozmowy",
+		"unexpected": "Wystąpił nieoczekiwany błąd"
+	}
 }

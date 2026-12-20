@@ -112,6 +112,23 @@
   labels such as `Ctrl+K` overlapped the send button). Screen tour step 10 now opens the summary via
   `ConversationSessionPage.openSummary()` (panel is always mounted at 1px width). Baselines: icon
   card, line chart card states, hotkey kbd, input with hotkey.
+- **5c Create conversation wizard (done).** `MultiStepForm` has a compact header, thin segmented
+  progress and a divided action row (primary full-width above Previous on phones; the old
+  `min-w-64` buttons overflowed 390px). `SelectableCard` is left-aligned with `border-ink` active and
+  the Button focus ring (`locked` prop removed). Coming-soon conversation types are plain dashed
+  blocks with a `Pill` (no role, no `aria-disabled`). Type/tone cards use a small icon instead of the
+  centered illustration; summary/selection/generate/custom-topic blocks and the AI interlocutor are
+  `Panel`s. Disabled `FILLED` + `PRIMARY` `Button`/`IconButton` is now a quiet flat pill (accent-soft
+  fill, subtle label) instead of a dimmed solid ink block. Wizard error and page title copy moved to
+  paraglide (en/pl/de). Baselines: button and icon button states, selectable card, multi step form.
+- **5c-bis: #75 port (done).** Ideas from PR #75 re-expressed on the landing-v2 wizard: topic picker
+  (stable order when bookmarking, dense rows with select / bookmark / remove as sibling controls,
+  saved tab on the shared `Tabs`, suggested-empty state, "Your own topic" row, `Suggest` label, one
+  scroll container), compact view switch and tinted unselected cards (`bg-accent-soft/50`) on the type
+  and tone steps, summary type/tone edited through `DropdownSelect` instead of modals, final step owns
+  Previous/Start (`MultiStepForm` `finalStepNavigationInFooter={false}`) in a two-column summary, Start
+  disabled until the interlocutor exists, name skeleton while generating, `Skeleton` forwards aria.
+  Only #75's own tabs component was dropped (shared `Tabs` covers it).
 - **Backlog order (from the UI audit):** 5.1 session summary, 5.2 create wizard, 5.3 words,
   5.4 conversations list, 5.5 explain pages (explain, history), 5.6 login, 5.7 landing v2 debt
   (hand-rolled pills to `Button`, remove `bg-black`, `text-[11px]`, `rounded-[5px]`).

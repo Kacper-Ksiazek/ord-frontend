@@ -6,5 +6,11 @@
 	},
 	"continue_button": "Weiter",
 	"start_conversation_button": "Gespräch beginnen",
-	"loading": "Ihr Gespräch wird generiert..."
+	"loading": "Ihr Gespräch wird generiert...",
+	"page_title": "Neues Gespräch",
+	"error": {
+		"incomplete": "Bitte füllen Sie alle Pflichtfelder aus",
+		"failed": "Das Gespräch konnte nicht erstellt werden",
+		"unexpected": "Ein unerwarteter Fehler ist aufgetreten"
+	}
 }

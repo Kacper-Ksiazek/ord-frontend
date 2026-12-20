@@ -1,62 +1,85 @@
 <script lang="ts">
 	import ConversationTypeIcon from '$conversations/shared/components/conversation-type-icon.svelte';
 	import ConversationToneIcon from '$conversations/shared/components/conversation-tone-icon.svelte';
-	import { Step1ConversationType } from '../../../step-1-conversation-type';
-	import { Step2ConversationTone } from '../../../step-2-conversation-tone';
-	import { getCreateConversationPayload } from '$conversations/pages/create/stores';
+	import { DropdownSelect } from '$lib/components/forms/dropdown-select';
+	import type { DropdownSelectOption } from '$lib/components/forms/dropdown-select';
+	import type { ConversationAITone, ConversationType } from '$conversations/types';
+	import {
+		CONVERSATION_TONES,
+		CONVERSATION_TYPES,
+		DISABLED_CONVERSATION_TYPES
+	} from '$conversations/shared/constants/enum-values';
+	import {
+		getCreateConversationPayload,
+		setCreateConversationPayload,
+		topicPickerStore
+	} from '$conversations/pages/create/stores';
 	import { getConversationTypeLabel, getConversationToneLabel } from '$conversations/shared/utils';
 	import * as m from '$lib/paraglide/messages.js';
 	import { EditableSelectionSummaryCard } from './components';
 
-	interface Props {
-		/** When true, type and tone cards stack vertically (e.g. summary step two-column layout). */
-		stackVertically?: boolean;
-	}
-
-	let { stackVertically = false }: Props = $props();
-
 	const payload = getCreateConversationPayload();
 	const selectedConversationType = $derived(payload.type);
 	const selectedConversationTone = $derived(payload.tone);
+
+	// "Coming soon" types are not selectable, so they are not offered here (see the type step).
+	const typeOptions = $derived<DropdownSelectOption<ConversationType>[]>(
+		CONVERSATION_TYPES.filter((type) => !DISABLED_CONVERSATION_TYPES.has(type)).map((type) => ({
+			label: getConversationTypeLabel(type),
+			value: type
+		}))
+	);
+
+	const toneOptions = $derived<DropdownSelectOption<ConversationAITone>[]>(
+		CONVERSATION_TONES.map((tone) => ({ label: getConversationToneLabel(tone), value: tone }))
+	);
+
+	function selectConversationType(type: ConversationType) {
+		// Reset the topic only when the type actually changes.
+		if (payload.type !== type) {
+			setCreateConversationPayload({ type, topic: undefined });
+			topicPickerStore.resetCustomState();
+		}
+	}
+
+	function selectConversationTone(tone: ConversationAITone) {
+		setCreateConversationPayload({ tone });
+	}
 </script>
 
 {#if selectedConversationType || selectedConversationTone}
-	<div
-		class={stackVertically
-			? 'mb-0 grid w-full grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3'
-			: 'mb-6 flex gap-4'}
-	>
+	<div class="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
 		{#if selectedConversationType}
 			<EditableSelectionSummaryCard
 				label={m['features.conversation.create.step-3.selected_type.label']()}
-				title={getConversationTypeLabel(selectedConversationType)}
-				editAriaLabel={m['features.conversation.create.step-3.summary_cards.edit_type.aria_label']()}
-				editTooltip={m['features.conversation.create.step-3.summary_cards.edit_type.tooltip']()}
-				modalTitle={m['features.conversation.create.step-1.header']()}
 			>
-				{#snippet icon(className)}
-					<ConversationTypeIcon conversationType={selectedConversationType} class={className} />
-				{/snippet}
-				{#snippet modalBody()}
-					<Step1ConversationType />
-				{/snippet}
+				<DropdownSelect
+					value={selectedConversationType}
+					options={typeOptions}
+					ariaLabel={m['features.conversation.create.step-3.summary_cards.edit_type.aria_label']()}
+					onValueChange={selectConversationType}
+				>
+					{#snippet optionLeading(option)}
+						<ConversationTypeIcon conversationType={option.value} class="size-5 shrink-0" />
+					{/snippet}
+				</DropdownSelect>
 			</EditableSelectionSummaryCard>
 		{/if}
 
 		{#if selectedConversationTone}
 			<EditableSelectionSummaryCard
 				label={m['features.conversation.create.step-3.selected_tone.label']()}
-				title={getConversationToneLabel(selectedConversationTone)}
-				editAriaLabel={m['features.conversation.create.step-3.summary_cards.edit_tone.aria_label']()}
-				editTooltip={m['features.conversation.create.step-3.summary_cards.edit_tone.tooltip']()}
-				modalTitle={m['features.conversation.create.step-2.header']()}
 			>
-				{#snippet icon(className)}
-					<ConversationToneIcon tone={selectedConversationTone} class={className} />
-				{/snippet}
-				{#snippet modalBody()}
-					<Step2ConversationTone />
-				{/snippet}
+				<DropdownSelect
+					value={selectedConversationTone}
+					options={toneOptions}
+					ariaLabel={m['features.conversation.create.step-3.summary_cards.edit_tone.aria_label']()}
+					onValueChange={selectConversationTone}
+				>
+					{#snippet optionLeading(option)}
+						<ConversationToneIcon tone={option.value} class="size-5 shrink-0" />
+					{/snippet}
+				</DropdownSelect>
 			</EditableSelectionSummaryCard>
 		{/if}
 	</div>

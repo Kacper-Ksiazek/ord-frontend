@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { Pencil } from 'lucide-svelte';
+	import { Panel } from '$lib/components/layout';
+	import { Button } from '$lib/components/buttons/button';
 	import { IconButton } from '$lib/components/buttons/icon-button';
 	import { GenerateAIInterlocutor } from './components';
 	import { SelectedConversationTypeCard } from '../step-3-conversation-topic/components';
@@ -9,49 +11,55 @@
 
 	interface Props {
 		onEditTopic: () => void;
+		onPrevious: () => void;
+		onStartConversation: () => void;
+		startPending?: boolean;
+		canStartConversation?: boolean;
 	}
 
-	let { onEditTopic }: Props = $props();
+	let {
+		onEditTopic,
+		onPrevious,
+		onStartConversation,
+		startPending = false,
+		canStartConversation = false
+	}: Props = $props();
 
 	const payload = getCreateConversationPayload();
 </script>
 
+<!--
+	Final step owns its actions (MultiStepForm `finalStepNavigationInFooter={false}`), same hotkeys
+	and layout as the footer. Two columns from md: interlocutor left, selections right (ported from #75).
+-->
 <div
-	class="flex h-full min-h-0 w-full flex-col gap-3 overflow-y-auto md:gap-4"
+	class="flex h-full min-h-0 w-full flex-col gap-4"
 	data-testid={E2E_TEST_IDS.createConversation.stepSummary}
 >
-	<p class="shrink-0 text-sm text-ink-muted">
-		{m['features.conversation.create.step-4.description']()}
-	</p>
+	<div class="-m-2 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-2">
+		<p class="shrink-0 text-sm text-ink-muted">
+			{m['features.conversation.create.step-4.description']()}
+		</p>
 
-	<div
-		class="flex min-h-0 min-w-0 flex-1 flex-col gap-4 md:flex-row md:items-start md:gap-6 lg:gap-8"
-	>
-		<div
-			class="flex w-full shrink-0 flex-col items-center md:w-auto md:max-w-[min(40%,clamp(10rem,22vw,18rem))] md:items-start"
-		>
-			<GenerateAIInterlocutor />
-		</div>
+		<div class="flex min-h-80 min-w-0 flex-col gap-6 md:flex-row md:items-start md:gap-8">
+			<div class="w-full shrink-0 md:w-72">
+				<GenerateAIInterlocutor />
+			</div>
 
-		<div class="flex min-h-0 min-w-0 w-full flex-1 flex-col gap-3 md:gap-4">
-			<h2
-				class="shrink-0 border-b border-line pb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted"
-			>
-				{m['features.conversation.create.step-4.details_section.title']()}
-			</h2>
+			<div class="flex min-w-0 flex-1 flex-col gap-4">
+				<p class="shrink-0 text-xs font-medium tracking-wide text-ink-muted uppercase">
+					{m['features.conversation.create.step-4.details_section.title']()}
+				</p>
 
-			<SelectedConversationTypeCard stackVertically />
+				<SelectedConversationTypeCard />
 
-			{#if payload.topic}
-				<div
-					class="rounded-control border border-line bg-accent-soft px-[clamp(0.75rem,2vw,1rem)] py-[clamp(0.75rem,2vh,1rem)]"
-				>
-					<div class="flex items-start justify-between gap-3">
+				{#if payload.topic}
+					<Panel as="div" padding="none" gap="sm" class="flex-row items-start justify-between px-4 py-3">
 						<div class="flex min-w-0 flex-1 flex-col gap-0.5">
-							<p class="text-xs text-ink-muted">
+							<p class="caption">
 								{m['features.conversation.create.step-4.selected_topic.label']()}
 							</p>
-							<p class="text-base font-semibold text-ink">{payload.topic}</p>
+							<p class="font-semibold text-ink [overflow-wrap:anywhere]">{payload.topic}</p>
 						</div>
 						<IconButton
 							icon={Pencil}
@@ -65,9 +73,37 @@
 								onEditTopic();
 							}}
 						/>
-					</div>
-				</div>
-			{/if}
+					</Panel>
+				{/if}
+			</div>
 		</div>
+	</div>
+
+	<div
+		class="flex shrink-0 flex-col-reverse gap-2 border-t border-line-subtle pt-4 sm:flex-row sm:items-center sm:justify-between"
+	>
+		<Button
+			type="OUTLINED"
+			variant="TEXT"
+			hotkey="Mod+ArrowLeft"
+			onClick={onPrevious}
+			disabled={startPending}
+			dataTestId={E2E_TEST_IDS.createConversation.previous}
+			class="w-full sm:w-auto sm:min-w-40"
+		>
+			{m['components.utils.multi-step-form.previous']()}
+		</Button>
+
+		<Button
+			type="FILLED"
+			variant="PRIMARY"
+			hotkey="Mod+Enter"
+			onClick={onStartConversation}
+			disabled={!canStartConversation || startPending}
+			dataTestId={E2E_TEST_IDS.createConversation.start}
+			class="w-full sm:ml-auto sm:w-auto sm:min-w-40"
+		>
+			{m['features.conversation.create.form.start_conversation_button']()}
+		</Button>
 	</div>
 </div>

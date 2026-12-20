@@ -8,7 +8,8 @@
 		buttonShapeClasses,
 		getButtonHotkeyChipClasses,
 		getButtonTextColorClasses,
-		getButtonTypeVariantClasses
+		getButtonTypeVariantClasses,
+		isQuietDisabled
 	} from '$lib/styles/control-appearance';
 
 	let {
@@ -52,13 +53,14 @@
 			buttonShapeClasses,
 			'inline-flex items-center gap-1 px-4 whitespace-nowrap',
 			'form-input-text',
-			disabled && 'cursor-not-allowed opacity-50',
+			disabled && 'cursor-not-allowed',
+			disabled && !isQuietDisabled(type, variant, disabled) && 'opacity-50',
 			!disabled && 'cursor-pointer'
 		)
 	);
 
 	const typeVariantClasses = $derived(getButtonTypeVariantClasses(type, variant, disabled));
-	const textColorClasses = $derived(getButtonTextColorClasses(type, variant));
+	const textColorClasses = $derived(getButtonTextColorClasses(type, variant, disabled));
 	const resolvedRel = $derived(rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined));
 	const hotkeyChipClasses = $derived(getButtonHotkeyChipClasses(type, variant, disabled));
 </script>
@@ -73,7 +75,7 @@
 			{hotkey}
 			{disabled}
 			onActivate={handleHotkeyActivate}
-			class="ml-2"
+			class="ml-2 max-sm:hidden"
 			hotkeyClass={hotkeyChipClasses}
 		/>
 	{/if}

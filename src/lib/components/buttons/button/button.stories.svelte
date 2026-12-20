@@ -64,6 +64,15 @@
 	{/snippet}
 </Story>
 
+<Story name="Disabled primary">
+	{#snippet template()}
+		<div class="flex flex-wrap items-center gap-2">
+			<Button type="FILLED" variant="PRIMARY" hotkey="Mod+ArrowRight">Next</Button>
+			<Button type="FILLED" variant="PRIMARY" hotkey="Mod+ArrowRight" disabled>Next</Button>
+		</div>
+	{/snippet}
+</Story>
+
 <Story
 	name="As link"
 	play={async ({ canvas, userEvent, args }) => {

@@ -11,14 +11,12 @@
 		args: {
 			isSelected: false,
 			disabled: false,
-			locked: false,
 			onclick: fn(),
-			class: 'w-56 gap-1 p-4'
+			class: 'w-56'
 		},
 		argTypes: {
 			isSelected: { control: 'boolean' },
-			disabled: { control: 'boolean' },
-			locked: { control: 'boolean' }
+			disabled: { control: 'boolean' }
 		}
 	});
 
@@ -74,9 +72,6 @@
 			>
 			<SelectableCard {...cardProps(args)} disabled
 				>{@render label('Disabled', 'Unavailable')}</SelectableCard
-			>
-			<SelectableCard {...cardProps(args)} disabled locked
-				>{@render label('Locked', 'Upgrade to unlock')}</SelectableCard
 			>
 		</div>
 	{/snippet}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '$lib/paraglide/messages.js';
 	import { CreateConversationForm } from './components';
 	import ContentCard from '$lib/components/utils/content-card.svelte';
 	import { PageContentContainer } from '$lib/components/utils/page-content-container';
@@ -6,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>New Conversation</title>
+	<title>{m['features.conversation.create.form.page_title']()}</title>
 </svelte:head>
 
 <PageContentContainer>

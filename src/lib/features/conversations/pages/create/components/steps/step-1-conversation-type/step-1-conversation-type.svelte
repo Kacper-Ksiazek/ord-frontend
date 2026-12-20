@@ -16,11 +16,13 @@
 		readDefaultConversationTypeFromStorage,
 		writeDefaultConversationTypeToStorage
 	} from '$conversations/pages/create/utils/default-conversation-type-storage';
+	import CompactViewToggle from '$conversations/pages/create/components/compact-view-toggle.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import { getConversationTypeMessages } from '$conversations/shared/utils';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 
 	const selectedType = $derived(getCreateConversationPayload());
+	let compactView = $state(true);
 
 	let preferredType = $state<ConversationType | null>(
 		browser ? readDefaultConversationTypeFromStorage() : null
@@ -53,13 +55,23 @@
 	}
 </script>
 
-<div class="flex h-full min-h-0 flex-col overflow-y-auto">
-	<p class="mb-4 shrink-0 text-sm text-ink-muted">
-		{m['features.conversation.create.step-1.description']()}
-	</p>
+<div class="-m-2 flex h-full min-h-0 flex-col gap-4 overflow-y-auto p-2">
+	<div class="flex shrink-0 flex-wrap items-center justify-between gap-3">
+		<p class="min-w-0 text-sm text-ink-muted">
+			{m['features.conversation.create.step-1.description']()}
+		</p>
+
+		<CompactViewToggle
+			bind:checked={compactView}
+			label={m['features.conversation.create.step-1.compact_view_label']()}
+			ariaLabel={m['features.conversation.create.step-1.compact_view_aria_label']()}
+		/>
+	</div>
 
 	<section
-		class="grid w-full grid-cols-2 gap-2 content-start sm:grid-cols-3 sm:gap-3"
+		role="group"
+		aria-label={m['features.conversation.create.step-1.header']()}
+		class="grid w-full grid-cols-1 content-start gap-3 sm:grid-cols-2 lg:grid-cols-3"
 		data-testid={E2E_TEST_IDS.createConversation.stepType}
 	>
 		{#each CONVERSATION_TYPES as type (type)}
@@ -72,6 +84,7 @@
 				{label}
 				{description}
 				{disabled}
+				compact={compactView}
 				{isSelected}
 				isPreferredDefault={preferredType === type}
 				onToggleDefault={disabled ? undefined : () => handleToggleDefault(type)}

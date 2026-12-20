@@ -22,6 +22,8 @@
 	let amountOfSkeletons = $state(0);
 	let topicListScrollEl = $state<HTMLDivElement | undefined>(undefined);
 	let selectedTopicTab = $state<TopicPickerTab>('create');
+	/** Saved topics frozen while the saved tab is open (un-bookmarking does not drop the row). */
+	let savedTabTopicsSnapshot = $state<string[]>([]);
 
 	async function scrollTopicListToEnd() {
 		await tick();
@@ -34,13 +36,24 @@
 	const topicBuckets = $derived.by(() => {
 		const payload = getCreateConversationPayload();
 		if (!payload.type) {
-			return { pinned: [] as string[], unpinned: [] as string[] };
+			return { pinned: [] as string[], unpinned: [] as string[], order: [] as string[] };
 		}
 
-		return topicPickerStore.topics.get(payload.type) ?? { pinned: [], unpinned: [] };
+		return topicPickerStore.topics.get(payload.type) ?? { pinned: [], unpinned: [], order: [] };
 	});
 
-	const hasSuggestedTopics = $derived(topicBuckets.unpinned.length > 0 || amountOfSkeletons > 0);
+	/** Suggested list in a stable order: bookmarking a topic never moves it. */
+	const createTabTopics = $derived.by(() => {
+		const payload = getCreateConversationPayload();
+
+		return payload.type ? topicPickerStore.getTopicsInDisplayOrder(payload.type) : [];
+	});
+
+	const savedTabTopics = $derived(
+		savedTabTopicsSnapshot.filter((topic) => createTabTopics.some((item) => item.topic === topic))
+	);
+
+	const hasSuggestedTopics = $derived(createTabTopics.length > 0 || amountOfSkeletons > 0);
 
 	const topicPickerTabs = $derived<Tab<TopicPickerTab>[]>([
 		{
@@ -51,9 +64,23 @@
 			id: 'saved',
 			label: m['features.conversation.create.step-3.topic_picker.tabs.saved_for_later'](),
 			icon: Bookmark,
-			count: topicBuckets.pinned.length > 0 ? topicBuckets.pinned.length : undefined
+			count: topicBuckets.pinned.length > 0 ? topicBuckets.pinned.length : undefined,
+			disabled: topicBuckets.pinned.length === 0 && selectedTopicTab !== 'saved'
 		}
 	]);
+
+	function selectTopic(topic: string) {
+		topicPickerStore.useOwnTopic = false;
+		setCreateConversationPayload({ topic });
+	}
+
+	$effect(() => {
+		if (selectedTopicTab === 'saved') {
+			return;
+		}
+
+		savedTabTopicsSnapshot = [...topicBuckets.pinned];
+	});
 </script>
 
 <section
@@ -70,65 +97,65 @@
 		/>
 	</div>
 
-	<div class="relative min-h-0 flex-1 overflow-hidden">
+	<div class="relative min-h-0 flex-1">
 		{#key selectedTopicTab}
 			{#if selectedTopicTab === 'create'}
 				<div
-					class="absolute inset-0 flex min-h-0 flex-col gap-4 overflow-y-auto overflow-x-hidden"
+					class="absolute -inset-2 flex min-h-0 flex-col gap-2 overflow-hidden p-2"
 					data-testid={E2E_TEST_IDS.createConversation.topicPickerCreatePanel}
 				>
+					<p class="shrink-0 text-xs font-medium tracking-wide text-ink-muted uppercase">
+						{m['features.conversation.create.step-3.topic_picker.suggested_section_title']()}
+					</p>
+
 					<GenerateTopicsSuggestionsButton
 						bind:amountOfSkeletons
 						onStreamChunkReceive={scrollTopicListToEnd}
 					/>
 
-					{#if !hasSuggestedTopics}
-						<StatusPanel
-							variant="information"
-							class="w-full shrink-0 rounded-control border border-dashed border-line bg-surface py-10"
-							header={m['features.conversation.create.step-3.topic_picker.no_topic_selected']()}
-							description={m['features.conversation.create.step-3.description']()}
-							descriptionClass="content-long"
-						/>
-					{:else}
-						<div class="flex min-h-0 flex-col gap-2">
-							<p class="text-sm font-medium text-ink-muted">
-								{m['features.conversation.create.step-3.topic_picker.suggested_section_title']()}
-							</p>
-							<ScrollableWrapper
-								bind:scrollContainer={topicListScrollEl}
-								wrapperClass="max-h-[min(28rem,52vh)]"
-								contentClass="gap-2"
-							>
-								{#each topicBuckets.unpinned as topic, i (topic)}
-									{@const payload = getCreateConversationPayload()}
-									<TopicRow
-										index={topicBuckets.pinned.length + i}
-										{topic}
-										isPinned={false}
-										selectionDisabled={topicPickerStore.useOwnTopic}
-										isSelected={payload.topic === topic}
-										onclick={() => setCreateConversationPayload({ topic })}
-									/>
+					<!-- The only scroll container of this tab: suggestions and the own-topic row scroll together. -->
+					<ScrollableWrapper
+						bind:scrollContainer={topicListScrollEl}
+						wrapperClass="-m-2 min-h-0 flex-1"
+						contentClass="gap-2 p-2"
+					>
+						{#if !hasSuggestedTopics}
+							<StatusPanel
+								variant="information"
+								class="w-full shrink-0 rounded-control border border-dashed border-line bg-surface py-10"
+								header={m['features.conversation.create.step-3.topic_picker.suggested_empty.header']()}
+								description={m[
+									'features.conversation.create.step-3.topic_picker.suggested_empty.description'
+								]()}
+								descriptionClass="content-long"
+							/>
+						{:else}
+							{#each createTabTopics as item, i (item.topic)}
+								<TopicRow
+									index={i}
+									topic={item.topic}
+									isPinned={item.isPinned}
+									isSelected={getCreateConversationPayload().topic === item.topic}
+									onclick={() => selectTopic(item.topic)}
+								/>
+							{/each}
+
+							{#if amountOfSkeletons > 0}
+								{#each Array.from({ length: amountOfSkeletons })}
+									<Skeleton class="h-12 shrink-0 rounded-control" />
 								{/each}
+							{/if}
+						{/if}
 
-								{#if amountOfSkeletons > 0}
-									{#each Array.from({ length: amountOfSkeletons })}
-										<Skeleton class="h-[3.75rem] shrink-0 rounded-control" />
-									{/each}
-								{/if}
-							</ScrollableWrapper>
-						</div>
-					{/if}
-
-					<CustomTopicManagement />
+						<CustomTopicManagement />
+					</ScrollableWrapper>
 				</div>
 			{:else if selectedTopicTab === 'saved'}
 				<div
-					class="absolute inset-0 flex min-h-0 flex-col gap-2 overflow-y-auto overflow-x-hidden"
+					class="absolute -inset-2 flex min-h-0 flex-col gap-2 overflow-hidden p-2"
 					data-testid={E2E_TEST_IDS.createConversation.topicPickerSavedPanel}
 				>
-					{#if topicBuckets.pinned.length === 0}
+					{#if savedTabTopics.length === 0}
 						<StatusPanel
 							variant="information"
 							class="w-full shrink-0 rounded-control border border-dashed border-line bg-surface py-10"
@@ -137,16 +164,14 @@
 							descriptionClass="content-long"
 						/>
 					{:else}
-						<ScrollableWrapper wrapperClass="min-h-0 flex-1" contentClass="gap-2">
-							{#each topicBuckets.pinned as topic, i (topic)}
-								{@const payload = getCreateConversationPayload()}
+						<ScrollableWrapper wrapperClass="-m-2 min-h-0 flex-1" contentClass="gap-2 p-2">
+							{#each savedTabTopics as topic, i (topic)}
 								<TopicRow
 									index={i}
 									{topic}
-									isPinned={true}
-									selectionDisabled={topicPickerStore.useOwnTopic}
-									isSelected={payload.topic === topic}
-									onclick={() => setCreateConversationPayload({ topic })}
+									isPinned={topicBuckets.pinned.includes(topic)}
+									isSelected={getCreateConversationPayload().topic === topic}
+									onclick={() => selectTopic(topic)}
 								/>
 							{/each}
 						</ScrollableWrapper>

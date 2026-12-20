@@ -59,6 +59,19 @@
 	const createConversationMutation = createCreateConversationMutation();
 	const isLoading = $derived(createConversationMutation.isPending);
 
+	// Start stays disabled until the interlocutor exists (ported from #75).
+	const canStartConversation = $derived.by(() => {
+		const payload = getCreateConversationPayload();
+
+		return !!(
+			payload.type &&
+			payload.topic &&
+			payload.language &&
+			payload.aiInterlocutorName &&
+			payload.aiInterlocutorAvatarId
+		);
+	});
+
 	const steps: StepConfig[] = [
 		{
 			id: 'select-type',
@@ -89,7 +102,8 @@
 		},
 		{
 			id: 'generate-interlocutor',
-			header: m['features.conversation.create.step-4.header']()
+			header: m['features.conversation.create.step-4.header'](),
+			validate: () => canStartConversation
 		}
 	];
 
@@ -103,7 +117,7 @@
 
 		// Validate required fields
 		if (!payload.type || !payload.topic || !payload.language) {
-			error = 'Please complete all required fields';
+			error = m['features.conversation.create.form.error.incomplete']();
 
 			return;
 		}
@@ -129,9 +143,9 @@
 			}
 		} catch (err: unknown) {
 			if (err instanceof AxiosError) {
-				error = err.response?.data?.message || 'Failed to create conversation';
+				error = err.response?.data?.message || m['features.conversation.create.form.error.failed']();
 			} else {
-				error = 'An unexpected error occurred';
+				error = m['features.conversation.create.form.error.unexpected']();
 			}
 			console.error('Failed to create conversation:', err);
 		}
@@ -140,7 +154,8 @@
 
 {#if error}
 	<div
-		class="mb-4 p-4 rounded-control border border-danger/20 bg-danger/5"
+		class="mb-4 rounded-control border border-danger/20 bg-danger/5 p-4"
+		role="alert"
 		data-testid={E2E_TEST_IDS.createConversation.error}
 	>
 		<p class="text-sm text-danger">{error}</p>
@@ -163,6 +178,8 @@
 	bind:currentStep
 	finalStepPending={isLoading}
 	dataTestIdPrefix="create-conversation"
+	headingLevel={1}
+	finalStepNavigationInFooter={false}
 	onStepChange={handleStepChange}
 	finalStepButtonText={m['features.conversation.create.form.start_conversation_button']()}
 	onFinalStepClick={handleFinalStepClick}
@@ -181,6 +198,14 @@
 					currentStep = newStep;
 					handleStepChange(newStep);
 				}}
+				onPrevious={() => {
+					const newStep = currentStep - 1;
+					currentStep = newStep;
+					handleStepChange(newStep);
+				}}
+				onStartConversation={handleFinalStepClick}
+				startPending={isLoading}
+				{canStartConversation}
 			/>
 		{/if}
 	{/snippet}

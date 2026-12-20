@@ -6,5 +6,11 @@
 	},
 	"continue_button": "Continue",
 	"start_conversation_button": "Start conversation",
-	"loading": "Generating your conversation..."
+	"loading": "Generating your conversation...",
+	"page_title": "New conversation",
+	"error": {
+		"incomplete": "Please complete all required fields",
+		"failed": "Failed to create conversation",
+		"unexpected": "An unexpected error occurred"
+	}
 }

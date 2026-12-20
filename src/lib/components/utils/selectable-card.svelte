@@ -7,8 +7,6 @@
 		class?: string;
 		isSelected?: boolean;
 		disabled?: boolean;
-		/** Solid muted surface for unavailable options (e.g. locked conversation types). Other disabled cards keep dimmed opacity. */
-		locked?: boolean;
 		onclick: () => void;
 		children: Snippet;
 	}
@@ -18,7 +16,6 @@
 		onclick,
 		isSelected,
 		disabled = false,
-		locked = false,
 		children,
 		...restProps
 	}: Props = $props();
@@ -32,20 +29,18 @@
 	}
 </script>
 
+<!--
+	Toggle-button card (`aria-pressed`): selected = `border-ink`, focus ring identical to Button and
+	IconCard. Content alignment is up to the consumer; unavailable ("coming soon") options are not
+	cards at all, see the forms-and-actions pattern.
+-->
 <div
 	class={cn(
-		'flex flex-col items-center justify-center rounded-control border border-line bg-surface p-2',
-		'text-ink-muted',
-		!disabled && 'cursor-pointer hover:bg-accent-soft',
-		isSelected && 'border-ink bg-accent-soft! text-ink',
-		isSelected && 'cursor-default',
-		disabled &&
-			!isSelected &&
-			cn(
-				'cursor-not-allowed',
-				locked && 'bg-accent-soft! text-ink-subtle opacity-70',
-				!locked && 'opacity-60'
-			),
+		'flex flex-col gap-1 rounded-control border border-line bg-surface p-4 text-left text-ink-muted transition-colors',
+		'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink',
+		!disabled && !isSelected && 'cursor-pointer hover:bg-accent-soft',
+		isSelected && 'cursor-default border-ink text-ink',
+		disabled && !isSelected && 'cursor-not-allowed opacity-50',
 		customClass
 	)}
 	role="button"
@@ -60,6 +55,7 @@
 		if (disabled) return;
 		if (e.key === 'Enter' || e.key === ' ') {
 			if (isFromNestedButton(e.target)) return;
+			e.preventDefault();
 			onclick();
 		}
 	}}
