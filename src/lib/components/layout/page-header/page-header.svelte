@@ -13,7 +13,7 @@
 	}: PageHeaderProps = $props();
 </script>
 
-<header class={cn('flex flex-wrap items-center justify-between gap-x-4 gap-y-3', className)}>
+<div class={cn('flex flex-wrap items-center justify-between gap-x-4 gap-y-3', className)}>
 	<div class="flex min-w-0 items-center gap-3">
 		{#if Icon}
 			<div
@@ -43,4 +43,4 @@
 			{@render actions()}
 		</div>
 	{/if}
-</header>
+</div>
