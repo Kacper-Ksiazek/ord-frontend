@@ -49,3 +49,7 @@ storybook-static
 
 # Cursor agent debug sessions (NDJSON)
 .cursor/debug*.log
+
+# Visual regression diffs (failed runs only); baselines in .storybook/__screenshots__ are committed
+.storybook/__screenshots__-diff
+.vitest-attachments

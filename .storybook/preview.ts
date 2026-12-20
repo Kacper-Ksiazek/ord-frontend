@@ -29,6 +29,8 @@ const withAppGlobals: Decorator = (_story, { globals }) => {
 };
 
 const preview: Preview = {
+	// Every story is part of visual regression unless it opts out with `tags: ['!visual']`.
+	tags: ['visual'],
 	globalTypes: {
 		theme: {
 			description: 'Color theme',

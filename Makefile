@@ -1,7 +1,7 @@
 .PHONY: help status run restart stop reset refresh wipe ci ci-e2e \
 	test test-e2e test-e2e-record test-e2e-record-report test-e2e-report test-e2e-clean \
 	test-e2e-ui test-dev test-dev-record test-dev-ui test-e2e-install \
-	test-unit dev dev-refresh dev-stop storybook storybook-build test-storybook
+	test-unit dev dev-refresh dev-stop storybook storybook-build test-storybook test-visual test-visual-update
 
 .DEFAULT_GOAL := help
 
@@ -31,6 +31,8 @@ help:
 	@echo "  storybook           Start Storybook on port 6006"
 	@echo "  storybook-build     Build static Storybook into storybook-static/"
 	@echo "  test-storybook      Run every story as a smoke + a11y test (light + dark)"
+	@echo "  test-visual         Visual regression of stories in Docker (Linux, matches CI)"
+	@echo "  test-visual-update  Regenerate story baselines in Docker (review PNGs in git)"
 	@echo ""
 	@echo "🧪 Tests:"
 	@echo "  test                Vitest unit/component tests"
@@ -87,6 +89,12 @@ storybook-build:
 
 test-storybook:
 	bun run test:storybook $(ARGS)
+
+test-visual:
+	./scripts/visual-docker.sh test $(ARGS)
+
+test-visual-update:
+	./scripts/visual-docker.sh update $(ARGS)
 
 test-e2e:
 	./scripts/run-tests.sh e2e $(ARGS)
