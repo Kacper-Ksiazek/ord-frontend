@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { E2E_TEST_IDS } from '$home/testing/test-ids';
 	import { Activity, Award, CirclePlus, Gamepad2, GraduationCap } from 'lucide-svelte';
 	import type { Component } from 'svelte';
 	import { cn } from '$lib/utils/cn';
@@ -39,7 +40,10 @@
 	);
 </script>
 
-<section class="flex flex-col gap-3 rounded-card border border-line bg-surface p-5">
+<section
+	class="flex flex-col gap-3 rounded-card border border-line bg-surface p-5"
+	data-testid={E2E_TEST_IDS.landingV2.progress.activity}
+>
 	<header class="flex items-center gap-2">
 		<Activity class="size-5 shrink-0 text-ink-muted" aria-hidden="true" />
 		<h3 class="text-base font-semibold tracking-tight text-ink">

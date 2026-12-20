@@ -3,10 +3,9 @@ import type { ProgressOverview } from '$home/types';
 import { httpGetProgressOverview } from '../api/http-get-progress-overview';
 import { progressKeys } from '../keys';
 
-/** The API scopes progress to the user's selected language, so it is part of the cache key. */
-export function createProgressOverviewQuery(getLanguage: () => string) {
+export function createProgressOverviewQuery() {
 	return createQuery<ProgressOverview>(() => ({
-		queryKey: progressKeys.overview(getLanguage()),
+		queryKey: progressKeys.overview(),
 		queryFn: httpGetProgressOverview
 	}));
 }

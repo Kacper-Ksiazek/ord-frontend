@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { E2E_TEST_IDS } from '$home/testing/test-ids';
 	import { CircleCheck, Trophy } from 'lucide-svelte';
 	import { cn } from '$lib/utils/cn';
 	import * as m from '$lib/paraglide/messages.js';
@@ -18,7 +19,10 @@
 	const periods: AchievementView['period'][] = ['DAY', 'WEEK'];
 </script>
 
-<section class="flex flex-col gap-4 rounded-card border border-line bg-surface p-5">
+<section
+	class="flex flex-col gap-4 rounded-card border border-line bg-surface p-5"
+	data-testid={E2E_TEST_IDS.landingV2.progress.goals}
+>
 	<header class="flex items-center gap-2">
 		<Trophy class="size-5 shrink-0 text-ink-muted" aria-hidden="true" />
 		<h3 class="text-base font-semibold tracking-tight text-ink">

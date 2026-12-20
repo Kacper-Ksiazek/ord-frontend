@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { E2E_TEST_IDS } from '$home/testing/test-ids';
 	import { scrollReveal } from '$lib/attachments';
 	import { GraduationCap } from 'lucide-svelte';
 	import * as m from '$lib/paraglide/messages.js';
@@ -26,6 +27,7 @@
 
 <!-- The page's one scroll-driven moment: the mastery strip grows in when it comes into view. -->
 <section
+	data-testid={E2E_TEST_IDS.landingV2.progress.mastery}
 	class="flex flex-col gap-4 rounded-card border border-line bg-surface p-5"
 	{@attach scrollReveal({ duration: 0.9 })}
 >

@@ -3,15 +3,12 @@ import type { ActivityEventsResponse, GetProgressEventsParams } from '$home/type
 import { httpGetProgressEvents } from '../api/http-get-progress-events';
 import { progressKeys } from '../keys';
 
-export function createProgressEventsQuery(
-	getLanguage: () => string,
-	getParams: () => GetProgressEventsParams = () => ({})
-) {
+export function createProgressEventsQuery(getParams: () => GetProgressEventsParams = () => ({})) {
 	return createQuery<ActivityEventsResponse>(() => {
 		const params = getParams();
 
 		return {
-			queryKey: progressKeys.events(getLanguage(), params),
+			queryKey: progressKeys.events(params),
 			queryFn: () => httpGetProgressEvents(params)
 		};
 	});

@@ -36,7 +36,7 @@
 				<LandingV2QuickActions {wordsTotal} />
 			</LandingV2Welcome>
 
-			<ProgressSection {language}>
+			<ProgressSection>
 				{#snippet afterOverview()}
 					{#if wordsQuery.isError}
 						<StatusPanel

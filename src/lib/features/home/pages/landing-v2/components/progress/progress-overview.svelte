@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { E2E_TEST_IDS } from '$home/testing/test-ids';
 	import { Flame, Zap } from 'lucide-svelte';
 	import { cn } from '$lib/utils/cn';
 	import { getLocale } from '$lib/paraglide/runtime';
@@ -40,6 +41,7 @@
 </script>
 
 <section
+	data-testid={E2E_TEST_IDS.landingV2.progress.overview}
 	class="grid grid-cols-1 divide-y divide-line-subtle rounded-card border border-line bg-surface md:grid-cols-2 md:divide-x md:divide-y-0"
 	aria-label={m['features.home.landing-v2.progress.title']()}
 >

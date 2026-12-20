@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { E2E_TEST_IDS } from '$home/testing/test-ids';
 	import { TrendingUp } from 'lucide-svelte';
 	import type { Snippet } from 'svelte';
 	import { createProgressEventsQuery, createProgressOverviewQuery } from '$home/api-client';
@@ -15,19 +16,14 @@
 	const ACTIVITY_FEED_COUNT = 6;
 
 	interface Props {
-		/** Selected learning language — progress is scoped to it, so it keys the queries. */
-		language: string;
 		/** Rendered right below the overview tiles (e.g. the recent-words carousel). */
 		afterOverview?: Snippet;
 	}
 
-	let { language, afterOverview }: Props = $props();
+	let { afterOverview }: Props = $props();
 
-	const overviewQuery = createProgressOverviewQuery(() => language);
-	const eventsQuery = createProgressEventsQuery(
-		() => language,
-		() => ({ page: 0, perPage: ACTIVITY_FEED_COUNT })
-	);
+	const overviewQuery = createProgressOverviewQuery();
+	const eventsQuery = createProgressEventsQuery(() => ({ page: 0, perPage: ACTIVITY_FEED_COUNT }));
 
 	const overview = $derived(
 		overviewQuery.data ? normalizeProgressOverview(overviewQuery.data) : null
@@ -35,7 +31,11 @@
 	const events = $derived(eventsQuery.data?.data ?? []);
 </script>
 
-<section class="flex flex-col gap-4" aria-labelledby="landing-v2-progress-title">
+<section
+	class="flex flex-col gap-4"
+	aria-labelledby="landing-v2-progress-title"
+	data-testid={E2E_TEST_IDS.landingV2.progress.section}
+>
 	<div class="flex min-w-0 items-start gap-2">
 		<TrendingUp class="mt-0.5 size-5 shrink-0 text-ink-muted" aria-hidden="true" />
 		<h2 id="landing-v2-progress-title" class="text-base font-semibold tracking-tight text-ink">
@@ -44,15 +44,17 @@
 	</div>
 
 	{#if overviewQuery.isError}
-		<StatusPanel
-			variant="error"
-			header={m['features.home.landing-v2.progress.load_error']()}
-			description={overviewQuery.error?.message}
-			primaryButton={{
-				label: m['features.home.landing-v2.progress.retry'](),
-				onClick: () => overviewQuery.refetch()
-			}}
-		/>
+		<div data-testid={E2E_TEST_IDS.landingV2.progress.overviewError}>
+			<StatusPanel
+				variant="error"
+				header={m['features.home.landing-v2.progress.load_error']()}
+				description={overviewQuery.error?.message}
+				primaryButton={{
+					label: m['features.home.landing-v2.progress.retry'](),
+					onClick: () => overviewQuery.refetch()
+				}}
+			/>
+		</div>
 	{:else if overview}
 		<ProgressOverview {overview} />
 	{:else}
