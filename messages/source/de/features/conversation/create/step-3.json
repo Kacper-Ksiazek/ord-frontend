@@ -8,14 +8,11 @@
 	},
 	"summary_cards": {
 		"edit_type": {
-			"aria_label": "Gesprächstyp bearbeiten",
-			"tooltip": "Gesprächstyp bearbeiten"
+			"aria_label": "Gesprächstyp bearbeiten"
 		},
 		"edit_tone": {
-			"aria_label": "Gesprächston bearbeiten",
-			"tooltip": "Gesprächston bearbeiten"
-		},
-		"done_button": "Fertig"
+			"aria_label": "Gesprächston bearbeiten"
+		}
 	},
 	"topic_picker": {
 		"suggested_section_title": "Vorgeschlagene Themen",
@@ -48,11 +45,6 @@
 			"generating": "Vorschläge werden generiert...",
 			"success": "Vorschläge generiert",
 			"failed": "Vorschläge konnten nicht generiert werden"
-		},
-		"placeholder": "Thema eingeben...",
-		"selected_topic": "Ausgewähltes Thema",
-		"no_topic_selected": "Kein Thema ausgewählt",
-		"pinned_section_title": "Für später gespeichert"
-	},
-	"description": "Wählen Sie ein Thema für das Gespräch - entweder von KI generiert oder manuell geschrieben"
+		}
+	}
 }

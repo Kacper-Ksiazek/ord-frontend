@@ -8,14 +8,11 @@
 	},
 	"summary_cards": {
 		"edit_type": {
-			"aria_label": "Zmień typ rozmowy",
-			"tooltip": "Zmień typ rozmowy"
+			"aria_label": "Zmień typ rozmowy"
 		},
 		"edit_tone": {
-			"aria_label": "Zmień ton rozmowy",
-			"tooltip": "Zmień ton rozmowy"
-		},
-		"done_button": "Gotowe"
+			"aria_label": "Zmień ton rozmowy"
+		}
 	},
 	"topic_picker": {
 		"suggested_section_title": "Sugerowane tematy",
@@ -48,11 +45,6 @@
 			"generating": "Generowanie sugestii...",
 			"success": "Sugestie wygenerowane",
 			"failed": "Nie udało się wygenerować sugestii"
-		},
-		"placeholder": "Wprowadź temat...",
-		"selected_topic": "Wybrany temat",
-		"no_topic_selected": "Nie wybrano tematu",
-		"pinned_section_title": "Zapisane na później"
-	},
-	"description": "Wybierz temat rozmowy - albo wygenerowany przez AI, albo wpiasany własnoręcznie"
+		}
+	}
 }
