@@ -7,10 +7,15 @@ function buttonFocusRing(): string {
 	return 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink';
 }
 
+/** Pill shape shared by Button and IconButton: `h-10`, fully rounded, 1px border. */
+export const buttonShapeClasses =
+	'h-10 rounded-full border transition-[background-color,border-color,color,opacity] duration-150';
+
 /**
  * Get the CSS classes for button type and variant combinations.
- * Shared between Button and IconButton. Quiet studio: Primary = ink fill,
- * Ghost = outlined line, Subtle = accent-soft fill (FILLED + TEXT).
+ * Shared between Button and IconButton. Every action is a pill (see `buttonShapeClasses`).
+ * Primary = solid ink (FILLED + PRIMARY), secondary = line border on surface with an
+ * accent-soft hover (OUTLINED + TEXT), destructive = danger outline (OUTLINED + DELETE).
  */
 export function getButtonTypeVariantClasses(
 	type: ButtonType,
@@ -35,19 +40,11 @@ export function getButtonTypeVariantClasses(
 		case 'OUTLINED':
 			switch (variant) {
 				case 'PRIMARY':
-					return cn('bg-transparent border-ink', !disabled && 'hover:bg-accent-soft', buttonFocusRing());
+					return cn('bg-surface border-ink', !disabled && 'hover:bg-accent-soft', buttonFocusRing());
 				case 'TEXT':
-					return cn(
-						'bg-transparent border-line',
-						!disabled && 'hover:bg-accent-soft',
-						buttonFocusRing()
-					);
+					return cn('bg-surface border-line', !disabled && 'hover:bg-accent-soft', buttonFocusRing());
 				case 'DELETE':
-					return cn(
-						'bg-transparent border-danger',
-						!disabled && 'hover:bg-danger/10',
-						buttonFocusRing()
-					);
+					return cn('bg-surface border-danger', !disabled && 'hover:bg-danger/10', buttonFocusRing());
 			}
 			break;
 	}

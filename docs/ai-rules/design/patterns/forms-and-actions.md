@@ -8,18 +8,17 @@ see [`tailwind-conventions.md`](../foundation/tailwind-conventions.md).
 
 Every action is a **pill** (`rounded-full`, `h-10`, `text-sm font-medium`, icon `size-4` before
 the label), as on the home screen. The shape comes from the shared `Button` / `IconButton`. Never
-hand-roll pill classes on `<a>` or `<button>`. When the component cannot do something yet (link
-rendering, pill shape), extend the component, not the screen. Until the shared `Button` is switched
-to the pill shape, keep using it as it is: one component change then updates every screen at once.
+hand-roll pill classes on `<a>` or `<button>`. When the component cannot do something yet, extend the component, not the screen. Links that look like actions use
+`<Button href="/path">`, which renders an `<a>` with identical styling.
 
 Hierarchy, at most one primary per view region:
 
-| Role        | Look                                                                 | `Button` today                   |
-| ----------- | -------------------------------------------------------------------- | -------------------------------- |
-| Primary     | solid `bg-ink text-canvas`                                           | `FILLED` + `PRIMARY`             |
-| Secondary   | `border-line bg-surface text-ink`, hover `bg-accent-soft`            | `OUTLINED` + `TEXT`              |
-| Destructive | `danger` outline; solid only inside a confirmation                   | `OUTLINED` / `FILLED` + `DELETE` |
-| Coming soon | dashed `border-line`, `text-ink-muted`, `SOON` chip, `aria-disabled` | — (pattern, not a button)        |
+| Role        | Look                                                                                                       | `Button`                         |
+| ----------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Primary     | solid `bg-ink text-canvas`                                                                                 | `FILLED` + `PRIMARY`             |
+| Secondary   | `border-line bg-surface text-ink`, hover `bg-accent-soft`                                                  | `OUTLINED` + `TEXT`              |
+| Destructive | `danger` outline; solid only inside a confirmation                                                         | `OUTLINED` / `FILLED` + `DELETE` |
+| Coming soon | dashed `border-line`, `text-ink-muted`, `SOON` chip; non-interactive element (no role, no `aria-disabled`) | — (pattern, not a button)        |
 
 - Group actions with `flex flex-wrap items-center gap-2`. On phones, put the primary action on its
   own full-width row.

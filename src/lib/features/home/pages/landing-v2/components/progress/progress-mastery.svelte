@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { E2E_TEST_IDS } from '$home/testing/test-ids';
+	import { Pill } from '$lib/components/data-display';
+	import { Panel, SectionHeader } from '$lib/components/layout';
 	import { scrollReveal } from '$lib/attachments';
 	import { GraduationCap } from 'lucide-svelte';
 	import * as m from '$lib/paraglide/messages.js';
@@ -26,31 +28,26 @@
 </script>
 
 <!-- The page's one scroll-driven moment: the mastery strip grows in when it comes into view. -->
-<section
-	data-testid={E2E_TEST_IDS.landingV2.progress.mastery}
-	class="flex flex-col gap-4 rounded-card border border-line bg-surface p-5"
+<Panel
+	dataTestId={E2E_TEST_IDS.landingV2.progress.mastery}
 	{@attach scrollReveal({ duration: 0.9 })}
 >
-	<header class="flex items-start justify-between gap-3">
-		<div class="flex min-w-0 items-start gap-2">
-			<GraduationCap class="mt-0.5 size-5 shrink-0 text-ink-muted" aria-hidden="true" />
-			<div class="min-w-0">
-				<h3 class="text-base font-semibold tracking-tight text-ink">
-					{m['features.home.landing-v2.progress.mastery_title']()}
-				</h3>
-				<p class="text-sm text-ink-muted tabular-nums">
-					{m['features.home.landing-v2.progress.mastery_summary']({
-						total,
-						percent: masteredPercent,
-						week: mastery.masteredThisWeek
-					})}
-				</p>
-				<p class="text-sm text-ink-muted tabular-nums">
-					{m['features.home.landing-v2.progress.review_due']({ count: mastery.dueToday })}
-				</p>
-			</div>
-		</div>
-	</header>
+	<SectionHeader
+		icon={GraduationCap}
+		level="h3"
+		title={m['features.home.landing-v2.progress.mastery_title']()}
+		subtitle={m['features.home.landing-v2.progress.mastery_summary']({
+			total,
+			percent: masteredPercent,
+			week: mastery.masteredThisWeek
+		})}
+	>
+		{#snippet action()}
+			<Pill tone="highlight">
+				{m['features.home.landing-v2.progress.review_due']({ count: mastery.dueToday })}
+			</Pill>
+		{/snippet}
+	</SectionHeader>
 
 	<div
 		class="h-3 w-full overflow-hidden rounded-full bg-line-subtle"
@@ -84,4 +81,4 @@
 			</div>
 		{/each}
 	</dl>
-</section>
+</Panel>

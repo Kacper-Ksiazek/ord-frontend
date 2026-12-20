@@ -15,13 +15,13 @@ also runs as a Vitest browser test (render smoke + axe a11y) in light **and** da
 
 ## Sidebar taxonomy (explicit `title`)
 
-| Prefix                      | For                                                                      |
-| --------------------------- | ------------------------------------------------------------------------ |
-| `Start here` (MDX)          | Language in five lines, how to run, links to `design/` rules (no copies) |
-| `Foundations/<Topic>`       | Colors, Typography, Shape & Elevation, Spacing & Rhythm, Motion          |
-| `Components/<Group>/<Name>` | `$lib/components` — Buttons, Forms, Navigation, Feedback, Data Display   |
-| `Patterns/<Pattern>`        | Compositions from `design/patterns/` (states, toasts, page layout)       |
-| `Features/<Feature>/<Name>` | Feature components that meet the bar above                               |
+| Prefix                      | For                                                                            |
+| --------------------------- | ------------------------------------------------------------------------------ |
+| `Start here` (MDX)          | Language in five lines, how to run, links to `design/` rules (no copies)       |
+| `Foundations/<Topic>`       | Colors, Typography, Shape & Elevation, Spacing & Rhythm, Motion                |
+| `Components/<Group>/<Name>` | `$lib/components` — Buttons, Forms, Layout, Navigation, Feedback, Data Display |
+| `Patterns/<Pattern>`        | Compositions from `design/patterns/` (states, toasts, page layout)             |
+| `Features/<Feature>/<Name>` | Feature components that meet the bar above                                     |
 
 Sidebar order (Start here, Foundations, Components, Patterns, Features) is set by
 `parameters.options.storySort` in `.storybook/preview.ts`; MDX docs live next to the stories they
