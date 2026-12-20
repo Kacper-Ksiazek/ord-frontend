@@ -19,7 +19,7 @@
 	import AiInterlocutorAvatar from '$conversations/shared/components/ai-interlocutor-avatar.svelte';
 	import ConversationTypeIcon from '$conversations/shared/components/conversation-type-icon.svelte';
 	import { getConversationToneLabel, getConversationTypeLabel } from '$conversations/shared/utils';
-	import { Badge } from '$lib/components/utils/badge';
+	import { Pill } from '$lib/components/data-display';
 	import { formatRelativeOrMediumDate } from '$lib/utils/format-relative-or-medium-date';
 	import { ChevronRight } from 'lucide-svelte';
 
@@ -52,35 +52,35 @@
 </script>
 
 <div
-	class="group flex w-full items-stretch gap-2 rounded-control border border-line bg-surface px-3 py-3 transition-colors hover:bg-accent-soft"
+	class="group flex w-full items-stretch gap-3 px-3 py-3 transition-colors hover:bg-accent-soft"
 	data-testid={dataTestId}
 >
 	<div class="flex shrink-0 self-center">
 		<span
-			class="flex size-12 shrink-0 items-center justify-center rounded-control bg-accent-soft p-2 text-ink-muted transition-colors group-hover:bg-line [&_svg]:size-7 [&_svg]:shrink-0"
+			class="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-ink-muted transition-colors group-hover:bg-line [&_svg]:size-5 [&_svg]:shrink-0"
 			aria-hidden="true"
 		>
-			<ConversationTypeIcon {conversationType} class="size-7" />
+			<ConversationTypeIcon {conversationType} class="size-5" />
 		</span>
 	</div>
 
 	<button
 		type="button"
-		class="flex min-w-0 flex-1 items-center gap-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink/15"
+		class="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-control text-left"
 		aria-label={ariaLabel}
 		{onclick}
 	>
-		<div class="min-w-0 flex flex-1 flex-col gap-2.5">
+		<div class="flex min-w-0 flex-1 flex-col gap-2">
 			<div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
-				<p class="min-w-0 text-base leading-snug">
+				<p class="min-w-0 text-sm leading-snug sm:text-base">
 					<span class="font-semibold text-ink">{conversation.topic}</span>
 				</p>
 
 				{#if interlocutorName}
 					<span
-						class="inline-flex min-w-0 max-w-full items-center gap-1.5 text-base leading-snug text-ink-muted"
+						class="inline-flex min-w-0 max-w-full items-center gap-1.5 text-sm leading-snug text-ink-muted sm:text-base"
 					>
-						<span class="text-ink-subtle" aria-hidden="true">·</span>
+						<span class="text-ink-subtle max-sm:hidden" aria-hidden="true">·</span>
 						<span class="relative size-5 shrink-0 overflow-hidden rounded-full ring-1 ring-line">
 							<AiInterlocutorAvatar
 								avatarId={conversation.aiInterlocutorAvatarId as ConversationAIInterlocutorAvatarId}
@@ -93,16 +93,16 @@
 				{/if}
 			</div>
 
-			<div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-				<Badge class="transition-colors group-hover:bg-line">
+			<div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
+				<Pill class="transition-colors group-hover:bg-line">
 					{getConversationTypeLabel(conversationType)}
-				</Badge>
+				</Pill>
 				{#if conversation.aiTone}
-					<Badge class="transition-colors group-hover:bg-line">
+					<Pill class="transition-colors group-hover:bg-line">
 						{getConversationToneLabel(conversation.aiTone)}
-					</Badge>
+					</Pill>
 				{/if}
-				<span class="text-sm leading-relaxed text-ink-muted">{activityLabel}</span>
+				<span class="text-xs text-ink-muted">{activityLabel}</span>
 			</div>
 		</div>
 

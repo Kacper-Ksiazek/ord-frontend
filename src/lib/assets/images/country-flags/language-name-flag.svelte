@@ -28,7 +28,7 @@
 <RemoteImage
 	src={`https://flagcdn.com/w160/${flagCode}.png`}
 	alt=""
-	class={cn('h-4 w-6 shrink-0 rounded-sm', className)}
+	class={cn('h-4 w-6 shrink-0 rounded-chip', className)}
 	width={24}
 	height={16}
 	loading="lazy"

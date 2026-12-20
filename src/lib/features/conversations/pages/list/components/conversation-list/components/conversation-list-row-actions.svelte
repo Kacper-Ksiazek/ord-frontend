@@ -17,6 +17,7 @@
 	const deleteMutation = createDeleteConversationMutation();
 
 	let confirmOpen = $state(false);
+	let triggerRef = $state<HTMLButtonElement | null>(null);
 	let deleteError = $state<string | null>(null);
 
 	const isDeleting = $derived(
@@ -47,12 +48,12 @@
 
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger
+			bind:ref={triggerRef}
 			data-testid={E2E_TEST_IDS.conversations.rowMenu(conversationId)}
 			aria-label={m['features.conversation.list.row_actions.menu_aria']()}
 			class={cn(
-				'flex size-8 shrink-0 items-center justify-center rounded-control text-ink-subtle transition-colors',
-				'hover:bg-accent-soft hover:text-ink',
-				'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20',
+				'flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors',
+				'hover:bg-line hover:text-ink',
 				isDeleting && 'cursor-wait opacity-50'
 			)}
 			disabled={isDeleting}
@@ -62,7 +63,17 @@
 		</DropdownMenu.Trigger>
 
 		<DropdownMenu.Portal>
-			<DropdownMenu.Content class="overlay-surface z-50 w-44 p-1" align="end" sideOffset={4}>
+			<DropdownMenu.Content
+				class="overlay-surface z-50 w-44 p-1"
+				align="end"
+				sideOffset={4}
+				onCloseAutoFocus={(event) => {
+					// The confirm dialog takes focus; it hands it back to the trigger when it closes.
+					if (confirmOpen) {
+						event.preventDefault();
+					}
+				}}
+			>
 				<DropdownMenu.Item
 					disabled
 					class={cn(
@@ -76,13 +87,10 @@
 
 				<DropdownMenu.Item
 					disabled={isDeleting}
-					onSelect={(event) => {
-						event.preventDefault();
-						openDeleteConfirm();
-					}}
+					onSelect={openDeleteConfirm}
 					class={cn(
 						'flex w-full cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-sm text-danger',
-						'outline-none hover:bg-accent-soft',
+						'outline-none hover:bg-accent-soft data-highlighted:bg-accent-soft',
 						isDeleting && 'cursor-wait opacity-50'
 					)}
 				>
@@ -98,6 +106,10 @@
 	<Dialog.Portal>
 		<Dialog.Overlay class="fixed inset-0 z-50 bg-scrim" />
 		<Dialog.Content
+			onCloseAutoFocus={(event) => {
+				event.preventDefault();
+				triggerRef?.focus();
+			}}
 			class="overlay-surface fixed top-1/2 left-1/2 z-50 w-[min(420px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 p-6"
 		>
 			<Dialog.Title class="text-lg font-medium text-ink">

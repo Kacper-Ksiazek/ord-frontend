@@ -5,7 +5,6 @@ export const E2E_TEST_IDS = {
 		heading: 'conversations-heading',
 		newButton: 'conversations-new-button',
 		viewToggle: 'conversations-view-toggle',
-		viewToggleOption: (mode: 'list' | 'summary') => `conversations-view-toggle-${mode}`,
 		list: 'conversations-list',
 		filters: 'conversations-filters',
 		filterSearch: 'conversations-filter-search',

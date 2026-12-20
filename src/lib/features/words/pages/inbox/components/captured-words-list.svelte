@@ -115,7 +115,7 @@
 {/snippet}
 
 {#snippet bucketHeading(bucket: TimeBucket)}
-	<h2 class="mb-2 text-xs font-medium tracking-wide text-ink-muted uppercase">
+	<h2 class="heading-5 mb-2 text-ink-muted">
 		{bucketLabel(bucket)}
 	</h2>
 {/snippet}

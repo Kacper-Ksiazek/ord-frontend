@@ -17,14 +17,17 @@
 	import { Breadcrumb } from '$lib/components/navigation/breadcrumb';
 	import * as m from '$lib/paraglide/messages.js';
 	import { Button } from '$lib/components/buttons/button';
-	import { MessageSquare, Plus } from 'lucide-svelte';
+	import { Panel } from '$lib/components/layout';
+	import { Tabs, getTabId, getTabPanelId } from '$lib/components/navigation/tabs';
+	import { LayoutList, Plus, Sparkles } from 'lucide-svelte';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import { preserveModalQueryParam } from '$lib/utils/url/modal-query';
 	import ConversationActivitySectionSkeleton from './components/conversation-activity/conversation-activity-section-skeleton.svelte';
 	import ConversationList from './components/conversation-list/conversation-list.svelte';
 	import ConversationListFiltersBar from './components/conversation-filters/conversation-list-filters-bar.svelte';
 	import ConversationActivitySection from './components/conversation-activity/conversation-activity-section.svelte';
-	import ConversationsViewToggle from './components/conversations-view-toggle.svelte';
+
+	const VIEW_TABS_ID_PREFIX = 'conversations-view';
 
 	const filtersState = new ConversationListFiltersState(page.url.searchParams);
 
@@ -36,6 +39,11 @@
 		() => viewMode === 'summary'
 	);
 	const conversationsQuery = createConversationsQuery(() => filtersState.queryPayload);
+
+	const viewTabs = $derived([
+		{ id: 'list', label: m['features.conversation.list.view.list'](), icon: LayoutList },
+		{ id: 'summary', label: m['features.conversation.list.view.summary'](), icon: Sparkles }
+	]);
 
 	const headerDescription = $derived(
 		viewMode === 'summary'
@@ -80,88 +88,90 @@
 </svelte:head>
 
 {#if conversationsQuery.isError}
-	<StatusPanel
-		variant="error"
-		header={m['features.conversation.list.load_error.header']()}
-		description={conversationsQuery.error?.message ||
-			m['features.conversation.list.load_error.description_fallback']()}
-		primaryButton={{
-			label: m['features.conversation.list.load_error.try_again'](),
-			onClick: () => conversationsQuery.refetch()
-		}}
-	/>
+	<Panel padding="none" gap="sm" as="div">
+		<StatusPanel
+			variant="error"
+			header={m['features.conversation.list.load_error.header']()}
+			description={conversationsQuery.error?.message ||
+				m['features.conversation.list.load_error.description_fallback']()}
+			primaryButton={{
+				label: m['features.conversation.list.load_error.try_again'](),
+				onClick: () => conversationsQuery.refetch()
+			}}
+		/>
+	</Panel>
 {:else}
 	<PageContentContainer>
 		<ContentCard data-testid={E2E_TEST_IDS.conversations.page}>
-			<Breadcrumb
-				class="mb-6"
-				crumbs={[
-					{ label: m['features.conversation.create.form.breadcrumb.home'](), href: '/' },
-					{ label: m['features.conversation.create.form.breadcrumb.conversations']() }
-				]}
-			/>
+			<div class="flex flex-col gap-6 pb-6">
+				<Breadcrumb
+					crumbs={[
+						{ label: m['features.conversation.create.form.breadcrumb.home'](), href: '/' },
+						{ label: m['features.conversation.create.form.breadcrumb.conversations']() }
+					]}
+				/>
 
-			<div
-				class="mb-6 flex flex-col gap-3 border-b border-line-subtle pb-6 sm:flex-row sm:items-end sm:justify-between"
-			>
-				<div class="flex min-w-0 items-start gap-3">
-					<div
-						class="flex size-[54px] shrink-0 items-center justify-center rounded-control bg-accent-soft text-ink"
-						aria-hidden="true"
-					>
-						<MessageSquare class="size-5 shrink-0" />
-					</div>
-					<div class="min-w-0 flex-1">
-						<h1
-							class="text-2xl font-bold tracking-tight text-ink"
-							data-testid={E2E_TEST_IDS.conversations.heading}
-						>
+				<header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+					<div class="min-w-0">
+						<h1 class="heading-3" data-testid={E2E_TEST_IDS.conversations.heading}>
 							{m['features.conversation.list.heading']()}
 						</h1>
-						<p class="mt-1 text-sm text-ink-muted">
+						<p class="text-sm text-ink-muted">
 							{headerDescription}
 						</p>
 					</div>
-				</div>
 
-				<div class="flex flex-wrap items-center justify-end gap-2 sm:gap-3">
-					<ConversationsViewToggle {viewMode} onViewModeChange={handleViewModeChange} />
+					<div class="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
+						<Tabs
+							class="min-w-0"
+							tabs={viewTabs}
+							bind:activeTab={
+								() => viewMode, (id) => handleViewModeChange(id as ConversationsListViewMode)
+							}
+							idPrefix={VIEW_TABS_ID_PREFIX}
+							dataTestId={E2E_TEST_IDS.conversations.viewToggle}
+							ariaLabel={m['features.conversation.list.view.aria_label']()}
+						/>
 
-					<Button
-						dataTestId={E2E_TEST_IDS.conversations.newButton}
-						class="w-full shrink-0 gap-2 sm:w-auto"
-						onClick={() => goto('/conversations/create')}
-					>
-						<Plus class="size-4 shrink-0" aria-hidden="true" />
-						{m['features.conversation.list.new_conversation']()}
-					</Button>
-				</div>
-			</div>
-
-			{#if viewMode === 'summary'}
-				{#if activityOverviewQuery.isPending}
-					<ConversationActivitySectionSkeleton />
-				{:else if activityOverviewQuery.isError}
-					<div
-						class="mb-6 flex flex-col items-start gap-3 rounded-control border border-danger/25 bg-danger/5 p-4"
-						role="alert"
-					>
-						<p class="text-sm text-danger">
-							{activityOverviewQuery.error?.message ??
-								m['features.conversation.list.activity.error_fallback']()}
-						</p>
-						<Button type="OUTLINED" variant="PRIMARY" onClick={() => activityOverviewQuery.refetch()}>
-							{m['features.conversation.list.activity.try_again']()}
+						<Button
+							dataTestId={E2E_TEST_IDS.conversations.newButton}
+							class="shrink-0 gap-2"
+							onClick={() => goto('/conversations/create')}
+						>
+							<Plus class="size-4 shrink-0" aria-hidden="true" />
+							{m['features.conversation.list.new_conversation']()}
 						</Button>
 					</div>
-				{:else if activityOverviewQuery.data}
-					<ConversationActivitySection activity={activityOverviewQuery.data} />
-				{/if}
-			{:else}
-				<ConversationListFiltersBar {filtersState} />
+				</header>
+			</div>
 
-				<ConversationList {conversationsQuery} {filtersState} />
-			{/if}
+			<div
+				role="tabpanel"
+				id={getTabPanelId(VIEW_TABS_ID_PREFIX, viewMode)}
+				aria-labelledby={getTabId(VIEW_TABS_ID_PREFIX, viewMode)}
+			>
+				{#if viewMode === 'summary'}
+					{#if activityOverviewQuery.isPending}
+						<ConversationActivitySectionSkeleton />
+					{:else if activityOverviewQuery.isError}
+						<Panel gap="sm" class="items-start" role="alert">
+							<p class="text-sm text-danger">
+								{activityOverviewQuery.error?.message ??
+									m['features.conversation.list.activity.error_fallback']()}
+							</p>
+							<Button type="OUTLINED" variant="PRIMARY" onClick={() => activityOverviewQuery.refetch()}>
+								{m['features.conversation.list.activity.try_again']()}
+							</Button>
+						</Panel>
+					{:else if activityOverviewQuery.data}
+						<ConversationActivitySection activity={activityOverviewQuery.data} />
+					{/if}
+				{:else}
+					<ConversationListFiltersBar {filtersState} />
+
+					<ConversationList {conversationsQuery} {filtersState} />
+				{/if}
+			</div>
 		</ContentCard>
 	</PageContentContainer>
 {/if}

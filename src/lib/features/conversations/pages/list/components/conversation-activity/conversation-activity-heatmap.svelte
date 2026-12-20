@@ -64,58 +64,62 @@
 
 <div
 	class={cn(
-		'min-w-0 rounded-control border border-line bg-surface p-4 text-ink-muted',
-		monthGroups.length > 0 && 'flex items-start'
+		'min-w-0 rounded-card border border-line bg-surface p-5 text-ink-muted',
+		monthGroups.length > 0 && 'flex items-start gap-2'
 	)}
-	role="group"
-	aria-label={m['features.conversation.list.activity.heatmap_aria']()}
 >
 	{#if monthGroups.length > 0}
 		<div class="flex shrink-0 flex-col gap-2" aria-hidden="true">
 			<!-- Matches month title row height so weekday labels line up with heatmap rows -->
-			<div class="invisible select-none text-[10px] font-medium leading-none text-ink-subtle">
+			<div class="invisible select-none text-xs font-medium leading-none text-ink-subtle">
 				{monthGroups[0].label}
 			</div>
 			<div class="flex flex-col gap-1 pt-px">
 				{#each HEATMAP_WEEKDAY_LABELS as label (label)}
-					<span class="flex h-4 items-center text-[10px] font-medium leading-none text-ink-subtle">
+					<span class="flex h-4 items-center text-xs font-medium leading-none text-ink-subtle">
 						{label}
 					</span>
 				{/each}
 			</div>
 		</div>
 
-		<div class="flex min-w-0 flex-1 gap-4">
+		<!-- Scrollable region must be keyboard reachable so overflowing months can be scrolled with arrows. -->
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+		<div
+			class="flex min-w-0 flex-1 gap-4 overflow-x-auto rounded-control pb-1"
+			role="region"
+			tabindex="0"
+			aria-label={m['features.conversation.list.activity.heatmap_aria']()}
+		>
 			{#each monthGroups as group (group.monthKey)}
 				{@const weekGrid = buildMonthWeekGrid(group.days)}
-				<div class="flex min-w-0 flex-col gap-2 md:shrink-0">
+				<div class="flex shrink-0 flex-col gap-2">
 					<div
-						class="text-[10px] font-medium leading-none text-ink-subtle"
+						class="text-xs font-medium leading-none text-ink-subtle"
 						id="activity-month-{group.monthKey}"
 					>
 						{group.label}
 					</div>
 
-					<div
-						class="grid min-w-0 gap-1"
+					<ul
+						class="m-0 grid min-w-0 list-none gap-1 p-0"
 						style="grid-template-rows: repeat(7, minmax(0, auto)); grid-template-columns: repeat({weekGrid.numCols}, minmax(0, auto)); grid-auto-flow: column;"
-						role="grid"
 						aria-labelledby="activity-month-{group.monthKey}"
 					>
 						{#each weekGrid.cells as cell, i (cell?.date ?? `${group.monthKey}-pad-${i}`)}
 							{#if cell}
 								{@const cellLabel = ariaLabel(cell)}
-								<span
-									role="gridcell"
-									class={cn('size-4 shrink-0 rounded-sm transition-colors', dotClasses(cell))}
+								<li
+									class={cn('size-4 shrink-0 rounded-chip transition-colors', dotClasses(cell))}
 									title={cellLabel}
-									aria-label={cellLabel}
-								></span>
+								>
+									<span class="sr-only">{cellLabel}</span>
+								</li>
 							{:else}
-								<span class="size-4 shrink-0" aria-hidden="true" role="presentation"></span>
+								<li class="size-4 shrink-0" aria-hidden="true"></li>
 							{/if}
 						{/each}
-					</div>
+					</ul>
 				</div>
 			{/each}
 		</div>
