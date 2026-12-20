@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { browser } from '$app/env';
+	import { MessageSquare } from 'lucide-svelte';
 	import { MultiStepForm } from '$lib/components/utils/multi-step-form';
 	import type { StepConfig } from '$lib/components/utils/multi-step-form';
 	import {
@@ -180,6 +181,7 @@
 	dataTestIdPrefix="create-conversation"
 	headingLevel={1}
 	finalStepNavigationInFooter={false}
+	icon={MessageSquare}
 	onStepChange={handleStepChange}
 	finalStepButtonText={m['features.conversation.create.form.start_conversation_button']()}
 	onFinalStepClick={handleFinalStepClick}

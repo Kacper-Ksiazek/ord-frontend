@@ -31,4 +31,6 @@ export interface MultiStepFormProps {
 	 * Previous / final action row. Default true.
 	 */
 	finalStepNavigationInFooter?: boolean;
+	/** Identifying icon tile next to the step title (shown from `sm` up). */
+	icon?: LucideIcon;
 }

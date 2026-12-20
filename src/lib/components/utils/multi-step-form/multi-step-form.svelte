@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Button } from '$lib/components/buttons/button';
+	import { PageHeader } from '$lib/components/layout';
 	import { cn } from '$lib/utils/cn';
 	import { fade } from 'svelte/transition';
 	import * as m from '$lib/paraglide/messages.js';
@@ -20,6 +21,7 @@
 		dataTestIdPrefix,
 		headingLevel = 2,
 		finalStepNavigationInFooter = true,
+		icon,
 		children
 	}: Props = $props();
 
@@ -61,18 +63,15 @@
 <div class="flex min-h-0 flex-1 flex-col gap-6">
 	<!-- Step header: compact, left-aligned, thin progress -->
 	<div class="flex flex-col gap-3">
-		<div class="flex flex-col gap-1">
-			<svelte:element this={headingLevel === 1 ? 'h1' : 'h2'} class="heading-3">
-				{steps[currentStep].header}
-			</svelte:element>
-
-			<p class="text-sm text-ink-muted tabular-nums">
-				{m['components.utils.multi-step-form.step_indicator']({
-					current: currentStep + 1,
-					total: totalSteps
-				})}
-			</p>
-		</div>
+		<PageHeader
+			{icon}
+			headingLevel={headingLevel === 1 ? 1 : 2}
+			title={steps[currentStep].header}
+			subtitle={m['components.utils.multi-step-form.step_indicator']({
+				current: currentStep + 1,
+				total: totalSteps
+			})}
+		/>
 
 		<div
 			class="flex h-1.5 w-full items-center gap-1.5"
