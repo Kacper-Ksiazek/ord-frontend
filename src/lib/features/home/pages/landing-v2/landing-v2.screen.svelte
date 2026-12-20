@@ -9,6 +9,8 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import LandingV2RecentWords from './components/landing-v2-recent-words.svelte';
 	import LandingV2QuickActions from './components/landing-v2-quick-actions.svelte';
+	import LandingV2Welcome from './components/landing-v2-welcome.svelte';
+	import ProgressSection from './components/progress/progress-section.svelte';
 
 	/** The words list is ordered newest first, so the first page holds the latest words. */
 	const RECENT_WORDS_COUNT = 6;
@@ -30,28 +32,33 @@
 <PageContentContainer class="max-w-[1440px]">
 	<ContentCard data-testid={E2E_TEST_IDS.landingV2.page}>
 		<div class="flex flex-col gap-8">
-			<h1 class="sr-only">{m['features.home.landing-v2.page_title']()}</h1>
-			<LandingV2QuickActions {wordsTotal} />
+			<LandingV2Welcome name={authStore.user?.name} isFirstVisit={wordsTotal === 0}>
+				<LandingV2QuickActions {wordsTotal} />
+			</LandingV2Welcome>
 
-			{#if wordsQuery.isError}
-				<StatusPanel
-					variant="error"
-					header={m['features.home.landing-v2.load_error.header']()}
-					description={wordsQuery.error?.message ||
-						m['features.home.home.load_error.description_fallback']()}
-					primaryButton={{
-						label: m['features.home.landing-v2.load_error.try_again'](),
-						onClick: () => wordsQuery.refetch()
-					}}
-				/>
-			{:else}
-				<LandingV2RecentWords
-					words={recentWords}
-					{language}
-					isPending={wordsQuery.isPending}
-					onExplain={explainPhrase}
-				/>
-			{/if}
+			<ProgressSection>
+				{#snippet afterOverview()}
+					{#if wordsQuery.isError}
+						<StatusPanel
+							variant="error"
+							header={m['features.home.landing-v2.load_error.header']()}
+							description={wordsQuery.error?.message ||
+								m['features.home.landing-v2.load_error.description_fallback']()}
+							primaryButton={{
+								label: m['features.home.landing-v2.load_error.try_again'](),
+								onClick: () => wordsQuery.refetch()
+							}}
+						/>
+					{:else}
+						<LandingV2RecentWords
+							words={recentWords}
+							{language}
+							isPending={wordsQuery.isPending}
+							onExplain={explainPhrase}
+						/>
+					{/if}
+				{/snippet}
+			</ProgressSection>
 		</div>
 	</ContentCard>
 </PageContentContainer>

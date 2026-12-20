@@ -1,5 +1,5 @@
 {
-	"page_title": "Start (v2)",
+	"page_title": "Start",
 	"recent_words_title": "Ostatnio dodane słówka",
 	"recent_words_description": "Przy każdym wejściu na stronę generujemy nowe przykładowe zdania.",
 	"recent_words_empty": {
@@ -15,9 +15,77 @@
 	},
 	"load_error": {
 		"header": "Nie udało się wczytać ostatnich słówek",
-		"try_again": "Spróbuj ponownie"
+		"try_again": "Spróbuj ponownie",
+		"description_fallback": "Coś poszło nie tak. Spróbuj ponownie."
 	},
 	"quick_actions_label": "Skróty",
 	"carousel_previous": "Poprzednie słówka",
-	"carousel_next": "Następne słówka"
+	"carousel_next": "Następne słówka",
+	"welcome": {
+		"lead_returning": "Witaj ponownie",
+		"lead_first": "Witaj"
+	},
+	"actions_extra": {
+		"explain_title": "Wyjaśnij frazę",
+		"games_title": "Gry",
+		"soon": "Wkrótce",
+		"games_soon_hint": "Gry pojawią się wkrótce",
+		"explain_title_short": "Wyjaśnij"
+	},
+	"recent_words_empty_action": "Dodaj pierwsze słówka",
+	"progress": {
+		"title": "Twoje postępy",
+		"week": "Tydzień {week}",
+		"level": "Poziom {level}",
+		"xp_today": "+{xp} XP dziś",
+		"xp_total": "Łącznie {xp} XP",
+		"xp_to_next": "{current} / {target} XP do poziomu {level}",
+		"xp_bar_label": "Postęp do poziomu {level}",
+		"streak": "Seria: {count} dni",
+		"streak_best": "Rekord: {count} dni",
+		"streak_days_label": "Ostatnie {total} dni: aktywność w {active}",
+		"review_due": "Do powtórki dziś: {count}",
+		"mastery_title": "Opanowanie słownictwa",
+		"mastery_summary": "Słówka: {total} · opanowane {percent}% · +{week} w tym tygodniu",
+		"mastery_bar_label": "Słówka według poziomu opanowania",
+		"mastery_pips_label": "Opanowanie {level} z {max}: {label}",
+		"mastery_levels": {
+			"new": "Nowe",
+			"seen": "Widziane",
+			"learning": "W nauce",
+			"familiar": "Znajome",
+			"strong": "Mocne",
+			"mastered": "Opanowane"
+		},
+		"due_today": "Na dziś",
+		"review_in": "Powtórka za {days} d",
+		"goals_title": "Cele",
+		"goals_today": "Dziś",
+		"goals_this_week": "W tym tygodniu",
+		"activity_title": "Ostatnia aktywność",
+		"achievements": {
+			"words_added_daily_10": "Dodaj dziś 10 słówek",
+			"words_mastered_daily_10": "Opanuj dziś 10 słówek",
+			"words_added_weekly_50": "Dodaj 50 słówek w tym tygodniu",
+			"words_mastered_weekly_30": "Opanuj 30 słówek w tym tygodniu"
+		},
+		"activity": {
+			"game_words_typing": "Wpisywanie słówek",
+			"game_crossword": "Krzyżówka",
+			"game_sentences_writing": "Pisanie zdań",
+			"difficulty_easy": "Łatwy",
+			"difficulty_medium": "Średni",
+			"difficulty_hard": "Trudny",
+			"game_completed": "Ukończono: {game}",
+			"game_detail": "Ocena {grade} · {difficulty}",
+			"word_mastered": "Opanowano „{word}”",
+			"word_mastered_detail": "Po {reviews} powtórkach w {days} dni",
+			"words_added": "Dodano słówek: {count}",
+			"achievement_detail": "Cel osiągnięty · {period}"
+		},
+		"activity_empty": "Brak aktywności. Dodaj słówka lub zagraj w grę, aby zdobyć XP.",
+		"load_error": "Nie udało się wczytać postępów.",
+		"retry": "Spróbuj ponownie",
+		"activity_error": "Nie udało się wczytać ostatniej aktywności."
+	}
 }

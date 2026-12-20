@@ -79,7 +79,7 @@
 		"example_sentences": "Example sentences",
 		"collocations": "Collocations",
 		"common_mistakes": "Common mistakes",
-		"progress_points": "{points} points",
+		"progress_level": "Level {level}/5",
 		"progress_completed": "Completed",
 		"no_details_header": "No manual yet",
 		"no_details_description": "Extended notes and examples for this word haven't been added yet.",

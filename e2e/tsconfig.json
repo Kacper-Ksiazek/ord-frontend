@@ -20,6 +20,8 @@
 			"@e2e/conversations/*": ["./features/conversations/*"],
 			"@e2e/words": ["./features/words/index.ts"],
 			"@e2e/words/*": ["./features/words/*"],
+			"@e2e/home": ["./features/home/index.ts"],
+			"@e2e/home/*": ["./features/home/*"],
 			"@e2e/ai-explainer": ["./features/ai-explainer/index.ts"],
 			"@e2e/ai-explainer/*": ["./features/ai-explainer/*"],
 			"$lib/*": ["../src/lib/*"],
@@ -27,7 +29,8 @@
 			"$conversations/*": ["../src/lib/features/conversations/*"],
 			"$appLayouts/*": ["../src/lib/features/app-layouts/*"],
 			"$words/*": ["../src/lib/features/words/*"],
-			"$aiExplainer/*": ["../src/lib/features/ai-explainer/*"]
+			"$aiExplainer/*": ["../src/lib/features/ai-explainer/*"],
+			"$home/*": ["../src/lib/features/home/*"]
 		}
 	},
 	"include": ["**/*.ts"],

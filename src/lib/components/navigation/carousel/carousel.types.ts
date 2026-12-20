@@ -12,6 +12,13 @@ export interface CarouselProps<T> {
 	nextLabel: string;
 	/** Optional content shown on the left of the prev/next controls (e.g. a section heading). */
 	header?: Snippet;
+	/**
+	 * `arrows` (default): prev/next buttons next to the header.
+	 * `indicators`: one bar per page under the slides; click a bar to jump to that page.
+	 */
+	controls?: 'arrows' | 'indicators';
+	/** Accessible label for a page indicator, e.g. `(page, total) => \`Page ${page} of ${total}\``. */
+	pageLabel?: (page: number, total: number) => string;
 	class?: string;
 	dataTestId?: string;
 }

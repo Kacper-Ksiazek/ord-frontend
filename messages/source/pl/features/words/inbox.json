@@ -79,7 +79,7 @@
 		"example_sentences": "Przykładowe zdania",
 		"collocations": "Kolokacje",
 		"common_mistakes": "Typowe błędy",
-		"progress_points": "{points} pkt",
+		"progress_level": "Poziom {level}/5",
 		"progress_completed": "Ukończone",
 		"no_details_header": "Brak podręcznika",
 		"no_details_description": "Rozszerzone notatki i przykłady dla tego słowa nie zostały jeszcze dodane.",

@@ -1,5 +1,5 @@
 {
-	"page_title": "Start (v2)",
+	"page_title": "Start",
 	"recent_words_title": "Zuletzt hinzugefügte Wörter",
 	"recent_words_description": "Bei jedem Besuch werden neue Beispielsätze erzeugt.",
 	"recent_words_empty": {
@@ -15,9 +15,77 @@
 	},
 	"load_error": {
 		"header": "Deine letzten Wörter konnten nicht geladen werden",
-		"try_again": "Erneut versuchen"
+		"try_again": "Erneut versuchen",
+		"description_fallback": "Etwas ist schiefgelaufen. Versuch es erneut."
 	},
 	"quick_actions_label": "Schnellzugriffe",
 	"carousel_previous": "Vorherige Wörter",
-	"carousel_next": "Nächste Wörter"
+	"carousel_next": "Nächste Wörter",
+	"welcome": {
+		"lead_returning": "Willkommen zurück",
+		"lead_first": "Willkommen"
+	},
+	"actions_extra": {
+		"explain_title": "Ausdruck erklären",
+		"games_title": "Spiele",
+		"soon": "Bald",
+		"games_soon_hint": "Spiele kommen bald",
+		"explain_title_short": "Erklären"
+	},
+	"recent_words_empty_action": "Erste Wörter hinzufügen",
+	"progress": {
+		"title": "Dein Fortschritt",
+		"week": "Woche {week}",
+		"level": "Level {level}",
+		"xp_today": "+{xp} XP heute",
+		"xp_total": "{xp} XP gesamt",
+		"xp_to_next": "{current} / {target} XP bis Level {level}",
+		"xp_bar_label": "Fortschritt bis Level {level}",
+		"streak": "{count} Tage in Folge",
+		"streak_best": "Rekord: {count} Tage",
+		"streak_days_label": "Letzte {total} Tage: an {active} aktiv",
+		"review_due": "Heute fällig: {count}",
+		"mastery_title": "Wortschatz-Beherrschung",
+		"mastery_summary": "{total} Wörter · {percent}% beherrscht · +{week} diese Woche",
+		"mastery_bar_label": "Wörter nach Beherrschungsstufe",
+		"mastery_pips_label": "Stufe {level} von {max}: {label}",
+		"mastery_levels": {
+			"new": "Neu",
+			"seen": "Gesehen",
+			"learning": "Lernend",
+			"familiar": "Vertraut",
+			"strong": "Sicher",
+			"mastered": "Beherrscht"
+		},
+		"due_today": "Heute fällig",
+		"review_in": "Wiederholung in {days} T",
+		"goals_title": "Ziele",
+		"goals_today": "Heute",
+		"goals_this_week": "Diese Woche",
+		"activity_title": "Letzte Aktivität",
+		"achievements": {
+			"words_added_daily_10": "Füge heute 10 Wörter hinzu",
+			"words_mastered_daily_10": "Meistere heute 10 Wörter",
+			"words_added_weekly_50": "Füge diese Woche 50 Wörter hinzu",
+			"words_mastered_weekly_30": "Meistere diese Woche 30 Wörter"
+		},
+		"activity": {
+			"game_words_typing": "Wörter tippen",
+			"game_crossword": "Kreuzworträtsel",
+			"game_sentences_writing": "Sätze schreiben",
+			"difficulty_easy": "Leicht",
+			"difficulty_medium": "Mittel",
+			"difficulty_hard": "Schwer",
+			"game_completed": "{game} abgeschlossen",
+			"game_detail": "Note {grade} · {difficulty}",
+			"word_mastered": "„{word}“ gemeistert",
+			"word_mastered_detail": "Nach {reviews} Wiederholungen in {days} Tagen",
+			"words_added": "{count} Wörter hinzugefügt",
+			"achievement_detail": "Ziel erreicht · {period}"
+		},
+		"activity_empty": "Noch keine Aktivität. Füge Wörter hinzu oder spiele ein Spiel, um XP zu sammeln.",
+		"load_error": "Fortschritt konnte nicht geladen werden.",
+		"retry": "Erneut versuchen",
+		"activity_error": "Letzte Aktivität konnte nicht geladen werden."
+	}
 }

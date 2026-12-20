@@ -276,11 +276,11 @@
 										{word.bank.name}
 									</span>
 								{/if}
-								{#if word.progress?.completed}
+								{#if word.progress?.masteredAt}
 									<Badge color="green">{m['features.words.inbox.detail.progress_completed']()}</Badge>
-								{:else if word.progress?.points !== undefined}
+								{:else if word.progress?.masteryLevel !== undefined}
 									<Badge color="gray">
-										{m['features.words.inbox.detail.progress_points']({ points: word.progress.points })}
+										{m['features.words.inbox.detail.progress_level']({ level: word.progress.masteryLevel })}
 									</Badge>
 								{/if}
 							</div>
