@@ -18,24 +18,24 @@ type ScoreBand = 'null' | 'low' | 'lowMedium' | 'medium' | 'high' | 'perfect';
 
 const SCORE_CHIP: Record<Exclude<ScoreBand, 'null'>, ScoreChipClasses> = {
 	perfect: {
-		bg: 'bg-score-perfect',
-		text: 'text-on-ink'
+		bg: 'bg-score-perfect-chip',
+		text: 'text-on-score'
 	},
 	high: {
-		bg: 'bg-score-high',
+		bg: 'bg-score-high-chip',
 		text: 'text-on-score'
 	},
 	medium: {
-		bg: 'bg-score-medium',
+		bg: 'bg-score-medium-chip',
 		text: 'text-on-score'
 	},
 	lowMedium: {
-		bg: 'bg-score-low-medium',
+		bg: 'bg-score-low-medium-chip',
 		text: 'text-on-score'
 	},
 	low: {
-		bg: 'bg-score-low',
-		text: 'text-on-ink'
+		bg: 'bg-score-low-chip',
+		text: 'text-on-score'
 	}
 };
 
