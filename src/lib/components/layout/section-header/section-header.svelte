@@ -14,7 +14,7 @@
 </script>
 
 <div class={cn('flex flex-wrap items-center justify-between gap-3', className)}>
-	<div class="flex min-w-0 items-start gap-2">
+	<div class={cn('flex min-w-0 gap-2', subtitle ? 'items-start' : 'items-center')}>
 		<Icon class={cn('size-5 shrink-0 text-ink-muted', subtitle && 'mt-0.5')} aria-hidden="true" />
 		<div class="min-w-0">
 			<svelte:element this={level} id={titleId} class="heading-6">{title}</svelte:element>
