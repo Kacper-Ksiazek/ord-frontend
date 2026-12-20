@@ -85,3 +85,14 @@
   same image and uploads diffs as an artifact on failure. Tolerance: pixelmatch threshold 0.2, 0.1%
   mismatched pixels. Opted out (`!visual`): Carousel Playground, Circular progress bar. Storybook is
   not deployed.
+
+## Phase 5 - screens
+
+- **5.0 Screen tour (done).** `e2e/tour/screen-tour.spec.ts` + `e2e/screen-tour.config.ts`, run in the
+  CI `e2e` job after the regression suite, artifact `screen-tour` (14 days). Screens: home, words list,
+  word detail, conversations list, create wizard (type, tone, topic, summary), session, session with
+  summary panel, explain, explain result, explain history, login; light and dark, desktop and phone.
+  Use it for before/after evidence in every PR below.
+- **Backlog order (from the UI audit):** 5.1 session summary, 5.2 create wizard, 5.3 words,
+  5.4 conversations list, 5.5 explain pages (explain, history), 5.6 login, 5.7 landing v2 debt
+  (hand-rolled pills to `Button`, remove `bg-black`, `text-[11px]`, `rounded-[5px]`).

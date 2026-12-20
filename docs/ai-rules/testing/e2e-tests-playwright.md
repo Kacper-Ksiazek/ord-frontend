@@ -25,6 +25,8 @@ Specs import `test`/`expect` from `@e2e/shared/fixtures/*` (not directly from `@
 e2e/
 ├── playwright.config.ts
 ├── journeys/              # regression specs only
+├── tour/                  # screen tour (env-gated, not a regression spec)
+├── screen-tour.config.ts
 ├── shared/
 │   ├── fixtures/
 │   └── helpers/
@@ -46,6 +48,12 @@ e2e/
 
 - Workflow: `.github/workflows/e2e.yml` — job **`e2e`**, blocking on PRs.
 - Backend image: `ghcr.io/kacper-ksiazek/ord-api:latest` from GHCR (see `ord-api/docker-compose.e2e.yml`).
+
+## Screen tour (evidence, not a gate)
+
+`e2e/tour/screen-tour.spec.ts` (own config `e2e/screen-tour.config.ts`, `bun run test:e2e:tour`) logs in, seeds one word, one conversation with analysis and one explanation through the UI, then captures a full-page PNG of every screen in light and dark at desktop 1440x900 and phone 390x844. It exists so screen-migration PRs can show real before/after images. It is skipped unless `SCREEN_TOUR=1`, is not part of `bun run test:e2e`, and a screen it cannot reach is skipped and listed in `SKIPPED.txt` instead of failing.
+
+In CI (job `e2e`) it runs after the regression suite with `continue-on-error` and uploads `e2e/screen-tour/` as artifact `screen-tour` (14 days). Download it from the run summary; files are named `<nn>-<screen>--<theme>--<viewport>.png`. For a before/after, take the artifact from the base branch run and from the PR run and compare the same file names. Output folders are gitignored; never commit the PNGs.
 
 ## Good
 
