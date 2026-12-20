@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
-	import { Sparkles } from 'lucide-svelte';
+	import { Lightbulb, ListChecks, Repeat2, Sparkles } from 'lucide-svelte';
+	import { Button } from '$lib/components/buttons/button';
+	import { SectionHeader } from '$lib/components/layout';
 	import { StreamingCaret } from '$lib/components/utils/ai-text-skeleton';
 	import * as m from '$lib/paraglide/messages.js';
 	import type { ExplainPhraseFollowUpAction } from '$aiExplainer/types';
@@ -15,9 +17,13 @@
 	interface Props {
 		flow: ExplainPhraseFlow;
 		testIds: ExplainPanelTestIds;
+		/** Heading level of the phrase title; sections sit one level below it. */
+		titleTag?: 'h1' | 'h2' | 'h3';
 	}
 
-	let { flow, testIds }: Props = $props();
+	let { flow, testIds, titleTag = 'h3' }: Props = $props();
+
+	const sectionLevel = $derived(titleTag === 'h1' ? 'h2' : 'h3');
 
 	const phrase = $derived(flow.explainedPhrase || flow.phrase.trim());
 	const isStreamingExplanation = $derived(flow.isStreaming && flow.streamTarget === 'explanation');
@@ -58,16 +64,16 @@
 	}
 </script>
 
-{#snippet sectionLabel(text: string)}
-	<p class="text-xs font-semibold tracking-wide text-ink-subtle uppercase">{text}</p>
+{#snippet sectionLabel(text: string, icon: typeof Sparkles)}
+	<SectionHeader {icon} title={text} level={sectionLevel} />
 {/snippet}
 
 <article class="flex flex-col gap-6">
 	{#if phrase}
 		<header>
-			<h3 class="min-w-0 text-2xl leading-tight font-semibold tracking-tight break-words text-ink">
+			<svelte:element this={titleTag} class="heading-3 min-w-0 break-words">
 				{phrase}
-			</h3>
+			</svelte:element>
 		</header>
 	{/if}
 
@@ -78,7 +84,6 @@
 			<p
 				data-testid={testIds.explanation}
 				class="message-body text-base whitespace-pre-wrap text-ink"
-				aria-live="polite"
 				aria-busy={isStreamingExplanation}
 			>
 				<EmphasizedText
@@ -95,7 +100,7 @@
 
 	{#if showExamples}
 		<section class="flex flex-col gap-2.5">
-			{@render sectionLabel(m['features.ai-explainer.explain-popover.examples_label']())}
+			{@render sectionLabel(m['features.ai-explainer.explain-popover.examples_label'](), ListChecks)}
 			<ul class="flex flex-col gap-3">
 				{#each flow.view.examples as example, index (index)}
 					<ExampleListItem
@@ -141,14 +146,14 @@
 
 	{#if flow.showSimplerContent}
 		<section
-			class="flex flex-col gap-1.5 rounded-control bg-accent-soft px-4 py-3.5"
+			class="flex flex-col gap-1.5 rounded-card bg-accent-soft p-4"
 			in:fade={{ duration: 200 }}
 		>
-			{@render sectionLabel(m['features.ai-explainer.explain-popover.simpler_section']())}
+			{@render sectionLabel(m['features.ai-explainer.explain-popover.simpler_section'](), Lightbulb)}
 			{#if isStreamingSimpler && !flow.simplerText}
 				<ExplainPhraseStreamSkeleton variant="simpler" {testIds} />
 			{:else}
-				<p class="message-body text-base whitespace-pre-wrap text-ink" aria-live="polite">
+				<p class="message-body text-base whitespace-pre-wrap text-ink">
 					<EmphasizedText content={flow.simplerText} />{#if isStreamingSimpler}<StreamingCaret />{/if}
 				</p>
 			{/if}
@@ -157,7 +162,7 @@
 
 	{#if flow.showSimilarContent}
 		<section class="flex flex-col gap-2.5" in:fade={{ duration: 200 }}>
-			{@render sectionLabel(m['features.ai-explainer.explain-popover.similar_section']())}
+			{@render sectionLabel(m['features.ai-explainer.explain-popover.similar_section'](), Repeat2)}
 			{#if flow.showSimilarSkeleton}
 				<ExplainPhraseStreamSkeleton variant="similar" {testIds} />
 			{:else}
@@ -170,6 +175,7 @@
 		<FollowUpTextSection
 			action={section.action}
 			label={sectionLabelFor(section.action)}
+			level={sectionLevel}
 			text={section.text}
 			isStreaming={section.isStreaming}
 		/>
@@ -180,20 +186,21 @@
 			class="flex flex-wrap items-center gap-3 border-t border-line-subtle pt-4"
 			in:fade={{ delay: 150, duration: 200 }}
 		>
-			<span class="mr-1 text-sm text-ink-subtle">
+			<span class="mr-1 text-sm text-ink-muted">
 				{m['features.ai-explainer.explain-popover.follow_up_label']()}
 			</span>
 			{#each flow.availableFollowUps as action (action)}
-				<button
-					type="button"
-					class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink/30 hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-50"
-					data-testid={testIds.followUp(action)}
+				<Button
+					type="OUTLINED"
+					variant="TEXT"
+					class="gap-2"
+					dataTestId={testIds.followUp(action)}
 					disabled={!flow.canTriggerFollowUp}
-					onclick={() => flow.handleFollowUp(action)}
+					onClick={() => flow.handleFollowUp(action)}
 				>
-					<Sparkles class="size-3.5 text-ink-muted" aria-hidden="true" />
+					<Sparkles class="size-3.5 shrink-0" aria-hidden="true" />
 					{actionLabel(action)}
-				</button>
+				</Button>
 			{/each}
 		</footer>
 	{/if}

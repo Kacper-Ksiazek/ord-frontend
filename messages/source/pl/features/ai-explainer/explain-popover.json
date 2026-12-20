@@ -30,6 +30,14 @@
 	"history_remove": "Usuń",
 	"history_remove_below": "Usuń wszystkie poniżej",
 	"history_menu_aria": "Opcje wyjaśnienia",
+	"answer_ready": "Wyjaśnienie gotowe",
+	"history_buckets": {
+		"today": "Dzisiaj",
+		"yesterday": "Wczoraj",
+		"this_week": "Ten tydzień",
+		"last_week": "Ostatni tydzień",
+		"earlier": "Wcześniej"
+	},
 	"close": "Zamknij",
 	"examples_label": "Przykłady",
 	"play_example": "Odtwórz przykład",

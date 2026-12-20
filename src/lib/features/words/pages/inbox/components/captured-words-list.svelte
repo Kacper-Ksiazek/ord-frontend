@@ -12,7 +12,7 @@
 	import WordBookmarkButton from './word-bookmark-button.svelte';
 	import CapturedWordsListSkeleton from './captured-words-list-skeleton.svelte';
 	import { E2E_TEST_IDS } from '$words/testing/test-ids';
-	import { groupWordsByTimeBucket, type TimeBucket } from '../utils/group-words-by-time-bucket';
+	import { groupByTimeBucket, type TimeBucket } from '$lib/utils/group-by-time-bucket';
 	import { getWordDetailContext, toggleWordDetail } from '../contexts/word-detail-context.svelte';
 	import { cn } from '$lib/utils/cn';
 	import { getWordBookmarked } from '$words/api-client/utils/normalize-word-list-item';
@@ -29,7 +29,7 @@
 	const bookmarkMutation = createToggleWordBookmarkMutation();
 
 	const items = $derived(wordsQuery.data?.data ?? []);
-	const bucketGroups = $derived(groupWordsByTimeBucket(items));
+	const bucketGroups = $derived(groupByTimeBucket(items));
 	const wordDetailContext = getWordDetailContext();
 	const isDetailPanelOpen = $derived(wordDetailContext.isOpened);
 

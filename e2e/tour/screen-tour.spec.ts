@@ -241,6 +241,11 @@ test.describe('Screen tour', () => {
 			await p
 				.getByTestId(AI_EXPLAINER_TEST_IDS.explainInline.explanation)
 				.waitFor({ state: 'visible', timeout: 60_000 });
+			// The answer card fades in (JS transition): `visible` is already true at opacity 0, so wait for it to finish.
+			await expect(p.getByTestId(AI_EXPLAINER_TEST_IDS.explainInline.answer)).toHaveCSS(
+				'opacity',
+				'1'
+			);
 		});
 
 		await captureScreen('explain-history', async (p) => {

@@ -1,3 +1,4 @@
+/** Domain-agnostic recency bucketing; labels stay in the features. */
 export type TimeBucket = 'today' | 'yesterday' | 'this_week' | 'last_week' | 'earlier';
 
 export type TimeBucketGroup<T> = {
@@ -48,7 +49,7 @@ export function getTimeBucket(createdAt: Date, now: Date = new Date()): TimeBuck
 	return 'earlier';
 }
 
-export function groupWordsByTimeBucket<T extends { createdAt?: string | null }>(
+export function groupByTimeBucket<T extends { createdAt?: string | null }>(
 	items: T[],
 	now: Date = new Date()
 ): TimeBucketGroup<T>[] {

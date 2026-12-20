@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getTimeBucket, groupWordsByTimeBucket } from './group-words-by-time-bucket';
+import { getTimeBucket, groupByTimeBucket } from './group-by-time-bucket';
 
 describe('getTimeBucket', () => {
 	const now = new Date('2026-09-05T15:00:00');
@@ -25,9 +25,9 @@ describe('getTimeBucket', () => {
 	});
 });
 
-describe('groupWordsByTimeBucket', () => {
+describe('groupByTimeBucket', () => {
 	it('groups items in bucket order and skips empty buckets', () => {
-		const groups = groupWordsByTimeBucket(
+		const groups = groupByTimeBucket(
 			[
 				{ id: '1', createdAt: '2026-09-05T10:00:00Z' },
 				{ id: '2', createdAt: '2026-09-04T10:00:00Z' },

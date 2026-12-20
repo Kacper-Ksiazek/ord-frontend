@@ -84,8 +84,9 @@
 	inert={isHiddenDrawer}
 	class={cn(
 		'h-dvh bg-canvas text-ink flex flex-col',
-		'fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] shadow-overlay transition-transform duration-300',
-		sidebarStore.isMobileOpen ? 'translate-x-0' : '-translate-x-full',
+		'fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] transition-transform duration-300',
+		// The shadow only while open: closed, it would bleed onto the left edge of the page.
+		sidebarStore.isMobileOpen ? 'translate-x-0 shadow-overlay' : '-translate-x-full',
 		'md:static md:z-40 md:max-w-none md:translate-x-0 md:shadow-none md:transition-all',
 		sidebarWidth,
 		'overflow-y-auto overflow-x-hidden border-r border-line pb-4 md:overflow-hidden'
