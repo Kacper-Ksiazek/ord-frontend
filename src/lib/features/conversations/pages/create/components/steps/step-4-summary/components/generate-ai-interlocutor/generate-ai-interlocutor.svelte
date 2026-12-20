@@ -50,6 +50,8 @@
 			});
 
 			if (!result.avatarId || !result.name) {
+				generationFailed = true;
+
 				return;
 			}
 
@@ -80,10 +82,10 @@
 </script>
 
 {#snippet generated_avatar()}
-	<div class="flex w-full items-center gap-4">
+	<div class="flex w-full items-center gap-4 md:flex-col md:text-center">
 		<div
 			class={cn(
-				'avatar-regen-shell relative size-24 shrink-0 overflow-hidden rounded-full sm:size-28',
+				'avatar-regen-shell relative size-24 shrink-0 overflow-hidden rounded-full sm:size-28 md:size-40',
 				isGenerating && 'avatar-regen-shell--busy'
 			)}
 			aria-busy={isGenerating}
@@ -95,9 +97,15 @@
 			/>
 		</div>
 
-		<h3 class="heading-5 min-w-0 flex-1 truncate">
-			{payload.aiInterlocutorName}
-		</h3>
+		{#if isGenerating}
+			<div class="flex min-w-0 flex-1 md:w-full md:flex-none md:justify-center">
+				{@render name_skeleton()}
+			</div>
+		{:else}
+			<h3 class="heading-5 min-w-0 flex-1 truncate md:w-full md:flex-none">
+				{payload.aiInterlocutorName}
+			</h3>
+		{/if}
 
 		<IconButton
 			icon={RefreshCw}
@@ -113,12 +121,19 @@
 	</div>
 {/snippet}
 
+{#snippet name_skeleton()}
+	<Skeleton class="h-7 w-48 max-w-full" aria-hidden="true" />
+{/snippet}
+
 {#snippet generating_in_progress()}
-	<div class="flex w-full items-center gap-4">
-		<Skeleton class="size-24 shrink-0 rounded-full sm:size-28" />
-		<p class="caption">
+	<div class="flex w-full items-center gap-4 md:flex-col" role="status" aria-busy="true">
+		<span class="sr-only">
 			{m['features.conversation.create.step-4.ai_interlocutor.generating']()}
-		</p>
+		</span>
+		<Skeleton class="size-24 shrink-0 rounded-full sm:size-28 md:size-40" aria-hidden="true" />
+		<div class="flex min-w-0 flex-1 md:w-full md:flex-none md:justify-center">
+			{@render name_skeleton()}
+		</div>
 	</div>
 {/snippet}
 
