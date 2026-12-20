@@ -2,9 +2,6 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { E2E_TEST_IDS } from '@e2e/conversations/test-ids';
 import { clickTtsAndWaitForSpeak } from '@e2e/shared/helpers/click-tts';
 
-// Localised thinking indicator (pl / en / de), see features.conversation.session.message_toolbar.thinking.
-const AI_THINKING_PREFIX = /^(Myśli|Thinking|Denkt nach)/;
-
 export class ConversationSessionPage {
 	readonly pathPrefix = '/conversations/';
 
@@ -82,15 +79,11 @@ export class ConversationSessionPage {
 
 		await message.waitFor({ state: 'visible' });
 
-		await expect
-			.poll(
-				async () => {
-					const text = (await message.innerText()).trim();
+		const thinking = message.getByTestId(E2E_TEST_IDS.session.aiMessageThinking(index));
 
-					return text.length > 0 && !AI_THINKING_PREFIX.test(text);
-				},
-				{ timeout: 45_000 }
-			)
+		await expect(thinking).toHaveCount(0, { timeout: 45_000 });
+		await expect
+			.poll(async () => (await message.innerText()).trim().length > 0, { timeout: 45_000 })
 			.toBe(true);
 	}
 

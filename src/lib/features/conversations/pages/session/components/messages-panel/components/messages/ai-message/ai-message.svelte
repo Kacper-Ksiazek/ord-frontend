@@ -69,9 +69,11 @@
 				{message}
 			{/if}
 		{:else}
-			<TextWithThreeDotsAnimation
-				text={m['features.conversation.session.message_toolbar.thinking']()}
-			/>
+			<div data-testid={E2E_TEST_IDS.session.aiMessageThinking(messageIndex)}>
+				<TextWithThreeDotsAnimation
+					text={m['features.conversation.session.message_toolbar.thinking']()}
+				/>
+			</div>
 		{/if}
 	{/snippet}
 

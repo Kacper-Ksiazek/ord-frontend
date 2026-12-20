@@ -17,12 +17,13 @@
 	import { Input } from '$lib/components/forms/input';
 	import { OrdLogo } from '$lib/components/ord-logo';
 	import { Alert } from '$lib/components/utils/alert';
-	import { m } from '$lib/paraglide/messages.js';
+	import * as m from '$lib/paraglide/messages.js';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { AmbientBackground } from '$lib/components/utils/ambient-background';
 	import { loginDeepLinkKey, parseLoginDeepLink } from './utils/parse-login-deep-link';
 
-	const errorId = 'login-error';
+	/** DOM id for `aria-describedby`; separate from the e2e `data-testid`. */
+	const errorId = 'login-error-message';
 	const loginCopyIntro = introStagger({ startDelay: 0.28, interval: 0.08 });
 
 	// Crossfade between steps: old step fades out, new one fades in after it.

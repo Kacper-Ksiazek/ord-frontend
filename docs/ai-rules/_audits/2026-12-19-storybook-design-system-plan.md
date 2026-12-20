@@ -170,7 +170,9 @@
   debt" section now only notes the hero glow blobs. i18n: session message toolbar, analysis / tips badges,
   "thinking" and "preparing" labels, "show next N" and the message filter banner moved to
   `features.conversation.session.message_toolbar.*` (en / pl / de); the e2e AI-thinking check accepts all
-  three locales. No story changed, so no baseline update.
+  three locales. A fix pass then gave the AI thinking indicator its own `data-testid` (e2e waits on it instead of
+  a locale word), a separate DOM id for the login error, and added the `Features/Auth/OTP input` story (states
+  plus a play test for typing, backspace and paste) with new baselines.
 - **Backlog order (from the UI audit):** 5.1 to 5.7 all done.
 
 ## Epic status (closed 2026-12-20)
@@ -188,6 +190,6 @@ Landing v2 debt and the known hard-coded Polish strings are gone.
 - Add `text-[Npx]` and hard-coded-string (non-ASCII outside `paraglide`) patterns to the guards.
 - Authenticated screens (session, words, explain) are not covered by screenshot baselines, only by tours;
   consider seeded Storybook page stories or Playwright visual tests.
-- Login has no story or e2e a11y check; `OtpInput` could get a story and an `aria-live` verify status.
+- Login screen has no e2e a11y check; verify could announce its status with `aria-live`.
 - `AmbientBackground` blobs are heavy on phones; evaluate `prefers-reduced-data` / static fallback.
 - Remaining tour findings from earlier phases that were intentionally deferred (see each phase above).

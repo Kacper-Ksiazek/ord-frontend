@@ -3,7 +3,7 @@
 	import type { OtpInputProps } from './otp-input.interface';
 	import { E2E_TEST_IDS } from '$auth/testing/test-ids';
 	import { cn } from '$lib/utils/cn';
-	import { m } from '$lib/paraglide/messages.js';
+	import * as m from '$lib/paraglide/messages.js';
 
 	let {
 		value = $bindable(''),
