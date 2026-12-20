@@ -22,6 +22,7 @@
 	import { LayoutList, MessageSquare, Plus, Sparkles } from 'lucide-svelte';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import { preserveModalQueryParam } from '$lib/utils/url/modal-query';
+	import { buildListPageHistoryUrl } from '$lib/utils/url/list-page-history-url';
 	import ConversationActivitySectionSkeleton from './components/conversation-activity/conversation-activity-section-skeleton.svelte';
 	import ConversationList from './components/conversation-list/conversation-list.svelte';
 	import ConversationListFiltersBar from './components/conversation-filters/conversation-list-filters-bar.svelte';
@@ -39,6 +40,13 @@
 		() => viewMode === 'summary'
 	);
 	const conversationsQuery = createConversationsQuery(() => filtersState.queryPayload);
+
+	const hideFilterBarClearButton = $derived(
+		viewMode === 'list' &&
+			!conversationsQuery.isLoading &&
+			(conversationsQuery.data?.length ?? 0) === 0 &&
+			filtersState.hasActiveFilters
+	);
 
 	const viewTabs = $derived([
 		{ id: 'list', label: m['features.conversation.list.view.list'](), icon: LayoutList },
@@ -75,7 +83,7 @@
 			return;
 		}
 
-		replaceState(desiredSearch === '' ? '?' : desiredSearch, {});
+		replaceState(buildListPageHistoryUrl(page.url.pathname, desiredSearch), {});
 	});
 
 	function handleViewModeChange(mode: ConversationsListViewMode) {
@@ -163,7 +171,7 @@
 						<ConversationActivitySection activity={activityOverviewQuery.data} />
 					{/if}
 				{:else}
-					<ConversationListFiltersBar {filtersState} />
+					<ConversationListFiltersBar {filtersState} hideClearButton={hideFilterBarClearButton} />
 
 					<ConversationList {conversationsQuery} {filtersState} />
 				{/if}

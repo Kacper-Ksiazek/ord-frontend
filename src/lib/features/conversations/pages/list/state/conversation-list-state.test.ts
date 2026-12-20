@@ -68,4 +68,18 @@ describe('ConversationListFiltersState', () => {
 		expect(state.matchesSearchParams(new URLSearchParams('search=alpha'))).toBe(true);
 		expect(state.matchesSearchParams(new URLSearchParams())).toBe(false);
 	});
+
+	it('clears filters and search for URL sync', () => {
+		const state = new ConversationListFiltersState(new URLSearchParams('search=zzz&type=SMALL_TALK'));
+
+		state.clearFilters();
+
+		expect(state.filters).toEqual({
+			search: '',
+			recencyBucket: null,
+			type: null
+		});
+		expect(state.hasActiveFilters).toBe(false);
+		expect(state.toQueryString()).toBe('');
+	});
 });
