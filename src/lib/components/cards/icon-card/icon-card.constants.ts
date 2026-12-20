@@ -5,10 +5,18 @@ type VariantStyles = {
 	border: string;
 	text: string;
 	valueText: string;
+	/** Tint of the small leading icon: neutral unless the variant carries meaning. */
 	icon: string;
 };
 
 type IconCardStyles = Record<IconCardVariant, VariantStyles>;
+
+const ACTIVE_BASE = {
+	bg: 'bg-surface',
+	border: 'border-ink',
+	text: 'text-ink-muted',
+	valueText: 'text-ink'
+} as const;
 
 export const VARIANT_STYLES: IconCardStyles = {
 	inactive: {
@@ -16,56 +24,14 @@ export const VARIANT_STYLES: IconCardStyles = {
 		border: 'border-line',
 		text: 'text-ink-muted',
 		valueText: 'text-ink-muted',
-		icon: 'opacity-[0.12] text-ink-muted'
+		icon: 'text-ink-subtle'
 	},
-
-	neutral: {
-		bg: 'bg-accent-soft',
-		border: 'border-transparent',
-		text: 'text-ink-muted',
-		valueText: 'text-ink',
-		icon: 'opacity-[0.18] text-ink-muted'
-	},
-
-	primary: {
-		bg: 'bg-accent-soft',
-		border: 'border-transparent',
-		text: 'text-ink-muted',
-		valueText: 'text-ink',
-		icon: 'opacity-[0.18] text-ink-muted'
-	},
-
-	blue: {
-		bg: 'bg-accent-soft',
-		border: 'border-transparent',
-		text: 'text-ink-muted',
-		valueText: 'text-ink',
-		icon: 'opacity-[0.2] text-info'
-	},
-
-	green: {
-		bg: 'bg-accent-soft',
-		border: 'border-transparent',
-		text: 'text-ink-muted',
-		valueText: 'text-ink',
-		icon: 'opacity-[0.2] text-score-perfect'
-	},
-
-	red: {
-		bg: 'bg-accent-soft',
-		border: 'border-transparent',
-		text: 'text-ink-muted',
-		valueText: 'text-ink',
-		icon: 'opacity-[0.2] text-danger'
-	},
-
-	purple: {
-		bg: 'bg-accent-soft',
-		border: 'border-transparent',
-		text: 'text-ink-muted',
-		valueText: 'text-ink',
-		icon: 'opacity-[0.2] text-ink-muted'
-	}
+	neutral: { ...ACTIVE_BASE, icon: 'text-ink-muted' },
+	primary: { ...ACTIVE_BASE, icon: 'text-ink-muted' },
+	blue: { ...ACTIVE_BASE, icon: 'text-info' },
+	green: { ...ACTIVE_BASE, icon: 'text-score-perfect' },
+	red: { ...ACTIVE_BASE, icon: 'text-danger' },
+	purple: { ...ACTIVE_BASE, icon: 'text-ink-muted' }
 } as const;
 
 export function getVariantColors(variant: IconCardVariant, isActive: boolean): VariantStyles {

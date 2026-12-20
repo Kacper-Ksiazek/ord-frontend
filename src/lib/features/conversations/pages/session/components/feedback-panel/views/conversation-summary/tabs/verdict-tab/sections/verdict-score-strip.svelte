@@ -1,8 +1,9 @@
 <script lang="ts">
 	import type { CompactConversationMessage } from '$conversations/types';
 	import type { ConversationMessagePerformanceScore } from '$conversations/types';
-	import { getScoreChipClasses } from '$lib/components/scores/constants/score-colors';
-	import { cn } from '$lib/utils/cn';
+	import { Panel } from '$lib/components/layout';
+	import { ScoreBox } from '$lib/components/scores';
+	import * as m from '$lib/paraglide/messages.js';
 	import { computePerformanceAverages, getMetricLabel } from '../utils/verdict-utils';
 
 	interface VerdictScoreStripProps {
@@ -29,7 +30,11 @@
 		const metrics: ConversationMessagePerformanceScore[] = ['grammar', 'vocabulary', 'naturalness'];
 
 		return [
-			{ id: 'overall', label: 'Średnia sesji', score: overall },
+			{
+				id: 'overall',
+				label: m['features.conversation.session.summary.verdict.average'](),
+				score: overall
+			},
 			...metrics.map((metric) => ({
 				id: metric,
 				label: getMetricLabel(metric),
@@ -40,23 +45,14 @@
 </script>
 
 {#if scoreCards.length > 0}
-	<div class="grid grid-cols-4 gap-2">
-		{#each scoreCards as card (card.id)}
-			{@const chip = getScoreChipClasses(card.score)}
-			<div
-				class="flex min-w-0 flex-col items-center gap-2 rounded-control border border-line bg-surface px-2 py-3"
-			>
-				<span
-					class={cn(
-						'flex h-8 min-w-8 items-center justify-center rounded px-2 text-base font-semibold tabular-nums leading-none',
-						chip.bg,
-						chip.text
-					)}
-				>
-					{card.score.toFixed(1)}
-				</span>
-				<span class="text-center text-xs leading-tight text-ink-muted">{card.label}</span>
-			</div>
-		{/each}
-	</div>
+	<Panel gap="sm" padding="md">
+		<div class="grid grid-cols-2 gap-y-4 sm:grid-cols-4 sm:divide-x sm:divide-line-subtle">
+			{#each scoreCards as card (card.id)}
+				<div class="flex min-w-0 flex-col items-center gap-2 px-2">
+					<ScoreBox score={card.score} fractionDigits={1} />
+					<span class="text-center text-xs leading-tight text-ink-muted">{card.label}</span>
+				</div>
+			{/each}
+		</div>
+	</Panel>
 {/if}

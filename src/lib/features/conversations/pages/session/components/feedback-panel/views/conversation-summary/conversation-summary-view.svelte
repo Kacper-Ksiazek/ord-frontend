@@ -2,8 +2,9 @@
 	import { size } from 'es-toolkit/compat';
 	import { getMessagesContext } from '../../../../contexts/messages-context.svelte';
 	import { getSidepanelContext } from '../../../../contexts/sidepanel-context.svelte';
-	import { Breadcrumb } from '$lib/components/navigation/breadcrumb';
-	import { Tabs } from '$lib/components/navigation/tabs';
+	import { Button } from '$lib/components/buttons/button';
+	import { SectionHeader } from '$lib/components/layout';
+	import { Tabs, getTabId, getTabPanelId } from '$lib/components/navigation/tabs';
 	import type { Tab } from '$lib/components/navigation/tabs';
 	import type { SummaryTab } from '../../../../contexts/sidepanel-context.svelte';
 	import { VerdictTab } from './tabs/verdict-tab';
@@ -12,6 +13,8 @@
 	import { ChevronLeft, ClipboardCheck, Lightbulb, MessageSquare } from 'lucide-svelte';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import * as m from '$lib/paraglide/messages.js';
+
+	const SUMMARY_TABS_ID_PREFIX = 'session-summary';
 
 	const messagesContext = getMessagesContext();
 	const sidepanelContext = getSidepanelContext();
@@ -66,29 +69,28 @@
 </script>
 
 <div class="flex flex-col h-full min-h-0" data-testid={E2E_TEST_IDS.session.feedbackSummary}>
-	<div class="shrink-0 space-y-6">
-		<Breadcrumb
-			class="mb-3"
-			crumbs={[
-				{
-					label: m['features.conversation.session.summary.close'](),
-					icon: ChevronLeft,
-					onClick: () => {
+	<div class="flex shrink-0 flex-col gap-4 pb-4">
+		<SectionHeader icon={ClipboardCheck} title={m['features.conversation.session.summary.title']()}>
+			{#snippet action()}
+				<Button
+					type="OUTLINED"
+					variant="TEXT"
+					onClick={() => {
 						sidepanelContext.isOpened = false;
 						sidepanelContext.filterMessageOrder = null;
-					}
-				}
-			]}
-		/>
-
-		<h2 class="heading-5 mb-4 text-ink">{m['features.conversation.session.summary.title']()}</h2>
+					}}
+				>
+					<ChevronLeft class="size-4 shrink-0" aria-hidden="true" />
+					<span>{m['features.conversation.session.summary.close']()}</span>
+				</Button>
+			{/snippet}
+		</SectionHeader>
 
 		<Tabs
 			dataTestId={E2E_TEST_IDS.session.feedbackSummaryTabs}
 			tabs={mainTabs}
 			bind:activeTab={sidepanelContext.summaryTab}
-			variant="outlined"
-			class="mb-6 flex-wrap"
+			idPrefix={SUMMARY_TABS_ID_PREFIX}
 		/>
 	</div>
 
@@ -98,19 +100,34 @@
 		{/if}
 
 		{#if sidepanelContext.summaryTab === 'verdict'}
-			<div class="flex h-full min-h-0 flex-col overflow-hidden">
+			<div
+				role="tabpanel"
+				id={getTabPanelId(SUMMARY_TABS_ID_PREFIX, 'verdict')}
+				aria-labelledby={getTabId(SUMMARY_TABS_ID_PREFIX, 'verdict')}
+				class="flex h-full min-h-0 flex-col overflow-hidden"
+			>
 				<VerdictTab />
 			</div>
 		{/if}
 
 		{#if sidepanelContext.summaryTab === 'learning-tips'}
-			<div class="flex h-full min-h-0 flex-col overflow-hidden">
+			<div
+				role="tabpanel"
+				id={getTabPanelId(SUMMARY_TABS_ID_PREFIX, 'learning-tips')}
+				aria-labelledby={getTabId(SUMMARY_TABS_ID_PREFIX, 'learning-tips')}
+				class="flex h-full min-h-0 flex-col overflow-hidden"
+			>
 				<LearningTipsTab />
 			</div>
 		{/if}
 
 		{#if sidepanelContext.summaryTab === 'analysis'}
-			<div class="flex h-full min-h-0 flex-col overflow-hidden">
+			<div
+				role="tabpanel"
+				id={getTabPanelId(SUMMARY_TABS_ID_PREFIX, 'analysis')}
+				aria-labelledby={getTabId(SUMMARY_TABS_ID_PREFIX, 'analysis')}
+				class="flex h-full min-h-0 flex-col overflow-hidden"
+			>
 				<UserMessageReviewsTab />
 			</div>
 		{/if}

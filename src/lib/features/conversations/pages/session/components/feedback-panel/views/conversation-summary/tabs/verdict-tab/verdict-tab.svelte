@@ -26,12 +26,12 @@
 	const totalMistakes = $derived(allMistakes.length);
 </script>
 
-<ScrollableWrapper wrapperClass="min-h-0" contentClass="flex min-h-full flex-col gap-6 px-0 mr-2">
+<ScrollableWrapper wrapperClass="min-h-0" contentClass="flex min-h-full flex-col gap-4 px-0 mr-2">
 	<div class="shrink-0">
 		<VerdictScoreStrip {messages} />
 	</div>
 
-	<div class="shrink-0 space-y-6">
+	<div class="flex shrink-0 flex-col gap-4">
 		<VerdictTrend {userMessages} />
 
 		<VerdictSeverityBar {mistakeStats} {totalMistakes} />

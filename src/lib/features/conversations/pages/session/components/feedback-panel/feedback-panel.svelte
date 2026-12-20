@@ -17,7 +17,7 @@
 	data-testid={E2E_TEST_IDS.session.feedbackPanel}
 	class={cn(
 		'flex flex-col transition-transform duration-300 origin-right h-full relative',
-		'bg-surface border-l border-line-subtle overflow-hidden'
+		'bg-canvas border-l border-line-subtle overflow-hidden'
 	)}
 	style={sidepanelContext.isOpened ? `width: ${openedWidth}` : 'width: 0px'}
 >

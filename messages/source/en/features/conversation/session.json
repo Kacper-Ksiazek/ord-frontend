@@ -48,7 +48,19 @@
 				"suggested_action_1": "Suggested action 1",
 				"suggested_action_2": "Suggested action 2",
 				"coming_soon": "Feature in development."
-			}
+			},
+			"trend": {
+				"title": "Trend",
+				"aria_label": "Choose chart metric",
+				"x_axis": "Message"
+			},
+			"severity": {
+				"title": "Mistakes by severity",
+				"total": "{count} total",
+				"none": "No mistakes in this session.",
+				"chart_aria_label": "Mistake distribution by severity"
+			},
+			"average": "Session average"
 		}
 	}
 }

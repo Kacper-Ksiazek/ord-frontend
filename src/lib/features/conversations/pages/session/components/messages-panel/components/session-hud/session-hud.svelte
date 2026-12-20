@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Button } from '$lib/components/buttons/button';
-	import { cn } from '$lib/utils/cn';
-	import { Badge } from '$lib/components/utils/badge';
+	import { IconButton } from '$lib/components/buttons/icon-button';
+	import { Pill } from '$lib/components/data-display';
 	import { getConversationContext } from '$conversations/pages/session/contexts/conversation-context.svelte';
 	import {
 		getSidepanelContext,
@@ -24,86 +24,93 @@
 			: m['features.conversation.session.hud.switch_to_split_layout']()
 	);
 
-	const hudIconButtonClass =
-		'size-9! min-h-9 min-w-9 shrink-0 border-none p-0 hover:bg-accent-soft [&>span]:justify-center';
-	const hudTextButtonClass =
-		'h-9! min-h-9 shrink-0 border-none pl-2 pr-0 hover:bg-accent-soft [&>span]:justify-start';
-	const hudButtonClass = $derived(
-		sidepanelContext.isOpened ? hudIconButtonClass : hudTextButtonClass
-	);
+	const goBackLabel = $derived(m['features.conversation.session.hud.go_back']());
+
+	function toggleSummary() {
+		if (sidepanelContext.isOpened) {
+			sidepanelContext.isOpened = false;
+			sidepanelContext.filterMessageOrder = null;
+		} else {
+			openSummary(sidepanelContext, 'verdict');
+		}
+	}
 </script>
 
-<div class="relative z-10 mb-3 shrink-0 w-full">
+<div class="relative z-10 mb-3 w-full shrink-0">
 	<div
-		class="flex w-full flex-wrap items-center gap-x-2 gap-y-2 border-b border-line-subtle pb-2 md:flex-nowrap md:gap-y-0"
+		class="flex w-full flex-wrap items-center gap-x-2 gap-y-3 border-b border-line-subtle pb-3 md:flex-nowrap md:gap-y-0"
 	>
-		<div class="contents md:flex md:min-w-0 md:flex-wrap md:items-center md:gap-y-1.5">
-			<Button
-				dataTestId={E2E_TEST_IDS.session.backButton}
-				type="OUTLINED"
-				variant="TEXT"
-				ariaLabel={m['features.conversation.session.hud.go_back']()}
-				title={m['features.conversation.session.hud.go_back']()}
-				onClick={() => goto('/conversations')}
-				class={cn(hudButtonClass, 'order-1 md:order-none')}
-			>
-				<span class="inline-flex items-center gap-1.5 text-sm leading-none">
-					<ChevronLeft class="size-4 shrink-0" />
-					{#if !sidepanelContext.isOpened}
-						<span>{m['features.conversation.session.hud.go_back']()}</span>
-					{/if}
-				</span>
-			</Button>
-
-			<span class="hidden shrink-0 items-center px-2 md:flex" aria-hidden="true">
-				<span class="size-1 rounded-full bg-ink-subtle"></span>
-			</span>
+		<div class="contents md:flex md:min-w-0 md:flex-wrap md:items-center md:gap-x-3 md:gap-y-2">
+			<div class="order-1 md:order-none">
+				{#if sidepanelContext.isOpened}
+					<IconButton
+						dataTestId={E2E_TEST_IDS.session.backButton}
+						icon={ChevronLeft}
+						ariaLabel={goBackLabel}
+						tooltip={goBackLabel}
+						type="OUTLINED"
+						variant="TEXT"
+						onClick={() => goto('/conversations')}
+					/>
+				{:else}
+					<Button
+						dataTestId={E2E_TEST_IDS.session.backButton}
+						type="OUTLINED"
+						variant="TEXT"
+						ariaLabel={goBackLabel}
+						title={goBackLabel}
+						onClick={() => goto('/conversations')}
+					>
+						<ChevronLeft class="size-4 shrink-0" aria-hidden="true" />
+						<span>{goBackLabel}</span>
+					</Button>
+				{/if}
+			</div>
 
 			<div
-				class="order-3 flex w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5 md:order-none md:w-auto"
+				class="order-3 flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2 md:order-none md:w-auto"
 			>
-				<span class="text-sm font-medium text-ink">{conversation.topic}</span>
+				<h1 class="heading-6 min-w-0 [overflow-wrap:anywhere]">{conversation.topic}</h1>
 
 				<div
 					class="flex flex-wrap items-center gap-1.5"
 					aria-label={m['features.conversation.session.hud.settings_aria']()}
 				>
-					<Badge color="gray">{conversation.proficiencyLevel}</Badge>
-					<Badge color="gray">{getConversationTypeLabel(conversation.type)}</Badge>
-					<Badge color="gray">{getConversationToneLabel(conversation.aiTone)}</Badge>
+					<Pill>{conversation.proficiencyLevel}</Pill>
+					<Pill>{getConversationTypeLabel(conversation.type)}</Pill>
+					<Pill>{getConversationToneLabel(conversation.aiTone)}</Pill>
 				</div>
 			</div>
 		</div>
 
 		<div class="order-1 min-w-0 flex-1 md:order-none" aria-hidden="true"></div>
 
-		<Button
-			dataTestId={E2E_TEST_IDS.session.summaryToggle}
-			type="OUTLINED"
-			variant="TEXT"
-			ariaLabel={summaryLabel}
-			title={summaryLabel}
-			disabled={messagesContext.messages.length < 2}
-			onClick={() => {
-				if (sidepanelContext.isOpened) {
-					sidepanelContext.isOpened = false;
-					sidepanelContext.filterMessageOrder = null;
-				} else {
-					openSummary(sidepanelContext, 'verdict');
-				}
-			}}
-			class={cn(hudButtonClass, 'order-2 md:order-none')}
-		>
-			<span class="inline-flex items-center gap-1.5 text-sm leading-none">
-				{#if sidepanelContext.isOpened}
-					<PanelLeftClose class="size-4 shrink-0" />
-				{:else}
-					<Columns2 class="size-4 shrink-0" />
-				{/if}
-				{#if !sidepanelContext.isOpened}
+		<div class="order-2 md:order-none">
+			{#if sidepanelContext.isOpened}
+				<IconButton
+					dataTestId={E2E_TEST_IDS.session.summaryToggle}
+					icon={PanelLeftClose}
+					ariaLabel={summaryLabel}
+					tooltip={summaryLabel}
+					type="OUTLINED"
+					variant="TEXT"
+					disabled={messagesContext.messages.length < 2}
+					onClick={toggleSummary}
+				/>
+			{:else}
+				<Button
+					dataTestId={E2E_TEST_IDS.session.summaryToggle}
+					type="OUTLINED"
+					variant="TEXT"
+					ariaLabel={summaryLabel}
+					title={summaryLabel}
+					disabled={messagesContext.messages.length < 2}
+					onClick={toggleSummary}
+				>
+					<Columns2 class="size-4 shrink-0" aria-hidden="true" />
 					<span>{m['features.conversation.session.hud.view_summary']()}</span>
-				{/if}
-			</span>
-		</Button>
+				</Button>
+			{/if}
+		</div>
 	</div>
 </div>

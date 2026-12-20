@@ -13,6 +13,9 @@ export class ConversationSessionPage {
 	readonly messageComposer: Locator;
 	readonly messageInput: Locator;
 	readonly sendButton: Locator;
+	readonly summaryToggle: Locator;
+	readonly feedbackPanel: Locator;
+	readonly feedbackSummary: Locator;
 
 	constructor(protected readonly page: Page) {
 		this.pageRoot = page.getByTestId(E2E_TEST_IDS.session.page);
@@ -21,6 +24,9 @@ export class ConversationSessionPage {
 		this.messageComposer = page.getByTestId(E2E_TEST_IDS.session.messageComposer);
 		this.messageInput = page.getByTestId(E2E_TEST_IDS.session.messageInput);
 		this.sendButton = page.getByTestId(E2E_TEST_IDS.session.sendButton);
+		this.summaryToggle = page.getByTestId(E2E_TEST_IDS.session.summaryToggle);
+		this.feedbackPanel = page.getByTestId(E2E_TEST_IDS.session.feedbackPanel);
+		this.feedbackSummary = page.getByTestId(E2E_TEST_IDS.session.feedbackSummary);
 	}
 
 	aiMessage(index: number): Locator {
@@ -50,6 +56,24 @@ export class ConversationSessionPage {
 	async expectLoaded(): Promise<void> {
 		await this.pageRoot.waitFor({ state: 'visible' });
 		await this.messagesPanel.waitFor({ state: 'visible' });
+	}
+
+	/**
+	 * The panel element is always mounted (collapsed to its 1px border), so `visible` is not enough:
+	 * open means it has real width.
+	 */
+	async isSummaryOpen(): Promise<boolean> {
+		return ((await this.feedbackPanel.boundingBox())?.width ?? 0) > 100;
+	}
+
+	async openSummary(): Promise<void> {
+		if (!(await this.isSummaryOpen())) {
+			await expect(this.summaryToggle).toBeEnabled();
+			await this.summaryToggle.click();
+		}
+
+		await expect.poll(() => this.isSummaryOpen()).toBe(true);
+		await this.feedbackSummary.waitFor({ state: 'visible' });
 	}
 
 	async waitForAiMessageContent(index: number): Promise<void> {

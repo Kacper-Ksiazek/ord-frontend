@@ -29,12 +29,12 @@
 
 ## Screen gaps (from PR #91 screenshots)
 
-| Screen                                 | Gap vs. reference                                                                                |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Conversations list                     | boxed icon tile in header; rectangular `Button`; rows are separate cards                         |
-| Create conversation (wizard)           | rectangular "Coming soon" badges; disabled grey solid `Next`; centered illustration cards        |
-| Session + summary panel                | rectangular outlined tabs; stat tiles with large ghost icons; uppercase category labels per card |
-| Words, explain, explain history, login | not yet reviewed                                                                                 |
+| Screen                                 | Gap vs. reference                                                                                                            |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Conversations list                     | boxed icon tile in header; rectangular `Button`; rows are separate cards                                                     |
+| Create conversation (wizard)           | rectangular "Coming soon" badges; disabled grey solid `Next`; centered illustration cards                                    |
+| Session + summary panel                | done in phase 5b (see storybook-design-system-plan): segmented `Tabs`, `IconCard` without ghost icon, `Pill` category labels |
+| Words, explain, explain history, login | not yet reviewed                                                                                                             |
 
 ## Migration backlog (order matters: primitives first, screens second)
 

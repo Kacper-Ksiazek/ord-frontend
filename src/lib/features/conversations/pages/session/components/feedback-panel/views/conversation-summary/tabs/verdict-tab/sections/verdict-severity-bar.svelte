@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { TriangleAlert } from 'lucide-svelte';
+	import { Panel, SectionHeader } from '$lib/components/layout';
+	import * as m from '$lib/paraglide/messages.js';
 	import type { MistakeStats } from '../../overview-tab/sections/mistakes-severity/utils/compute-message-stats';
 
 	interface VerdictSeverityBarProps {
@@ -16,16 +19,26 @@
 	);
 </script>
 
-<div class="space-y-2">
-	<div class="flex items-center justify-between gap-2">
-		<h4 class="text-xs font-medium uppercase tracking-wide text-ink-muted">Błędy wg ważności</h4>
-		<span class="text-xs text-ink-muted">{totalMistakes} łącznie</span>
-	</div>
+<Panel gap="sm">
+	<SectionHeader
+		icon={TriangleAlert}
+		level="h3"
+		title={m['features.conversation.session.summary.verdict.severity.title']()}
+		subtitle={m['features.conversation.session.summary.verdict.severity.total']({
+			count: totalMistakes
+		})}
+	/>
 
 	{#if totalMistakes === 0}
-		<p class="text-sm text-ink-muted">Brak błędów w tej sesji.</p>
+		<p class="text-sm text-ink-muted">
+			{m['features.conversation.session.summary.verdict.severity.none']()}
+		</p>
 	{:else}
-		<div class="flex h-2.5 w-full gap-1" role="img" aria-label="Rozkład błędów wg ważności">
+		<div
+			class="flex h-2.5 w-full gap-1"
+			role="img"
+			aria-label={m['features.conversation.session.summary.verdict.severity.chart_aria_label']()}
+		>
 			{#each segments as segment (segment.severity)}
 				{#if segment.count > 0}
 					<div
@@ -50,4 +63,4 @@
 			{/each}
 		</ul>
 	{/if}
-</div>
+</Panel>
