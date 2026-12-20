@@ -62,5 +62,21 @@
 			},
 			"average": "Sitzungsdurchschnitt"
 		}
+	},
+	"message_toolbar": {
+		"thinking": "Denkt nach",
+		"analysis": "Analyse",
+		"tips": "Tipps",
+		"preparing_analysis": "Analyse wird vorbereitet",
+		"preparing_tips": "Tipps werden vorbereitet",
+		"mistakes": "Fehler",
+		"suggestions": "Vorschläge",
+		"strengths": "Stärken",
+		"phrases": "Redewendungen",
+		"show_next": "Nächste {count} anzeigen",
+		"filter_prefix": "Filter: {label}",
+		"filter_user_message": "Deine Nachricht",
+		"filter_ai_message": "KI-Antwort",
+		"filter_clear": "Nachrichtenfilter löschen"
 	}
 }

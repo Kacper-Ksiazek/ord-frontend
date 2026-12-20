@@ -2,7 +2,8 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { E2E_TEST_IDS } from '@e2e/conversations/test-ids';
 import { clickTtsAndWaitForSpeak } from '@e2e/shared/helpers/click-tts';
 
-const AI_THINKING_PREFIX = 'Myśli';
+// Localised thinking indicator (pl / en / de), see features.conversation.session.message_toolbar.thinking.
+const AI_THINKING_PREFIX = /^(Myśli|Thinking|Denkt nach)/;
 
 export class ConversationSessionPage {
 	readonly pathPrefix = '/conversations/';
@@ -86,7 +87,7 @@ export class ConversationSessionPage {
 				async () => {
 					const text = (await message.innerText()).trim();
 
-					return text.length > 0 && !text.startsWith(AI_THINKING_PREFIX);
+					return text.length > 0 && !AI_THINKING_PREFIX.test(text);
 				},
 				{ timeout: 45_000 }
 			)

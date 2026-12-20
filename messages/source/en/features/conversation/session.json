@@ -62,5 +62,21 @@
 			},
 			"average": "Session average"
 		}
+	},
+	"message_toolbar": {
+		"thinking": "Thinking",
+		"analysis": "Analysis",
+		"tips": "Tips",
+		"preparing_analysis": "Preparing analysis",
+		"preparing_tips": "Preparing tips",
+		"mistakes": "Mistakes",
+		"suggestions": "Suggestions",
+		"strengths": "Strengths",
+		"phrases": "Phrases",
+		"show_next": "Show next {count}",
+		"filter_prefix": "Filter: {label}",
+		"filter_user_message": "Your message",
+		"filter_ai_message": "AI reply",
+		"filter_clear": "Clear message filter"
 	}
 }

@@ -62,5 +62,21 @@
 			},
 			"average": "Średnia sesji"
 		}
+	},
+	"message_toolbar": {
+		"thinking": "Myśli",
+		"analysis": "Analiza",
+		"tips": "Wskazówki",
+		"preparing_analysis": "Przygotowywanie analizy",
+		"preparing_tips": "Przygotowywanie wskazówek",
+		"mistakes": "Błędy",
+		"suggestions": "Sugestie",
+		"strengths": "Mocne strony",
+		"phrases": "Frazy",
+		"show_next": "Pokaż kolejne {count}",
+		"filter_prefix": "Filtr: {label}",
+		"filter_user_message": "Twoja wiadomość",
+		"filter_ai_message": "Odpowiedź AI",
+		"filter_clear": "Wyczyść filtr wiadomości"
 	}
 }

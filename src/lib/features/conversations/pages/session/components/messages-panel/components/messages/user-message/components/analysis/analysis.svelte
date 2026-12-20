@@ -40,17 +40,17 @@
 			size(analysis?.mistakes) > 0 && {
 				criteria: 'MISTAKES' as MessageAnalysisCriteria,
 				count: size(analysis?.mistakes),
-				label: 'Błędy'
+				label: m['features.conversation.session.message_toolbar.mistakes']()
 			},
 			size(analysis?.suggestions) > 0 && {
 				criteria: 'SUGGESTIONS' as MessageAnalysisCriteria,
 				count: size(analysis?.suggestions),
-				label: 'Sugestie'
+				label: m['features.conversation.session.message_toolbar.suggestions']()
 			},
 			size(analysis?.strengths) > 0 && {
 				criteria: 'STRENGTHS' as MessageAnalysisCriteria,
 				count: size(analysis?.strengths),
-				label: 'Mocne strony'
+				label: m['features.conversation.session.message_toolbar.strengths']()
 			}
 		])
 	);
@@ -58,7 +58,7 @@
 
 <AiPostProcessActionBase
 	dataTestId={E2E_TEST_IDS.session.messageAnalysis(messageIndex)}
-	label="Analiza"
+	label={m['features.conversation.session.message_toolbar.analysis']()}
 	isGenerating={showAnalysisLoading}
 	{isSelected}
 	onPreviewContentClick={(e) => {
@@ -101,7 +101,10 @@
 		</div>
 	{:else if showAnalysisLoading}
 		<div class="text-xs text-ink-muted">
-			<TextWithThreeDotsAnimation text="Przygotowywanie analizy" dotsWrapperClass="mb-0.5" />
+			<TextWithThreeDotsAnimation
+				text={m['features.conversation.session.message_toolbar.preparing_analysis']()}
+				dotsWrapperClass="mb-0.5"
+			/>
 		</div>
 	{/if}
 </AiPostProcessActionBase>
