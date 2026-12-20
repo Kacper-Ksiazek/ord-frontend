@@ -25,6 +25,7 @@ export const E2E_TEST_IDS = {
 	},
 	explainPage: {
 		root: 'explain-page',
+		notFound: 'explain-page-not-found',
 		history: 'explain-page-history',
 		historyItem: (id: string) => `explain-page-history-item-${id}`,
 		back: 'explain-page-back',

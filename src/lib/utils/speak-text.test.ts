@@ -111,6 +111,14 @@ describe('speakText', () => {
 	});
 
 	describe('negative path', () => {
+		it('should reset playback state and reject when the TTS request fails', async () => {
+			vi.mocked(httpPostRequestTtsAudio).mockRejectedValueOnce(new Error('TTS failed (502)'));
+
+			await expect(speakText('Hello', { id: 1 })).rejects.toThrow('TTS failed (502)');
+			expect(speakTextPlayback.status).toBe('idle');
+			expect(speakTextPlayback.id).toBeNull();
+		});
+
 		it('should settle a prior call when superseded by a newer speakText', async () => {
 			let unblockFetch = () => {};
 			const blockedFetch = new Promise<Blob>((resolve) => {
