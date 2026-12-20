@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Tooltip } from 'bits-ui';
 	import { cn } from '$lib/utils/cn';
 	import { HeatmapPercentile } from '$conversations/types';
 	import type { HeatmapDay } from '$conversations/types';
@@ -86,7 +87,7 @@
 		<!-- Scrollable region must be keyboard reachable so overflowing months can be scrolled with arrows. -->
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<div
-			class="flex min-w-0 flex-1 gap-4 overflow-x-auto rounded-control pb-1"
+			class="flex min-w-0 flex-1 scroll-ps-1 gap-4 overflow-x-auto rounded-control pb-1 ps-1"
 			role="region"
 			tabindex="0"
 			aria-label={m['features.conversation.list.activity.heatmap_aria']()}
@@ -109,11 +110,25 @@
 						{#each weekGrid.cells as cell, i (cell?.date ?? `${group.monthKey}-pad-${i}`)}
 							{#if cell}
 								{@const cellLabel = ariaLabel(cell)}
-								<li
-									class={cn('size-4 shrink-0 rounded-chip transition-colors', dotClasses(cell))}
-									title={cellLabel}
-								>
-									<span class="sr-only">{cellLabel}</span>
+								<li class="size-4 shrink-0">
+									<Tooltip.Root>
+										<Tooltip.Trigger>
+											<button
+												type="button"
+												class={cn(
+													'size-4 shrink-0 rounded-chip transition-colors',
+													'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
+													dotClasses(cell)
+												)}
+												aria-label={cellLabel}
+											></button>
+										</Tooltip.Trigger>
+										<Tooltip.Portal>
+											<Tooltip.Content class="overlay-surface z-50 px-2 py-1 text-xs text-ink" sideOffset={6}>
+												{cellLabel}
+											</Tooltip.Content>
+										</Tooltip.Portal>
+									</Tooltip.Root>
 								</li>
 							{:else}
 								<li class="size-4 shrink-0" aria-hidden="true"></li>
