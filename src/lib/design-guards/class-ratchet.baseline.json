@@ -60,7 +60,7 @@
 		"lib/features/ai-explainer/shared/components/explain-phrase-compact-composer/explain-phrase-compact-composer.svelte": 1,
 		"lib/features/ai-explainer/shared/components/explain-phrase-inline/explain-phrase-inline.svelte": 4,
 		"lib/features/ai-explainer/shared/components/phrase-examples-stream/phrase-examples-stream.svelte": 1,
-		"lib/features/home/pages/landing-v2/components/progress-demo/progress-demo-overview.svelte": 1,
+		"lib/features/home/pages/landing-v2/components/progress/progress-overview.svelte": 1,
 		"lib/features/words/shared/components/capture-words-popover/capture-words-popover.svelte": 3
 	},
 	"legacy-brand-color": {
