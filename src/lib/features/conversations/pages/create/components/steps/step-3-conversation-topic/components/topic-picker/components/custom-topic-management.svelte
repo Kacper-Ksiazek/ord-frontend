@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Switch } from 'bits-ui';
-	import { Panel } from '$lib/components/layout';
-	import { AutoHeightTextarea } from '$lib/components/forms/auto-height-textarea';
+	import { PenLine } from 'lucide-svelte';
+	import { Input } from '$lib/components/forms/input';
+	import { cn } from '$lib/utils/cn';
 	import {
 		getCreateConversationPayload,
 		setCreateConversationPayload,
@@ -10,21 +10,19 @@
 	} from '$conversations/pages/create/stores';
 	import * as m from '$lib/paraglide/messages.js';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
+	import TopicCheckIndicator from './topic-check-indicator.svelte';
 
 	let userTopicInput = $state('');
 
-	const topicInputDisabled = $derived.by(() => {
-		const type = getCreateConversationPayload().type;
-
-		return !type || !topicPickerStore.useOwnTopic;
-	});
+	const hasConversationType = $derived(Boolean(getCreateConversationPayload().type));
+	const isOwnTopicSelected = $derived(topicPickerStore.useOwnTopic);
 
 	function syncPayloadTopicFromInput() {
 		const trimmed = userTopicInput.trim();
 		setCreateConversationPayload({ topic: trimmed || undefined });
 	}
 
-	function handleUseOwnTopicChange(next: boolean) {
+	function setUseOwnTopic(next: boolean) {
 		topicPickerStore.useOwnTopic = next;
 
 		if (next) {
@@ -43,6 +41,11 @@
 	}
 
 	function handleCustomTopicInput() {
+		// Typing in the field is an explicit choice of the own topic, so select it.
+		if (!topicPickerStore.useOwnTopic && userTopicInput.trim()) {
+			topicPickerStore.useOwnTopic = true;
+		}
+
 		if (topicPickerStore.useOwnTopic) {
 			syncPayloadTopicFromInput();
 		}
@@ -62,41 +65,46 @@
 	});
 </script>
 
-<Panel as="div" padding="none" gap="sm" class="px-4 py-4">
-	<div class="flex min-w-0 flex-col gap-3">
-		<label class="flex shrink-0 items-center gap-3">
-			<Switch.Root
-				data-testid={E2E_TEST_IDS.createConversation.topicCustomToggle}
-				checked={topicPickerStore.useOwnTopic}
-				onCheckedChange={handleUseOwnTopicChange}
-				class="inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-line bg-accent-soft p-0.5 transition-colors data-[state=checked]:bg-ink"
-			>
-				<Switch.Thumb
-					class="block size-4 rounded-full bg-surface transition-transform data-[state=checked]:translate-x-4"
-				/>
-			</Switch.Root>
-			<span class="text-sm font-medium text-ink">
-				{m['features.conversation.create.step-3.topic_picker.custom_topic.use_own_topic']()}
-			</span>
-		</label>
+<div class="flex min-h-0 flex-col gap-2">
+	<p class="text-xs font-medium tracking-wide text-ink-muted uppercase">
+		{m['features.conversation.create.step-3.topic_picker.custom_topic.section_title']()}
+	</p>
 
-		{#if topicPickerStore.useOwnTopic}
-			<div class="relative min-w-0">
-				<AutoHeightTextarea
-					dataTestId={E2E_TEST_IDS.createConversation.topicCustomInput}
-					bind:value={userTopicInput}
-					formField={true}
-					disabled={topicInputDisabled}
-					placeholder={m[
-						'features.conversation.create.step-3.topic_picker.custom_topic.input_placeholder'
-					]()}
-					onInput={handleCustomTopicInput}
-					LINE_HEIGHT={22}
-					minRows={2}
-					maxLength={255}
-					className="px-3 py-2 text-base"
-				/>
-			</div>
-		{/if}
+	<div
+		class={cn(
+			'flex items-center gap-2 rounded-control border border-line bg-surface p-2 pl-3 transition-colors',
+			isOwnTopicSelected && 'border-ink'
+		)}
+	>
+		<button
+			type="button"
+			role="checkbox"
+			aria-checked={isOwnTopicSelected}
+			aria-label={m['features.conversation.create.step-3.topic_picker.custom_topic.use_own_topic']()}
+			data-testid={E2E_TEST_IDS.createConversation.topicCustomToggle}
+			class={cn(
+				'inline-flex shrink-0 items-center justify-center rounded-chip p-0.5',
+				hasConversationType ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
+			)}
+			disabled={!hasConversationType}
+			onclick={() => setUseOwnTopic(!isOwnTopicSelected)}
+		>
+			<TopicCheckIndicator checked={isOwnTopicSelected} />
+		</button>
+
+		<PenLine class="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
+
+		<Input
+			dataTestId={E2E_TEST_IDS.createConversation.topicCustomInput}
+			ariaLabel={m['features.conversation.create.step-3.topic_picker.custom_topic.label']()}
+			bind:value={userTopicInput}
+			disabled={!hasConversationType}
+			placeholder={m[
+				'features.conversation.create.step-3.topic_picker.custom_topic.input_placeholder'
+			]()}
+			onInput={handleCustomTopicInput}
+			maxLength={255}
+			class="min-w-0 flex-1"
+		/>
 	</div>
-</Panel>
+</div>
