@@ -12,9 +12,10 @@
 
 	interface Props {
 		filtersState: ConversationListFiltersState;
+		hideClearButton?: boolean;
 	}
 
-	let { filtersState }: Props = $props();
+	let { filtersState, hideClearButton = false }: Props = $props();
 
 	const CONVERSATION_TYPE_VALUES: ConversationType[] = [
 		'SMALL_TALK',
@@ -84,14 +85,16 @@
 		</DropdownSelect>
 	</div>
 
-	<IconButton
-		dataTestId={E2E_TEST_IDS.conversations.filterClear}
-		onClick={() => filtersState.clearFilters()}
-		icon={RotateCcw}
-		ariaLabel={m['features.conversation.list.filters.clear']()}
-		tooltip={m['features.conversation.list.filters.clear']()}
-		variant="TEXT"
-		type="OUTLINED"
-		disabled={!filtersState.hasActiveFilters}
-	/>
+	{#if !hideClearButton}
+		<IconButton
+			dataTestId={E2E_TEST_IDS.conversations.filterClear}
+			onClick={() => filtersState.clearFilters()}
+			icon={RotateCcw}
+			ariaLabel={m['features.conversation.list.filters.clear']()}
+			tooltip={m['features.conversation.list.filters.clear']()}
+			variant="TEXT"
+			type="OUTLINED"
+			disabled={!filtersState.hasActiveFilters}
+		/>
+	{/if}
 </div>
