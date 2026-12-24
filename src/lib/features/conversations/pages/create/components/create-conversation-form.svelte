@@ -113,6 +113,10 @@
 	}
 
 	async function handleFinalStepClick() {
+		if (!canStartConversation || isLoading) {
+			return;
+		}
+
 		const payload = getCreateConversationPayload();
 		error = null;
 

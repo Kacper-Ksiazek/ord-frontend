@@ -82,12 +82,24 @@
 	);
 
 	let internalValue = $state(value ?? '');
+	let lastPropagatedToParent = $state(value ?? '');
 
 	$effect(() => {
-		// Avoid clobbering in-progress edits when the parent bindable hasn't flushed yet.
-		if (document.activeElement === inputEl) return;
+		const parentValue = value ?? '';
 
-		internalValue = value ?? '';
+		if (document.activeElement === inputEl) {
+			// Parent cleared or hydrated from URL/nav while focused (e.g. "Clear filters").
+			if (parentValue !== lastPropagatedToParent) {
+				clearTimeout(debounceTimer);
+				internalValue = parentValue;
+				lastPropagatedToParent = parentValue;
+			}
+
+			return;
+		}
+
+		internalValue = parentValue;
+		lastPropagatedToParent = parentValue;
 	});
 
 	$effect(() => {
@@ -116,21 +128,22 @@
 		const next = valueFromEvent(event);
 		internalValue = next;
 
-		if (!debounced) {
+		function commitToParent() {
 			value = next;
+			lastPropagatedToParent = next;
 			if (notify === 'input') onInput?.(event);
 			else onChange?.(event);
+		}
+
+		if (!debounced) {
+			commitToParent();
 
 			return;
 		}
 
 		clearTimeout(debounceTimer);
 
-		debounceTimer = setTimeout(() => {
-			value = next;
-			if (notify === 'input') onInput?.(event);
-			else onChange?.(event);
-		}, debounceDelay);
+		debounceTimer = setTimeout(commitToParent, debounceDelay);
 	}
 
 	function handleInput(event: Event) {

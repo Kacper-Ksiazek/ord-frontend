@@ -32,23 +32,23 @@
 	}: ToneCardProps = $props();
 </script>
 
-<SelectableCard
-	{onclick}
-	{isSelected}
-	data-testid={E2E_TEST_IDS.createConversation.toneCard(tone)}
-	class={cn(
-		'relative w-full min-w-0',
-		!isSelected && 'bg-accent-soft/50 hover:border-ink hover:bg-surface'
-	)}
->
-	<div class={cn('flex min-w-0 items-center gap-3', onToggleDefault && 'pr-10')}>
-		<ConversationToneIcon
-			{tone}
-			class={cn('size-6 shrink-0 text-ink-muted', isSelected && 'text-ink')}
-		/>
-		<h3 class="heading-6 min-w-0">{label}</h3>
-	</div>
-	<p class={cn('text-sm leading-snug text-ink-muted', compact && 'sr-only')}>{description}</p>
+<div class="relative w-full min-w-0">
+	<SelectableCard
+		{onclick}
+		{isSelected}
+		ariaLabel={label}
+		data-testid={E2E_TEST_IDS.createConversation.toneCard(tone)}
+		class={cn('w-full', !isSelected && 'bg-accent-soft/50 hover:border-ink hover:bg-surface')}
+	>
+		<div class={cn('flex min-w-0 items-center gap-3', onToggleDefault && 'pr-10')}>
+			<ConversationToneIcon
+				{tone}
+				class={cn('size-6 shrink-0 text-ink-muted', isSelected && 'text-ink')}
+			/>
+			<h3 class="heading-6 min-w-0">{label}</h3>
+		</div>
+		<p class={cn('text-sm leading-snug text-ink-muted', compact && 'sr-only')}>{description}</p>
+	</SelectableCard>
 
 	{#if onToggleDefault}
 		<IconButton
@@ -63,10 +63,9 @@
 			variant="TEXT"
 			class="absolute top-3 right-3 z-10 size-8 shrink-0 border-none p-0"
 			iconClass={cn('size-4', isPreferredDefault && 'fill-accent text-accent')}
-			onClick={(e) => {
-				e.stopPropagation();
+			onClick={() => {
 				onToggleDefault();
 			}}
 		/>
 	{/if}
-</SelectableCard>
+</div>

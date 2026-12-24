@@ -33,27 +33,18 @@
 
 	const displayLanguage = $derived(language);
 	const displayLabel = $derived(LANGUAGE_LABELS[displayLanguage] ?? displayLanguage);
-	const isExpanded = $derived(sidebarStore.showsLabels);
+	const showsLabels = $derived(sidebarStore.showsLabels);
+
+	const triggerTitle = $derived(`Currently learning: ${displayLabel}`);
+	const triggerAriaLabel = $derived(`Change learning language, currently ${displayLabel}`);
 
 	const triggerClasses = $derived(
 		cn(
-			'flex h-12 w-full shrink-0 items-center rounded-control border border-line bg-surface px-2 text-left transition-colors',
+			'flex h-12 w-full shrink-0 items-center rounded-control transition-colors',
 			'hover:bg-accent-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/20',
-			isExpanded ? 'gap-2 justify-start' : 'justify-center'
-		)
-	);
-
-	const labelClasses = $derived(
-		cn(
-			'flex h-8 min-w-0 flex-1 flex-col justify-center overflow-hidden text-left transition-[max-width,opacity] duration-300 ease-in-out',
-			isExpanded ? 'max-w-full opacity-100' : 'max-w-0 flex-none opacity-0'
-		)
-	);
-
-	const chevronClasses = $derived(
-		cn(
-			'h-4 w-4 shrink-0 text-ink-subtle transition-[opacity,width] duration-300 ease-in-out',
-			isExpanded ? 'opacity-100' : 'w-0 opacity-0'
+			showsLabels
+				? 'gap-2 justify-start border border-line bg-surface px-2 text-left'
+				: 'justify-center px-0'
 		)
 	);
 
@@ -71,24 +62,30 @@
 	function handleAddNewLanguage() {}
 </script>
 
-<div class="mx-3 my-2 h-12 shrink-0">
+<div class="px-3 my-2 h-12 shrink-0">
 	<DropdownMenu.Root>
-		<DropdownMenu.Trigger class={triggerClasses} aria-label="Change learning language">
-			<LanguageNameFlag language={displayLanguage} />
+		<DropdownMenu.Trigger
+			class={triggerClasses}
+			aria-label={triggerAriaLabel}
+			title={showsLabels ? undefined : triggerTitle}
+		>
+			<LanguageNameFlag language={displayLanguage} class={showsLabels ? undefined : 'h-5 w-8'} />
 
-			<div class={labelClasses} aria-hidden={!isExpanded}>
-				<p class="truncate text-xs leading-4 text-ink-muted">Currently learning</p>
-				<p class="truncate text-sm font-semibold leading-4 text-ink">{displayLabel}</p>
-			</div>
+			{#if showsLabels}
+				<div class="flex h-8 min-w-0 flex-1 flex-col justify-center overflow-hidden text-left">
+					<p class="truncate text-xs leading-4 text-ink-muted">Currently learning</p>
+					<p class="truncate text-sm font-semibold leading-4 text-ink">{displayLabel}</p>
+				</div>
 
-			<ChevronDown class={cn(chevronClasses, isExpanded && 'ml-auto')} aria-hidden="true" />
+				<ChevronDown class="ml-auto h-4 w-4 shrink-0 text-ink-subtle" aria-hidden="true" />
+			{/if}
 		</DropdownMenu.Trigger>
 
 		<DropdownMenu.Portal>
 			<DropdownMenu.Content
 				class="overlay-surface z-50 mt-1 w-52 p-1"
 				align="start"
-				side={isExpanded ? 'bottom' : 'right'}
+				side={showsLabels ? 'bottom' : 'right'}
 				sideOffset={8}
 			>
 				{#each AVAILABLE_LANGUAGES as languageName (languageName)}

@@ -7,6 +7,8 @@
 		class?: string;
 		isSelected?: boolean;
 		disabled?: boolean;
+		/** Accessible name when visible label is not exposed to assistive tech. */
+		ariaLabel?: string;
 		onclick: () => void;
 		children: Snippet;
 	}
@@ -16,6 +18,7 @@
 		onclick,
 		isSelected,
 		disabled = false,
+		ariaLabel,
 		children,
 		...restProps
 	}: Props = $props();
@@ -45,6 +48,7 @@
 	)}
 	role="button"
 	tabindex={disabled ? -1 : 0}
+	aria-label={ariaLabel}
 	aria-disabled={disabled}
 	aria-pressed={isSelected}
 	onclick={(e) => {

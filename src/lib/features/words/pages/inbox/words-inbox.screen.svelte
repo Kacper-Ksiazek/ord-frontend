@@ -21,6 +21,7 @@
 	import { WordsListFiltersState } from './state/words-list-filters-state.svelte';
 	import { buildWordsInboxQueryString, parseWordsInboxUrl } from './state/words-inbox-url-state';
 	import { preserveModalQueryParam } from '$lib/utils/url/modal-query';
+	import { buildListPageHistoryUrl } from '$lib/utils/url/list-page-history-url';
 	import {
 		createWordDetailContext,
 		closeWordDetail,
@@ -213,7 +214,7 @@
 			return;
 		}
 
-		replaceState(desiredSearch === '' ? '?' : desiredSearch, {});
+		replaceState(buildListPageHistoryUrl(appPage.url.pathname, desiredSearch), {});
 	});
 
 	$effect(() => {

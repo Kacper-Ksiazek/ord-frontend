@@ -48,14 +48,14 @@ describe('computeMessagesStats', () => {
 
 	describe('edge cases', () => {
 		it('should expose chart colors and labels for each severity bucket', () => {
-			const result = computeMessagesStats([makeMistake('MINOR')]);
+			const result = computeMessagesStats([makeMistake('MODERATE')]);
 
 			expect(result.MINOR.label).toBe('Minor');
 			expect(result.MODERATE.label).toBe('Moderate');
 			expect(result.CRITICAL.label).toBe('Critical');
-			expect(result.MINOR.color).toBeTruthy();
-			expect(result.MODERATE.color).toBeTruthy();
-			expect(result.CRITICAL.color).toBeTruthy();
+			expect(result.MODERATE.color).toBe('var(--studio-score-medium)');
+			expect(result.CRITICAL.color).toBe('var(--studio-danger)');
+			expect(result.MODERATE.color).not.toBe(result.CRITICAL.color);
 		});
 	});
 });
