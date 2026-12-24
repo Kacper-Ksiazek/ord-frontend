@@ -46,6 +46,10 @@
 	}
 
 	function handleHotkeyActivate() {
+		if (disabled) {
+			return;
+		}
+
 		buttonEl?.click();
 	}
 

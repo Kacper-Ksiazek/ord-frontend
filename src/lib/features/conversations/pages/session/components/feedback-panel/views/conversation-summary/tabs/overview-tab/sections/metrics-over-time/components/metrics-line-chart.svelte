@@ -83,12 +83,14 @@
 		// Rebuild chart colors when the theme toggles.
 		void themeStore.isDark;
 
+		const showPoints = rows.length === 1;
+
 		const marks = [
 			lineY(rows, {
 				id: 'metrics-line',
 				x: 'label',
 				y: 'value',
-				points: false,
+				points: showPoints,
 				stroke: getChartPrimaryLine(),
 				strokeWidth: 2
 			})

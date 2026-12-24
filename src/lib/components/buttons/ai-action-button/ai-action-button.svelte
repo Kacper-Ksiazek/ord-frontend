@@ -34,29 +34,38 @@
 </script>
 
 <div class={cn('relative h-10 overflow-hidden rounded-full', className)}>
-	{#snippet aiButton(opts?: { 'aria-hidden'?: boolean })}
+	{#snippet aiButtonMeasure()}
+		<div
+			aria-hidden="true"
+			class={cn(
+				'flex h-full w-full items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-medium whitespace-nowrap text-ink',
+				disabled && 'border-line bg-accent-soft text-ink-subtle'
+			)}
+		>
+			<Sparkles class="size-4 shrink-0 text-accent" aria-hidden="true" />
+			<span>{defaultLabel}</span>
+		</div>
+	{/snippet}
+
+	{#snippet aiButton()}
 		<button
 			type="button"
-			data-testid={opts?.['aria-hidden'] ? undefined : dataTestId}
+			data-testid={dataTestId}
 			class={cn(
 				'flex h-full w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-medium whitespace-nowrap text-ink transition-colors',
 				!disabled && 'hover:bg-accent-soft',
 				disabled && 'cursor-not-allowed border-line bg-accent-soft text-ink-subtle'
 			)}
 			{disabled}
-			aria-hidden={opts?.['aria-hidden']}
-			tabindex={opts?.['aria-hidden'] ? -1 : undefined}
-			onclick={disabled || opts?.['aria-hidden'] ? undefined : rest.onclick}
+			onclick={disabled ? undefined : rest.onclick}
 		>
 			<Sparkles class="size-4 shrink-0 text-accent" aria-hidden="true" />
 			<span>{defaultLabel}</span>
 		</button>
 	{/snippet}
 
-	<Stage class="relative opacity-0!">
-		{@render aiButton({
-			'aria-hidden': true
-		})}
+	<Stage class="relative opacity-0! pointer-events-none">
+		{@render aiButtonMeasure()}
 	</Stage>
 
 	{#if status === 'default'}
