@@ -17,6 +17,7 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:e2e": "tsc -p e2e/tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"pretest": "npm run aggregate",
 		"test:unit": "vitest",
 		"test:server": "vitest --project server --run",
 		"test": "npm run test:unit -- --run --project client --project server",

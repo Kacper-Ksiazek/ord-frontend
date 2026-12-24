@@ -11,11 +11,17 @@
 	import { AmbientBackground } from '$lib/components/utils/ambient-background';
 	import { PageContentContainer } from '$lib/components/utils/page-content-container';
 	import ContentCard from '$lib/components/utils/content-card.svelte';
+	import { StatusPanel } from '$lib/components/utils/status-panel';
 	import * as m from '$lib/paraglide/messages.js';
 	import { ExplainPhraseInline } from '$aiExplainer/shared/components/explain-phrase-inline';
 	import { httpGetExplanation } from '$aiExplainer/api-client/api/http-get-explanation';
 	import { explanationKeys } from '$aiExplainer/api-client/keys';
-	import { explainRoute, parseExplainRouteId } from '$aiExplainer/shared/utils/explain-route';
+	import {
+		explainRoute,
+		isValidExplanationId,
+		parseExplainPathSegment,
+		parseExplainRouteId
+	} from '$aiExplainer/shared/utils/explain-route';
 	import { createExplanationsQuery } from '$aiExplainer/api-client/queries/use-explanations-query';
 	import { E2E_TEST_IDS } from '$aiExplainer/testing/test-ids';
 
@@ -33,6 +39,7 @@
 	let activeExplanationId = $state<string | null>(null);
 	/** Id whose URL is being pushed; `page.url` follows asynchronously, so a reset must not fire in between. */
 	let pushedId = $state<string | null>(null);
+	let explainLoadNotFound = $state(false);
 
 	let explainBlock = $state<ReturnType<typeof ExplainPhraseInline> | null>(null);
 
@@ -42,10 +49,17 @@
 	 */
 	let pathname = $derived(page.url.pathname);
 
+	const pathSegmentId = $derived(parseExplainPathSegment(pathname));
+	const isExplainIdRoute = $derived(page.route.id?.endsWith('/explain/[id]') ?? false);
+	const invalidExplainId = $derived(
+		isExplainIdRoute && pathSegmentId !== null && !isValidExplanationId(pathSegmentId)
+	);
 	/** `/explain/<id>`: every explanation has its own URL. */
 	const routeId = $derived(parseExplainRouteId(pathname));
 	/** The URL names a saved explanation that is not on screen yet. */
 	const isOpening = $derived(routeId !== null && routeId !== activeExplanationId);
+	const showNotFound = $derived(invalidExplainId || explainLoadNotFound);
+	const showExplainChrome = $derived(showingAnswer || routeId !== null || showNotFound);
 
 	/** `/explain?phrase=…` (e.g. from a word card) runs the explanation right away. */
 	onMount(() => {
@@ -73,23 +87,34 @@
 		}
 
 		let cancelled = false;
+		explainLoadNotFound = false;
 
 		queryClient
 			.fetchQuery({ queryKey: explanationKeys.detail(id), queryFn: () => httpGetExplanation(id) })
 			.then((saved) => {
 				if (!cancelled) {
+					explainLoadNotFound = false;
 					explainBlock?.restoreExplanation(saved);
 				}
 			})
 			.catch(() => {
 				if (!cancelled) {
-					void goto('/explain', { replace: true });
+					explainLoadNotFound = true;
 				}
 			});
 
 		return () => {
 			cancelled = true;
 		};
+	});
+
+	$effect(() => {
+		if (!invalidExplainId) {
+			return;
+		}
+
+		explainLoadNotFound = false;
+		explainBlock?.reset();
 	});
 
 	$effect(() => {
@@ -135,7 +160,7 @@
 <div class="relative">
 	<!-- Viewport-sized backdrop pinned while the page scrolls; the negative margin keeps it out of the layout.
 		It is dropped (not just hidden) while an answer is shown, so its animations stop running. -->
-	{#if !showingAnswer && !routeId}
+	{#if !showingAnswer && !routeId && !showNotFound}
 		<div
 			class="pointer-events-none sticky top-0 z-0 -mb-[100dvh] h-dvh overflow-hidden"
 			aria-hidden="true"
@@ -146,7 +171,7 @@
 		</div>
 	{/if}
 
-	{#if showingAnswer || routeId}
+	{#if showExplainChrome}
 		<header
 			class="sticky top-14 z-20 border-b md:top-0 border-line-subtle bg-canvas/85 backdrop-blur-sm"
 			in:fade={{ duration: 250, delay: 150 }}
@@ -172,32 +197,51 @@
 	{/if}
 
 	<PageContentContainer class="relative z-10">
-		<ContentCard data-testid={E2E_TEST_IDS.explainPage.root}>
-			<ExplainPhraseInline
-				bind:this={explainBlock}
-				bind:showingAnswer
-				bind:activeExplanationId
-				loading={isOpening}
-				onExplanationStarted={giveExplanationItsOwnUrl}
-				greetingTag="h1"
-			>
-				{#snippet actions()}
-					{#if hasHistory}
-						<div class="flex justify-center">
-							<Button
-								href="/explain/history"
-								type="OUTLINED"
-								variant="TEXT"
-								class="gap-2"
-								dataTestId={E2E_TEST_IDS.explainPage.historyLink}
-							>
-								<History class="size-4 shrink-0" aria-hidden="true" />
-								{m['features.ai-explainer.explain-popover.history_link']()}
-							</Button>
-						</div>
-					{/if}
-				{/snippet}
-			</ExplainPhraseInline>
-		</ContentCard>
+		{#if showNotFound}
+			<ContentCard data-testid={E2E_TEST_IDS.explainPage.notFound}>
+				<StatusPanel
+					variant="error"
+					code={404}
+					header={m['features.ai-explainer.explain-popover.detail_not_found_header']()}
+					description={m['features.ai-explainer.explain-popover.detail_not_found_description']()}
+					primaryButton={{
+						label: m['features.ai-explainer.explain-popover.detail_not_found_primary'](),
+						onClick: () => goto('/explain')
+					}}
+					secondaryButton={{
+						label: m['features.ai-explainer.explain-popover.detail_not_found_secondary'](),
+						onClick: () => goto('/explain/history')
+					}}
+				/>
+			</ContentCard>
+		{:else}
+			<ContentCard data-testid={E2E_TEST_IDS.explainPage.root}>
+				<ExplainPhraseInline
+					bind:this={explainBlock}
+					bind:showingAnswer
+					bind:activeExplanationId
+					loading={isOpening}
+					onExplanationStarted={giveExplanationItsOwnUrl}
+					greetingTag="h1"
+				>
+					{#snippet actions()}
+						{#if hasHistory}
+							<div class="flex justify-center">
+								<Button
+									href="/explain/history"
+									type="OUTLINED"
+									variant="TEXT"
+									class="gap-2"
+									dataTestId={E2E_TEST_IDS.explainPage.historyLink}
+								>
+									<History class="size-4 shrink-0" aria-hidden="true" />
+									{m['features.ai-explainer.explain-popover.history_link']()}
+								</Button>
+							</div>
+						{/if}
+					{/snippet}
+				</ExplainPhraseInline>
+			</ContentCard>
+		{/if}
 	</PageContentContainer>
 </div>

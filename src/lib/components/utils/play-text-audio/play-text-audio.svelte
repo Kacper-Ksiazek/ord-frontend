@@ -2,6 +2,7 @@
 	import { onDestroy } from 'svelte';
 	import { IconButton } from '$lib/components/buttons/icon-button';
 	import { LoaderCircle, Square, Volume2 } from 'lucide-svelte';
+	import { reportSpeakTextFailure } from '$lib/utils/report-speak-text-failure';
 	import { speakText, stopSpeaking } from '$lib/utils/speak-text';
 	import { speakTextPlayback } from '$lib/utils/speak-text.svelte';
 	import type { LanguageName } from '$lib/types/core/domain/languages';
@@ -96,7 +97,7 @@
 		try {
 			await speakText(text.trim(), { id, language });
 		} catch (error) {
-			showError(error instanceof Error ? error.message : 'Request failed');
+			reportSpeakTextFailure(error, showError);
 		}
 
 		(e.target as HTMLElement).blur();
