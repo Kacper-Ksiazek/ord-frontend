@@ -466,18 +466,14 @@
 		saveError = null;
 
 		if (!learningLanguage) {
-			const message = m['features.words.capture-popover.save_no_language']();
-			saveValidationError = message;
-			toast.error(message);
+			saveValidationError = m['features.words.capture-popover.save_no_language']();
 
 			return;
 		}
 
 		const collected = buildCreateWordsPayload(captureWordsPopoverStore.values, learningLanguage);
 		if (!collected.ok) {
-			const message = getSaveValidationMessage(collected.reason, collected.rowIndex);
-			saveValidationError = message;
-			toast.error(message);
+			saveValidationError = getSaveValidationMessage(collected.reason, collected.rowIndex);
 
 			return;
 		}
