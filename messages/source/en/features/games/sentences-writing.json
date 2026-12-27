@@ -1,6 +1,35 @@
 {
 	"title": "Sentences writing",
 	"description": "Use each word in a sentence on a given topic.",
-	"placeholder": "This game is not ready to play yet.",
-	"finish": "Finish"
+	"progress": "Topic {current} of {total}",
+	"word_label": "Word to use",
+	"text_label": "Your text",
+	"text_field_name": "Your text. Word to use: {word}. Topic: {topic}",
+	"word_found": "“{word}” is in your text.",
+	"word_not_found": "Use “{word}” here. Another form of the word is fine too.",
+	"length": "{length} of {maxLength} characters",
+	"previous": "Previous",
+	"next": "Next",
+	"finish": "Finish",
+	"empty_topics": "Topics without text: {count}",
+	"go_to_empty_topic": "Go to the first one",
+	"finish_confirm": {
+		"title": "Finish with empty topics?",
+		"description": "Topics without text: {count}. They will get no points.",
+		"confirm": "Finish anyway"
+	},
+	"review": {
+		"no_text": "You left this topic empty.",
+		"not_reviewed": "The AI did not review this text.",
+		"better_text": "Better answer",
+		"points": "{score} of {maxScore} points",
+		"fits_topic": "Fits the topic",
+		"off_topic": "Off topic, no points",
+		"score": "{score}/10",
+		"criteria": {
+			"correct_word_usage": "Word use",
+			"vocabulary": "Vocabulary",
+			"answer_length": "Length"
+		}
+	}
 }

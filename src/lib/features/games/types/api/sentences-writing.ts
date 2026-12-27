@@ -12,6 +12,7 @@ export type StartedSentencesWritingGame = Complete<
 export type FinishSentencesWritingGameRequest = Complete<
 	components['schemas']['FinishSentencesWritingGameRequest']
 >;
+export type SentencesWritingAnswers = FinishSentencesWritingGameRequest['answers'];
 export type ReviewedSentence = Complete<
 	components['schemas']['ReviewedSentencesWritingSingleTopic']
 >;

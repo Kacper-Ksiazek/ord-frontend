@@ -1,6 +1,35 @@
 {
 	"title": "Pisanie zdań",
 	"description": "Użyj każdego słowa w zdaniu na podany temat.",
-	"placeholder": "Ta gra nie jest jeszcze gotowa.",
-	"finish": "Zakończ"
+	"progress": "Temat {current} z {total}",
+	"word_label": "Słowo do użycia",
+	"text_label": "Twój tekst",
+	"text_field_name": "Twój tekst. Słowo do użycia: {word}. Temat: {topic}",
+	"word_found": "„{word}” jest już w Twoim tekście.",
+	"word_not_found": "Użyj tu słowa „{word}”. Inna forma tego słowa też jest w porządku.",
+	"length": "{length} z {maxLength} znaków",
+	"previous": "Wstecz",
+	"next": "Dalej",
+	"finish": "Zakończ",
+	"empty_topics": "Tematy bez tekstu: {count}",
+	"go_to_empty_topic": "Przejdź do pierwszego",
+	"finish_confirm": {
+		"title": "Zakończyć z pustymi tematami?",
+		"description": "Tematy bez tekstu: {count}. Nie dostaniesz za nie punktów.",
+		"confirm": "Zakończ mimo to"
+	},
+	"review": {
+		"no_text": "Ten temat został bez odpowiedzi.",
+		"not_reviewed": "AI nie oceniła tego tekstu.",
+		"better_text": "Lepsza odpowiedź",
+		"points": "{score} z {maxScore} punktów",
+		"fits_topic": "Na temat",
+		"off_topic": "Nie na temat, bez punktów",
+		"score": "{score}/10",
+		"criteria": {
+			"correct_word_usage": "Użycie słowa",
+			"vocabulary": "Słownictwo",
+			"answer_length": "Długość"
+		}
+	}
 }
