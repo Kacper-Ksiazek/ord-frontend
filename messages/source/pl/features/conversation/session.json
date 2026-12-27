@@ -53,31 +53,58 @@
 			"learning_tips": "Wskazówki"
 		},
 		"practice": {
-			"fix": {
-				"title": "Popraw samodzielnie",
-				"remaining": "Pozostało: {count}",
-				"answer_label": "Twoja poprawiona wersja",
-				"check": "Sprawdź",
-				"show_answer": "Pokaż odpowiedź",
-				"result_correct": "Dobrze.",
-				"result_shown": "Oto poprawna wersja:",
-				"your_answer": "Twoja wersja: {answer}",
-				"next": "Dalej",
-				"got_it": "Rozumiem",
-				"try_later": "Spróbuję później",
-				"all_done": "Wszystko zrobione. Nowe przykłady pojawią się w trakcie rozmowy.",
-				"empty": "Na razie nie ma nic do poprawy. Gdy w wiadomości pojawi się błąd, przećwiczysz go tutaj.",
-				"result_accepted": "Tak też jest dobrze.",
-				"result_rejected": "Jeszcze nie do końca.",
-				"result_unreviewed": "Porównaj swoją wersję z tą:",
-				"suggested_version": "Można też powiedzieć:",
-				"checking": "Sprawdzam...",
-				"try_again": "Spróbuj ponownie"
+			"start": {
+				"ready": "Karty gotowe: {count}",
+				"description": "Krótka runda z tej rozmowy, po jednej karcie.",
+				"start": "Zacznij",
+				"preparing": "Przygotowuję...",
+				"empty_title": "Na razie nie ma czego ćwiczyć",
+				"empty": "Rozmawiaj dalej. Po kilku wiadomościach pojawi się tu krótka runda.",
+				"failed": "Nie udało się zacząć rundy. Spróbuj ponownie.",
+				"not_enough": "Jest jeszcze za mało do ćwiczenia. Najpierw wyślij kilka wiadomości.",
+				"expired": "Tamta runda nie jest już dostępna."
 			},
-			"phrases": {
-				"title": "Użyj w następnej wiadomości",
-				"used": "Już użyte:",
-				"empty": "Tutaj pojawią się przydatne zwroty z rozmowy."
+			"card": {
+				"position": "{position} z {total}",
+				"fix_mistake": "Popraw zaznaczony fragment",
+				"fill_gap": "Uzupełnij lukę",
+				"say_it_better": "Powiedz to naturalniej",
+				"same_rule": "Napisz jedno zdanie z tą zasadą",
+				"rule": "Zasada: {rule}",
+				"meaning": "Znaczenie: {meaning}",
+				"gap": "luka",
+				"answer": "Twoja odpowiedź",
+				"check": "Sprawdź",
+				"checking": "Sprawdzam...",
+				"show_answer": "Pokaż odpowiedź",
+				"failed": "Nie udało się sprawdzić odpowiedzi. Twój tekst został zachowany.",
+				"try_again": "Spróbuj ponownie",
+				"next": "Dalej",
+				"see_result": "Zobacz wynik"
+			},
+			"result": {
+				"correct": "Dobrze.",
+				"half_correct": "Prawie.",
+				"incorrect": "Jeszcze nie do końca.",
+				"your_answer": "Twoja wersja: {answer}",
+				"correct_version": "Poprawna wersja:",
+				"natural_version": "Naturalnie brzmi to tak:"
+			},
+			"end": {
+				"title": "{correct} z {total}",
+				"missed": "Te karty pojawią się na początku następnej rundy.",
+				"all_correct": "Wszystko dobrze.",
+				"not_saved": "Nie udało się zapisać tej rundy.",
+				"done": "Gotowe"
+			},
+			"save": {
+				"save": "Zapisz",
+				"saving": "Zapisuję...",
+				"label": "Zapisz „{phrase}” w słowniku",
+				"saved": "W Twoim słowniku",
+				"success": "Dodano „{phrase}” do słownika.",
+				"already_saved": "„{phrase}” jest już w Twoim słowniku.",
+				"error": "Nie udało się zapisać tego zwrotu. Spróbuj ponownie."
 			}
 		}
 	},

@@ -9,9 +9,8 @@
 	import { getMessagesContext } from '$conversations/pages/session/contexts/messages-context.svelte';
 	import { getPracticeContext } from '$conversations/pages/session/contexts/practice-context.svelte';
 	import {
-		collectPhrasesToUse,
 		includesPhrase,
-		SUGGESTED_PHRASES_COUNT
+		suggestPhrases
 	} from '$conversations/pages/session/utils/collect-phrases-to-use';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import { cn } from '$lib/utils/cn';
@@ -28,11 +27,7 @@
 	const messagesContext = getMessagesContext();
 	const practice = getPracticeContext();
 
-	const suggested = $derived(
-		collectPhrasesToUse(messagesContext.messages, practice.usedPhrases)
-			.filter((phrase) => !phrase.isUsed)
-			.slice(0, SUGGESTED_PHRASES_COUNT)
-	);
+	const suggested = $derived(suggestPhrases(messagesContext.messages, practice));
 
 	/** Hovering a chip while writing must not take the cursor out of the message field. */
 	function keepFocusInMessage(event: Event) {
