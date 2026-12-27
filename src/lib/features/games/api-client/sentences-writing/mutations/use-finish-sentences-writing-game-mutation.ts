@@ -8,6 +8,7 @@ export function createFinishSentencesWritingGameMutation() {
 
 	return createMutation(() => ({
 		mutationFn: (body: FinishSentencesWritingGameRequest) => httpPostFinishSentencesWritingGame(body),
+		networkMode: 'always',
 		onSuccess: () => invalidateQueriesAfterGame(queryClient)
 	}));
 }

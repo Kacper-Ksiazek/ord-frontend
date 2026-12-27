@@ -29,7 +29,7 @@
 
 	const backButton = $derived({
 		label: m['features.games.shared.back_to_list'](),
-		onClick: () => void goto(CHALLENGES_PATH)
+		onClick: () => void goto(CHALLENGES_PATH, { replace: true })
 	});
 </script>
 
@@ -47,6 +47,14 @@
 				secondaryButton={backButton}
 			/>
 		</div>
+	{:else if kind === 'LANGUAGE_NOT_SET_UP'}
+		<StatusPanel
+			variant="information"
+			header={m['features.games.shared.language_not_set_up.header']()}
+			description={m['features.games.shared.language_not_set_up.description']()}
+			primaryButton={{ label: m['features.games.shared.try_again'](), onClick: onRestart }}
+			secondaryButton={backButton}
+		/>
 	{:else if kind === 'GAME_NOT_FOUND'}
 		<div data-testid={E2E_TEST_IDS.shell.gone}>
 			<StatusPanel

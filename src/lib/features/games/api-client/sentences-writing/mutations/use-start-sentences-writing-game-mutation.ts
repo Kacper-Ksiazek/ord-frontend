@@ -4,6 +4,7 @@ import { httpPostStartSentencesWritingGame } from '../api/http-post-start-senten
 
 export function createStartSentencesWritingGameMutation() {
 	return createMutation(() => ({
-		mutationFn: (body: StartGameRequest) => httpPostStartSentencesWritingGame(body)
+		mutationFn: (body: StartGameRequest) => httpPostStartSentencesWritingGame(body),
+		networkMode: 'always'
 	}));
 }
