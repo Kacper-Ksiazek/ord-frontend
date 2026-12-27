@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import { expect, fn } from 'storybook/test';
+	import { expect, fn, screen } from 'storybook/test';
 	import { TOPICS } from '$games/testing/storybook/sentences-writing.fixtures';
 	import { SentencesWritingBoard } from './index';
 
@@ -33,6 +33,8 @@
 		await expect(canvas.getByText('Topics without text: 2')).toBeVisible();
 
 		await userEvent.click(canvas.getByRole('button', { name: 'Finish' }));
+		await expect(args.onFinish).not.toHaveBeenCalled();
+		await userEvent.click(await screen.findByRole('button', { name: 'Finish anyway' }));
 		await expect(args.onFinish).toHaveBeenCalledWith({ t2: 'A small souvenir.' });
 	}}
 />

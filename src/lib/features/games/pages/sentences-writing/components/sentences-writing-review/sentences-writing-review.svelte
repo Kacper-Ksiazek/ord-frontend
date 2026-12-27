@@ -4,6 +4,9 @@
 		SentencesWritingAnswers,
 		SentencesWritingTopic
 	} from '$games/types';
+	import { SENTENCES_WRITING_TEST_IDS } from '$games/testing/sentences-writing.test-ids';
+	import { Panel } from '$lib/components/layout';
+	import * as m from '$lib/paraglide/messages.js';
 	import ReviewedTopic from './components/reviewed-topic.svelte';
 
 	interface Props {
@@ -16,18 +19,32 @@
 
 	let { reviewedSentences, topics, answers }: Props = $props();
 
-	const sortedSentences = $derived.by(() => {
-		const topicIds = topics.map(({ id }) => id);
-
-		return [...reviewedSentences].sort((a, b) => topicIds.indexOf(a.id) - topicIds.indexOf(b.id));
-	});
+	const reviewsById = $derived(
+		new Map(reviewedSentences.map((reviewed) => [reviewed.id, reviewed]))
+	);
 </script>
 
 <ol class="flex flex-col gap-4">
-	<!-- By index: the AI decides which topics it returns, so an id may repeat. -->
-	{#each sortedSentences as reviewed, index (index)}
+	{#each topics as topic (topic.id)}
+		{@const reviewed = reviewsById.get(topic.id)}
 		<li>
-			<ReviewedTopic {reviewed} answer={answers[reviewed.id]} />
+			{#if reviewed}
+				<ReviewedTopic {reviewed} answer={answers[topic.id]} />
+			{:else}
+				<!-- The AI may leave a topic out; the learner's text must not disappear with it. -->
+				<Panel as="article" dataTestId={SENTENCES_WRITING_TEST_IDS.reviewedTopic}>
+					<header class="flex flex-col gap-1">
+						<h3 class="heading-5 break-words">{topic.word}</h3>
+						<p class="text-sm break-words text-ink-muted">{topic.topic}</p>
+					</header>
+					{#if answers[topic.id]}
+						<p class="body max-w-prose break-words whitespace-pre-line">{answers[topic.id]}</p>
+					{/if}
+					<p class="body-small text-ink-muted">
+						{m['features.games.sentences-writing.review.not_reviewed']()}
+					</p>
+				</Panel>
+			{/if}
 		</li>
 	{/each}
 </ol>

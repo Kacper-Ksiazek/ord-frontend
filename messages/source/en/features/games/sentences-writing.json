@@ -13,8 +13,14 @@
 	"finish": "Finish",
 	"empty_topics": "Topics without text: {count}",
 	"go_to_empty_topic": "Go to the first one",
+	"finish_confirm": {
+		"title": "Finish with empty topics?",
+		"description": "Topics without text: {count}. They will get no points.",
+		"confirm": "Finish anyway"
+	},
 	"review": {
 		"no_text": "You left this topic empty.",
+		"not_reviewed": "The AI did not review this text.",
 		"better_text": "Better answer",
 		"points": "{score} of {maxScore} points",
 		"fits_topic": "Fits the topic",

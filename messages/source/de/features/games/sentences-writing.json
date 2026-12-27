@@ -13,8 +13,14 @@
 	"finish": "Beenden",
 	"empty_topics": "Themen ohne Text: {count}",
 	"go_to_empty_topic": "Zum ersten",
+	"finish_confirm": {
+		"title": "Mit leeren Themen beenden?",
+		"description": "Themen ohne Text: {count}. Dafür gibt es keine Punkte.",
+		"confirm": "Trotzdem beenden"
+	},
 	"review": {
 		"no_text": "Du hast dieses Thema leer gelassen.",
+		"not_reviewed": "Die KI hat diesen Text nicht bewertet.",
 		"better_text": "Bessere Antwort",
 		"points": "{score} von {maxScore} Punkten",
 		"fits_topic": "Passt zum Thema",

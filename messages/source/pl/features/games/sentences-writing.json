@@ -13,8 +13,14 @@
 	"finish": "Zakończ",
 	"empty_topics": "Tematy bez tekstu: {count}",
 	"go_to_empty_topic": "Przejdź do pierwszego",
+	"finish_confirm": {
+		"title": "Zakończyć z pustymi tematami?",
+		"description": "Tematy bez tekstu: {count}. Nie dostaniesz za nie punktów.",
+		"confirm": "Zakończ mimo to"
+	},
 	"review": {
 		"no_text": "Ten temat został bez odpowiedzi.",
+		"not_reviewed": "AI nie oceniła tego tekstu.",
 		"better_text": "Lepsza odpowiedź",
 		"points": "{score} z {maxScore} punktów",
 		"fits_topic": "Na temat",

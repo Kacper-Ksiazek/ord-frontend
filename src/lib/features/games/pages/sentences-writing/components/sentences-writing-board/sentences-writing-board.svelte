@@ -2,6 +2,7 @@
 	import type { SentencesWritingAnswers, SentencesWritingTopic } from '$games/types';
 	import { Check } from 'lucide-svelte';
 	import { tick } from 'svelte';
+	import { GameConfirmDialog } from '$games/shared/components/game-confirm-dialog';
 	import { SENTENCES_WRITING_TEST_IDS } from '$games/testing/sentences-writing.test-ids';
 	import { Button } from '$lib/components/buttons/button';
 	import { ProgressBar } from '$lib/components/data-display';
@@ -26,6 +27,7 @@
 
 	let drafts = $state<SentencesWritingAnswers>({});
 	let currentIndex = $state(0);
+	let isConfirming = $state(false);
 	let textField = $state<AutoHeightTextarea>();
 
 	const topic = $derived(topics[currentIndex]);
@@ -44,6 +46,16 @@
 	const emptyTopicsCount = $derived(topics.length - Object.keys(answers).length);
 	const showsEmptyTopics = $derived(isLastTopic && emptyTopicsCount > 0);
 	const firstEmptyIndex = $derived(topics.findIndex(({ id }) => !(id in answers)));
+
+	function requestFinish() {
+		if (emptyTopicsCount > 0) isConfirming = true;
+		else onFinish(answers);
+	}
+
+	function confirmFinish() {
+		isConfirming = false;
+		onFinish(answers);
+	}
 
 	async function goTo(index: number) {
 		currentIndex = index;
@@ -159,7 +171,7 @@
 			{#if isLastTopic}
 				<Button
 					class="w-full sm:ml-auto sm:w-auto sm:min-w-32"
-					onClick={() => onFinish(answers)}
+					onClick={requestFinish}
 					dataTestId={SENTENCES_WRITING_TEST_IDS.finish}
 				>
 					{m['features.games.sentences-writing.finish']()}
@@ -176,3 +188,19 @@
 		</div>
 	</div>
 </div>
+
+<GameConfirmDialog
+	open={isConfirming}
+	title={m['features.games.sentences-writing.finish_confirm.title']()}
+	description={m['features.games.sentences-writing.finish_confirm.description']({
+		count: emptyTopicsCount
+	})}
+	confirmLabel={m['features.games.sentences-writing.finish_confirm.confirm']()}
+	onStay={() => (isConfirming = false)}
+	onConfirm={confirmFinish}
+	testIds={{
+		dialog: SENTENCES_WRITING_TEST_IDS.finishDialog,
+		stay: SENTENCES_WRITING_TEST_IDS.finishStay,
+		confirm: SENTENCES_WRITING_TEST_IDS.finishConfirm
+	}}
+/>

@@ -81,6 +81,9 @@ test.describe('Sentences writing journey', () => {
 			const wordHint = page.getByTestId(SENTENCES_WRITING_TEST_IDS.wordHint);
 			const next = page.getByTestId(SENTENCES_WRITING_TEST_IDS.next);
 			const finish = page.getByTestId(SENTENCES_WRITING_TEST_IDS.finish);
+			const finishDialog = page.getByTestId(SENTENCES_WRITING_TEST_IDS.finishDialog);
+			const finishStay = page.getByTestId(SENTENCES_WRITING_TEST_IDS.finishStay);
+			const finishConfirm = page.getByTestId(SENTENCES_WRITING_TEST_IDS.finishConfirm);
 			const emptyTopics = page.getByTestId(SENTENCES_WRITING_TEST_IDS.emptyTopics);
 
 			await page.setViewportSize(viewport);
@@ -122,8 +125,13 @@ test.describe('Sentences writing journey', () => {
 				await expect(text).toHaveValue(PLANS_TEXT);
 			});
 
-			await test.step('04. Keep the answers when checking fails', async () => {
+			await test.step('04. Hear about the empty topic, and keep the answers when checking fails', async () => {
 				await finish.click();
+				await expect(finishDialog).toContainText('1');
+				await finishStay.click();
+				await expect(text).toHaveValue(PLANS_TEXT);
+				await finish.click();
+				await finishConfirm.click();
 				await expect(page.getByTestId(E2E_TEST_IDS.shell.finishError)).toBeVisible();
 				await expect(text).toHaveValue(PLANS_TEXT);
 			});
@@ -131,6 +139,7 @@ test.describe('Sentences writing journey', () => {
 			await test.step('05. Finish without the empty topic', async () => {
 				const finishRequest = page.waitForRequest('**/games/sentences-writing/finish');
 				await finish.click();
+				await finishConfirm.click();
 
 				expect((await finishRequest).postDataJSON()).toEqual({
 					gameId: GAME_ID,
