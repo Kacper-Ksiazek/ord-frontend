@@ -157,7 +157,7 @@
 
 			<SidebarLink title="Vocabulary" Icon={BookOpen} href="/words" />
 
-			<SidebarLink title="Challenges" Icon={Gamepad2} disabled />
+			<SidebarLink title="Challenges" Icon={Gamepad2} href="/challenges" />
 
 			<SidebarLink title="Conversations" Icon={MessageSquare} href="/conversations" />
 
