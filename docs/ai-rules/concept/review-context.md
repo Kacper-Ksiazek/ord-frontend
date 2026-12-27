@@ -8,7 +8,7 @@ Automated idea review and code review read this file first. The full rules stay 
 
 ORD frontend is the SvelteKit app for AI language-learning conversations. It is a one-person hobby project. Follow the existing feature-first architecture, and prefer the smallest change that still fits it. See `concept/project-brief.md` and `general/proportionality-for-small-team.md`.
 
-Product features today are conversations and words. Shared code in `$lib` is a design system even when one feature uses it.
+Product features today are conversations, words and games. Shared code in `$lib` is a design system even when one feature uses it.
 
 ## Stack
 
