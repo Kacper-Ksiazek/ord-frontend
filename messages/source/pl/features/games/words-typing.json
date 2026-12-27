@@ -1,6 +1,26 @@
 {
 	"title": "Wpisywanie słów",
 	"description": "Przeczytaj wskazówkę i wpisz słowo.",
-	"placeholder": "Ta gra nie jest jeszcze gotowa.",
-	"finish": "Zakończ"
+	"progress": "{current} z {total}",
+	"answer_label": "Twoja odpowiedź",
+	"letters": "Liczba liter: {count}",
+	"pattern": "Słowo z ukrytymi literami: {word}",
+	"back": "Wstecz",
+	"next": "Dalej",
+	"skip": "Pomiń",
+	"finish": "Zakończ",
+	"unanswered": {
+		"title": "Wskazówki bez odpowiedzi: {count}",
+		"description": "Zostaną uznane za błędne.",
+		"answer": "Uzupełnij je",
+		"finish": "Zakończ mimo to"
+	},
+	"review": {
+		"your_answer": "Twoja odpowiedź",
+		"correct_word": "Poprawne słowo",
+		"no_answer": "Brak odpowiedzi",
+		"correct": "Poprawnie",
+		"almost": "Prawie",
+		"incorrect": "Błędnie"
+	}
 }
