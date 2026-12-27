@@ -2,6 +2,7 @@
 	import type { FinishedGame, GameDifficulty } from '$games/types';
 	import type { Snippet } from 'svelte';
 	import { RotateCcw } from 'lucide-svelte';
+	import { goto } from '$app/navigation';
 	import { CHALLENGES_PATH } from '$games/shared/constants/games';
 	import {
 		GAME_GRADE_TONES,
@@ -64,7 +65,7 @@
 				<Button
 					type="OUTLINED"
 					variant="TEXT"
-					href={CHALLENGES_PATH}
+					onClick={() => void goto(CHALLENGES_PATH, { replace: true })}
 					dataTestId={E2E_TEST_IDS.shell.backToList}
 				>
 					{m['features.games.shared.back_to_list']()}

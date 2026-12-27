@@ -8,6 +8,7 @@ export function createFinishCrosswordGameMutation() {
 
 	return createMutation(() => ({
 		mutationFn: (body: FinishCrosswordGameRequest) => httpPostFinishCrosswordGame(body),
+		networkMode: 'always',
 		onSuccess: () => invalidateQueriesAfterGame(queryClient)
 	}));
 }

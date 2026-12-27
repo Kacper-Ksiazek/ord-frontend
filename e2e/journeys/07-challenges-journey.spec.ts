@@ -65,5 +65,11 @@ test.describe('Challenges journey', () => {
 				await challengesPage.expectLoaded();
 			});
 		}
+
+		await test.step('10. Go back after leaving without starting a new game', async () => {
+			await authenticatedPage.goBack();
+			await challengesPage.expectLoaded();
+			await expect(authenticatedPage).toHaveURL(/\/challenges$/);
+		});
 	});
 });

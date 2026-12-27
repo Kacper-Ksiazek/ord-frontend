@@ -4,6 +4,7 @@ import { httpPostStartCrosswordGame } from '../api/http-post-start-crossword-gam
 
 export function createStartCrosswordGameMutation() {
 	return createMutation(() => ({
-		mutationFn: (body: StartGameRequest) => httpPostStartCrosswordGame(body)
+		mutationFn: (body: StartGameRequest) => httpPostStartCrosswordGame(body),
+		networkMode: 'always'
 	}));
 }

@@ -140,6 +140,31 @@ describe('GameSession', () => {
 			expect(session.hasUnsavedProgress).toBe(false);
 		});
 
+		it('should ask before leaving a check in progress, and let it count', async () => {
+			const { api, session } = setup();
+
+			await session.start(START);
+			const finishing = session.finish(['cat']);
+			expect(session.hasUnsavedProgress).toBe(true);
+			session.leave();
+			await finishing;
+
+			expect(api.cancel).not.toHaveBeenCalled();
+		});
+
+		it('should cancel the game when the check fails after the player left', async () => {
+			const { api, session } = setup();
+			api.finish.mockRejectedValueOnce(new Error('timeout'));
+
+			await session.start(START);
+			const finishing = session.finish(['cat']);
+			session.leave();
+			await finishing;
+
+			expect(api.cancel).toHaveBeenCalledTimes(1);
+			expect(vi.getTimerCount()).toBe(0);
+		});
+
 		it('should not cancel a finished game', async () => {
 			const { api, session } = setup();
 

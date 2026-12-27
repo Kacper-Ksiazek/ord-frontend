@@ -17,6 +17,12 @@ describe('getGameErrorKind', () => {
 			);
 		});
 
+		it('should recognise a language without a level', () => {
+			expect(
+				getGameErrorKind(apiError(400, 'User does not have any proficiency in the requested language.'))
+			).toBe('LANGUAGE_NOT_SET_UP');
+		});
+
 		it('should recognise a game that no longer exists', () => {
 			expect(getGameErrorKind(apiError(404, 'Ongoing game not found'))).toBe('GAME_NOT_FOUND');
 		});

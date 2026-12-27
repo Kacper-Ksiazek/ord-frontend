@@ -35,6 +35,10 @@
 		"easier_hint": "Łatwiejszy poziom wymaga mniej słów.",
 		"add_words": "Dodaj słowa"
 	},
+	"language_not_set_up": {
+		"header": "Ten język nie jest jeszcze ustawiony",
+		"description": "Nie masz w nim poziomu, więc gry są niedostępne. Wybierz inny język w menu i spróbuj ponownie."
+	},
 	"finish_error": "Nie udało się sprawdzić odpowiedzi. Nadal tu są, więc możesz zakończyć grę ponownie.",
 	"gone": {
 		"header": "Ta gra nie jest już dostępna",
@@ -43,6 +47,7 @@
 	"leave_confirm": {
 		"title": "Opuścić grę?",
 		"description": "Twoje odpowiedzi przepadną, a gra zostanie anulowana.",
+		"checking_description": "Twoje odpowiedzi są jeszcze sprawdzane. Jeśli teraz wyjdziesz, nie zobaczysz ich oceny.",
 		"stay": "Graj dalej",
 		"confirm": "Opuść grę"
 	},
@@ -50,5 +55,11 @@
 		"title": "Twój wynik",
 		"score": "{score} z {maxScore} punktów",
 		"reviewed_answers": "Twoje odpowiedzi"
+	},
+	"outcome": {
+		"CORRECT": "Poprawnie",
+		"HALF_CORRECT": "Prawie",
+		"INCORRECT": "Niepoprawnie",
+		"NO_ANSWER": "Brak odpowiedzi"
 	}
 }
