@@ -1,6 +1,38 @@
 {
 	"title": "Kreuzworträtsel",
 	"description": "Löse die Hinweise und finde das Lösungswort.",
-	"placeholder": "Dieses Spiel ist noch nicht spielbereit.",
-	"finish": "Beenden"
+	"finish": "Beenden",
+	"grid_label": "Kreuzworträtselgitter",
+	"across": "Waagerecht",
+	"down": "Senkrecht",
+	"word_across": "{number} waagerecht",
+	"word_down": "{number} senkrecht",
+	"final_word": "Lösungswort",
+	"final_word_hint": "Es besteht aus den eingekreisten Buchstaben.",
+	"keyboard_hint": "Tab: nächster Hinweis. Pfeiltasten: bewegen. Leertaste: Richtung wechseln.",
+	"current_clue": "Aktueller Hinweis",
+	"previous_clue": "Vorheriger Hinweis",
+	"next_clue": "Nächster Hinweis",
+	"cell": {
+		"position": "{word}, Buchstabe {position} von {length}",
+		"in_final_word": "Teil des Lösungsworts",
+		"given": "vorgegeben"
+	},
+	"complete_words": "Vollständige Wörter: {count} von {total}",
+	"word_complete": "Vollständig",
+	"finish_confirm": {
+		"title": "Mit leeren Feldern beenden?",
+		"incomplete_words": "Unvollständige Wörter: {count}. Sie werden als falsch gewertet.",
+		"incomplete_final_word": "Auch das Lösungswort ist unvollständig.",
+		"only_final_word": "Das Lösungswort ist unvollständig und wird als falsch gewertet.",
+		"stay": "Weiterspielen",
+		"confirm": "Trotzdem beenden"
+	},
+	"review": {
+		"your_answer": "Deine Antwort: {answer}",
+		"CORRECT": "Richtig",
+		"HALF_CORRECT": "Fast richtig",
+		"INCORRECT": "Falsch",
+		"NO_ANSWER": "Keine Antwort"
+	}
 }
