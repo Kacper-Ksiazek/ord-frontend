@@ -31,7 +31,7 @@
 			sidepanelContext.isOpened = false;
 			sidepanelContext.filterMessageOrder = null;
 		} else {
-			openSummary(sidepanelContext, 'verdict');
+			openSummary(sidepanelContext, 'practice');
 		}
 	}
 </script>

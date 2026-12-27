@@ -15,3 +15,4 @@ export * from './domain/message-analysis-criteria';
 export * from './domain/ai-message-learning-tips';
 export * from './ongoing-conversation/api/requests';
 export * from './ongoing-conversation/api/responses';
+export * from './ongoing-conversation/api/practice';

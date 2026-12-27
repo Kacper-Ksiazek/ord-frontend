@@ -7,10 +7,9 @@
 	import { Tabs, getTabId, getTabPanelId } from '$lib/components/navigation/tabs';
 	import type { Tab } from '$lib/components/navigation/tabs';
 	import type { SummaryTab } from '../../../../contexts/sidepanel-context.svelte';
-	import { VerdictTab } from './tabs/verdict-tab';
-	import { LearningTipsTab, UserMessageReviewsTab } from './tabs';
+	import { LearningTipsTab, PracticeTab, UserMessageReviewsTab } from './tabs';
 	import MessageFilterBanner from '../../components/message-filter-banner/message-filter-banner.svelte';
-	import { ChevronLeft, ClipboardCheck, Lightbulb, MessageSquare } from 'lucide-svelte';
+	import { ChevronLeft, ClipboardCheck, Lightbulb, MessageSquare, PencilLine } from 'lucide-svelte';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -47,9 +46,9 @@
 
 	const mainTabs = $derived<Tab<SummaryTab>[]>([
 		{
-			id: 'verdict',
-			label: m['features.conversation.session.summary.tabs.verdict'](),
-			icon: ClipboardCheck
+			id: 'practice',
+			label: m['features.conversation.session.summary.tabs.practice'](),
+			icon: PencilLine
 		},
 		{
 			id: 'analysis',
@@ -95,18 +94,18 @@
 	</div>
 
 	<div class="flex-1 min-h-0 flex flex-col overflow-hidden">
-		{#if sidepanelContext.summaryTab !== 'verdict'}
+		{#if sidepanelContext.summaryTab !== 'practice'}
 			<MessageFilterBanner />
 		{/if}
 
-		{#if sidepanelContext.summaryTab === 'verdict'}
+		{#if sidepanelContext.summaryTab === 'practice'}
 			<div
 				role="tabpanel"
-				id={getTabPanelId(SUMMARY_TABS_ID_PREFIX, 'verdict')}
-				aria-labelledby={getTabId(SUMMARY_TABS_ID_PREFIX, 'verdict')}
+				id={getTabPanelId(SUMMARY_TABS_ID_PREFIX, 'practice')}
+				aria-labelledby={getTabId(SUMMARY_TABS_ID_PREFIX, 'practice')}
 				class="flex h-full min-h-0 flex-col overflow-hidden"
 			>
-				<VerdictTab />
+				<PracticeTab />
 			</div>
 		{/if}
 

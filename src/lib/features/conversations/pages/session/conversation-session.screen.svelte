@@ -4,8 +4,10 @@
 	import { stopSpeaking } from '$lib/utils/speak-text';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import { useInitializeConversation } from './services/use-initialize-conversation.svelte';
+	import { usePracticePersistence } from './services/use-practice-persistence.svelte';
 
 	useInitializeConversation();
+	usePracticePersistence();
 
 	onDestroy(() => {
 		stopSpeaking();

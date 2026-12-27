@@ -1,6 +1,6 @@
 import { createContext } from 'svelte';
 
-export type SummaryTab = 'verdict' | 'analysis' | 'learning-tips';
+export type SummaryTab = 'practice' | 'analysis' | 'learning-tips';
 
 export type SidepanelContext = {
 	isOpened: boolean;
@@ -16,7 +16,7 @@ export const [getSidepanelContext, setSidepanelContext] = createContext<Sidepane
 export function createSidepanelContext() {
 	const context: SidepanelContext = $state({
 		isOpened: false,
-		summaryTab: 'verdict',
+		summaryTab: 'practice',
 		filterMessageOrder: null,
 		scrollToMessageIndex: null
 	});
@@ -26,7 +26,7 @@ export function createSidepanelContext() {
 
 export function openSummary(
 	context: SidepanelContext,
-	tab: SummaryTab = 'verdict',
+	tab: SummaryTab = 'practice',
 	filterMessageOrder: number | null = null
 ) {
 	context.isOpened = true;
