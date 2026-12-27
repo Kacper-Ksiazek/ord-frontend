@@ -22,6 +22,8 @@
 			"@e2e/words/*": ["./features/words/*"],
 			"@e2e/home": ["./features/home/index.ts"],
 			"@e2e/home/*": ["./features/home/*"],
+			"@e2e/games": ["./features/games/index.ts"],
+			"@e2e/games/*": ["./features/games/*"],
 			"@e2e/ai-explainer": ["./features/ai-explainer/index.ts"],
 			"@e2e/ai-explainer/*": ["./features/ai-explainer/*"],
 			"$lib/*": ["../src/lib/*"],
@@ -30,7 +32,8 @@
 			"$appLayouts/*": ["../src/lib/features/app-layouts/*"],
 			"$words/*": ["../src/lib/features/words/*"],
 			"$aiExplainer/*": ["../src/lib/features/ai-explainer/*"],
-			"$home/*": ["../src/lib/features/home/*"]
+			"$home/*": ["../src/lib/features/home/*"],
+			"$games/*": ["../src/lib/features/games/*"]
 		}
 	},
 	"include": ["**/*.ts"],
