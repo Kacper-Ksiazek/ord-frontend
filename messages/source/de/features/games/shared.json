@@ -1,0 +1,54 @@
+{
+	"difficulty": {
+		"EASY": "Leicht",
+		"MEDIUM": "Mittel",
+		"HARD": "Schwer"
+	},
+	"grade": {
+		"S": "Fehlerfrei",
+		"A": "Sehr gut",
+		"B": "Gut",
+		"C": "Bestanden",
+		"D": "Mehr üben",
+		"NA": "Ohne Note"
+	},
+	"timer_label": "Spielzeit",
+	"leave": "Spiel verlassen",
+	"back_to_list": "Alle Herausforderungen",
+	"play_again": "Noch einmal spielen",
+	"try_again": "Erneut versuchen",
+	"starting": {
+		"title": "Dein Spiel wird vorbereitet",
+		"description": "Die KI erstellt es aus deinen Wörtern. Das kann etwas dauern."
+	},
+	"finishing": {
+		"title": "Deine Antworten werden geprüft",
+		"description": "Das kann etwas dauern."
+	},
+	"start_error": {
+		"header": "Das Spiel konnte nicht vorbereitet werden",
+		"description": "Beim Erstellen ist etwas schiefgelaufen. Bitte versuche es erneut."
+	},
+	"not_enough_words": {
+		"header": "Noch nicht genug Wörter",
+		"description": "Dieses Spiel braucht mehr Wörter, die du noch lernst. Füge zuerst welche zu deinem Wortschatz hinzu.",
+		"easier_hint": "Eine leichtere Stufe braucht weniger Wörter.",
+		"add_words": "Wörter hinzufügen"
+	},
+	"finish_error": "Deine Antworten konnten nicht geprüft werden. Sie sind noch da, du kannst das Spiel erneut beenden.",
+	"gone": {
+		"header": "Dieses Spiel ist nicht mehr verfügbar",
+		"description": "Es wurde bereits beendet oder abgebrochen. Du kannst ein neues starten."
+	},
+	"leave_confirm": {
+		"title": "Spiel verlassen?",
+		"description": "Deine Antworten gehen verloren und das Spiel wird abgebrochen.",
+		"stay": "Weiterspielen",
+		"confirm": "Spiel verlassen"
+	},
+	"result": {
+		"title": "Dein Ergebnis",
+		"score": "{score} von {maxScore} Punkten",
+		"reviewed_answers": "Deine Antworten"
+	}
+}

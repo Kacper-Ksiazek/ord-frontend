@@ -1,0 +1,54 @@
+{
+	"difficulty": {
+		"EASY": "Łatwy",
+		"MEDIUM": "Średni",
+		"HARD": "Trudny"
+	},
+	"grade": {
+		"S": "Bezbłędnie",
+		"A": "Bardzo dobrze",
+		"B": "Dobrze",
+		"C": "Zaliczone",
+		"D": "Wymaga ćwiczeń",
+		"NA": "Bez oceny"
+	},
+	"timer_label": "Czas gry",
+	"leave": "Opuść grę",
+	"back_to_list": "Wszystkie wyzwania",
+	"play_again": "Zagraj ponownie",
+	"try_again": "Spróbuj ponownie",
+	"starting": {
+		"title": "Przygotowujemy grę",
+		"description": "AI układa ją z Twoich słów. To może chwilę potrwać."
+	},
+	"finishing": {
+		"title": "Sprawdzamy odpowiedzi",
+		"description": "To może chwilę potrwać."
+	},
+	"start_error": {
+		"header": "Nie udało się przygotować gry",
+		"description": "Coś poszło nie tak podczas generowania. Spróbuj ponownie."
+	},
+	"not_enough_words": {
+		"header": "Za mało słów",
+		"description": "Ta gra potrzebuje więcej słów, których jeszcze się uczysz. Najpierw dodaj kilka do swojego słownictwa.",
+		"easier_hint": "Łatwiejszy poziom wymaga mniej słów.",
+		"add_words": "Dodaj słowa"
+	},
+	"finish_error": "Nie udało się sprawdzić odpowiedzi. Nadal tu są, więc możesz zakończyć grę ponownie.",
+	"gone": {
+		"header": "Ta gra nie jest już dostępna",
+		"description": "Została już zakończona lub anulowana. Możesz rozpocząć nową."
+	},
+	"leave_confirm": {
+		"title": "Opuścić grę?",
+		"description": "Twoje odpowiedzi przepadną, a gra zostanie anulowana.",
+		"stay": "Graj dalej",
+		"confirm": "Opuść grę"
+	},
+	"result": {
+		"title": "Twój wynik",
+		"score": "{score} z {maxScore} punktów",
+		"reviewed_answers": "Twoje odpowiedzi"
+	}
+}
