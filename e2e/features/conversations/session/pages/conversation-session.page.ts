@@ -11,6 +11,9 @@ export class ConversationSessionPage {
 	readonly messageComposer: Locator;
 	readonly messageInput: Locator;
 	readonly sendButton: Locator;
+	readonly suggestRepliesButton: Locator;
+	readonly replySuggestions: Locator;
+	readonly replySuggestion: Locator;
 	readonly summaryToggle: Locator;
 	readonly feedbackPanel: Locator;
 	readonly feedbackSummary: Locator;
@@ -22,6 +25,9 @@ export class ConversationSessionPage {
 		this.messageComposer = page.getByTestId(E2E_TEST_IDS.session.messageComposer);
 		this.messageInput = page.getByTestId(E2E_TEST_IDS.session.messageInput);
 		this.sendButton = page.getByTestId(E2E_TEST_IDS.session.sendButton);
+		this.suggestRepliesButton = page.getByTestId(E2E_TEST_IDS.session.suggestRepliesButton);
+		this.replySuggestions = page.getByTestId(E2E_TEST_IDS.session.replySuggestions);
+		this.replySuggestion = page.getByTestId(E2E_TEST_IDS.session.replySuggestion);
 		this.summaryToggle = page.getByTestId(E2E_TEST_IDS.session.summaryToggle);
 		this.feedbackPanel = page.getByTestId(E2E_TEST_IDS.session.feedbackPanel);
 		this.feedbackSummary = page.getByTestId(E2E_TEST_IDS.session.feedbackSummary);

@@ -9,7 +9,7 @@ import { testEnv } from '@e2e/shared/fixtures/test-env';
 
 export const PRACTICE_CONVERSATION_ID = '11111111-1111-4111-8111-111111111111';
 
-const conversation = {
+const CONVERSATION = {
 	id: PRACTICE_CONVERSATION_ID,
 	topic: 'A weekend in the mountains',
 	language: 'ENGLISH',
@@ -136,14 +136,21 @@ const CARDS: (ConversationRoundCard & { correctAnswer: string })[] = [
 	}
 ];
 
+const AI_MESSAGE_PATH = '/conversations/ongoing/ai/request-message';
+const AI_REPLY = 'That sounds like a great trip!';
+
 export type MockPracticeApi = Awaited<ReturnType<typeof mockPracticeApi>>;
 
 /**
- * Serves one conversation and the practice round, so the journey does not depend on AI answers.
- * `failNext` makes the next call to an endpoint fail with the given status.
+ * Serves one conversation, its chat and the practice round, so a journey does not depend on AI
+ * answers. `failNext` makes the next call to an endpoint fail with the given status; `holdNext` keeps
+ * it waiting until the returned function is called.
  */
 export async function mockPracticeApi(page: Page) {
+	const conversation: { messages: unknown[] } = structuredClone(CONVERSATION);
 	const failures = new Map<string, number>();
+	const holds = new Map<string, Promise<null>>();
+	let conversationRequestsCount = 0;
 	const startRequests: StartConversationRoundRequest[] = [];
 	const checkRequests: CheckConversationRoundAnswerRequest[] = [];
 	const finishRequests: { gameId: string; duration: string }[] = [];
@@ -174,7 +181,42 @@ export async function mockPracticeApi(page: Page) {
 					selectedLearningLanguage: 'ENGLISH'
 				};
 			case `/conversations/${PRACTICE_CONVERSATION_ID}`:
+				conversationRequestsCount++;
+
 				return conversation;
+			case '/conversations/ongoing/user/save-message': {
+				const { content } = body as { content: string };
+				conversation.messages.push({
+					sender: 'USER',
+					content,
+					analysis: null,
+					createdAt: '2026-01-10T10:06:00Z'
+				});
+
+				return {};
+			}
+			case '/conversations/ongoing/user/generate-analysis':
+				return CONVERSATION.messages[1].analysis;
+			case '/conversations/ongoing/user/find-used-phrases': {
+				const { message, phrases } = body as { message: string; phrases: string[] };
+				const hasInflectedForm = message.includes('gravitated towards');
+
+				return {
+					usedPhrases: phrases.filter((phrase) => hasInflectedForm && phrase === 'gravitate towards')
+				};
+			}
+			case '/conversations/ongoing/user/suggest-replies': {
+				const count = conversation.messages.length;
+
+				return {
+					replies: [
+						{ idea: 'Say more', message: `First idea after ${count} messages.` },
+						{ idea: 'Ask back', message: `Second idea after ${count} messages.` }
+					]
+				};
+			}
+			case '/conversations/ongoing/ai/generate-learning-tips':
+				return { grammarTips: [], vocabularyTips: [], phraseTips: [] };
 			case '/games/conversation-round/start': {
 				const request = body as StartConversationRoundRequest;
 				startRequests.push(request);
@@ -216,14 +258,40 @@ export async function mockPracticeApi(page: Page) {
 		const failure = failures.get(path);
 		failures.delete(path);
 
+		const hold = holds.get(path);
+		holds.delete(path);
+
+		if (path === AI_MESSAGE_PATH) {
+			conversation.messages.push({
+				sender: 'AI',
+				content: AI_REPLY,
+				learningTips: null,
+				createdAt: '2026-01-10T10:07:00Z'
+			});
+		}
+
 		const body = failure ? undefined : respond(path, request.postDataJSON());
+
+		await hold;
+
+		const headers = {
+			'access-control-allow-origin': new URL(page.url()).origin,
+			'access-control-allow-credentials': 'true'
+		};
+
+		if (path === AI_MESSAGE_PATH) {
+			await route.fulfill({
+				headers,
+				contentType: 'text/event-stream',
+				body: `data:${AI_REPLY}\n\n`
+			});
+
+			return;
+		}
 
 		await route.fulfill({
 			status: failure ?? (body === undefined ? 404 : 200),
-			headers: {
-				'access-control-allow-origin': new URL(page.url()).origin,
-				'access-control-allow-credentials': 'true'
-			},
+			headers,
 			contentType: 'application/json',
 			body: JSON.stringify(body ?? { message: 'Mocked error', status: failure ?? 404 })
 		});
@@ -234,6 +302,20 @@ export async function mockPracticeApi(page: Page) {
 		checkRequests,
 		finishRequests,
 		createdWords,
+		get conversationRequestsCount() {
+			return conversationRequestsCount;
+		},
+		holdNext(path: string) {
+			let release = () => {};
+			holds.set(
+				path,
+				new Promise((resolve) => {
+					release = () => resolve(null);
+				})
+			);
+
+			return release;
+		},
 		failNext(path: string, status: number) {
 			failures.set(path, status);
 		}
