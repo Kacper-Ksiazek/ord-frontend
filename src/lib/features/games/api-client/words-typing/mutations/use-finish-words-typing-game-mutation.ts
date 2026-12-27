@@ -8,6 +8,7 @@ export function createFinishWordsTypingGameMutation() {
 
 	return createMutation(() => ({
 		mutationFn: (body: FinishWordsTypingGameRequest) => httpPostFinishWordsTypingGame(body),
+		networkMode: 'always',
 		onSuccess: () => invalidateQueriesAfterGame(queryClient)
 	}));
 }
