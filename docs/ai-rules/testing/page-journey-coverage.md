@@ -9,4 +9,4 @@ Posture of route pages against `e2e/journeys/`. Update this table in the same ch
 | `/words`                | words inbox          | `e2e/journeys/03-words-capture-fill-ai-journey.spec.ts`, `e2e/journeys/04-words-generate-manual-journey.spec.ts`                                     | covered |
 | `/conversations`        | conversation list    | `e2e/journeys/01-core-flow-journey.spec.ts`, `e2e/journeys/02-resume-conversation-journey.spec.ts`, `e2e/journeys/05-explain-phrase-journey.spec.ts` | covered |
 | `/conversations/create` | create conversation  | `e2e/journeys/01-core-flow-journey.spec.ts`, `e2e/journeys/02-resume-conversation-journey.spec.ts`                                                   | covered |
-| `/conversations/[id]`   | conversation session | `e2e/journeys/02-resume-conversation-journey.spec.ts`, `e2e/journeys/07-practice-round-journey.spec.ts`                                              | covered |
+| `/conversations/[id]`   | conversation session | `e2e/journeys/02-resume-conversation-journey.spec.ts`, `e2e/journeys/11-practice-round-journey.spec.ts`                                              | covered |
