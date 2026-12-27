@@ -1,5 +1,15 @@
 /** E2E test IDs of the sentences-writing game only. */
 export const SENTENCES_WRITING_TEST_IDS = {
-	placeholder: 'sentences-writing-placeholder',
-	finish: 'sentences-writing-finish'
+	progress: 'sentences-writing-progress',
+	word: 'sentences-writing-word',
+	text: 'sentences-writing-text',
+	wordHint: 'sentences-writing-word-hint',
+	previous: 'sentences-writing-previous',
+	next: 'sentences-writing-next',
+	finish: 'sentences-writing-finish',
+	emptyTopics: 'sentences-writing-empty-topics',
+	goToEmptyTopic: 'sentences-writing-go-to-empty-topic',
+	reviewedTopic: 'sentences-writing-reviewed-topic',
+	reviewedText: 'sentences-writing-reviewed-text',
+	betterText: 'sentences-writing-better-text'
 } as const;
