@@ -25,6 +25,8 @@ export interface AutoHeightTextareaProps {
 	onInput?: (event: Event) => void;
 	/** Accessible name when there is no visible `<label>` (the placeholder is not a name). */
 	ariaLabel?: string;
+	/** Id of the element that explains what to write (`aria-describedby`). */
+	ariaDescribedBy?: string;
 	/** Announces a shortcut that focuses this field (`aria-keyshortcuts`), e.g. from a `HotkeyKbd`. */
 	ariaKeyShortcuts?: string;
 	/** Stable selector for E2E tests (`data-testid`) */
