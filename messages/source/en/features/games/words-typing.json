@@ -18,9 +18,6 @@
 	"review": {
 		"your_answer": "Your answer",
 		"correct_word": "Correct word",
-		"no_answer": "No answer",
-		"correct": "Correct",
-		"almost": "Almost",
-		"incorrect": "Incorrect"
+		"no_answer": "No answer"
 	}
 }

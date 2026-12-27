@@ -18,9 +18,6 @@
 	"review": {
 		"your_answer": "Twoja odpowiedź",
 		"correct_word": "Poprawne słowo",
-		"no_answer": "Brak odpowiedzi",
-		"correct": "Poprawnie",
-		"almost": "Prawie",
-		"incorrect": "Błędnie"
+		"no_answer": "Brak odpowiedzi"
 	}
 }

@@ -1,13 +1,7 @@
 <script lang="ts">
-	import type {
-		IdentifiableReviewedWordAnswer,
-		WordAnswerScore,
-		WordsTypingQuestion
-	} from '$games/types';
-	import type { PillTone } from '$lib/components/data-display';
-	import { Check, EqualApproximately, X } from 'lucide-svelte';
+	import type { IdentifiableReviewedWordAnswer, WordsTypingQuestion } from '$games/types';
+	import { AnswerOutcomePill } from '$games/shared/components/answer-outcome-pill';
 	import { WORDS_TYPING_TEST_IDS } from '$games/testing/words-typing.test-ids';
-	import { Pill } from '$lib/components/data-display';
 	import { Panel } from '$lib/components/layout';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -18,27 +12,6 @@
 	}
 
 	let { questions, answers }: Props = $props();
-
-	const OUTCOMES: Record<
-		WordAnswerScore,
-		{ label: () => string; icon: LucideIcon; tone: PillTone }
-	> = {
-		CORRECT: {
-			label: m['features.games.words-typing.review.correct'],
-			icon: Check,
-			tone: 'score-perfect'
-		},
-		HALF_CORRECT: {
-			label: m['features.games.words-typing.review.almost'],
-			icon: EqualApproximately,
-			tone: 'score-medium'
-		},
-		INCORRECT: {
-			label: m['features.games.words-typing.review.incorrect'],
-			icon: X,
-			tone: 'score-low'
-		}
-	};
 
 	const rows = $derived(
 		questions.flatMap(({ id, clue }) => {
@@ -52,7 +25,6 @@
 <Panel class="py-0">
 	<ol class="flex flex-col divide-y divide-line-subtle">
 		{#each rows as row (row.id)}
-			{@const outcome = OUTCOMES[row.score]}
 			<li
 				class="flex items-start justify-between gap-4 py-4"
 				data-testid={WORDS_TYPING_TEST_IDS.reviewedAnswer}
@@ -77,7 +49,7 @@
 						</div>
 					</dl>
 				</div>
-				<Pill tone={outcome.tone} icon={outcome.icon}>{outcome.label()}</Pill>
+				<AnswerOutcomePill answer={row} />
 			</li>
 		{/each}
 	</ol>
