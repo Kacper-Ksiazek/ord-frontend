@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import { expect, fn } from 'storybook/test';
+	import { expect, fn, screen } from 'storybook/test';
 	import { LARGE_CROSSWORD, SMALL_CROSSWORD } from '$games/testing/storybook/crossword.fixtures';
 	import { CrosswordBoard } from './index';
 	import CrosswordGrid from './components/crossword-grid.svelte';
@@ -43,6 +43,7 @@
 	tags={['!visual']}
 	play={async ({ args, canvas, userEvent }) => {
 		await userEvent.click(canvas.getByRole('button', { name: 'Finish' }));
+		await expect(await screen.findByRole('dialog')).toHaveTextContent('Incomplete words');
 		await expect(args.onFinish).not.toHaveBeenCalled();
 	}}
 />

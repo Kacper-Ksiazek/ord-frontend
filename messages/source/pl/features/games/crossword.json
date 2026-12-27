@@ -25,14 +25,9 @@
 		"incomplete_words": "Nieuzupełnione słowa: {count}. Zostaną uznane za błędne.",
 		"incomplete_final_word": "Słowo końcowe też jest nieuzupełnione.",
 		"only_final_word": "Słowo końcowe jest nieuzupełnione i zostanie uznane za błędne.",
-		"stay": "Graj dalej",
 		"confirm": "Zakończ mimo to"
 	},
 	"review": {
-		"your_answer": "Twoja odpowiedź: {answer}",
-		"CORRECT": "Dobrze",
-		"HALF_CORRECT": "Prawie dobrze",
-		"INCORRECT": "Źle",
-		"NO_ANSWER": "Brak odpowiedzi"
+		"your_answer": "Twoja odpowiedź: {answer}"
 	}
 }

@@ -25,14 +25,9 @@
 		"incomplete_words": "Incomplete words: {count}. They will count as wrong.",
 		"incomplete_final_word": "The final word is incomplete too.",
 		"only_final_word": "The final word is incomplete and will count as wrong.",
-		"stay": "Keep playing",
 		"confirm": "Finish anyway"
 	},
 	"review": {
-		"your_answer": "Your answer: {answer}",
-		"CORRECT": "Correct",
-		"HALF_CORRECT": "Almost correct",
-		"INCORRECT": "Wrong",
-		"NO_ANSWER": "No answer"
+		"your_answer": "Your answer: {answer}"
 	}
 }

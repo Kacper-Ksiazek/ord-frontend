@@ -8,6 +8,7 @@ mouse it sticks to the top. Every cell keeps clear of it when it scrolls into vi
 <script lang="ts">
 	import type { CrosswordInstruction, FinishCrosswordGameRequest } from '$games/types';
 	import { untrack } from 'svelte';
+	import { GameConfirmDialog } from '$games/shared/components/game-confirm-dialog';
 	import { CROSSWORD_TEST_IDS } from '$games/testing/crossword.test-ids';
 	import { Button } from '$lib/components/buttons/button';
 	import * as m from '$lib/paraglide/messages.js';
@@ -17,7 +18,6 @@ mouse it sticks to the top. Every cell keeps clear of it when it scrolls into vi
 	import CrosswordCurrentClue from './components/crossword-current-clue.svelte';
 	import CrosswordFinalWord from './components/crossword-final-word.svelte';
 	import CrosswordGrid from './components/crossword-grid.svelte';
-	import FinishCrosswordDialog from './components/finish-crossword-dialog.svelte';
 
 	interface Props {
 		instruction: CrosswordInstruction;
@@ -36,6 +36,17 @@ mouse it sticks to the top. Every cell keeps clear of it when it scrolls into vi
 
 	const incompleteCount = $derived(crossword.incompleteWords.length);
 	const isFinalWordComplete = $derived(crossword.isComplete(finalWord));
+
+	const confirmDescription = $derived.by(() => {
+		if (incompleteCount === 0) return m['features.games.crossword.finish_confirm.only_final_word']();
+
+		return [
+			m['features.games.crossword.finish_confirm.incomplete_words']({ count: incompleteCount }),
+			!isFinalWordComplete && m['features.games.crossword.finish_confirm.incomplete_final_word']()
+		]
+			.filter(Boolean)
+			.join(' ');
+	});
 
 	$effect(() => {
 		// A longer clue takes more room and could cover the cell that was just scrolled into view.
@@ -101,10 +112,16 @@ mouse it sticks to the top. Every cell keeps clear of it when it scrolls into vi
 	</div>
 </div>
 
-<FinishCrosswordDialog
+<GameConfirmDialog
 	open={isConfirming}
-	{incompleteCount}
-	{isFinalWordComplete}
+	title={m['features.games.crossword.finish_confirm.title']()}
+	description={confirmDescription}
+	confirmLabel={m['features.games.crossword.finish_confirm.confirm']()}
 	onStay={() => (isConfirming = false)}
-	onFinish={confirmFinish}
+	onConfirm={confirmFinish}
+	testIds={{
+		dialog: CROSSWORD_TEST_IDS.finishDialog,
+		stay: CROSSWORD_TEST_IDS.finishStay,
+		confirm: CROSSWORD_TEST_IDS.finishConfirm
+	}}
 />

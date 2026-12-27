@@ -103,7 +103,7 @@ for (const screen of SCREENS) {
 			await test.step('08. Read the review', async () => {
 				await expect(gameShell.result).toBeVisible();
 				await expect(crossword.reviewedWord('final-word')).toContainText('Correct');
-				await expect(crossword.reviewedWord('w1')).toContainText('re-enter');
+				await expect(crossword.reviewedWord('w1')).toContainText('Correct');
 				await expect(crossword.reviewedWord('w3')).toContainText('touché');
 				await expect(crossword.reviewedWord('w3')).toContainText('No answer');
 			});

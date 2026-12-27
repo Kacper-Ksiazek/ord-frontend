@@ -2,13 +2,10 @@
 	import type {
 		CrosswordInstruction,
 		FinishedCrosswordGame,
-		ReviewedWordAnswer,
-		WordAnswerScore
+		ReviewedWordAnswer
 	} from '$games/types';
-	import type { PillProps } from '$lib/components/data-display';
-	import { Check, CircleDashed, CircleSlash, X } from 'lucide-svelte';
+	import { AnswerOutcomePill } from '$games/shared/components/answer-outcome-pill';
 	import { CROSSWORD_TEST_IDS } from '$games/testing/crossword.test-ids';
-	import { Pill } from '$lib/components/data-display';
 	import { Panel } from '$lib/components/layout';
 	import * as m from '$lib/paraglide/messages.js';
 	import { buildCrosswordLayout, type CrosswordWord } from '../../utils/build-crossword-layout';
@@ -22,35 +19,21 @@
 
 	let { instruction, answers }: Props = $props();
 
-	type Outcome = WordAnswerScore | 'NO_ANSWER';
-
-	const OUTCOME_PILLS: Record<Outcome, Pick<PillProps, 'tone' | 'icon'>> = {
-		CORRECT: { tone: 'score-high', icon: Check },
-		HALF_CORRECT: { tone: 'score-medium', icon: CircleDashed },
-		INCORRECT: { tone: 'score-low', icon: X },
-		NO_ANSWER: { tone: 'neutral', icon: CircleSlash }
-	};
-
 	const layout = $derived(buildCrosswordLayout(instruction));
 	const answersById = $derived(new Map(answers.questions.map((answer) => [answer.id, answer])));
-
-	function getOutcome({ userAnswer, score }: ReviewedWordAnswer): Outcome {
-		return userAnswer?.trim() ? score : 'NO_ANSWER';
-	}
 </script>
 
 {#snippet reviewedWord(props: { word: CrosswordWord; answer: ReviewedWordAnswer })}
-	{@const outcome = getOutcome(props.answer)}
 	<div class="py-3" data-testid={CROSSWORD_TEST_IDS.reviewedWord(props.word.id)}>
 		<div class="flex items-center justify-between gap-4">
 			<p class="caption">{getCrosswordWordLabel(props.word)}</p>
-			<Pill {...OUTCOME_PILLS[outcome]}>{m[`features.games.crossword.review.${outcome}`]()}</Pill>
+			<AnswerOutcomePill answer={props.answer} />
 		</div>
 		<p class="font-semibold break-words text-ink">{props.answer.expectedAnswer}</p>
-		{#if outcome === 'HALF_CORRECT' || outcome === 'INCORRECT'}
+		{#if props.answer.userAnswer?.trim() && props.answer.score !== 'CORRECT'}
 			<p class="text-sm break-words text-ink">
 				{m['features.games.crossword.review.your_answer']({
-					answer: props.answer.userAnswer ?? ''
+					answer: props.answer.userAnswer
 				})}
 			</p>
 		{/if}
