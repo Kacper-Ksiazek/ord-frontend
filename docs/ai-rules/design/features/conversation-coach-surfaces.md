@@ -17,6 +17,9 @@ Analysis/tips affordances on a message open the panel on the matching browse tab
 
 - Up to three chips with phrases from the AI's messages, visible whether the panel is open or not. The
   chip shows only the phrase; hover, focus or tap opens the same tip card as a highlight in the thread.
+- The whole row is hidden while an unanswered `FILL_GAP` card is on screen, because it would show the
+  answer. It keeps its height, so the chat does not move, and it is back after the answer, on another
+  tab or when the panel is closed.
 - A chip is ticked while the phrase is in the draft and leaves the row once it has been sent.
 - A phrase answered correctly in a practice round comes first in the row until it is used in a message.
 - "Ways to continue" opens here from the button next to Send.

@@ -88,6 +88,13 @@ export function getMissedCards({ cards, results }: PracticeRound) {
 	});
 }
 
+/** The learner is looking for a phrase right now, so nothing else on the screen should suggest it. */
+export function isWaitingForGap({ cards, results, currentIndex }: PracticeRound): boolean {
+	const card = cards[currentIndex];
+
+	return card?.type === 'FILL_GAP' && !results.some(({ cardId }) => cardId === card.id);
+}
+
 /** The first result is final, as in the API. */
 export function recordResult(
 	practice: PracticeProgress,

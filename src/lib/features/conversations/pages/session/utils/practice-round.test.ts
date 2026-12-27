@@ -11,6 +11,7 @@ import {
 	formatRoundDuration,
 	getMissedCards,
 	goToNextCard,
+	isWaitingForGap,
 	readSavedPractice,
 	recordResult
 } from './practice-round';
@@ -147,6 +148,25 @@ describe('round progress', () => {
 
 		expect(practice.round?.results).toHaveLength(1);
 		expect(practice.completedCards).toEqual([]);
+	});
+});
+
+describe('isWaitingForGap', () => {
+	it('should be true only while a gap card has no result', () => {
+		const practice = practiceWithRound();
+		const { round } = practice;
+		if (!round) throw new Error('Expected a round');
+
+		expect(isWaitingForGap(round)).toBe(false);
+
+		goToNextCard(round);
+		expect(isWaitingForGap(round)).toBe(true);
+
+		recordResult(practice, resultFor(gapCard, 'INCORRECT'), messages);
+		expect(isWaitingForGap(round)).toBe(false);
+
+		goToNextCard(round);
+		expect(isWaitingForGap(round)).toBe(false);
 	});
 });
 

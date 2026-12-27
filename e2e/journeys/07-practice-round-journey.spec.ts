@@ -41,12 +41,14 @@ test.describe('Practice round journey', () => {
 			await expect(practice.nextButton).toBeFocused();
 			await page.keyboard.press('Enter');
 			await practice.expectPosition(2, 5);
+			await expect(practice.wordsToInclude.first()).toBeHidden();
 			await expect(practice.answer).toBeFocused();
 
 			await page.keyboard.press('Tab');
 			await expect(practice.showAnswerButton).toBeFocused();
 			await page.keyboard.press('Enter');
 			await expect(practice.result).toContainText('right up my street');
+			await expect(practice.wordsToInclude.first()).toBeVisible();
 			expect(api.checkRequests.at(-1)?.answer).toBe('');
 
 			await expect(practice.nextButton).toBeFocused();
@@ -54,7 +56,24 @@ test.describe('Practice round journey', () => {
 			await practice.expectPosition(3, 5);
 		});
 
-		await test.step('04. Reload in the middle and continue with the typed text', async () => {
+		await test.step('04. Hide the words to include only while the gap is on screen', async () => {
+			await expect(practice.wordsToInclude.first()).toBeHidden();
+			const { y } = (await sessionPage.messageComposer.boundingBox()) ?? {};
+
+			await page.getByRole('tab', { name: 'Tips' }).click();
+			await expect(practice.wordsToInclude.first()).toBeVisible();
+			expect((await sessionPage.messageComposer.boundingBox())?.y).toBe(y);
+
+			await page.getByRole('tab', { name: 'Practice' }).click();
+			await expect(practice.wordsToInclude.first()).toBeHidden();
+			await sessionPage.closeSummary();
+			await expect(practice.wordsToInclude.first()).toBeVisible();
+			await sessionPage.openSummary();
+			await practice.expectPosition(3, 5);
+			await expect(practice.wordsToInclude.first()).toBeHidden();
+		});
+
+		await test.step('05. Reload in the middle and continue with the typed text', async () => {
 			await practice.answer.fill('off the beaten');
 			await expect(practice.answer).toHaveValue('off the beaten');
 			await page.reload();
@@ -68,7 +87,7 @@ test.describe('Practice round journey', () => {
 			await practice.nextButton.click();
 		});
 
-		await test.step('05. Write two sentences and reach the end', async () => {
+		await test.step('06. Write two sentences and reach the end', async () => {
 			await practice.answerWith('The mountains are my happy place.');
 			await expect(practice.result).toContainText('Clear and natural.');
 			await practice.nextButton.click();
@@ -81,14 +100,14 @@ test.describe('Practice round journey', () => {
 			expect(api.finishRequests[0].duration).toMatch(/^\d{2}:\d{2}:\d{2}$/);
 		});
 
-		await test.step('06. Save the missed phrase to the vocabulary with one tap', async () => {
+		await test.step('07. Save the missed phrase to the vocabulary with one tap', async () => {
 			expect(api.createdWords).toHaveLength(0);
 			await practice.savePhraseButton.click();
 			await expect(practice.end).toContainText('In your vocabulary');
 			expect(api.createdWords.map(({ sourceWord }) => sourceWord)).toEqual(['right up my street']);
 		});
 
-		await test.step('07. Correct cards are left out of the next round', async () => {
+		await test.step('08. Correct cards are left out of the next round', async () => {
 			await practice.doneButton.click();
 			await expect(practice.start).toContainText('3 cards ready');
 			await practice.startButton.click();

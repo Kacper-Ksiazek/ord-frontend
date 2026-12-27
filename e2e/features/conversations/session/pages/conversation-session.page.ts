@@ -74,6 +74,11 @@ export class ConversationSessionPage {
 		await this.feedbackSummary.waitFor({ state: 'visible' });
 	}
 
+	async closeSummary(): Promise<void> {
+		await this.summaryToggle.click();
+		await expect.poll(() => this.isSummaryOpen()).toBe(false);
+	}
+
 	async waitForAiMessageContent(index: number): Promise<void> {
 		const message = this.aiMessage(index);
 
