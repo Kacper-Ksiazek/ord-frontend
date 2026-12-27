@@ -2,8 +2,8 @@
 	import { tick } from 'svelte';
 	import type { PracticeRoundFlow } from '$conversations/pages/session/services/use-practice-round.svelte';
 	import { ScrollableWrapper } from '$lib/components/utils/scrollable-wrapper';
-	import RoundCard from './components/round-card.svelte';
 	import RoundEnd from './components/round-end.svelte';
+	import RoundExercise from './components/round-exercise.svelte';
 	import RoundStart from './components/round-start.svelte';
 
 	interface Props {
@@ -42,7 +42,7 @@
 </script>
 
 <ScrollableWrapper wrapperClass="min-h-0" contentClass="flex min-h-full flex-col px-0 mr-2">
-	<div bind:this={element}>
+	<div bind:this={element} class="max-w-prose pt-2">
 		{#if !round}
 			<RoundStart
 				readyCount={flow.readyCount}
@@ -53,7 +53,7 @@
 			/>
 		{:else if card}
 			{#key card.id}
-				<RoundCard
+				<RoundExercise
 					{card}
 					{result}
 					position={round.currentIndex + 1}

@@ -55,8 +55,8 @@
 		},
 		"practice": {
 			"start": {
-				"ready": "{count} cards ready",
-				"description": "A short round from this conversation, one card at a time.",
+				"ready": "{count} short exercises ready",
+				"description": "Made from your own messages and the phrases from this chat.",
 				"start": "Start",
 				"preparing": "Preparing...",
 				"empty_title": "Not enough to practice yet",
@@ -71,8 +71,6 @@
 				"say_it_better": "Say it more naturally",
 				"same_rule": "Write one sentence with this rule",
 				"rule": "Rule: {rule}",
-				"meaning": "Meaning: {meaning}",
-				"gap": "gap",
 				"answer": "Your answer",
 				"check": "Check",
 				"checking": "Checking...",
@@ -87,13 +85,12 @@
 				"correct": "That's right.",
 				"half_correct": "Almost.",
 				"incorrect": "Not quite yet.",
-				"your_answer": "You wrote: {answer}",
 				"correct_version": "Correct version:",
 				"natural_version": "A natural way to say it:"
 			},
 			"end": {
 				"title": "{correct} of {total}",
-				"missed": "These cards come first in the next round.",
+				"missed": "These come first in the next round.",
 				"all_correct": "Everything right.",
 				"not_saved": "Couldn't save this round.",
 				"done": "Done"

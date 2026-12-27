@@ -11,7 +11,7 @@ export type TabsSupportedTailwindColor = Extract<
 	'red' | 'blue' | 'green' | 'purple' | 'yellow' | 'orange' | 'gray' | 'primary'
 >;
 
-export type TabsVariant = 'underline' | 'outlined';
+export type TabsVariant = 'underline' | 'outlined' | 'plain';
 
 export interface TabsProps {
 	tabs: Tab[];

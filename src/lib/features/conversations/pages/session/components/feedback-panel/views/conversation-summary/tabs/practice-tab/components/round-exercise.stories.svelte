@@ -3,7 +3,7 @@
 	import { expect, fn } from 'storybook/test';
 	import type { PracticeResult } from '$conversations/pages/session/utils/practice-round';
 	import type { ConversationRoundCard } from '$conversations/types';
-	import RoundCard from './round-card.svelte';
+	import RoundExercise from './round-exercise.svelte';
 
 	const base = { id: 'card', key: 'card', phrase: null, hint: null };
 
@@ -41,8 +41,8 @@
 	});
 
 	const { Story } = defineMeta({
-		title: 'Features/Conversations/Practice round card',
-		component: RoundCard,
+		title: 'Features/Conversations/Practice round exercise',
+		component: RoundExercise,
 		tags: ['autodocs'],
 		parameters: { layout: 'padded' },
 		args: {
@@ -80,16 +80,16 @@
 >
 	{#snippet template(args)}
 		<div class="max-w-md">
-			<RoundCard {...args} />
+			<RoundExercise {...args} />
 		</div>
 	{/snippet}
 </Story>
 
-<Story name="Card types">
+<Story name="Exercise types">
 	{#snippet template({ onSubmit, onNext })}
 		<!-- Side by side: a visual baseline only captures the first 720 px. -->
-		<div class="grid grid-cols-2 items-start gap-4">
-			<RoundCard
+		<div class="grid grid-cols-2 items-start gap-10">
+			<RoundExercise
 				card={fixMistake}
 				answer="The weather were"
 				position={1}
@@ -97,17 +97,17 @@
 				{onSubmit}
 				{onNext}
 			/>
-			<RoundCard card={fillGap} position={2} total={4} {onSubmit} {onNext} />
-			<RoundCard card={sayItBetter} position={3} total={4} {onSubmit} {onNext} />
-			<RoundCard card={sameRule} position={4} total={4} {onSubmit} {onNext} />
+			<RoundExercise card={fillGap} position={2} total={4} {onSubmit} {onNext} />
+			<RoundExercise card={sayItBetter} position={3} total={4} {onSubmit} {onNext} />
+			<RoundExercise card={sameRule} position={4} total={4} {onSubmit} {onNext} />
 		</div>
 	{/snippet}
 </Story>
 
 <Story name="States">
 	{#snippet template({ onSubmit, onNext })}
-		<div class="grid grid-cols-3 items-start gap-4">
-			<RoundCard
+		<div class="grid grid-cols-3 items-start gap-10">
+			<RoundExercise
 				card={fillGap}
 				answer="up my street"
 				position={2}
@@ -116,7 +116,7 @@
 				{onSubmit}
 				{onNext}
 			/>
-			<RoundCard
+			<RoundExercise
 				card={fillGap}
 				answer="up my street"
 				position={2}
@@ -125,8 +125,8 @@
 				{onSubmit}
 				{onNext}
 			/>
-			<RoundCard card={fillGap} result={result({})} position={2} total={5} {onSubmit} {onNext} />
-			<RoundCard
+			<RoundExercise card={fillGap} result={result({})} position={2} total={5} {onSubmit} {onNext} />
+			<RoundExercise
 				card={fillGap}
 				result={result({ score: 'HALF_CORRECT', answer: 'up my stret' })}
 				position={2}
@@ -134,7 +134,7 @@
 				{onSubmit}
 				{onNext}
 			/>
-			<RoundCard
+			<RoundExercise
 				card={sayItBetter}
 				result={result({
 					score: 'INCORRECT',
@@ -147,7 +147,7 @@
 				{onSubmit}
 				{onNext}
 			/>
-			<RoundCard
+			<RoundExercise
 				card={fixMistake}
 				result={result({ score: 'INCORRECT', answer: '', correctAnswer: 'The weather was' })}
 				position={1}

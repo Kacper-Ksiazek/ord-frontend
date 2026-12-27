@@ -143,5 +143,47 @@
 				</button>
 			{/each}
 		</div>
+	{:else if variant === 'plain'}
+		<!-- Text on the page: no track, no icons, only the active tab is underlined. -->
+		<div
+			role="tablist"
+			aria-label={ariaLabel}
+			tabindex="-1"
+			onkeydown={handleKeydown}
+			data-testid={dataTestId}
+			class={cn(
+				'flex min-w-0 gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+				className
+			)}
+		>
+			{#each tabs as tab (tab.id)}
+				<button
+					type="button"
+					role="tab"
+					id={idPrefix ? getTabId(idPrefix, tab.id) : undefined}
+					aria-controls={idPrefix && currentActiveTab === tab.id
+						? getTabPanelId(idPrefix, tab.id)
+						: undefined}
+					aria-selected={currentActiveTab === tab.id}
+					tabindex={currentActiveTab === tab.id ? 0 : -1}
+					data-testid={dataTestId ? `${dataTestId}-tab-${tab.id}` : undefined}
+					onclick={() => !tab.disabled && (activeTab = tab.id)}
+					disabled={tab.disabled}
+					class={cn(
+						'flex shrink-0 items-baseline gap-1.5 border-b-2 py-2 text-sm font-medium transition-colors',
+						tab.disabled
+							? 'cursor-not-allowed border-transparent text-ink-subtle opacity-50'
+							: currentActiveTab === tab.id
+								? 'border-ink text-ink'
+								: 'border-transparent text-ink-muted hover:text-ink'
+					)}
+				>
+					<span>{tab.label}</span>
+					{#if tab.count !== undefined}
+						<span class="text-xs font-normal text-ink-muted tabular-nums">{tab.count}</span>
+					{/if}
+				</button>
+			{/each}
+		</div>
 	{/if}
 {/if}
