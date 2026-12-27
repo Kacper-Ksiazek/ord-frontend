@@ -87,7 +87,8 @@
 
 <Story name="Card types">
 	{#snippet template({ onSubmit, onNext })}
-		<div class="flex max-w-md flex-col gap-4">
+		<!-- Side by side: a visual baseline only captures the first 720 px. -->
+		<div class="grid grid-cols-2 items-start gap-4">
 			<RoundCard
 				card={fixMistake}
 				answer="The weather were"
@@ -105,7 +106,7 @@
 
 <Story name="States">
 	{#snippet template({ onSubmit, onNext })}
-		<div class="flex max-w-md flex-col gap-4">
+		<div class="grid grid-cols-3 items-start gap-4">
 			<RoundCard
 				card={fillGap}
 				answer="up my street"
