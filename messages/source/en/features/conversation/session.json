@@ -6,7 +6,19 @@
 		"try_again": "Try again"
 	},
 	"composer": {
-		"placeholder": "Type your message..."
+		"placeholder": "Type your message...",
+		"suggestions": {
+			"open": "Suggest how to continue",
+			"title": "Ways to continue",
+			"reload": "Show other ideas",
+			"close": "Close suggestions",
+			"failed": "Couldn't load ideas.",
+			"retry": "Try again"
+		},
+		"words": {
+			"title": "Words to include",
+			"included": "included"
+		}
 	},
 	"stream_error": {
 		"init": "Couldn't start the conversation. Try refreshing the page.",

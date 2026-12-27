@@ -6,7 +6,19 @@
 		"try_again": "Erneut versuchen"
 	},
 	"composer": {
-		"placeholder": "Nachricht eingeben..."
+		"placeholder": "Nachricht eingeben...",
+		"suggestions": {
+			"open": "Vorschlagen, wie es weitergeht",
+			"title": "So kannst du weitermachen",
+			"reload": "Andere Ideen zeigen",
+			"close": "Vorschläge schließen",
+			"failed": "Ideen konnten nicht geladen werden.",
+			"retry": "Erneut versuchen"
+		},
+		"words": {
+			"title": "Wörter zum Einbauen",
+			"included": "verwendet"
+		}
 	},
 	"stream_error": {
 		"init": "Das Gespräch konnte nicht gestartet werden. Bitte die Seite aktualisieren.",

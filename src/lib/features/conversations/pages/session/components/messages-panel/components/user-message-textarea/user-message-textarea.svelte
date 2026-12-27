@@ -3,11 +3,16 @@
 	import { cn } from '$lib/utils/cn';
 	import { AutoHeightTextarea } from '$lib/components/forms/auto-height-textarea';
 	import { HotkeyKbd } from '$lib/components/keyboard/hotkey-kbd';
+	import { IconButton } from '$lib/components/buttons/icon-button';
+	import ReplySuggestions from './components/reply-suggestions.svelte';
 	import SendButton from './components/send-button.svelte';
+	import WordsToInclude from './components/words-to-include.svelte';
 	import { getMessagesMaxWidth } from '../../../constants.svelte';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import { useMessageFlow } from '../../../../services/use-message-flow.svelte';
 	import { getMessagesContext } from '../../../../contexts/messages-context.svelte';
+	import { useReplySuggestions } from '../../../../services/use-reply-suggestions.svelte';
+	import { Sparkles } from 'lucide-svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
 	/** Cmd+K on macOS, Ctrl+K elsewhere; works from any field and overrides the browser's own Ctrl+K. */
@@ -16,9 +21,12 @@
 
 	let isFocused = $state(false);
 	let message = $state('');
+	/** Picking another suggestion replaces this one, but never the learner's own text. */
+	let pickedSuggestion = $state('');
 	let textareaComponent: AutoHeightTextarea | undefined = $state();
 
 	const messageFlow = useMessageFlow();
+	const suggestions = useReplySuggestions();
 	const messagesContext = getMessagesContext();
 	const messagesMaxWidth = $derived(getMessagesMaxWidth());
 
@@ -32,6 +40,18 @@
 		}
 	}
 
+	const suggestLabel = $derived(m['features.conversation.session.composer.suggestions.open']());
+
+	function pickSuggestion(suggestion: string) {
+		const draft = message.trim();
+		const isReplaceable = !draft || draft === pickedSuggestion;
+
+		message = isReplaceable ? suggestion : `${draft} ${suggestion}`;
+		pickedSuggestion = isReplaceable ? suggestion : '';
+		suggestions.close();
+		textareaComponent?.focus();
+	}
+
 	function handleKeyDown(e: KeyboardEvent) {
 		if (e.key === 'Enter' && !e.shiftKey) {
 			e.preventDefault();
@@ -41,6 +61,21 @@
 		}
 	}
 </script>
+
+{#if suggestions.isOpen && !isSendBlocked}
+	<div class={cn('mx-auto mb-2 w-full shrink-0', messagesMaxWidth)}>
+		<ReplySuggestions
+			replies={suggestions.replies}
+			isLoading={suggestions.isLoading}
+			hasFailed={suggestions.hasFailed}
+			onPick={pickSuggestion}
+			onReload={suggestions.load}
+			onClose={suggestions.close}
+		/>
+	</div>
+{/if}
+
+<WordsToInclude draft={message} class={cn('mx-auto mb-1', messagesMaxWidth)} />
 
 <div
 	data-testid={E2E_TEST_IDS.session.messageComposer}
@@ -74,7 +109,18 @@
 		class={cn('self-center max-md:hidden', (isFocused || message) && 'hidden')}
 	/>
 
-	<div class="shrink-0 self-end">
+	<div class="flex shrink-0 items-center gap-1 self-end">
+		<IconButton
+			icon={Sparkles}
+			type="OUTLINED"
+			variant="TEXT"
+			class="size-8 border-transparent bg-transparent"
+			ariaLabel={suggestLabel}
+			tooltip={suggestLabel}
+			disabled={isSendBlocked || messagesContext.messages.length === 0}
+			dataTestId={E2E_TEST_IDS.session.suggestRepliesButton}
+			onClick={suggestions.toggle}
+		/>
 		<SendButton
 			disabled={!message.trim() || isSendBlocked}
 			pending={isSendBlocked}
