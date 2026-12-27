@@ -51,13 +51,13 @@
 			position: 1,
 			total: 5,
 			isChecking: false,
-			hasFailed: false,
+			failedAction: null,
 			onSubmit: fn(),
 			onNext: fn()
 		},
 		argTypes: {
 			isChecking: { control: 'boolean' },
-			hasFailed: { control: 'boolean' }
+			failedAction: { control: 'inline-radio', options: [null, 'check', 'show-answer'] }
 		}
 	});
 </script>
@@ -121,7 +121,7 @@
 				answer="up my street"
 				position={2}
 				total={5}
-				hasFailed
+				failedAction="check"
 				{onSubmit}
 				{onNext}
 			/>

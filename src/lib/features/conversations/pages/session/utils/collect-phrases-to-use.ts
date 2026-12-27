@@ -71,7 +71,7 @@ export function collectPhrasesToUse(
 	return [...phrases.values()];
 }
 
-/** Phrases to suggest above the message field: not used yet, the ones just practised first. */
+/** Phrases to suggest above the message field: not used yet, the ones just practiced first. */
 export function suggestPhrases(
 	messages: CompactConversationMessage[],
 	{ usedPhrases, practicedPhrases }: { usedPhrases: string[]; practicedPhrases: string[] }

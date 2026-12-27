@@ -13,7 +13,8 @@
 			"reload": "Andere Ideen zeigen",
 			"close": "Vorschläge schließen",
 			"failed": "Ideen konnten nicht geladen werden.",
-			"retry": "Erneut versuchen"
+			"retry": "Erneut versuchen",
+			"loaded": "Ideen bereit: {count}"
 		},
 		"words": {
 			"title": "Wörter zum Einbauen",
@@ -58,10 +59,9 @@
 				"description": "Eine kurze Runde aus diesem Gespräch, Karte für Karte.",
 				"start": "Starten",
 				"preparing": "Wird vorbereitet...",
-				"empty_title": "Noch nichts zu üben",
+				"empty_title": "Noch zu wenig zum Üben",
 				"empty": "Schreib weiter. Nach ein paar Nachrichten wartet hier eine kurze Runde.",
 				"failed": "Die Runde konnte nicht gestartet werden. Bitte erneut versuchen.",
-				"not_enough": "Es gibt noch nicht genug zu üben. Schreib zuerst ein paar Nachrichten.",
 				"expired": "Diese Runde ist nicht mehr verfügbar."
 			},
 			"card": {
@@ -80,7 +80,8 @@
 				"failed": "Deine Antwort konnte nicht geprüft werden. Dein Text ist noch da.",
 				"try_again": "Erneut versuchen",
 				"next": "Weiter",
-				"see_result": "Ergebnis ansehen"
+				"see_result": "Ergebnis ansehen",
+				"show_answer_failed": "Die Lösung konnte nicht gezeigt werden. Drücke noch einmal auf „Lösung zeigen“."
 			},
 			"result": {
 				"correct": "Richtig.",

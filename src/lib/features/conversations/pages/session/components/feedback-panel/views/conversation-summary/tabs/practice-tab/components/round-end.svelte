@@ -118,7 +118,7 @@
 		</div>
 	{/if}
 
-	<div data-autofocus>
+	<div>
 		<Button
 			type="FILLED"
 			variant="PRIMARY"

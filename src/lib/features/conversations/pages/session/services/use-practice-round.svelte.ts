@@ -16,7 +16,9 @@ import {
 } from '../utils/practice-round';
 
 /** Why there is no round to show: the start failed or the API no longer knows the game. */
-export type PracticeNotice = 'start-failed' | 'not-enough-cards' | 'round-expired';
+export type PracticeNotice = 'start-failed' | 'round-expired';
+
+export type FailedAction = 'check' | 'show-answer';
 
 export type PracticeRoundFlow = ReturnType<typeof usePracticeRound>;
 
@@ -36,13 +38,33 @@ export function usePracticeRound() {
 	let isStarting = $state(false);
 	let isChecking = $state(false);
 	let isFinishing = $state(false);
-	let hasCheckFailed = $state(false);
+	/** The request to repeat after an error; both buttons on a card send one. */
+	let failedAction = $state<FailedAction | null>(null);
 	let notice = $state<PracticeNotice | null>(null);
 
-	const readyCount = $derived(countReadyCards(messagesContext.messages, practice.completedCards));
+	/** Changes when a message, its analysis or its tips arrive. */
+	const material = $derived(
+		messagesContext.messages
+			.map((message) => {
+				const isReviewed = message.sender === 'USER' ? message.analysis : message.learningTips;
+
+				return isReviewed ? 'reviewed' : 'new';
+			})
+			.join()
+	);
+	/** The API found too few cards in this material, so the same material is not offered again. */
+	let rejectedMaterial = $state<string | null>(null);
+
+	const readyCount = $derived(
+		material === rejectedMaterial
+			? 0
+			: countReadyCards(messagesContext.messages, practice.completedCards)
+	);
 
 	async function start() {
-		if (isStarting) return;
+		if (isStarting || !practice.isRestored) return;
+
+		const requestedMaterial = material;
 
 		isStarting = true;
 		notice = null;
@@ -54,11 +76,12 @@ export function usePracticeRound() {
 				missedCardKeys: $state.snapshot(practice.missedCardKeys)
 			});
 
-			hasCheckFailed = false;
+			failedAction = null;
 			practice.round = createRound(started, Date.now());
 		} catch (error) {
 			console.error('Failed to start a practice round:', error);
-			notice = hasStatus(error, 400) ? 'not-enough-cards' : 'start-failed';
+			if (hasStatus(error, 400)) rejectedMaterial = requestedMaterial;
+			else notice = 'start-failed';
 		} finally {
 			isStarting = false;
 		}
@@ -72,7 +95,7 @@ export function usePracticeRound() {
 		if (!round || !card || isChecking) return;
 
 		isChecking = true;
-		hasCheckFailed = false;
+		failedAction = null;
 
 		try {
 			const checked = await checkRoundAnswer({ gameId: round.gameId, cardId: card.id, answer });
@@ -85,7 +108,7 @@ export function usePracticeRound() {
 				practice.round = null;
 				notice = 'round-expired';
 			} else {
-				hasCheckFailed = true;
+				failedAction = answer ? 'check' : 'show-answer';
 			}
 		} finally {
 			isChecking = false;
@@ -124,14 +147,17 @@ export function usePracticeRound() {
 		get notice() {
 			return notice;
 		},
+		get isRestored() {
+			return practice.isRestored;
+		},
 		get isStarting() {
 			return isStarting;
 		},
 		get isChecking() {
 			return isChecking;
 		},
-		get hasCheckFailed() {
-			return hasCheckFailed;
+		get failedAction() {
+			return failedAction;
 		},
 		get isFinishing() {
 			return isFinishing;

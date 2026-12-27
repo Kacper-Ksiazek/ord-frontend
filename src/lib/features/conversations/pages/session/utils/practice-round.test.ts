@@ -85,16 +85,34 @@ describe('countReadyCards', () => {
 	});
 
 	it('should skip mistakes that cannot become a card', () => {
-		const content = 'he go';
+		const content = 'he go so so';
 		const mistakes = [
 			{ phrase: 'he go' },
 			{ phrase: 'he go', correctForm: 'he go' },
-			{ phrase: 'not in the message', correctForm: 'x' }
+			{ phrase: 'not in the message', correctForm: 'x' },
+			{ phrase: 'so', correctForm: 'very' }
 		];
 
 		expect(
 			countReadyCards([{ sender: 'USER', content, analysis: { mistakes }, createdAt: '' }], [])
 		).toBe(0);
+	});
+});
+
+describe('countReadyCards for phrases', () => {
+	it('should skip a phrase without a sentence or a meaning', () => {
+		const phraseTips = [
+			{ phrase: 'by and large', meaning: 'mostly' },
+			{ phrase: 'vivid', meaning: '', exampleSentences: ['A vivid dream.'] },
+			{ phrase: 'on the go', meaning: 'busy', exampleSentences: ['Always **on the go**.'] }
+		];
+
+		expect(
+			countReadyCards(
+				[{ sender: 'AI', content: 'Hi!', learningTips: { phraseTips }, createdAt: '' }],
+				[]
+			)
+		).toBe(1);
 	});
 });
 

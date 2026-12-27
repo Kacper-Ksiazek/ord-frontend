@@ -25,6 +25,8 @@
 	let pickedSuggestion = $state('');
 	let textareaComponent: AutoHeightTextarea | undefined = $state();
 
+	let suggestButton: IconButton | undefined = $state();
+
 	const messageFlow = useMessageFlow();
 	const suggestions = useReplySuggestions();
 	const messagesContext = getMessagesContext();
@@ -52,6 +54,11 @@
 		textareaComponent?.focus();
 	}
 
+	function closeSuggestions() {
+		suggestions.close();
+		suggestButton?.focus();
+	}
+
 	function handleKeyDown(e: KeyboardEvent) {
 		if (e.key === 'Enter' && !e.shiftKey) {
 			e.preventDefault();
@@ -70,7 +77,7 @@
 			hasFailed={suggestions.hasFailed}
 			onPick={pickSuggestion}
 			onReload={suggestions.load}
-			onClose={suggestions.close}
+			onClose={closeSuggestions}
 		/>
 	</div>
 {/if}
@@ -111,12 +118,14 @@
 
 	<div class="flex shrink-0 items-center gap-1 self-end">
 		<IconButton
+			bind:this={suggestButton}
 			icon={Sparkles}
 			type="OUTLINED"
 			variant="TEXT"
 			class="size-8 border-transparent bg-transparent"
 			ariaLabel={suggestLabel}
 			tooltip={suggestLabel}
+			ariaExpanded={suggestions.isOpen && !isSendBlocked}
 			disabled={isSendBlocked || messagesContext.messages.length === 0}
 			dataTestId={E2E_TEST_IDS.session.suggestRepliesButton}
 			onClick={suggestions.toggle}

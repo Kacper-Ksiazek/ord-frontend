@@ -30,7 +30,14 @@
 		const isElsewhere = activeElement !== document.body && !element?.contains(activeElement);
 		if (isElsewhere) return;
 
-		element?.querySelector<HTMLElement>('[data-autofocus] :is(input, textarea, button)')?.focus();
+		const control = element?.querySelector<HTMLElement>(
+			'[data-autofocus] :is(input, textarea, button)'
+		);
+		const target = control ?? element?.querySelector<HTMLElement>('h3');
+
+		/** Without a field or a next step, the heading is read out: the result or the empty state. */
+		if (!control) target?.setAttribute('tabindex', '-1');
+		target?.focus();
 	}
 </script>
 
@@ -41,6 +48,7 @@
 				readyCount={flow.readyCount}
 				notice={flow.notice}
 				isStarting={flow.isStarting}
+				isRestored={flow.isRestored}
 				onStart={() => step(flow.start)}
 			/>
 		{:else if card}
@@ -52,7 +60,7 @@
 					total={round.cards.length}
 					bind:answer={round.answer}
 					isChecking={flow.isChecking}
-					hasFailed={flow.hasCheckFailed}
+					failedAction={flow.failedAction}
 					onSubmit={(answer) => step(() => flow.submit(answer))}
 					onNext={() => step(flow.next)}
 				/>

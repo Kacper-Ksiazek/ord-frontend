@@ -1,9 +1,10 @@
+import { escapeRegExp } from 'es-toolkit';
 import type {
 	CompactConversationMessage,
 	ConversationRoundCard,
 	StartedConversationRound
 } from '$conversations/types';
-import { collectPhrasesToUse, findPhraseForCard } from './collect-phrases-to-use';
+import { collectPhrasesToUse, findPhraseForCard, includesPhrase } from './collect-phrases-to-use';
 import type { PracticeProgress, PracticeResult, PracticeRound } from './practice-round.types';
 
 export type { PracticeProgress, PracticeResult, PracticeRound } from './practice-round.types';
@@ -38,6 +39,13 @@ export function readSavedPractice(saved: unknown): PracticeProgress {
 	};
 }
 
+/** A phrase that occurs twice is skipped by the API: nobody can tell which one is wrong. */
+function occursOnce(content: string, phrase: string): boolean {
+	const wholePhrase = `(?<![\\p{L}\\p{N}])${escapeRegExp(phrase)}(?![\\p{L}\\p{N}])`;
+
+	return [...content.matchAll(new RegExp(wholePhrase, 'gu'))].length === 1;
+}
+
 /** An estimate from what is on the screen; the API makes the final choice of cards. */
 export function countReadyCards(
 	messages: CompactConversationMessage[],
@@ -47,15 +55,25 @@ export function countReadyCards(
 		message.sender === 'USER'
 			? (message.analysis?.mistakes ?? []).filter(
 					({ phrase, correctForm }) =>
-						phrase && correctForm && phrase !== correctForm && message.content.includes(phrase)
+						phrase?.trim() &&
+						correctForm?.trim() &&
+						phrase.trim() !== correctForm.trim() &&
+						occursOnce(message.content, phrase.trim())
 				)
 			: []
+	);
+	const aiMessages = messages.filter(({ sender }) => sender === 'AI');
+	/** A gap needs a sentence to cut the phrase out of. */
+	const phrases = collectPhrasesToUse(messages).filter(({ phrase, meaning, tip }) =>
+		[...(tip.exampleSentences ?? []), ...aiMessages.map(({ content }) => content)].some(
+			(sentence) => meaning.trim() && includesPhrase(sentence, phrase)
+		)
 	);
 	/** The other two types are made by the AI, so they do not use up any mistake or phrase. */
 	const completed = completedCards.filter(
 		({ type }) => type === 'FIX_MISTAKE' || type === 'FILL_GAP'
 	);
-	const ready = mistakes.length + collectPhrasesToUse(messages).length - completed.length;
+	const ready = mistakes.length + phrases.length - completed.length;
 
 	return Math.min(MAX_ROUND_CARDS, Math.max(0, ready));
 }

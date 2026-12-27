@@ -9,6 +9,9 @@ export function createConversationQuery(id?: string) {
 		queryFn: () => httpGetConversation(id ?? ''),
 		enabled: !!id,
 		staleTime: 0,
-		refetchOnMount: 'always'
+		refetchOnMount: 'always',
+		/** Fresh data restarts the open session, which would lose the draft and requests in progress. */
+		refetchOnWindowFocus: false,
+		refetchOnReconnect: false
 	}));
 }

@@ -22,7 +22,10 @@ Analysis/tips affordances on a message open the panel on the matching browse tab
   tab or when the panel is closed.
 - A chip is ticked while the phrase is in the draft and leaves the row once it has been sent.
 - A phrase answered correctly in a practice round comes first in the row until it is used in a message.
-- "Ways to continue" opens here from the button next to Send.
+- "Ways to continue" opens here from the button next to Send. Picking an idea adds it to the learner's
+  own text. Closing with X returns focus to that button.
+- Returning to the browser tab must not reload the open session: that would lose the draft and requests
+  in progress. Fresh data is loaded when the session is opened.
 
 ## Summary panel tabs
 
@@ -36,7 +39,8 @@ Analysis/tips affordances on a message open the panel on the matching browse tab
 ## Practice round
 
 - **Before:** "N cards ready" and one Start button, only from 3 cards; otherwise a friendly empty state.
-  N is an estimate from the loaded mistakes and phrases. A round never starts by itself and nothing
+  N is an estimate from the loaded mistakes and phrases; when the API finds too few cards (400), the
+  empty state replaces it until new messages, analysis or tips arrive. A round never starts by itself and nothing
   pops up over the chat.
 - **Card:** one try. Check, or Show answer (sends a blank answer), then the result, the correct or a
   natural version, short feedback and Next. Typed text survives an API error.
@@ -44,7 +48,8 @@ Analysis/tips affordances on a message open the panel on the matching browse tab
   adds it to the vocabulary; it is never saved automatically.
 - **Next round:** missed cards come first (`missedCardKeys`), correct ones are not repeated
   (`completedCardKeys`). `HALF_CORRECT` counts as missed.
-- **Focus** moves to the next field or button after each step, but never out of the chat when the
+- **Focus** moves to the next field or button after each step (to the heading on the end screen and the
+  empty state, so the result is read out), but never out of the chat when the
   learner has gone back to writing there.
 - **Resume:** the round, the results and the typed text are kept in IndexedDB per conversation. When the
   API no longer knows the game (404), the tab offers a new round.

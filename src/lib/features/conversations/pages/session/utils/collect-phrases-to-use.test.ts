@@ -78,12 +78,12 @@ describe('suggestPhrases', () => {
 	const suggest = (practicedPhrases: string[], usedPhrases: string[] = [], list = messages) =>
 		suggestPhrases(list, { practicedPhrases, usedPhrases }).map(({ phrase }) => phrase);
 
-	it('suggests three phrases, the practised one first', () => {
+	it('suggests three phrases, the practiced one first', () => {
 		expect(suggest([])).toEqual(['one', 'two', 'three']);
 		expect(suggest(['Four'])).toEqual(['four', 'one', 'two']);
 	});
 
-	it('stops suggesting a practised phrase once it has been used', () => {
+	it('stops suggesting a practiced phrase once it has been used', () => {
 		expect(suggest(['four'], ['four'])).toEqual(['one', 'two', 'three']);
 		expect(suggest(['four'], [], [...messages, userMessage('Four of us')])).not.toContain('four');
 	});

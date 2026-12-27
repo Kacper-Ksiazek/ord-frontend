@@ -10,16 +10,14 @@ export function usePracticePersistence() {
 	const practice = getPracticeContext();
 	const cacheKey = `conversations:practice:${getConversationContext().id}`;
 
-	let isRestored = $state(false);
-
 	void getIdbCacheValue<unknown>(cacheKey).then((saved) => {
-		if (saved && !practice.round) Object.assign(practice, readSavedPractice(saved));
+		if (saved) Object.assign(practice, readSavedPractice(saved));
 
-		isRestored = true;
+		practice.isRestored = true;
 	});
 
 	$effect(() => {
-		const progress = $state.snapshot(practice);
+		const { isRestored, ...progress } = $state.snapshot(practice);
 
 		if (isRestored) void setIdbCacheValue(cacheKey, progress, PRACTICE_TTL_MS);
 	});

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { PencilLine } from 'lucide-svelte';
+	import type { FailedAction } from '$conversations/pages/session/services/use-practice-round.svelte';
 	import type { PracticeResult } from '$conversations/pages/session/utils/practice-round';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import type { ConversationRoundCard, ConversationRoundCardType } from '$conversations/types';
@@ -20,7 +21,8 @@
 		total: number;
 		answer?: string;
 		isChecking?: boolean;
-		hasFailed?: boolean;
+		/** The request to repeat after an API error. */
+		failedAction?: FailedAction | null;
 		/** A blank answer asks for the correct one. */
 		onSubmit: (answer: string) => void;
 		onNext: () => void;
@@ -33,7 +35,7 @@
 		total,
 		answer = $bindable(''),
 		isChecking = false,
-		hasFailed = false,
+		failedAction = null,
 		onSubmit,
 		onNext
 	}: Props = $props();
@@ -48,7 +50,9 @@
 	/** The API rejects longer answers. */
 	const MAX_ANSWER_LENGTH = 1000;
 
-	const promptId = $props.id();
+	const id = $props.id();
+	const promptId = `${id}-prompt`;
+	const titleId = `${id}-title`;
 	const isSentence = $derived(card.type === 'SAY_IT_BETTER' || card.type === 'SAME_RULE');
 	const answerLabel = $derived(m['features.conversation.session.summary.practice.card.answer']());
 
@@ -73,6 +77,7 @@
 	<SectionHeader
 		icon={PencilLine}
 		level="h3"
+		{titleId}
 		title={TITLES[card.type]()}
 		subtitle={m['features.conversation.session.summary.practice.card.position']({
 			position,
@@ -83,14 +88,14 @@
 	<CardPrompt {card} id={promptId} />
 
 	{#if !result}
-		<div data-autofocus>
+		<div data-autofocus={failedAction === 'show-answer' ? undefined : ''}>
 			{#if isSentence}
 				<AutoHeightTextarea
 					formField
 					minRows={2}
 					maxLength={MAX_ANSWER_LENGTH}
 					ariaLabel={answerLabel}
-					ariaDescribedBy={promptId}
+					ariaDescribedBy="{titleId} {promptId}"
 					disabled={isChecking}
 					dataTestId={E2E_TEST_IDS.session.practiceAnswer}
 					bind:value={answer}
@@ -105,7 +110,7 @@
 				>
 					<Input
 						ariaLabel={answerLabel}
-						ariaDescribedBy={promptId}
+						ariaDescribedBy="{titleId} {promptId}"
 						disabled={isChecking}
 						dataTestId={E2E_TEST_IDS.session.practiceAnswer}
 						bind:value={answer}
@@ -114,9 +119,11 @@
 			{/if}
 		</div>
 
-		{#if hasFailed}
+		{#if failedAction}
 			<p class="text-sm text-danger" role="alert">
-				{m['features.conversation.session.summary.practice.card.failed']()}
+				{failedAction === 'check'
+					? m['features.conversation.session.summary.practice.card.failed']()
+					: m['features.conversation.session.summary.practice.card.show_answer_failed']()}
 			</p>
 		{/if}
 
@@ -130,21 +137,23 @@
 			>
 				{#if isChecking}
 					{m['features.conversation.session.summary.practice.card.checking']()}
-				{:else if hasFailed}
+				{:else if failedAction === 'check'}
 					{m['features.conversation.session.summary.practice.card.try_again']()}
 				{:else}
 					{m['features.conversation.session.summary.practice.card.check']()}
 				{/if}
 			</Button>
-			<Button
-				type="OUTLINED"
-				variant="TEXT"
-				disabled={isChecking}
-				dataTestId={E2E_TEST_IDS.session.practiceShowAnswer}
-				onClick={() => onSubmit('')}
-			>
-				{m['features.conversation.session.summary.practice.card.show_answer']()}
-			</Button>
+			<div data-autofocus={failedAction === 'show-answer' ? '' : undefined}>
+				<Button
+					type="OUTLINED"
+					variant="TEXT"
+					disabled={isChecking}
+					dataTestId={E2E_TEST_IDS.session.practiceShowAnswer}
+					onClick={() => onSubmit('')}
+				>
+					{m['features.conversation.session.summary.practice.card.show_answer']()}
+				</Button>
+			</div>
 		</div>
 	{/if}
 

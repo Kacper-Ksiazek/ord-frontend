@@ -11,14 +11,14 @@
 		readyCount: number;
 		notice: PracticeNotice | null;
 		isStarting: boolean;
+		isRestored: boolean;
 		onStart: () => void;
 	}
 
-	const { readyCount, notice, isStarting, onStart }: Props = $props();
+	const { readyCount, notice, isStarting, isRestored, onStart }: Props = $props();
 
 	const NOTICES = {
 		'start-failed': m['features.conversation.session.summary.practice.start.failed'],
-		'not-enough-cards': m['features.conversation.session.summary.practice.start.not_enough'],
 		'round-expired': m['features.conversation.session.summary.practice.start.expired']
 	} satisfies Record<PracticeNotice, () => string>;
 
@@ -49,7 +49,7 @@
 			<Button
 				type="FILLED"
 				variant="PRIMARY"
-				disabled={isStarting}
+				disabled={isStarting || !isRestored}
 				dataTestId={E2E_TEST_IDS.session.practiceStartButton}
 				onClick={onStart}
 			>

@@ -51,6 +51,12 @@
 		/>
 	</div>
 
+	<p class="sr-only" role="status">
+		{#if !isLoading && !hasFailed}
+			{m['features.conversation.session.composer.suggestions.loaded']({ count: replies.length })}
+		{/if}
+	</p>
+
 	{#if isLoading}
 		<div class="flex flex-col" aria-hidden="true">
 			{#each { length: SKELETON_ROWS }, index (index)}

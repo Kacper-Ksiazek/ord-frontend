@@ -13,7 +13,8 @@
 			"reload": "Pokaż inne pomysły",
 			"close": "Zamknij podpowiedzi",
 			"failed": "Nie udało się wczytać pomysłów.",
-			"retry": "Spróbuj ponownie"
+			"retry": "Spróbuj ponownie",
+			"loaded": "Gotowe pomysły: {count}"
 		},
 		"words": {
 			"title": "Słowa do użycia",
@@ -58,10 +59,9 @@
 				"description": "Krótka runda z tej rozmowy, po jednej karcie.",
 				"start": "Zacznij",
 				"preparing": "Przygotowuję...",
-				"empty_title": "Na razie nie ma czego ćwiczyć",
+				"empty_title": "Na razie jest za mało materiału do ćwiczeń",
 				"empty": "Rozmawiaj dalej. Po kilku wiadomościach pojawi się tu krótka runda.",
 				"failed": "Nie udało się zacząć rundy. Spróbuj ponownie.",
-				"not_enough": "Jest jeszcze za mało do ćwiczenia. Najpierw wyślij kilka wiadomości.",
 				"expired": "Tamta runda nie jest już dostępna."
 			},
 			"card": {
@@ -69,7 +69,7 @@
 				"fix_mistake": "Popraw zaznaczony fragment",
 				"fill_gap": "Uzupełnij lukę",
 				"say_it_better": "Powiedz to naturalniej",
-				"same_rule": "Napisz jedno zdanie z tą zasadą",
+				"same_rule": "Napisz jedno zdanie z użyciem tej zasady",
 				"rule": "Zasada: {rule}",
 				"meaning": "Znaczenie: {meaning}",
 				"gap": "luka",
@@ -80,7 +80,8 @@
 				"failed": "Nie udało się sprawdzić odpowiedzi. Twój tekst został zachowany.",
 				"try_again": "Spróbuj ponownie",
 				"next": "Dalej",
-				"see_result": "Zobacz wynik"
+				"see_result": "Zobacz wynik",
+				"show_answer_failed": "Nie udało się pokazać odpowiedzi. Naciśnij „Pokaż odpowiedź” jeszcze raz."
 			},
 			"result": {
 				"correct": "Dobrze.",
