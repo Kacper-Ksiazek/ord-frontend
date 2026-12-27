@@ -13,7 +13,6 @@
 	import { E2E_TEST_IDS } from '$games/testing/test-ids';
 	import { Button } from '$lib/components/buttons/button';
 	import { Pill } from '$lib/components/data-display';
-	import { Panel } from '$lib/components/layout';
 	import * as m from '$lib/paraglide/messages.js';
 	import { formatTime } from '$lib/utils/format-time';
 
@@ -31,10 +30,10 @@
 	const gradeLabel = $derived(getGameGradeLabel(result.grade));
 </script>
 
-<div class="flex flex-col gap-8" data-testid={E2E_TEST_IDS.shell.result}>
-	<Panel padding="lg" aria-labelledby="game-result-title">
-		<div class="flex flex-wrap items-end justify-between gap-4">
-			<div class="flex min-w-0 flex-col gap-1">
+<div class="mx-auto flex w-full max-w-3xl flex-col gap-12" data-testid={E2E_TEST_IDS.shell.result}>
+	<section aria-labelledby="game-result-title">
+		<div class="flex flex-col items-center gap-6 py-4 text-center">
+			<div class="flex min-w-0 flex-col items-center gap-2">
 				<h2
 					id="game-result-title"
 					tabindex="-1"
@@ -44,8 +43,8 @@
 					{m['features.games.shared.result.title']()}
 				</h2>
 
-				<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-					<p class="heading-3 tabular-nums" data-testid={E2E_TEST_IDS.shell.score}>
+				<div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+					<p class="heading-2 tabular-nums" data-testid={E2E_TEST_IDS.shell.score}>
 						{m['features.games.shared.result.score']({
 							score: result.score,
 							maxScore: result.maxScore
@@ -61,7 +60,7 @@
 				</p>
 			</div>
 
-			<div class="flex flex-wrap items-center gap-2">
+			<div class="flex flex-wrap items-center justify-center gap-2">
 				<Button
 					type="OUTLINED"
 					variant="TEXT"
@@ -76,7 +75,7 @@
 				</Button>
 			</div>
 		</div>
-	</Panel>
+	</section>
 
 	<section
 		class="flex flex-col gap-4"

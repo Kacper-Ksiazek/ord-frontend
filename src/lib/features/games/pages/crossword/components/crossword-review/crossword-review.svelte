@@ -6,7 +6,6 @@
 	} from '$games/types';
 	import { AnswerOutcomePill } from '$games/shared/components/answer-outcome-pill';
 	import { CROSSWORD_TEST_IDS } from '$games/testing/crossword.test-ids';
-	import { Panel } from '$lib/components/layout';
 	import * as m from '$lib/paraglide/messages.js';
 	import { buildCrosswordLayout, type CrosswordWord } from '../../utils/build-crossword-layout';
 	import { getCrosswordWordLabel } from '../../utils/get-crossword-word-label';
@@ -42,18 +41,16 @@
 {/snippet}
 
 <div class="flex flex-col gap-4">
-	<Panel class="py-2">
+	<div class="border-b border-line-subtle pb-4">
 		{@render reviewedWord({ word: layout.finalWord, answer: answers.finalWord })}
-	</Panel>
+	</div>
 
-	<Panel class="py-2">
-		<ul class="flex flex-col divide-y divide-line-subtle">
-			{#each layout.words as word (word.id)}
-				{@const answer = answersById.get(word.id)}
-				{#if answer}
-					<li>{@render reviewedWord({ word, answer })}</li>
-				{/if}
-			{/each}
-		</ul>
-	</Panel>
+	<ul class="flex flex-col divide-y divide-line-subtle">
+		{#each layout.words as word (word.id)}
+			{@const answer = answersById.get(word.id)}
+			{#if answer}
+				<li>{@render reviewedWord({ word, answer })}</li>
+			{/if}
+		{/each}
+	</ul>
 </div>

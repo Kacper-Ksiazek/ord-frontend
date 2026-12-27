@@ -19,7 +19,7 @@
 </script>
 
 <section
-	class="flex items-center gap-2 rounded-control border border-line bg-surface p-2 shadow-raised"
+	class="flex items-center gap-2 border-y border-line bg-canvas py-2"
 	aria-label={m['features.games.crossword.current_clue']()}
 >
 	<IconButton
@@ -32,7 +32,7 @@
 	/>
 
 	<p
-		class="min-w-0 flex-1 text-sm leading-snug text-ink"
+		class="min-w-0 flex-1 text-center text-base text-balance leading-snug text-ink"
 		aria-live="polite"
 		data-testid={CROSSWORD_TEST_IDS.currentClue}
 	>

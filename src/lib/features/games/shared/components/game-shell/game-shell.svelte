@@ -29,7 +29,7 @@ file for every state):
 - The game owns its answers as local state in `play` and calls `finish(answers)` once. While the API
   checks them the board is hidden, not destroyed; after a failure it is back as the player left it.
 - "Play again" mounts `play` anew, so there is nothing to reset.
-- Do not render a timer, a leave button, a page title or request errors in the game.
+- Do not render a timer, a leave button, a title or request errors in the game.
 -->
 <script lang="ts" generics="TGame extends StartedGame, TAnswers, TReviewed">
 	import type { StartedGame } from '$games/types';
@@ -47,20 +47,25 @@ file for every state):
 	import { parseGameDifficulty } from '$games/shared/utils/parse-game-difficulty';
 	import { E2E_TEST_IDS } from '$games/testing/test-ids';
 	import { Button } from '$lib/components/buttons/button';
-	import { PageHeader } from '$lib/components/layout';
-	import { Breadcrumb } from '$lib/components/navigation/breadcrumb';
 	import { Alert } from '$lib/components/utils/alert';
 	import ContentCard from '$lib/components/utils/content-card.svelte';
 	import { PageContentContainer } from '$lib/components/utils/page-content-container';
 	import * as m from '$lib/paraglide/messages.js';
+	import { cn } from '$lib/utils/cn';
 	import { formatTime } from '$lib/utils/format-time';
 	import { GameConfirmDialog } from '../game-confirm-dialog';
 	import GameFailure from './components/game-failure.svelte';
 	import GameLoading from './components/game-loading.svelte';
 	import GameResult from './components/game-result.svelte';
 
-	let { type, startGame, finishGame, play, review }: GameShellProps<TGame, TAnswers, TReviewed> =
-		$props();
+	let {
+		type,
+		isWide = false,
+		startGame,
+		finishGame,
+		play,
+		review
+	}: GameShellProps<TGame, TAnswers, TReviewed> = $props();
 
 	const cancelMutation = createCancelGameMutation();
 	const session = new GameSession<TGame, TAnswers, TReviewed>({
@@ -74,6 +79,10 @@ file for every state):
 
 	const info = $derived(GAMES[type]);
 	const difficulty = $derived(parseGameDifficulty(page.url.searchParams.get('difficulty')));
+
+	const isRunning = $derived(
+		session.phase === 'STARTING' || session.phase === 'PLAYING' || session.phase === 'FINISHING'
+	);
 
 	function start() {
 		leaveTarget = null;
@@ -113,48 +122,40 @@ file for every state):
 	<title>{info.title()}</title>
 </svelte:head>
 
-<PageContentContainer>
-	<ContentCard data-testid={E2E_TEST_IDS.shell.page}>
-		<div class="flex flex-col gap-6 pb-6">
-			<Breadcrumb
-				crumbs={[
-					{ label: m['features.conversation.create.form.breadcrumb.home'](), href: '/' },
-					{ label: m['features.games.challenges.title'](), href: CHALLENGES_PATH },
-					{ label: info.title() }
-				]}
-			/>
+<PageContentContainer class="py-3 md:py-4">
+	<ContentCard class={cn(!isWide && 'mx-auto max-w-3xl')} data-testid={E2E_TEST_IDS.shell.page}>
+		<!-- The player has just picked the game, so its name is only for screen readers. -->
+		<h1 class="sr-only" data-testid={E2E_TEST_IDS.shell.heading}>
+			{info.title()}, {getGameDifficultyLabel(difficulty)}
+		</h1>
 
-			<PageHeader
-				icon={info.icon}
-				title={info.title()}
-				subtitle={getGameDifficultyLabel(difficulty)}
-				headingTestId={E2E_TEST_IDS.shell.heading}
-			>
-				{#snippet actions()}
-					{#if session.phase === 'PLAYING'}
-						<span
-							role="timer"
-							aria-label={m['features.games.shared.timer_label']()}
-							class="flex items-center gap-1.5 text-sm text-ink-muted tabular-nums"
-							data-testid={E2E_TEST_IDS.shell.timer}
-						>
-							<Timer class="size-4 shrink-0" aria-hidden="true" />
-							{formatTime(session.timer.elapsedSeconds)}
-						</span>
+		<!-- The result and the error screens have their own way back to the list. -->
+		{#if isRunning}
+			<div class="grid min-h-10 grid-cols-[1fr_auto_1fr] items-center gap-2 pb-4">
+				{#if session.phase === 'PLAYING'}
+					<span
+						role="timer"
+						aria-label={m['features.games.shared.timer_label']()}
+						class="col-start-2 flex items-center gap-2 text-2xl font-semibold text-ink tabular-nums"
+						data-testid={E2E_TEST_IDS.shell.timer}
+					>
+						<Timer class="size-5 shrink-0 text-ink-muted" aria-hidden="true" />
+						{formatTime(session.timer.elapsedSeconds)}
+					</span>
+				{/if}
 
-						<Button
-							type="OUTLINED"
-							variant="TEXT"
-							href={CHALLENGES_PATH}
-							dataTestId={E2E_TEST_IDS.shell.leave}
-						>
-							<LogOut class="size-4 shrink-0" aria-hidden="true" />
-							{m['features.games.shared.leave']()}
-						</Button>
-					{/if}
-				{/snippet}
-			</PageHeader>
-		</div>
+				<Button
+					type="OUTLINED"
+					variant="TEXT"
+					class="col-start-3 justify-self-end whitespace-nowrap"
+					href={CHALLENGES_PATH}
+					dataTestId={E2E_TEST_IDS.shell.leave}
+				>
+					<LogOut class="size-4 shrink-0" aria-hidden="true" />
+					{m['features.games.shared.leave']()}
+				</Button>
+			</div>
+		{/if}
 
 		{#if session.phase === 'STARTING'}
 			<GameLoading

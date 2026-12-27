@@ -7,7 +7,6 @@
 	import { Button } from '$lib/components/buttons/button';
 	import { ProgressBar } from '$lib/components/data-display';
 	import { AutoHeightTextarea } from '$lib/components/forms/auto-height-textarea';
-	import { Panel } from '$lib/components/layout';
 	import * as m from '$lib/paraglide/messages.js';
 	import { cn } from '$lib/utils/cn';
 	import { containsWord } from '../../utils/contains-word';
@@ -64,7 +63,7 @@
 	}
 </script>
 
-<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-10 sm:gap-16">
 	<div class="flex flex-col gap-2">
 		<p class="caption tabular-nums" data-testid={SENTENCES_WRITING_TEST_IDS.progress}>
 			{progressLabel}
@@ -72,27 +71,24 @@
 		<ProgressBar size="sm" value={currentIndex + 1} max={topics.length} label={progressLabel} />
 	</div>
 
-	<Panel padding="lg">
-		<h2 class="heading-5 break-words">{topic.topic}</h2>
+	<section class="flex flex-col gap-8">
+		<h2 class="heading-4 mx-auto max-w-xl text-center break-words text-balance">{topic.topic}</h2>
 
-		<div>
+		<div class="text-center">
 			<p class="text-sm text-ink-muted">{m['features.games.sentences-writing.word_label']()}</p>
-			<p class="heading-3 break-words" data-testid={SENTENCES_WRITING_TEST_IDS.word}>
+			<p class="heading-5 break-words" data-testid={SENTENCES_WRITING_TEST_IDS.word}>
 				{topic.word}
 			</p>
 		</div>
 
 		<div class="flex flex-col gap-2">
-			<!-- The field carries its own full name, which also tells the topic and the word. -->
-			<p class="text-sm font-medium text-ink" aria-hidden="true">
-				{m['features.games.sentences-writing.text_label']()}
-			</p>
-
 			{#key topic.id}
 				<AutoHeightTextarea
 					bind:this={textField}
 					bind:value={() => text, (value) => (drafts[topic.id] = value)}
 					formField
+					className="rounded-none border-0 border-b-2 bg-transparent px-0 hover:bg-transparent focus-within:border-ink focus-within:ring-0"
+					textareaClass="text-xl leading-relaxed"
 					minRows={3}
 					maxRows={12}
 					maxLength={MAX_LENGTH}
@@ -128,10 +124,15 @@
 				{/if}
 			</div>
 		</div>
-	</Panel>
+	</section>
 
 	<div>
-		<div class={cn('flex flex-wrap items-center gap-x-3 gap-y-2', showsEmptyTopics && 'mb-4')}>
+		<div
+			class={cn(
+				'flex flex-wrap items-center justify-center gap-x-3 gap-y-2',
+				showsEmptyTopics && 'mb-4'
+			)}
+		>
 			<p
 				role="status"
 				class="text-sm text-ink-body tabular-nums"
@@ -155,7 +156,7 @@
 		</div>
 
 		<!-- On phones the primary action takes its own full-width row above Previous. -->
-		<div class="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
+		<div class="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-center">
 			{#if currentIndex > 0}
 				<Button
 					type="OUTLINED"
@@ -170,7 +171,7 @@
 
 			{#if isLastTopic}
 				<Button
-					class="w-full sm:ml-auto sm:w-auto sm:min-w-32"
+					class="w-full sm:w-auto sm:min-w-32"
 					onClick={requestFinish}
 					dataTestId={SENTENCES_WRITING_TEST_IDS.finish}
 				>
@@ -178,7 +179,7 @@
 				</Button>
 			{:else}
 				<Button
-					class="w-full sm:ml-auto sm:w-auto sm:min-w-32"
+					class="w-full sm:w-auto sm:min-w-32"
 					onClick={() => goTo(currentIndex + 1)}
 					dataTestId={SENTENCES_WRITING_TEST_IDS.next}
 				>

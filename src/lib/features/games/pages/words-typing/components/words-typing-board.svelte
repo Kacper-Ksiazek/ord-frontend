@@ -6,11 +6,9 @@
 	import { WORDS_TYPING_TEST_IDS } from '$games/testing/words-typing.test-ids';
 	import { Button } from '$lib/components/buttons/button';
 	import { ProgressBar } from '$lib/components/data-display';
-	import { Input } from '$lib/components/forms/input';
-	import { Panel } from '$lib/components/layout';
 	import * as m from '$lib/paraglide/messages.js';
 	import { WordsTypingState } from '../state/words-typing-state.svelte';
-	import WordPattern from './word-pattern.svelte';
+	import WordSlotsInput from './word-slots-input.svelte';
 
 	interface Props {
 		questions: WordsTypingQuestion[];
@@ -72,15 +70,18 @@
 </script>
 
 {#if game.isConfirmingFinish}
-	<Panel padding="lg" dataTestId={WORDS_TYPING_TEST_IDS.unanswered}>
+	<section
+		class="flex flex-col items-center gap-6 pt-4 text-center sm:pt-10"
+		data-testid={WORDS_TYPING_TEST_IDS.unanswered}
+	>
 		<div tabindex="-1" class="flex flex-col gap-1 outline-none" {@attach focusOnMount}>
-			<h2 class="heading-6 tabular-nums">
+			<h2 class="heading-4 tabular-nums">
 				{m['features.games.words-typing.unanswered.title']({ count: game.unansweredCount })}
 			</h2>
 			<p class="body-small">{m['features.games.words-typing.unanswered.description']()}</p>
 		</div>
 
-		<div class="flex flex-wrap items-center gap-2">
+		<div class="flex flex-wrap items-center justify-center gap-2">
 			<Button
 				onClick={() => game.goToFirstUnanswered()}
 				dataTestId={WORDS_TYPING_TEST_IDS.answerMissing}
@@ -96,9 +97,9 @@
 				{m['features.games.words-typing.unanswered.finish']()}
 			</Button>
 		</div>
-	</Panel>
+	</section>
 {:else}
-	<Panel padding="lg">
+	<section class="flex flex-col gap-10 sm:gap-16">
 		<div class="flex flex-col gap-2">
 			<p class="caption tabular-nums" data-testid={WORDS_TYPING_TEST_IDS.progress}>
 				{progressLabel}
@@ -115,7 +116,7 @@
 		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 		<form
 			bind:this={form}
-			class="flex flex-col gap-5"
+			class="flex flex-col items-center gap-10"
 			autocomplete="off"
 			autocapitalize="off"
 			autocorrect="off"
@@ -124,21 +125,15 @@
 			onsubmit={handleSubmit}
 			{@attach focusInput}
 		>
-			<div class="flex flex-col gap-4" aria-live="polite" aria-atomic="true">
-				<h2 class="heading-5 break-words" data-testid={WORDS_TYPING_TEST_IDS.clue}>
+			<div class="max-w-xl text-center" aria-live="polite" aria-atomic="true">
+				<h2 class="heading-4 break-words text-balance" data-testid={WORDS_TYPING_TEST_IDS.clue}>
 					{game.question.clue}
 				</h2>
-				{#if game.question.word}
-					<WordPattern word={game.question.word} />
-				{/if}
 			</div>
 
-			<label class="flex flex-col gap-2">
-				<span class="label">{m['features.games.words-typing.answer_label']()}</span>
-				<Input bind:value={game.typed} dataTestId={WORDS_TYPING_TEST_IDS.input} />
-			</label>
+			<WordSlotsInput word={game.question.word} bind:value={game.typed} />
 
-			<div class="flex flex-wrap items-center justify-between gap-2">
+			<div class="flex flex-wrap items-center justify-center gap-2">
 				<Button
 					type="OUTLINED"
 					variant="TEXT"
@@ -154,5 +149,5 @@
 				</Button>
 			</div>
 		</form>
-	</Panel>
+	</section>
 {/if}

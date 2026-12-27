@@ -16,6 +16,8 @@ export interface GamePlayContext<TGame, TAnswers> {
 
 export interface GameShellProps<TGame extends StartedGame, TAnswers, TReviewed> {
 	type: GameType;
+	/** For a game that needs the whole page width, e.g. a board next to its clues */
+	isWide?: boolean;
 	/** `mutateAsync` of the game's start mutation */
 	startGame: (body: StartGameRequest) => Promise<TGame>;
 	/** `mutateAsync` of the game's finish mutation */

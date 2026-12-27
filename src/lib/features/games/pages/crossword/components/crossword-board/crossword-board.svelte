@@ -77,7 +77,7 @@ mouse it sticks to the top. Every cell keeps clear of it when it scrolls into vi
 	{@attach trackVisibleViewport}
 >
 	<div
-		class="sticky bottom-[calc(var(--covered-bottom,0px)+0.5rem)] z-20 order-last pointer-fine:md:top-2 pointer-fine:md:bottom-auto pointer-fine:md:order-first"
+		class="sticky bottom-[var(--covered-bottom,0px)] z-20 order-last pointer-fine:md:top-0 pointer-fine:md:bottom-auto pointer-fine:md:order-first"
 		bind:clientHeight={currentClueHeight}
 	>
 		<CrosswordCurrentClue {crossword} />

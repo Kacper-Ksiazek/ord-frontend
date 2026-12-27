@@ -13,6 +13,7 @@
 
 <GameShell
 	type="CROSSWORD"
+	isWide
 	startGame={startMutation.mutateAsync}
 	finishGame={finishMutation.mutateAsync}
 >

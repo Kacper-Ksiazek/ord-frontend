@@ -1,9 +1,8 @@
 <script lang="ts">
 	import type { ReviewedSentence } from '$games/types';
-	import { Check, Lightbulb, X } from 'lucide-svelte';
+	import { Check, X } from 'lucide-svelte';
 	import { SENTENCES_WRITING_TEST_IDS } from '$games/testing/sentences-writing.test-ids';
 	import { Pill } from '$lib/components/data-display';
-	import { Panel } from '$lib/components/layout';
 	import { getScoreColorClasses } from '$lib/components/scores/constants/score-colors';
 	import * as m from '$lib/paraglide/messages.js';
 	import { cn } from '$lib/utils/cn';
@@ -34,7 +33,7 @@
 	]);
 </script>
 
-<Panel as="article" dataTestId={SENTENCES_WRITING_TEST_IDS.reviewedTopic}>
+<article class="flex flex-col gap-5" data-testid={SENTENCES_WRITING_TEST_IDS.reviewedTopic}>
 	<header class="flex flex-col gap-1">
 		<div class="flex flex-wrap items-baseline justify-between gap-x-4">
 			<h3 class="heading-5 min-w-0 break-words">{reviewed.word}</h3>
@@ -49,7 +48,7 @@
 	</header>
 
 	<div class="flex flex-col items-start gap-2">
-		<h4 class="text-sm font-medium text-ink">
+		<h4 class="text-sm text-ink-muted">
 			{m['features.games.sentences-writing.text_label']()}
 		</h4>
 
@@ -73,9 +72,8 @@
 	</div>
 
 	{#if reviewed.suggestedCorrectAnswer}
-		<div class="flex flex-col gap-1 rounded-control bg-accent-soft p-4">
-			<h4 class="flex items-center gap-2 text-sm font-medium text-ink">
-				<Lightbulb class="size-4 shrink-0" aria-hidden="true" />
+		<div class="flex flex-col gap-1">
+			<h4 class="text-sm text-ink-muted">
 				{m['features.games.sentences-writing.review.better_text']()}
 			</h4>
 			<p
@@ -88,7 +86,7 @@
 	{/if}
 
 	{#if answer}
-		<dl class="grid gap-3 border-t border-line-subtle pt-4 sm:grid-cols-3 sm:gap-6">
+		<dl class="grid gap-3 sm:grid-cols-3 sm:gap-6">
 			{#each criteria as { label, score, comment } (label)}
 				<div class="grid grid-cols-[1fr_auto] content-start gap-x-2 text-sm">
 					<dt class="font-medium text-ink">{label}</dt>
@@ -102,4 +100,4 @@
 			{/each}
 		</dl>
 	{/if}
-</Panel>
+</article>

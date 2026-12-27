@@ -78,7 +78,7 @@ Covers: `src/app.css`, `$lib/styles`, `$lib/components`, new screens, Storybook 
 
 - [x] Foundation rules (7 files under `design/foundation/`, incl. `visual-language.md`, `motion.md`)
 - [x] Pattern rules (`design/patterns/` + `design/patterns/states/` incl. toasts)
-- [x] Feature UX (`design/features/conversation-coach-surfaces.md`)
+- [x] Feature UX (`design/features/conversation-coach-surfaces.md`, `design/features/games.md`)
 - [ ] UI consistency migration to the landing v2 language (`_audits/2026-12-19-ui-consistency-audit.md`)
 
 ### api-design/ — API client & data fetching

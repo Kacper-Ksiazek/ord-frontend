@@ -38,7 +38,7 @@
 						onclick={() => select(word)}
 						class={cn(
 							'flex w-full items-start gap-2 rounded-control border border-transparent px-2 py-1.5 text-left text-sm leading-snug text-ink-body transition-colors hover:bg-accent-soft',
-							isActive && 'border-ink-muted bg-accent-soft text-ink'
+							isActive && 'bg-accent-soft text-ink'
 						)}
 						data-testid={CROSSWORD_TEST_IDS.clue(word.id)}
 					>

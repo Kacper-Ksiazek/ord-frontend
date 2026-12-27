@@ -5,7 +5,6 @@
 		SentencesWritingTopic
 	} from '$games/types';
 	import { SENTENCES_WRITING_TEST_IDS } from '$games/testing/sentences-writing.test-ids';
-	import { Panel } from '$lib/components/layout';
 	import * as m from '$lib/paraglide/messages.js';
 	import ReviewedTopic from './components/reviewed-topic.svelte';
 
@@ -24,15 +23,15 @@
 	);
 </script>
 
-<ol class="flex flex-col gap-4">
+<ol class="flex flex-col divide-y divide-line-subtle">
 	{#each topics as topic (topic.id)}
 		{@const reviewed = reviewsById.get(topic.id)}
-		<li>
+		<li class="py-8 first:pt-0">
 			{#if reviewed}
 				<ReviewedTopic {reviewed} answer={answers[topic.id]} />
 			{:else}
 				<!-- The AI may leave a topic out; the learner's text must not disappear with it. -->
-				<Panel as="article" dataTestId={SENTENCES_WRITING_TEST_IDS.reviewedTopic}>
+				<article class="flex flex-col gap-5" data-testid={SENTENCES_WRITING_TEST_IDS.reviewedTopic}>
 					<header class="flex flex-col gap-1">
 						<h3 class="heading-5 break-words">{topic.word}</h3>
 						<p class="text-sm break-words text-ink-muted">{topic.topic}</p>
@@ -43,7 +42,7 @@
 					<p class="body-small text-ink-muted">
 						{m['features.games.sentences-writing.review.not_reviewed']()}
 					</p>
-				</Panel>
+				</article>
 			{/if}
 		</li>
 	{/each}

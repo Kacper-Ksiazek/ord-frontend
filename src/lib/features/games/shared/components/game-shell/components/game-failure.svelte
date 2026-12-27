@@ -4,7 +4,6 @@
 	import { CHALLENGES_PATH } from '$games/shared/constants/games';
 	import { getGameErrorKind } from '$games/shared/utils/get-game-error-kind';
 	import { E2E_TEST_IDS } from '$games/testing/test-ids';
-	import { Panel } from '$lib/components/layout';
 	import { StatusPanel } from '$lib/components/utils/status-panel';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -33,7 +32,7 @@
 	});
 </script>
 
-<Panel padding="none" role="alert">
+<div role="alert">
 	{#if kind === 'NOT_ENOUGH_WORDS'}
 		<div data-testid={E2E_TEST_IDS.shell.notEnoughWords}>
 			<StatusPanel
@@ -76,4 +75,4 @@
 			/>
 		</div>
 	{/if}
-</Panel>
+</div>
