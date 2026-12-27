@@ -145,7 +145,10 @@ function toGiven(letter: string): string | null {
 }
 
 function describeLengths(maskedWord: string): string {
-	return maskedWord.replace(/[^\s'’_-]+/g, (part) => String(part.length)).replace(/\s+/g, ', ');
+	return maskedWord
+		.replace(/[?!.,…]/g, '')
+		.replace(/[^\s'’_-]+/g, (part) => String(part.length))
+		.replace(/\s+/g, ', ');
 }
 
 function compareWords(a: CrosswordWord, b: CrosswordWord): number {

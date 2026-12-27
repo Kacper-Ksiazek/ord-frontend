@@ -84,6 +84,16 @@ describe('buildCrosswordLayout', () => {
 	});
 
 	describe('edge cases', () => {
+		it('should not count punctuation as a letter', () => {
+			const { getWord } = setup(
+				createCrosswordInstruction('*', 'First letter', [
+					{ word: '****** **?', clue: 'A question', x: 0, y: 0, direction: 'HORIZONTAL' }
+				])
+			);
+
+			expect(getWord('w0').lengths).toBe('6, 2');
+		});
+
 		it('should show a crossing letter that only one of the words reveals', () => {
 			const { getCell } = setup(
 				createCrosswordInstruction('*', 'First letter', [
