@@ -42,7 +42,7 @@ file for every state):
 	import { createCancelGameMutation } from '$games/api-client';
 	import { CHALLENGES_PATH, GAMES } from '$games/shared/constants/games';
 	import { GameSession } from '$games/shared/state/game-session.svelte';
-	import { focusOnMount } from '$games/shared/utils/focus-on-mount';
+	import { focusOnMount, focusOnMountUnlessTaken } from '$games/shared/utils/focus-on-mount';
 	import { getGameDifficultyLabel } from '$games/shared/utils/get-game-labels';
 	import { parseGameDifficulty } from '$games/shared/utils/parse-game-difficulty';
 	import { E2E_TEST_IDS } from '$games/testing/test-ids';
@@ -54,10 +54,10 @@ file for every state):
 	import { PageContentContainer } from '$lib/components/utils/page-content-container';
 	import * as m from '$lib/paraglide/messages.js';
 	import { formatTime } from '$lib/utils/format-time';
+	import { GameConfirmDialog } from '../game-confirm-dialog';
 	import GameFailure from './components/game-failure.svelte';
 	import GameLoading from './components/game-loading.svelte';
 	import GameResult from './components/game-result.svelte';
-	import LeaveGameDialog from './components/leave-game-dialog.svelte';
 
 	let { type, startGame, finishGame, play, review }: GameShellProps<TGame, TAnswers, TReviewed> =
 		$props();
@@ -76,6 +76,7 @@ file for every state):
 	const difficulty = $derived(parseGameDifficulty(page.url.searchParams.get('difficulty')));
 
 	function start() {
+		leaveTarget = null;
 		void session.start({
 			difficulty,
 			language: authStore.user?.selectedLearningLanguage ?? 'ENGLISH'
@@ -87,7 +88,8 @@ file for every state):
 
 		leaveTarget = null;
 		session.leave();
-		void goto(target);
+		// Without its own history entry the game cannot be reopened with Back, which would start a new one.
+		void goto(target, { replace: true });
 	}
 
 	beforeNavigate((navigation) => {
@@ -179,7 +181,15 @@ file for every state):
 			{/if}
 
 			<!-- Hidden instead of removed, so the answers survive a failed finish. -->
-			<div hidden={session.phase === 'FINISHING'} data-testid={E2E_TEST_IDS.shell.play}>
+			<div
+				hidden={session.phase === 'FINISHING'}
+				role="group"
+				aria-label={info.title()}
+				tabindex="-1"
+				class="outline-none"
+				data-testid={E2E_TEST_IDS.shell.play}
+				{@attach focusOnMountUnlessTaken}
+			>
 				{@render play({ game: session.game, finish: (answers) => session.finish(answers) })}
 
 				{#if session.error}
@@ -197,8 +207,20 @@ file for every state):
 	</ContentCard>
 </PageContentContainer>
 
-<LeaveGameDialog
-	open={leaveTarget !== null}
+<!-- Closes by itself when the check ends while it is open: the result is safe to leave. -->
+<GameConfirmDialog
+	open={leaveTarget !== null && session.hasUnsavedProgress}
+	title={m['features.games.shared.leave_confirm.title']()}
+	description={session.phase === 'FINISHING'
+		? m['features.games.shared.leave_confirm.checking_description']()
+		: m['features.games.shared.leave_confirm.description']()}
+	confirmLabel={m['features.games.shared.leave_confirm.confirm']()}
+	isDestructive
 	onStay={() => (leaveTarget = null)}
-	onLeave={confirmLeave}
+	onConfirm={confirmLeave}
+	testIds={{
+		dialog: E2E_TEST_IDS.shell.leaveDialog,
+		stay: E2E_TEST_IDS.shell.leaveStay,
+		confirm: E2E_TEST_IDS.shell.leaveConfirm
+	}}
 />

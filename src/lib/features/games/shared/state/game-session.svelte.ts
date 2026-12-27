@@ -43,7 +43,7 @@ export class GameSession<TGame extends StartedGame, TAnswers, TReviewed> {
 
 	/** Leaving now would lose answers, so it needs a confirmation. */
 	get hasUnsavedProgress(): boolean {
-		return this.phase === 'PLAYING' && !this.#isClosed;
+		return (this.phase === 'PLAYING' || this.phase === 'FINISHING') && !this.#isClosed;
 	}
 
 	/** Starts the first game, retries a failed start, or starts another game after a result. */
@@ -99,13 +99,18 @@ export class GameSession<TGame extends StartedGame, TAnswers, TReviewed> {
 
 			this.phase = 'PLAYING';
 
-			if (!this.#isClosed) this.timer.start();
+			// The player left while the answers were being checked, so nobody will finish it again.
+			if (this.#isClosed) this.#cancel(this.game.gameId);
+			else this.timer.start();
 		}
 	}
 
-	/** The player confirmed leaving: cancels the game without making them wait for the API. */
+	/**
+	 * The player confirmed leaving: cancels the game without making them wait for the API. Answers that
+	 * are already being checked are not cancelled, so they still count.
+	 */
 	leave() {
-		const isPlaying = this.hasUnsavedProgress;
+		const isPlaying = this.phase === 'PLAYING' && !this.#isClosed;
 
 		this.close();
 

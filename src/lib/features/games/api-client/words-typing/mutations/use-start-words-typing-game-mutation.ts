@@ -4,6 +4,7 @@ import { httpPostStartWordsTypingGame } from '../api/http-post-start-words-typin
 
 export function createStartWordsTypingGameMutation() {
 	return createMutation(() => ({
-		mutationFn: (body: StartGameRequest) => httpPostStartWordsTypingGame(body)
+		mutationFn: (body: StartGameRequest) => httpPostStartWordsTypingGame(body),
+		networkMode: 'always'
 	}));
 }

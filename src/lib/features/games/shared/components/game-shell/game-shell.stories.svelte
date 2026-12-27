@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import { expect } from 'storybook/test';
+	import { expect, waitFor } from 'storybook/test';
 	import GameShellStory from '$games/testing/storybook/game-shell-story.svelte';
 	import {
 		createApiError,
@@ -44,7 +44,10 @@
 		finishGame: failEveryOtherTime
 	}}
 	play={async ({ canvas, userEvent }) => {
-		await userEvent.click(await canvas.findByRole('button', { name: 'Finish' }));
+		const finishButton = await canvas.findByRole('button', { name: 'Finish' });
+
+		await waitFor(() => expect(canvas.getByRole('group', { name: 'Words typing' })).toHaveFocus());
+		await userEvent.click(finishButton);
 		await expect(await canvas.findByRole('alert')).toBeVisible();
 		await expect(canvas.getByRole('alert').parentElement).toHaveFocus();
 
@@ -63,6 +66,20 @@
 	}}
 	play={async ({ canvas }) => {
 		await expect(await canvas.findByRole('button', { name: 'Add words' })).toBeVisible();
+	}}
+/>
+
+<Story
+	name="Language not set up"
+	tags={['!visual']}
+	args={{
+		startGame: () =>
+			Promise.reject(
+				createApiError(400, 'User does not have any proficiency in the requested language.')
+			)
+	}}
+	play={async ({ canvas }) => {
+		await expect(await canvas.findByText('This language is not set up yet')).toBeVisible();
 	}}
 />
 
