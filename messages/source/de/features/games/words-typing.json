@@ -1,6 +1,23 @@
 {
 	"title": "Wörter tippen",
 	"description": "Lies den Hinweis und tippe das Wort.",
-	"placeholder": "Dieses Spiel ist noch nicht spielbereit.",
-	"finish": "Beenden"
+	"progress": "{current} von {total}",
+	"answer_label": "Deine Antwort",
+	"letters": "Buchstaben: {count}",
+	"pattern": "Wort mit verdeckten Buchstaben: {word}",
+	"back": "Zurück",
+	"next": "Weiter",
+	"skip": "Überspringen",
+	"finish": "Beenden",
+	"unanswered": {
+		"title": "Hinweise ohne Antwort: {count}",
+		"description": "Sie zählen als falsch.",
+		"answer": "Jetzt beantworten",
+		"finish": "Trotzdem beenden"
+	},
+	"review": {
+		"your_answer": "Deine Antwort",
+		"correct_word": "Richtiges Wort",
+		"no_answer": "Keine Antwort"
+	}
 }
