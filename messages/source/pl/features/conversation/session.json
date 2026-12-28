@@ -104,6 +104,72 @@
 				"already_saved": "„{phrase}” jest już w Twoim słowniku.",
 				"error": "Nie udało się zapisać tego zwrotu. Spróbuj ponownie."
 			}
+		},
+		"browse": {
+			"search": "Szukaj",
+			"clear": "Wyczyść",
+			"clear_label": "Wyczyść wyszukiwanie i filtry",
+			"expand_all": "Rozwiń wszystkie",
+			"collapse_all": "Zwiń wszystkie",
+			"categories": "Pokaż",
+			"subcategories": "Zawęź",
+			"register_filter": "Styl",
+			"all": "Wszystkie",
+			"all_registers": "Dowolny styl",
+			"filters": {
+				"mistakes": "Błędy",
+				"strengths": "Mocne strony",
+				"suggestions": "Sugestie",
+				"grammar": "Gramatyka",
+				"vocabulary": "Słownictwo",
+				"phrases": "Frazy"
+			},
+			"kinds": {
+				"mistake": "Błąd",
+				"strength": "Mocna strona",
+				"suggestion": "Sugestia",
+				"grammar": "Gramatyka",
+				"word": "Słowo",
+				"phrase": "Fraza"
+			},
+			"severity": {
+				"minor": "Drobny",
+				"moderate": "Średni",
+				"critical": "Poważny"
+			},
+			"topics": {
+				"grammar": "Gramatyka",
+				"vocabulary": "Słownictwo",
+				"spelling": "Pisownia",
+				"punctuation": "Interpunkcja",
+				"fluency": "Płynność",
+				"pragmatics": "Pragmatyka",
+				"communication": "Komunikacja",
+				"structure": "Budowa zdania"
+			},
+			"register": {
+				"formal": "Formalny",
+				"neutral": "Neutralny",
+				"colloquial": "Potoczny"
+			},
+			"phrase_type": {
+				"literal": "Dosłowna",
+				"idiomatic": "Idiomatyczna"
+			},
+			"item": {
+				"wrong": "Błędnie:",
+				"correct": "Poprawnie:",
+				"you_wrote": "Twoje słowa:",
+				"try_instead": "Spróbuj tak:"
+			},
+			"empty": {
+				"review_title": "Nie ma jeszcze czego przeglądać",
+				"review": "Tu pojawią się poprawki, mocne strony i sugestie do Twoich wiadomości.",
+				"tips_title": "Nie ma jeszcze wskazówek",
+				"tips": "Tu pojawią się słowa, frazy i gramatyka z odpowiedzi.",
+				"filtered_title": "Nic nie pasuje",
+				"filtered": "Spróbuj innych słów albo wyczyść filtry."
+			}
 		}
 	},
 	"message_toolbar": {

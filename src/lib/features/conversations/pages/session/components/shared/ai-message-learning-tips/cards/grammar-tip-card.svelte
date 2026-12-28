@@ -1,17 +1,13 @@
 <script lang="ts">
 	import type { AIMessageGrammarTip } from '$conversations/types';
-	import type {
-		AiAdviceBaseBlock,
-		DerivedAiAdviceCardProps
-	} from '../../ai-advice-base/ai-advice.types';
+	import type { AiAdviceBaseBlock } from '../../ai-advice-base/ai-advice.types';
 	import AiAdviceBase from '../../ai-advice-base/ai-advice-base.svelte';
-	import { AI_MESSAGE_LEARNING_TIP_ICONS_MAP } from '$conversations/pages/session/constants/ai-message-learning-tips/icons';
 
-	interface Props extends DerivedAiAdviceCardProps {
+	interface Props {
 		tip: AIMessageGrammarTip;
 	}
 
-	let { tip, isExpandable, defaultExpandState, showCategoryLabel = false }: Props = $props();
+	const { tip }: Props = $props();
 
 	function toBlocks(tip: AIMessageGrammarTip): {
 		headerBlocks: AiAdviceBaseBlock[];
@@ -64,13 +60,4 @@
 	const { headerBlocks, bodyBlocks } = $derived(toBlocks(tip));
 </script>
 
-<AiAdviceBase
-	{color}
-	{headerBlocks}
-	{bodyBlocks}
-	{isExpandable}
-	{defaultExpandState}
-	{showCategoryLabel}
-	categoryLabel="Grammar"
-	categoryIcon={AI_MESSAGE_LEARNING_TIP_ICONS_MAP.GRAMMAR}
-/>
+<AiAdviceBase {color} {headerBlocks} {bodyBlocks} />

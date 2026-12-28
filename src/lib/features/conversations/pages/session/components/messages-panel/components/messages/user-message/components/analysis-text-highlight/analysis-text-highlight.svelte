@@ -224,11 +224,11 @@
 				{/if}
 
 				{#if activeCard === 'MISTAKES' && cards.MISTAKES}
-					<MistakeCard mistake={cards.MISTAKES} isExpandable={false} />
+					<MistakeCard mistake={cards.MISTAKES} />
 				{:else if activeCard === 'SUGGESTIONS' && cards.SUGGESTIONS}
-					<SuggestionCard suggestion={cards.SUGGESTIONS} isExpandable={false} />
+					<SuggestionCard suggestion={cards.SUGGESTIONS} />
 				{:else if activeCard === 'STRENGTHS' && cards.STRENGTHS}
-					<StrengthCard strength={cards.STRENGTHS} isExpandable={false} />
+					<StrengthCard strength={cards.STRENGTHS} />
 				{/if}
 			</Popover.Content>
 		</Popover.Portal>

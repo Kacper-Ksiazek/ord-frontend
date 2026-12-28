@@ -104,6 +104,72 @@
 				"already_saved": "„{phrase}“ ist schon in deinem Wortschatz.",
 				"error": "Dieser Ausdruck konnte nicht gespeichert werden. Bitte erneut versuchen."
 			}
+		},
+		"browse": {
+			"search": "Suchen",
+			"clear": "Löschen",
+			"clear_label": "Suche und Filter löschen",
+			"expand_all": "Alle aufklappen",
+			"collapse_all": "Alle zuklappen",
+			"categories": "Anzeigen",
+			"subcategories": "Eingrenzen",
+			"register_filter": "Stil",
+			"all": "Alle",
+			"all_registers": "Jeder Stil",
+			"filters": {
+				"mistakes": "Fehler",
+				"strengths": "Stärken",
+				"suggestions": "Vorschläge",
+				"grammar": "Grammatik",
+				"vocabulary": "Wortschatz",
+				"phrases": "Redewendungen"
+			},
+			"kinds": {
+				"mistake": "Fehler",
+				"strength": "Stärke",
+				"suggestion": "Vorschlag",
+				"grammar": "Grammatik",
+				"word": "Wort",
+				"phrase": "Redewendung"
+			},
+			"severity": {
+				"minor": "Leicht",
+				"moderate": "Mittel",
+				"critical": "Schwer"
+			},
+			"topics": {
+				"grammar": "Grammatik",
+				"vocabulary": "Wortschatz",
+				"spelling": "Rechtschreibung",
+				"punctuation": "Zeichensetzung",
+				"fluency": "Sprachfluss",
+				"pragmatics": "Pragmatik",
+				"communication": "Kommunikation",
+				"structure": "Satzbau"
+			},
+			"register": {
+				"formal": "Formell",
+				"neutral": "Neutral",
+				"colloquial": "Umgangssprachlich"
+			},
+			"phrase_type": {
+				"literal": "Wörtlich",
+				"idiomatic": "Idiomatisch"
+			},
+			"item": {
+				"wrong": "Falsch:",
+				"correct": "Richtig:",
+				"you_wrote": "Deine Worte:",
+				"try_instead": "Besser so:"
+			},
+			"empty": {
+				"review_title": "Noch nichts zu sehen",
+				"review": "Hier erscheinen Korrekturen, Stärken und Vorschläge zu deinen Nachrichten.",
+				"tips_title": "Noch keine Tipps",
+				"tips": "Hier erscheinen Wörter, Redewendungen und Grammatik aus den Antworten.",
+				"filtered_title": "Keine Treffer",
+				"filtered": "Versuche andere Wörter oder lösche die Filter."
+			}
 		}
 	},
 	"message_toolbar": {

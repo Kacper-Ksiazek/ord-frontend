@@ -36,6 +36,18 @@ Analysis/tips affordances on a message open the panel on the matching browse tab
 - **Jump to message:** `requestScrollToMessage` / `scrollToMessageIndex` → thread scrolls via
   `data-testid`.
 
+## Review and Tips lists
+
+- **Look:** no cards, tiles, icons or pills. Rows sit straight on the panel with a thin line between them
+  (`BrowseItem`). Do not reuse the popover cards (`MistakeCard`, `PhraseTipCard`…) here.
+- **Row:** the phrase first, then one quiet line of facts ("Mistake · Grammar · Moderate"). A mistake is
+  one line: wrong words struck through, right words underlined in green, as in the practice round. A tip
+  has its translation under the phrase. The row is a button that opens the explanation and examples.
+- **Filters:** plain words with counts, the chosen one darker and bolder. They wrap on a phone and are never cut. Severity,
+  phrase type and similar appear under the chosen category; clicking one again removes it.
+- **Search row:** search, then text buttons. "Clear" is there only when something is filtered and does not
+  touch "Expand all".
+
 ## Practice round
 
 - **Look:** no cards, icons or boxes: text and one button straight on the panel. The panel has one row

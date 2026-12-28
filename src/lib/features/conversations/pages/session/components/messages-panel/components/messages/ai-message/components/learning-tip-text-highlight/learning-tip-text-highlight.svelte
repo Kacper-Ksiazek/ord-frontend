@@ -215,11 +215,11 @@
 			{/if}
 
 			{#if activeCard === 'GRAMMAR' && cards.GRAMMAR}
-				<GrammarTipCard tip={cards.GRAMMAR} isExpandable={false} />
+				<GrammarTipCard tip={cards.GRAMMAR} />
 			{:else if activeCard === 'VOCABULARY' && cards.VOCABULARY}
-				<VocabularyTipCard tip={cards.VOCABULARY} isExpandable={false} />
+				<VocabularyTipCard tip={cards.VOCABULARY} />
 			{:else if activeCard === 'PHRASES' && cards.PHRASES}
-				<PhraseTipCard tip={cards.PHRASES} isExpandable={false} />
+				<PhraseTipCard tip={cards.PHRASES} />
 			{/if}
 		</Popover.Content>
 	</Popover.Portal>

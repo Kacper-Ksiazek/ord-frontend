@@ -1,5 +1,3 @@
-import type { IconCardProps } from '$lib/components/cards/icon-card';
-
 export interface FilterableItem<
 	TData,
 	TCategory extends CategoryFilterBase = CategoryFilterBase,
@@ -13,23 +11,17 @@ export interface FilterableItem<
 
 export type CategoryFilterBase = 'ALL' | string;
 
-export interface CardBase extends Pick<IconCardProps, 'title' | 'value'> {
-	icon: LucideIcon;
+export interface FilterOption<TId extends string | null = string | null> {
+	id: TId;
+	title: string;
+	count: number;
 }
 
-export interface SubcategoryCard<
-	TSubcategory extends string | null = string | null
-> extends CardBase {
-	id: TSubcategory;
-}
-
-export interface CategoryCard<
+export interface CategoryOption<
 	TCategory extends CategoryFilterBase = CategoryFilterBase,
 	TSubcategory extends string | null = string | null
-> extends CardBase {
-	id: TCategory;
-	variant: IconCardProps['variant'];
-	subcategories?: SubcategoryCard<TSubcategory>[];
+> extends FilterOption<TCategory> {
+	subcategories?: FilterOption<TSubcategory>[];
 }
 
 export interface FilterBase<
@@ -39,6 +31,6 @@ export interface FilterBase<
 	category: TCategory;
 	subcategory: TSubcategory;
 	searchQuery: string;
-	/** Whether cards start expanded or collapsed. Defaults to false (collapsed) when undefined. */
+	/** Whether items start expanded or collapsed. Defaults to false (collapsed) when undefined. */
 	defaultExpandState?: boolean;
 }
