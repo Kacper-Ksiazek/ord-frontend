@@ -20,8 +20,10 @@ describe('speakTextErrorMessage', () => {
 		expect(speakTextErrorMessage(new Error('Playback failed'))).toMatch(/play audio/i);
 	});
 
-	it('surfaces explicit API error text', () => {
-		expect(speakTextErrorMessage(new Error('TTS failed (502)'))).toBe('TTS failed (502)');
+	it('does not show technical error texts', () => {
+		expect(speakTextErrorMessage(new Error('Request failed with status code 502'))).toMatch(
+			/play audio/i
+		);
 	});
 });
 
@@ -35,8 +37,8 @@ describe('reportSpeakTextFailure', () => {
 
 		reportSpeakTextFailure(new Error('TTS failed (502)'), showInlineError);
 
-		expect(toastError).toHaveBeenCalledWith('TTS failed (502)');
-		expect(showInlineError).toHaveBeenCalledWith('TTS failed (502)');
+		expect(toastError).toHaveBeenCalledWith(expect.stringMatching(/play audio/i));
+		expect(showInlineError).toHaveBeenCalledWith(expect.stringMatching(/play audio/i));
 	});
 
 	it('does nothing when the request was canceled', () => {

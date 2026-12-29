@@ -1,5 +1,7 @@
 import { Observable } from 'rxjs';
 import { PUBLIC_API_URL } from '$app/env/public';
+import { reportApiError } from '$lib/sentry/report-error';
+import { SSEStreamError } from './sse-stream-error';
 import type { SSEStreamOptions } from './sse.types';
 
 export function createSSEStream<T = unknown>(
@@ -49,9 +51,11 @@ export function createSSEStream<T = unknown>(
 				const response = await fetch(url.toString(), fetchOptions);
 
 				if (!response.ok) {
-					throw new Error(
-						`SSE connection failed with status ${response.status}: ${response.statusText}`
-					);
+					const error = new SSEStreamError(response.status);
+
+					reportApiError(error, { source: 'sse', status: response.status, method, url: endpoint });
+
+					throw error;
 				}
 
 				if (!response.body) {

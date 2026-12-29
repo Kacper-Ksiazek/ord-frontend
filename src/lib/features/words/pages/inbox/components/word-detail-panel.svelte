@@ -299,8 +299,10 @@
 							class="w-full"
 							variant="error"
 							header={m['features.words.inbox.detail.error_header']()}
-							description={wordQuery.error?.message ||
-								m['features.words.inbox.detail.error_description']()}
+							description={getApiErrorMessage(
+								wordQuery.error,
+								m['features.words.inbox.detail.error_description']()
+							)}
 							primaryButton={{
 								label: m['features.words.inbox.detail.try_again'](),
 								onClick: () => wordQuery.refetch()

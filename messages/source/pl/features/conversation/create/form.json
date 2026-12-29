@@ -10,7 +10,6 @@
 	"page_title": "Nowa rozmowa",
 	"error": {
 		"incomplete": "Uzupełnij wszystkie wymagane pola",
-		"failed": "Nie udało się utworzyć rozmowy",
-		"unexpected": "Wystąpił nieoczekiwany błąd"
+		"failed": "Nie udało się utworzyć rozmowy"
 	}
 }

@@ -1,0 +1,7 @@
+{
+	"network": "Keine Verbindung zum Server. Prüfe dein Internet und versuche es erneut.",
+	"try_again_later": "Bei uns ist etwas schiefgelaufen. Bitte versuche es gleich noch einmal.",
+	"language_not_set_up": "Du hast für diese Sprache noch kein Niveau. Wähle im Menü eine andere Sprache.",
+	"code_expired": "Dieser Code ist abgelaufen. Lade die Seite neu, um einen neuen zu erhalten.",
+	"word_exists": "Dieses Wort ist bereits in deinem Wortschatz."
+}

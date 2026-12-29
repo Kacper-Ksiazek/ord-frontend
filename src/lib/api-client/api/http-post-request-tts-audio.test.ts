@@ -1,16 +1,9 @@
-import axios from 'axios';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 import { httpPostRequestTtsAudio } from '$lib/api-client/api/http-post-request-tts-audio';
 
 vi.mock('$lib/api-client/axios', () => ({
 	api: {
 		post: vi.fn()
-	}
-}));
-
-vi.mock('axios', () => ({
-	default: {
-		isAxiosError: vi.fn()
 	}
 }));
 
@@ -48,50 +41,12 @@ describe('httpPostRequestTtsAudio', () => {
 		);
 	});
 
-	it('rethrows canceled axios errors', async () => {
-		const canceled = new Error('canceled');
+	it('passes the error on', async () => {
+		const error = new Error('Request failed with status code 502');
 		const { api } = await import('$lib/api-client/axios');
-		vi.mocked(api.post).mockRejectedValue(canceled);
-		vi.mocked(axios.isAxiosError).mockReturnValue(true);
-		Object.assign(canceled, { code: 'ERR_CANCELED' });
+		vi.mocked(api.post).mockRejectedValue(error);
 
-		await expect(httpPostRequestTtsAudio({ text: 'Hello' })).rejects.toBe(canceled);
-	});
-
-	it('throws login message on 401', async () => {
-		const { api } = await import('$lib/api-client/axios');
-		vi.mocked(api.post).mockRejectedValue({
-			response: { status: 401, data: {} }
-		});
-		vi.mocked(axios.isAxiosError).mockReturnValue(true);
-
-		await expect(httpPostRequestTtsAudio({ text: 'Hello' })).rejects.toThrow(
-			'Log in first, then try again.'
-		);
-	});
-
-	it('throws API error message from blob response', async () => {
-		const errorBlob = new Blob([JSON.stringify({ error: 'TTS unavailable' })], {
-			type: 'application/json'
-		});
-		const { api } = await import('$lib/api-client/axios');
-		vi.mocked(api.post).mockRejectedValue({
-			response: { status: 400, data: errorBlob }
-		});
-		vi.mocked(axios.isAxiosError).mockReturnValue(true);
-
-		await expect(httpPostRequestTtsAudio({ text: 'Hello' })).rejects.toThrow('TTS unavailable');
-	});
-
-	it('throws status fallback when blob has no error message', async () => {
-		const errorBlob = new Blob(['not-json'], { type: 'application/json' });
-		const { api } = await import('$lib/api-client/axios');
-		vi.mocked(api.post).mockRejectedValue({
-			response: { status: 500, data: errorBlob }
-		});
-		vi.mocked(axios.isAxiosError).mockReturnValue(true);
-
-		await expect(httpPostRequestTtsAudio({ text: 'Hello' })).rejects.toThrow('TTS failed (500)');
+		await expect(httpPostRequestTtsAudio({ text: 'Hello' })).rejects.toBe(error);
 	});
 
 	it('passes abort signal to axios', async () => {

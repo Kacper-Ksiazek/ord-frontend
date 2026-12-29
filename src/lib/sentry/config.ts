@@ -4,7 +4,13 @@ import {
 	PUBLIC_SENTRY_DSN,
 	PUBLIC_SENTRY_ENVIRONMENT
 } from '$app/env/public';
-import type { BrowserOptions, NodeOptions } from '@sentry/sveltekit';
+import type { BrowserOptions, ErrorEvent, NodeOptions } from '@sentry/sveltekit';
+
+const LOCAL_HOSTNAME = /^(localhost|.+\.localhost|127(\.\d+){3}|0\.0\.0\.0|\[?::1\]?)$/i;
+
+export function isLocalHostname(hostname: string): boolean {
+	return LOCAL_HOSTNAME.test(hostname);
+}
 
 export function isSentryEnabled(): boolean {
 	if (PUBLIC_E2E === 'true') {
@@ -20,11 +26,19 @@ export function isSentryEnabled(): boolean {
 		return false;
 	}
 
-	return true;
+	// A production build opened on localhost (`vite preview`).
+	return !(typeof location !== 'undefined' && isLocalHostname(location.hostname));
 }
 
 export function getSentryEnvironment(): string {
 	return PUBLIC_SENTRY_ENVIRONMENT ?? (import.meta.env.DEV ? 'development' : 'production');
+}
+
+/** The server has no `location`, so a local preview is recognised by the address of the request. */
+export function dropLocalEvent(event: ErrorEvent): ErrorEvent | null {
+	const url = event.request?.url;
+
+	return url && URL.canParse(url) && isLocalHostname(new URL(url).hostname) ? null : event;
 }
 
 /** Shared Sentry options — errors only, no session replay or performance tracing. */
@@ -34,7 +48,8 @@ export function getSentryOptions(): BrowserOptions & NodeOptions {
 		enabled: isSentryEnabled(),
 		environment: getSentryEnvironment(),
 		debug: PUBLIC_SENTRY_DEBUG === 'true',
-		tracesSampleRate: 0
+		tracesSampleRate: 0,
+		beforeSend: dropLocalEvent
 	};
 }
 
@@ -43,6 +58,7 @@ export function shouldReportApiError(status?: number): boolean {
 		return false;
 	}
 
-	// Unexpected 500s only — skip network errors (local API down) and 502 upstream noise.
+	// Unexpected 500s only. Network errors are the learner's connection, and the API reports a failing
+	// AI service (502) itself, with the real cause.
 	return status === 500;
 }

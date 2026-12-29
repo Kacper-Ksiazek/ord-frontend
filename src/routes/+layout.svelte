@@ -1,7 +1,13 @@
 <script lang="ts">
-	import { QueryClient, QueryClientProvider } from '@tanstack/svelte-query';
+	import {
+		MutationCache,
+		QueryCache,
+		QueryClient,
+		QueryClientProvider
+	} from '@tanstack/svelte-query';
 	import { Tooltip } from 'bits-ui';
 	import { ToastContainer } from '$lib/components/utils/toast';
+	import { reportUnexpectedError } from '$lib/sentry/report-error';
 	import faviconIco from '$lib/assets/favicon.ico';
 	import faviconSvg from '$lib/assets/logo/favicon.svg?url';
 	import '../app.css';
@@ -10,6 +16,8 @@
 
 	// Create a single QueryClient for the entire app
 	const queryClient = new QueryClient({
+		queryCache: new QueryCache({ onError: reportUnexpectedError }),
+		mutationCache: new MutationCache({ onError: reportUnexpectedError }),
 		defaultOptions: {
 			queries: {
 				staleTime: 1000 * 60, // 1 minute

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
 	import type { CreateQueryResult } from '@tanstack/svelte-query';
 	import type { WordOverviewResponse } from '$words/types';
 	import { Panel } from '$lib/components/layout';
@@ -59,8 +60,10 @@
 			<StatusPanel
 				variant="error"
 				header={m['features.words.inbox.analytics.load_error.header']()}
-				description={overviewQuery.error?.message ||
-					m['features.words.inbox.analytics.load_error.description']()}
+				description={getApiErrorMessage(
+					overviewQuery.error,
+					m['features.words.inbox.analytics.load_error.description']()
+				)}
 				primaryButton={{
 					label: m['features.words.inbox.load_error.try_again'](),
 					onClick: () => overviewQuery.refetch()

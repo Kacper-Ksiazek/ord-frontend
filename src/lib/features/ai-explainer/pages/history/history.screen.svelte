@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
 	import { tick } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { authStore } from '$auth/stores';
@@ -73,7 +74,10 @@
 				<StatusPanel
 					variant="error"
 					header={m['features.ai-explainer.explain-popover.history_load_error']()}
-					description={explanationsQuery.error?.message ?? ''}
+					description={getApiErrorMessage(
+						explanationsQuery.error,
+						m['components.utils.errors.try_again_later']()
+					)}
 					primaryButton={{
 						label: m['features.ai-explainer.explain-popover.history_try_again'](),
 						onClick: () => explanationsQuery.refetch()

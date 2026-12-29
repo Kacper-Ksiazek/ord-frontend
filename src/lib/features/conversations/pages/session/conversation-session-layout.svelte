@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
 	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
 	import { createConversationQuery } from '$conversations/api-client/queries';
@@ -55,8 +56,10 @@
 	<StatusPanel
 		variant="error"
 		header={m['features.conversation.session.load_error.header']()}
-		description={conversationQuery.error?.message ||
-			m['features.conversation.session.load_error.description_fallback']()}
+		description={getApiErrorMessage(
+			conversationQuery.error,
+			m['features.conversation.session.load_error.description_fallback']()
+		)}
 		primaryButton={{
 			label: m['features.conversation.session.load_error.try_again'](),
 			onClick: () => conversationQuery.refetch()

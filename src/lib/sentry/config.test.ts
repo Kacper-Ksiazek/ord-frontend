@@ -7,7 +7,8 @@ vi.mock('$app/env/public', () => ({
 	PUBLIC_SENTRY_DEBUG: undefined
 }));
 
-import { isSentryEnabled } from './config';
+import type { ErrorEvent } from '@sentry/sveltekit';
+import { dropLocalEvent, isLocalHostname, isSentryEnabled } from './config';
 
 describe('sentry config', () => {
 	afterEach(() => {
@@ -47,5 +48,24 @@ describe('sentry config', () => {
 		expect(reportApiError(undefined)).toBe(false);
 		expect(reportApiError(401)).toBe(false);
 		expect(reportApiError(400)).toBe(false);
+	});
+});
+
+describe('localhost', () => {
+	it('recognises local addresses only', () => {
+		for (const local of ['localhost', 'app.localhost', '127.0.0.1', '0.0.0.0', '[::1]']) {
+			expect(isLocalHostname(local)).toBe(true);
+		}
+		for (const remote of ['ord.app', 'localhost.example.com', 'my-localhost']) {
+			expect(isLocalHostname(remote)).toBe(false);
+		}
+	});
+
+	it('drops server events of a local preview', () => {
+		const event = (url?: string) => ({ request: { url } }) as ErrorEvent;
+
+		expect(dropLocalEvent(event('http://localhost:4173/login'))).toBeNull();
+		expect(dropLocalEvent(event('https://ord.app/login'))).not.toBeNull();
+		expect(dropLocalEvent(event())).not.toBeNull();
 	});
 });

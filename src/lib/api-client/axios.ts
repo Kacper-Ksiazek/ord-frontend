@@ -1,8 +1,7 @@
-import * as Sentry from '@sentry/sveltekit';
 import axios from 'axios';
 import { browser } from '$app/env';
 import { PUBLIC_API_URL } from '$app/env/public';
-import { shouldReportApiError } from '$lib/sentry/config';
+import { reportApiError } from '$lib/sentry/report-error';
 
 export const api = axios.create({
 	baseURL: browser ? PUBLIC_API_URL : PUBLIC_API_URL,
@@ -33,14 +32,12 @@ api.interceptors.response.use(
 			console.error('Network error - no response from server');
 		}
 
-		if (shouldReportApiError(status)) {
-			Sentry.captureException(error, {
-				tags: {
-					source: 'axios',
-					http_status: status?.toString() ?? 'network'
-				}
-			});
-		}
+		reportApiError(error, {
+			source: 'axios',
+			status,
+			method: error.config?.method,
+			url: error.config?.url
+		});
 
 		return Promise.reject(error);
 	}

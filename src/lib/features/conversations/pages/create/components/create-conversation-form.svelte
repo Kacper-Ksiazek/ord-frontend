@@ -16,7 +16,8 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { createCreateConversationMutation } from '$conversations/api-client';
 	import { goto } from '$app/navigation';
-	import { AxiosError } from 'axios';
+	import { toast } from '$lib/components/utils/toast';
+	import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
 	import type { CreateConversationRequest } from '$conversations/types';
 	import {
 		Step1ConversationType,
@@ -147,11 +148,7 @@
 				goto('/conversations');
 			}
 		} catch (err: unknown) {
-			if (err instanceof AxiosError) {
-				error = err.response?.data?.message || m['features.conversation.create.form.error.failed']();
-			} else {
-				error = m['features.conversation.create.form.error.unexpected']();
-			}
+			toast.error(getApiErrorMessage(err, m['features.conversation.create.form.error.failed']()));
 			console.error('Failed to create conversation:', err);
 		}
 	}

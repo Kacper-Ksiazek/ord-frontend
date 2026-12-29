@@ -10,7 +10,6 @@
 	"page_title": "Neues Gespräch",
 	"error": {
 		"incomplete": "Bitte füllen Sie alle Pflichtfelder aus",
-		"failed": "Das Gespräch konnte nicht erstellt werden",
-		"unexpected": "Ein unerwarteter Fehler ist aufgetreten"
+		"failed": "Das Gespräch konnte nicht erstellt werden"
 	}
 }
