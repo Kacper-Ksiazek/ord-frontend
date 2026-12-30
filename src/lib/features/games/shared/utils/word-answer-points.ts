@@ -18,9 +18,7 @@ type AnswerWithOptionalApiPoints = Pick<
 >;
 
 /** True when the finish response includes server-computed display points for every row. */
-export function hasWordAnswerDisplayPoints(
-	answers: AnswerWithOptionalApiPoints[]
-): boolean {
+export function hasWordAnswerDisplayPoints(answers: AnswerWithOptionalApiPoints[]): boolean {
 	return (
 		answers.length > 0 &&
 		answers.every(

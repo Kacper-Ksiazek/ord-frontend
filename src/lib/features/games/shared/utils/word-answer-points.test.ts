@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from 'vitest';
 import { hasWordAnswerDisplayPoints, mapApiWordAnswerPoints } from './word-answer-points';
 
 describe('hasWordAnswerDisplayPoints', () => {
 	it('should be false when points fields are missing', () => {
-		expect(hasWordAnswerDisplayPoints([{ id: 'a', pointsEarned: undefined, maxPoints: undefined }])).toBe(
-			false
-		);
+		expect(
+			hasWordAnswerDisplayPoints([{ id: 'a', pointsEarned: undefined, maxPoints: undefined }])
+		).toBe(false);
 	});
 });
 

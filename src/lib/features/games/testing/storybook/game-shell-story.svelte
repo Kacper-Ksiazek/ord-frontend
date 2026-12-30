@@ -5,7 +5,7 @@
 	import { GameShell } from '$games/shared/components/game-shell';
 	import { Button } from '$lib/components/buttons/button';
 	import { Panel } from '$lib/components/layout';
-	import { FINISHED_GAME, STARTED_GAME } from './game-shell.fixtures';
+	import { STARTED_GAME } from './game-shell.fixtures';
 
 	interface Props {
 		/** Stands in for the start mutation */

@@ -1,4 +1,8 @@
-import type { FinishedWordsTypingGame, StartedWordsTypingGame } from '$games/types';
+import type {
+	FinishedWordsTypingGame,
+	IdentifiableReviewedWordAnswer,
+	StartedWordsTypingGame
+} from '$games/types';
 import { AxiosError, type AxiosResponse } from 'axios';
 
 export const STARTED_GAME: StartedWordsTypingGame = {
@@ -31,7 +35,7 @@ export const FINISHED_GAME: FinishedWordsTypingGame = {
 			pointsEarned: 150,
 			maxPoints: 300
 		}
-	]
+	] satisfies IdentifiableReviewedWordAnswer[]
 };
 
 export function createApiError(status: number, message: string): AxiosError {

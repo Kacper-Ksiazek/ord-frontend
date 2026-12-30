@@ -10,7 +10,9 @@ const WEIGHTS = {
 export type CriterionPointsKey = keyof SentencesWritingScoreBreakdown;
 
 /** Max points per criterion when rubric is 10/10; always sums to `maxScoreForTopic`. */
-export function getSentencesWritingCriterionMaxPoints(maxScoreForTopic: number): SentencesWritingScoreBreakdown {
+export function getSentencesWritingCriterionMaxPoints(
+	maxScoreForTopic: number
+): SentencesWritingScoreBreakdown {
 	const answerLengthPoints = Math.floor(WEIGHTS.answerLength * maxScoreForTopic);
 	const correctWordUsagePoints = Math.floor(WEIGHTS.correctWordUsage * maxScoreForTopic);
 	const vocabularyPoints = maxScoreForTopic - answerLengthPoints - correctWordUsagePoints;
@@ -24,9 +26,7 @@ export function getSentencesWritingCriterionMaxPoints(maxScoreForTopic: number):
 
 export function sumScoreBreakdown(breakdown: SentencesWritingScoreBreakdown): number {
 	return (
-		breakdown.answerLengthPoints +
-		breakdown.vocabularyPoints +
-		breakdown.correctWordUsagePoints
+		breakdown.answerLengthPoints + breakdown.vocabularyPoints + breakdown.correctWordUsagePoints
 	);
 }
 
@@ -75,8 +75,7 @@ export function showsGatedPointsHint(reviewed: ReviewedSentence): boolean {
 	const rubricHasPartial =
 		evaluationCriteria.vocabulary.score > 0 || evaluationCriteria.answerLength.score > 0;
 
-	const qualifies =
-		evaluationCriteria.fitsTopic && evaluationCriteria.correctWordUsage.score > 0;
+	const qualifies = evaluationCriteria.fitsTopic && evaluationCriteria.correctWordUsage.score > 0;
 
 	return rubricHasPartial && !qualifies;
 }

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from 'vitest';
 import type { ReviewedSentence } from '$games/types';
 import {
 	getSentencesWritingCriterionMaxPoints,
@@ -64,7 +64,10 @@ describe('getCriterionPointsRows', () => {
 	it('maps breakdown keys to earned and max', () => {
 		const rows = getCriterionPointsRows(REVIEWED_WITH_BREAKDOWN);
 		expect(rows).not.toBeNull();
-		expect(rows!.reduce((sum, row) => sum + row.earned, 0)).toBe(REVIEWED_WITH_BREAKDOWN.score);
+		if (!rows) {
+			return;
+		}
+		expect(rows.reduce((sum, row) => sum + row.earned, 0)).toBe(REVIEWED_WITH_BREAKDOWN.score);
 	});
 });
 
