@@ -7,6 +7,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { createConversationContext } from './contexts/conversation-context.svelte';
 	import { createMessagesContext } from './contexts/messages-context.svelte';
+	import { createPracticeContext } from './contexts/practice-context.svelte';
 	import { createSidepanelContext } from './contexts/sidepanel-context.svelte';
 
 	type Props = {
@@ -33,6 +34,7 @@
 			createMessagesContext(data);
 			createConversationContext(data);
 			createSidepanelContext();
+			createPracticeContext();
 
 			isLoaded = true;
 		}

@@ -61,6 +61,11 @@ export const E2E_TEST_IDS = {
 		messageAnalysis: (index: number) => `message-analysis-${index}`,
 		feedbackPanel: 'feedback-panel',
 		feedbackSummary: 'feedback-summary',
-		feedbackSummaryTabs: 'feedback-summary-tabs'
+		feedbackSummaryTabs: 'feedback-summary-tabs',
+		practiceFix: 'practice-fix',
+		practiceFixAnswer: 'practice-fix-answer',
+		practiceFixCheck: 'practice-fix-check',
+		practiceFixNext: 'practice-fix-next',
+		practicePhrases: 'practice-phrases'
 	}
 } as const;

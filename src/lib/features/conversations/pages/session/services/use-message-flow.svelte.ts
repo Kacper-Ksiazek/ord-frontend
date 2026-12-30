@@ -1,6 +1,7 @@
 import type { Subscription } from 'rxjs';
 import { onDestroy } from 'svelte';
 import {
+	createFindUsedPhrasesMutation,
 	createRequestAnalysisForUserMessageMutation,
 	createRequestLearningTipsForAIMessageMutation,
 	createSaveUserMessageMutation
@@ -13,18 +14,25 @@ import type {
 } from '$conversations/types';
 import { getConversationContext } from '../contexts/conversation-context.svelte';
 import { getMessagesContext } from '../contexts/messages-context.svelte';
+import { getPracticeContext } from '../contexts/practice-context.svelte';
+import { collectPhrasesToUse } from '../utils/collect-phrases-to-use';
 import {
 	findLatestAiMessageContent,
 	findLatestAiMessageIndex,
 	removeEmptyAiMessageAt
 } from './message-helpers';
 
+/** The API accepts at most 100 phrases; the latest ones come first. */
+const MAX_PHRASES_TO_RECOGNIZE = 100;
+
 export function useMessageFlow() {
 	const conversation = getConversationContext();
 	const messagesContext = getMessagesContext();
+	const practice = getPracticeContext();
 
 	const { mutateAsync: saveUserMessageMutation } = createSaveUserMessageMutation();
 	const { mutateAsync: requestAnalysisMutation } = createRequestAnalysisForUserMessageMutation();
+	const { mutateAsync: findUsedPhrasesMutation } = createFindUsedPhrasesMutation();
 	const { mutateAsync: requestLearningTipsMutation } =
 		createRequestLearningTipsForAIMessageMutation();
 
@@ -59,6 +67,27 @@ export function useMessageFlow() {
 			userMessage.analysisFailed = true;
 		} finally {
 			messagesContext.isGeneratingUserMessageAnalysis = false;
+		}
+	}
+
+	/** Recognises phrases used in another form ("gravitated towards"). Exact matches need no AI. */
+	async function recognizeUsedPhrases(message: string): Promise<void> {
+		const phrases = collectPhrasesToUse(messagesContext.messages, practice.usedPhrases)
+			.filter(({ isUsed }) => !isUsed)
+			.slice(0, MAX_PHRASES_TO_RECOGNIZE)
+			.map(({ phrase }) => phrase);
+
+		if (phrases.length === 0) return;
+
+		try {
+			const { usedPhrases } = await findUsedPhrasesMutation({
+				conversationId: conversation.id,
+				message,
+				phrases
+			});
+			practice.usedPhrases.push(...usedPhrases);
+		} catch (error) {
+			console.error('Failed to find used phrases:', error);
 		}
 	}
 
@@ -103,6 +132,8 @@ export function useMessageFlow() {
 				messageId,
 				findLatestAiMessageContent(messagesContext.messages, messageOrder)
 			);
+
+			void recognizeUsedPhrases(content);
 
 			messagesContext.isGeneratingAiMessage = true;
 			messagesContext.messages.push({

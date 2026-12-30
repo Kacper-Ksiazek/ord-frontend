@@ -17,8 +17,8 @@ chart wrappers unless you deliberately change the chart stack.
 - Reactive definitions: build marks in `$derived.by()`; avoid destroy/recreate patterns.
 - Colors: `getChartPrimaryLine()`, `getChartInkMuted()`, score/severity tokens from chart-theme or
   feature constants — not hard-coded grays.
-- Compact charts in summary panel (e.g. verdict trend ~120px); full-size only when the chart is the
-  main content of a section.
+- Full-size charts only when the chart is the main content of a section. No charts in the conversation
+  summary panel.
 - `pie()` options: do not pass invalid keys (e.g. `key` is not in `PieOptions` in current API).
 
 ## Good

@@ -15,9 +15,10 @@ Analysis/tips affordances on a message open the panel on the matching browse tab
 
 ## Summary panel tabs
 
-- **Werdykt:** session verdict placeholder (future AI summary), average score strip, compact trend +
-  severity visuals — charts follow [`tanstack-charts.md`](../foundation/tanstack-charts.md)
-  (compact height in panel, token colors).
+- **Ćwicz:** the learner fixes their own mistakes one at a time and gets phrases to use in the next
+  message. An AI review accepts any correct version and recognises phrases in other forms; progress is
+  kept in IndexedDB. Built live from the session's analysis and tips. No averages, charts or mistake counts by
+  severity: scores stay next to each message.
 - **Przegląd** / **Wskazówki:** cross-message browse lists with filters; optional
   `filterMessageOrder` when drilled from the thread.
 - **Jump to message:** `requestScrollToMessage` / `scrollToMessageIndex` → thread scrolls via
@@ -25,7 +26,7 @@ Analysis/tips affordances on a message open the panel on the matching browse tab
 
 ## State (`sidepanel-context.svelte.ts`)
 
-- `summaryTab`: `'verdict' | 'analysis' | 'learning-tips'`
+- `summaryTab`: `'practice' | 'analysis' | 'learning-tips'`
 - `filterMessageOrder`: number | undefined
 - `scrollToMessageIndex`: one-shot scroll target
 

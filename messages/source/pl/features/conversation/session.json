@@ -36,31 +36,37 @@
 		"title": "Podsumowanie sesji",
 		"close": "Zamknij",
 		"tabs": {
-			"verdict": "Werdykt",
+			"practice": "Ćwicz",
 			"analysis": "Przegląd",
 			"learning_tips": "Wskazówki"
 		},
-		"verdict": {
-			"placeholder": {
-				"aria_label": "Podsumowanie rozmowy — wkrótce",
-				"heading": "Podsumowanie rozmowy",
-				"description": "Tutaj pojawi się krótkie podsumowanie sesji wygenerowane przez AI — główne wnioski i co warto ćwiczyć dalej.",
-				"suggested_action_1": "Sugerowana akcja 1",
-				"suggested_action_2": "Sugerowana akcja 2",
-				"coming_soon": "Funkcja w przygotowaniu."
+		"practice": {
+			"fix": {
+				"title": "Popraw samodzielnie",
+				"remaining": "Pozostało: {count}",
+				"answer_label": "Twoja poprawiona wersja",
+				"check": "Sprawdź",
+				"show_answer": "Pokaż odpowiedź",
+				"result_correct": "Dobrze.",
+				"result_shown": "Oto poprawna wersja:",
+				"your_answer": "Twoja wersja: {answer}",
+				"next": "Dalej",
+				"got_it": "Rozumiem",
+				"try_later": "Spróbuję później",
+				"all_done": "Wszystko zrobione. Nowe przykłady pojawią się w trakcie rozmowy.",
+				"empty": "Na razie nie ma nic do poprawy. Gdy w wiadomości pojawi się błąd, przećwiczysz go tutaj.",
+				"result_accepted": "Tak też jest dobrze.",
+				"result_rejected": "Jeszcze nie do końca.",
+				"result_unreviewed": "Porównaj swoją wersję z tą:",
+				"suggested_version": "Można też powiedzieć:",
+				"checking": "Sprawdzam...",
+				"try_again": "Spróbuj ponownie"
 			},
-			"trend": {
-				"title": "Trend",
-				"aria_label": "Wybierz właściwość wykresu",
-				"x_axis": "Wiadomość"
-			},
-			"severity": {
-				"title": "Błędy wg ważności",
-				"total": "{count} łącznie",
-				"none": "Brak błędów w tej sesji.",
-				"chart_aria_label": "Rozkład błędów wg ważności"
-			},
-			"average": "Średnia sesji"
+			"phrases": {
+				"title": "Użyj w następnej wiadomości",
+				"used": "Już użyte:",
+				"empty": "Tutaj pojawią się przydatne zwroty z rozmowy."
+			}
 		}
 	},
 	"message_toolbar": {

@@ -36,31 +36,37 @@
 		"title": "Session summary",
 		"close": "Close",
 		"tabs": {
-			"verdict": "Verdict",
+			"practice": "Practice",
 			"analysis": "Review",
 			"learning_tips": "Tips"
 		},
-		"verdict": {
-			"placeholder": {
-				"aria_label": "Conversation summary — coming soon",
-				"heading": "Conversation summary",
-				"description": "A short AI-generated session summary will appear here — key takeaways and what to practice next.",
-				"suggested_action_1": "Suggested action 1",
-				"suggested_action_2": "Suggested action 2",
-				"coming_soon": "Feature in development."
+		"practice": {
+			"fix": {
+				"title": "Fix it yourself",
+				"remaining": "{count} left",
+				"answer_label": "Your corrected version",
+				"check": "Check",
+				"show_answer": "Show answer",
+				"result_correct": "That's right.",
+				"result_shown": "Here is the correct version:",
+				"your_answer": "You wrote: {answer}",
+				"next": "Next",
+				"got_it": "Got it",
+				"try_later": "Try again later",
+				"all_done": "All done. New ones will appear as you keep chatting.",
+				"empty": "Nothing to fix yet. When a message has a mistake, you can practise it here.",
+				"result_accepted": "That works too.",
+				"result_rejected": "Not quite yet.",
+				"result_unreviewed": "Compare your version with this one:",
+				"suggested_version": "Another way to say it:",
+				"checking": "Checking...",
+				"try_again": "Try again"
 			},
-			"trend": {
-				"title": "Trend",
-				"aria_label": "Choose chart metric",
-				"x_axis": "Message"
-			},
-			"severity": {
-				"title": "Mistakes by severity",
-				"total": "{count} total",
-				"none": "No mistakes in this session.",
-				"chart_aria_label": "Mistake distribution by severity"
-			},
-			"average": "Session average"
+			"phrases": {
+				"title": "Use it in your next message",
+				"used": "Already used:",
+				"empty": "Useful phrases from the conversation will appear here."
+			}
 		}
 	},
 	"message_toolbar": {

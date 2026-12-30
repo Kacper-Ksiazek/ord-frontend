@@ -36,31 +36,37 @@
 		"title": "Sitzungszusammenfassung",
 		"close": "Schließen",
 		"tabs": {
-			"verdict": "Urteil",
+			"practice": "Üben",
 			"analysis": "Überblick",
 			"learning_tips": "Tipps"
 		},
-		"verdict": {
-			"placeholder": {
-				"aria_label": "Gesprächszusammenfassung — demnächst",
-				"heading": "Gesprächszusammenfassung",
-				"description": "Hier erscheint bald eine kurze KI-Zusammenfassung der Sitzung — die wichtigsten Erkenntnisse und was du als Nächstes üben solltest.",
-				"suggested_action_1": "Vorgeschlagene Aktion 1",
-				"suggested_action_2": "Vorgeschlagene Aktion 2",
-				"coming_soon": "Funktion in Vorbereitung."
+		"practice": {
+			"fix": {
+				"title": "Selbst korrigieren",
+				"remaining": "Noch {count}",
+				"answer_label": "Deine korrigierte Version",
+				"check": "Prüfen",
+				"show_answer": "Lösung zeigen",
+				"result_correct": "Richtig.",
+				"result_shown": "Das ist die richtige Version:",
+				"your_answer": "Deine Version: {answer}",
+				"next": "Weiter",
+				"got_it": "Verstanden",
+				"try_later": "Später noch mal",
+				"all_done": "Alles erledigt. Neue Beispiele erscheinen, während du weiterschreibst.",
+				"empty": "Noch nichts zu korrigieren. Fehler aus deinen Nachrichten kannst du hier üben.",
+				"result_accepted": "Das geht auch.",
+				"result_rejected": "Noch nicht ganz.",
+				"result_unreviewed": "Vergleiche deine Version mit dieser:",
+				"suggested_version": "Man kann auch sagen:",
+				"checking": "Wird geprüft...",
+				"try_again": "Erneut versuchen"
 			},
-			"trend": {
-				"title": "Verlauf",
-				"aria_label": "Diagrammwert auswählen",
-				"x_axis": "Nachricht"
-			},
-			"severity": {
-				"title": "Fehler nach Schweregrad",
-				"total": "{count} insgesamt",
-				"none": "Keine Fehler in dieser Sitzung.",
-				"chart_aria_label": "Fehlerverteilung nach Schweregrad"
-			},
-			"average": "Sitzungsdurchschnitt"
+			"phrases": {
+				"title": "Verwende es in deiner nächsten Nachricht",
+				"used": "Schon verwendet:",
+				"empty": "Hier erscheinen nützliche Ausdrücke aus dem Gespräch."
+			}
 		}
 	},
 	"message_toolbar": {
