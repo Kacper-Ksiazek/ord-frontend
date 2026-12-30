@@ -24,66 +24,72 @@ export const MOCK_AUDIT_CONVERSATION = {
 		{
 			sender: 'AI',
 			content:
-				'You might have a chance to relax ? After that, I love to unwind ! What did you think of the entire weekend getaway?',
+				'That sounds like a lovely way to unwind! What did you think of the ending — was it disappointing?',
 			createdAt: '2026-12-30T10:00:00Z',
 			learningTips: {
 				grammarTips: [],
 				vocabularyTips: [
 					{
-						word: 'relax',
-						definition: 'to rest and stop worrying',
+						word: 'unwind',
+						definition: 'to relax after stress',
 						wordType: 'VERB',
-						exampleSentences: ['I need to **relax** tonight.'],
-						register: 'NEUTRAL',
-						nativeLanguageEquivalent: 'zrelaksować się'
-					},
-					{
-						word: 'have a chance to',
-						definition: 'to be able to do something',
-						wordType: 'PHRASE',
-						exampleSentences: ['We **have a chance to** win.'],
-						register: 'NEUTRAL',
-						nativeLanguageEquivalent: 'mieć okazję'
-					}
-				],
-				phraseTips: [
-					{
-						phrase: 'have a chance to',
-						phraseType: 'LITERAL',
-						meaning: 'an opportunity to do something',
-						exampleSentences: ['You **have a chance to** unwind.'],
-						register: 'NEUTRAL',
-						nativeLanguageEquivalent: 'mieć okazję'
-					},
-					{
-						phrase: 'unwind',
-						phraseType: 'LITERAL',
-						meaning: 'to relax after stress',
 						exampleSentences: ['It helps me **unwind**.'],
 						register: 'COLLOQUIAL',
 						nativeLanguageEquivalent: 'odprężyć się'
 					},
 					{
-						phrase: 'What did you think of the entire weekend getaway',
-						phraseType: 'LITERAL',
-						meaning: 'ask for an opinion about the trip',
-						exampleSentences: ['**What did you think of the entire weekend getaway** we planned?'],
+						word: 'disappointing',
+						definition: 'not as good as you hoped',
+						wordType: 'ADJECTIVE',
+						exampleSentences: ['The ending was **disappointing**.'],
 						register: 'NEUTRAL',
-						nativeLanguageEquivalent: 'Co sądzisz o całym weekendowym wyjeździe'
+						nativeLanguageEquivalent: 'rozczarowujący'
+					}
+				],
+				phraseTips: [
+					{
+						phrase: 'What did you think of the ending',
+						phraseType: 'LITERAL',
+						meaning: 'ask for an opinion about the conclusion',
+						exampleSentences: ['**What did you think of the ending**?'],
+						register: 'NEUTRAL',
+						nativeLanguageEquivalent: 'Co sądzisz o zakończeniu'
+					},
+					{
+						phrase: 'a lovely way to',
+						phraseType: 'LITERAL',
+						meaning: 'a pleasant method to do something',
+						exampleSentences: ['**A lovely way to** spend an evening.'],
+						register: 'NEUTRAL',
+						nativeLanguageEquivalent: 'miły sposób na'
 					}
 				]
 			}
 		},
 		{
 			sender: 'USER',
-			content: 'It was great — I finally had a chance to relax.',
+			content: 'I have saw a very good movie yesterday.',
 			createdAt: '2026-12-30T10:02:00Z',
 			analysis: {
-				grammarScore: 80,
-				vocabularyScore: 82,
-				naturalnessScore: 78,
-				mistakes: [],
-				strengths: [],
+				grammarScore: 62,
+				vocabularyScore: 70,
+				naturalnessScore: 65,
+				mistakes: [
+					{
+						phrase: 'have saw',
+						correctForm: 'saw',
+						errorType: 'GRAMMAR',
+						severity: 'MODERATE',
+						explanation: 'Use the simple past “saw”, not “have saw”.'
+					}
+				],
+				strengths: [
+					{
+						phrase: 'very good movie',
+						strengthType: 'VOCABULARY',
+						explanation: 'Clear vocabulary for describing the film.'
+					}
+				],
 				suggestions: []
 			}
 		}

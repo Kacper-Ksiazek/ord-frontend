@@ -152,7 +152,8 @@
 	onMount(() => highlightPopoverCoordinator.registerForceClose(id, closePopover));
 </script>
 
-<div
+<span
+	class="inline"
 	use:highlightPopoverDismissOnPointerDown={{
 		getIsOpen: () => isOpen,
 		getTriggerElement: () => triggerElement,
@@ -255,4 +256,4 @@
 			</Popover.Portal>
 		{/if}
 	</Popover.Root>
-</div>
+</span>
