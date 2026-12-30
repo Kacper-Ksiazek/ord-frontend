@@ -21,18 +21,16 @@ describe('sanitizeLearningTipNativeEquivalent', () => {
 			'She stayed, **even if** she was tired.'
 		];
 
-		expect(sanitizeLearningTipNativeEquivalent(phrase, examples, 'nawet jeśli / choć')).toBe(
-			''
-		);
+		expect(sanitizeLearningTipNativeEquivalent(phrase, examples, 'nawet jeśli / choć')).toBe('');
 	});
 
 	it('keeps valid single translation', () => {
 		const phrase = 'Did you do anything fun or have a chance to relax?';
 		const goodNative = 'Czy zrobiłeś coś fajnego albo miałeś okazję odpocząć?';
 
-		expect(
-			sanitizeLearningTipNativeEquivalent(phrase, ['Did you go out?'], goodNative)
-		).toBe(goodNative);
+		expect(sanitizeLearningTipNativeEquivalent(phrase, ['Did you go out?'], goodNative)).toBe(
+			goodNative
+		);
 	});
 
 	it('keeps short phrase with slash-separated equivalents', () => {

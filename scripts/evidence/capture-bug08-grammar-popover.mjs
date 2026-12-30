@@ -29,8 +29,7 @@ const conversation = {
 	messages: [
 		{
 			sender: 'AI',
-			content:
-				'Hey! How was your weekend? Did you do anything fun or have a chance to relax?',
+			content: 'Hey! How was your weekend? Did you do anything fun or have a chance to relax?',
 			createdAt: '2026-12-30T12:00:00Z',
 			learningTips: {
 				grammarTips: [

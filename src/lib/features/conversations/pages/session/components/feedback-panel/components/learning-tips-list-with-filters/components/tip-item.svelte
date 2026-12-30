@@ -35,6 +35,7 @@
 		}
 
 		const phrase = tip.data.phrase;
+
 		return sanitizeLearningTipNativeEquivalent(
 			phrase ?? '',
 			tip.data.exampleSentences,

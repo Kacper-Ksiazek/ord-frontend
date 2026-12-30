@@ -11,11 +11,13 @@ function countWords(text: string): number {
 
 function countSentences(text: string): number {
 	const terminators = (text.match(/[.?!]/g) ?? []).length;
+
 	return Math.max(1, terminators);
 }
 
 function endsLikeSentence(text: string): boolean {
 	const last = text.at(-1);
+
 	return last === '.' || last === '?' || last === '!';
 }
 
@@ -31,7 +33,10 @@ export function sanitizeLearningTipNativeEquivalent(
 	const native = nativeLanguageEquivalent?.trim() ?? '';
 	if (!native) return native;
 
-	const parts = native.split(SLASH_SPLIT).map((part) => part.trim()).filter(Boolean);
+	const parts = native
+		.split(SLASH_SPLIT)
+		.map((part) => part.trim())
+		.filter(Boolean);
 	const examples = (exampleSentences ?? [])
 		.map((sentence) => stripBoldMarkup(sentence).trim())
 		.filter(Boolean);
