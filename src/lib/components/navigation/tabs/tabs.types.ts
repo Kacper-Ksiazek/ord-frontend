@@ -30,4 +30,6 @@ export interface TabsProps {
 	ariaLabel?: string;
 	/** Stable selector for E2E tests — applied to the tablist container */
 	dataTestId?: string;
+	/** On narrow viewports, show icons only (labels stay in `aria-label` on each tab). */
+	iconsOnlyOnNarrow?: boolean;
 }

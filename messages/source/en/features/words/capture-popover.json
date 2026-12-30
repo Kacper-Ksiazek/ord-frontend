@@ -16,6 +16,7 @@
 	"saving": "Saving...",
 	"fill_with_ai": "Fill with AI",
 	"fill_progress": "Filling {count} words…",
+	"fill_progress_one": "Filling {count} word…",
 	"fill_validation": {
 		"no_words": "Enter at least one word before using AI fill.",
 		"all_already_filled": "All words were already filled with AI. Add a new word or edit an existing one to fill again.",
@@ -46,10 +47,12 @@
 	"remove_record": "Remove word row",
 	"toast": {
 		"fill_success": "Filled {count} words.",
+		"fill_success_one": "Filled {count} word.",
 		"fill_partial_success": "Filled {filled} of {total} words. Check rows with errors.",
 		"fill_all_rows_error": "Could not fill any of the {count} words.",
 		"fill_error": "Could not fill words. Try again.",
 		"save_success": "Saved {count} words.",
+		"save_success_one": "Saved {count} word.",
 		"save_error": "Could not save words. Try again."
 	}
 }

@@ -23,6 +23,7 @@
 	import { Divider } from '$lib/components/utils/divider';
 	import SidebarLearningLanguage from './components/sidebar-learning-language.svelte';
 	import SidebarLink from './components/sidebar-link.svelte';
+	import { isTablet } from '$lib/utils/breakpoints.svelte';
 	import { sidebarStore } from './sidebar.store.svelte';
 	import { createLogoutMutation } from '$auth/api-client';
 	import { afterNavigate, goto } from '$app/navigation';
@@ -62,7 +63,8 @@
 		goto('/login');
 	}
 
-	const sidebarWidth = $derived(sidebarStore.isExpanded ? 'md:w-60' : 'md:w-16');
+	const isRailExpanded = $derived(sidebarStore.isExpanded && !isTablet.current);
+	const sidebarWidth = $derived(isRailExpanded ? 'md:w-60' : 'md:w-16');
 	const isHiddenDrawer = $derived(sidebarStore.isMobile && !sidebarStore.isMobileOpen);
 </script>
 
@@ -103,7 +105,7 @@
 
 		<button
 			data-testid={E2E_TEST_IDS.sidebar.toggle}
-			aria-expanded={sidebarStore.isExpanded}
+			aria-expanded={isRailExpanded}
 			onclick={toggleSidebar}
 			class="hidden cursor-pointer rounded-control p-2.5 transition-colors hover:bg-accent-soft md:block"
 			title={sidebarStore.isExpanded ? 'Collapse sidebar' : 'Expand sidebar'}

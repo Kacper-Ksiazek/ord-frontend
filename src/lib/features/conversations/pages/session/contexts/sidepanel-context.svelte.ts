@@ -9,6 +9,8 @@ export type SidepanelContext = {
 	filterMessageOrder: number | null;
 	/** One-shot scroll target for the messages panel. */
 	scrollToMessageIndex: number | null;
+	/** Stored UI state has been read, so a closed panel does not overwrite a saved open one. */
+	isRestored: boolean;
 };
 
 export const [getSidepanelContext, setSidepanelContext] = createContext<SidepanelContext>();
@@ -18,7 +20,8 @@ export function createSidepanelContext() {
 		isOpened: false,
 		summaryTab: 'practice',
 		filterMessageOrder: null,
-		scrollToMessageIndex: null
+		scrollToMessageIndex: null,
+		isRestored: false
 	});
 
 	setSidepanelContext(context);

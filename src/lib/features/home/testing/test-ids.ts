@@ -10,6 +10,7 @@ export const E2E_TEST_IDS = {
 		actionNewConversation: 'landing-v2-action-new-conversation',
 		actionAddWords: 'landing-v2-action-add-words',
 		actionWordsList: 'landing-v2-action-words-list',
+		actionGames: 'landing-v2-action-games',
 		progress: {
 			section: 'landing-v2-progress-section',
 			overview: 'landing-v2-progress-overview',

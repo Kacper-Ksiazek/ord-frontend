@@ -18,6 +18,7 @@
 	"review": {
 		"your_answer": "Your answer",
 		"correct_word": "Correct word",
-		"no_answer": "No answer"
+		"no_answer": "No answer",
+		"points": "{score} of {maxScore} points"
 	}
 }

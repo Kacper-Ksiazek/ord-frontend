@@ -11,6 +11,37 @@ export type FormatRelativeOrMediumDateOptions = {
 	now?: Date;
 };
 
+const RELATIVE_TIME_DIVISIONS: [Intl.RelativeTimeFormatUnit, number][] = [
+	['year', 31536000],
+	['month', 2628000],
+	['week', 604800],
+	['day', 86400],
+	['hour', 3600],
+	['minute', 60],
+	['second', 1]
+];
+
+/** Same rounding as {@link formatRelativeOrMediumDate} list labels use for grouping. */
+export function getRoundedRelativeUnit(
+	date: Date,
+	now: Date
+): { unit: Intl.RelativeTimeFormatUnit; value: number } {
+	const diffSec = Math.round((date.getTime() - now.getTime()) / 1000);
+	const absSec = Math.abs(diffSec);
+
+	if (absSec < 60) {
+		return { unit: 'second', value: diffSec };
+	}
+
+	for (const [unit, secondsInUnit] of RELATIVE_TIME_DIVISIONS) {
+		if (absSec >= secondsInUnit || unit === 'second') {
+			return { unit, value: Math.round(diffSec / secondsInUnit) };
+		}
+	}
+
+	return { unit: 'second', value: 0 };
+}
+
 function formatRelativeTime(date: Date, now: Date, locale: string | string[] | undefined): string {
 	const diffSec = Math.round((date.getTime() - now.getTime()) / 1000);
 	const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
@@ -20,17 +51,7 @@ function formatRelativeTime(date: Date, now: Date, locale: string | string[] | u
 		return rtf.format(diffSec, 'second');
 	}
 
-	const divisions: [Intl.RelativeTimeFormatUnit, number][] = [
-		['year', 31536000],
-		['month', 2628000],
-		['week', 604800],
-		['day', 86400],
-		['hour', 3600],
-		['minute', 60],
-		['second', 1]
-	];
-
-	for (const [unit, secondsInUnit] of divisions) {
+	for (const [unit, secondsInUnit] of RELATIVE_TIME_DIVISIONS) {
 		if (absSec >= secondsInUnit || unit === 'second') {
 			const delta = diffSec / secondsInUnit;
 
