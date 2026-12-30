@@ -172,7 +172,7 @@
 							activeCardColors.highlightedText,
 							disableHoverHighlight ? 'cursor-default' : 'cursor-pointer'
 						),
-						isOpen,
+						getIsOpen: () => isOpen,
 						moreThanOneCardAvailable,
 						disableInteractions: disableHoverHighlight,
 						preventSelectionOnClick: true,

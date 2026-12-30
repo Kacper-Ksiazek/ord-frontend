@@ -1,4 +1,3 @@
-import { mergeProps } from 'svelte-toolbelt';
 import type { HTMLAttributes } from 'svelte/elements';
 
 type TriggerProps = Record<string, unknown>;
@@ -6,7 +5,7 @@ type TriggerProps = Record<string, unknown>;
 interface BuildHighlightPopoverTriggerPropsOptions {
 	id: string;
 	className: string;
-	isOpen: boolean;
+	getIsOpen: () => boolean;
 	moreThanOneCardAvailable: boolean;
 	disableInteractions?: boolean;
 	preventSelectionOnClick?: boolean;
@@ -27,10 +26,23 @@ export function buildHighlightPopoverTriggerProps(
 	triggerProps: TriggerProps,
 	options: BuildHighlightPopoverTriggerPropsOptions
 ): HTMLAttributes<HTMLSpanElement> {
-	const bitsOnClick = triggerProps.onclick as ((e: MouseEvent) => void) | undefined;
-	const bitsOnKeydown = triggerProps.onkeydown as ((e: KeyboardEvent) => void) | undefined;
+	const {
+		onclick: bitsOnClick,
+		onkeydown: bitsOnKeydown,
+		class: _bitsClass,
+		id: _bitsId,
+		role: _bitsRole,
+		tabindex: _bitsTabindex,
+		onmouseleave: _bitsOnMouseLeave,
+		onblur: _bitsOnBlur,
+		...restTriggerProps
+	} = triggerProps;
 
-	return mergeProps(triggerProps, {
+	const bitsOnClickHandler = bitsOnClick as ((e: MouseEvent) => void) | undefined;
+	const bitsOnKeydownHandler = bitsOnKeydown as ((e: KeyboardEvent) => void) | undefined;
+
+	return {
+		...restTriggerProps,
 		id: options.id,
 		role: 'button',
 		tabindex: 0,
@@ -49,18 +61,26 @@ export function buildHighlightPopoverTriggerProps(
 				return;
 			}
 
-			if (options.isOpen && options.moreThanOneCardAvailable) {
+			if (options.getIsOpen() && options.moreThanOneCardAvailable) {
 				options.onCycleCard();
 			} else {
-				bitsOnClick?.(e);
+				bitsOnClickHandler?.(e);
 
-				if (!options.isOpen) {
-					options.onRequestOpen();
+				const openIfStillClosed = () => {
+					if (!options.getIsOpen()) {
+						options.onRequestOpen();
+					}
+				};
+
+				if (bitsOnClickHandler) {
+					queueMicrotask(openIfStillClosed);
+				} else {
+					openIfStillClosed();
 				}
 			}
 		},
 		onkeydown: (e: KeyboardEvent) => {
-			if (e.key === 'Escape' && options.isOpen) {
+			if (e.key === 'Escape' && options.getIsOpen()) {
 				e.preventDefault();
 				e.stopPropagation();
 				options.onClose();
@@ -69,7 +89,7 @@ export function buildHighlightPopoverTriggerProps(
 			}
 
 			if (options.disableInteractions) {
-				bitsOnKeydown?.(e);
+				bitsOnKeydownHandler?.(e);
 
 				return;
 			}
@@ -78,23 +98,25 @@ export function buildHighlightPopoverTriggerProps(
 				e.preventDefault();
 				e.stopPropagation();
 
-				if (options.isOpen && options.moreThanOneCardAvailable) {
+				if (options.getIsOpen() && options.moreThanOneCardAvailable) {
 					options.onCycleCard();
+				} else if (bitsOnKeydownHandler) {
+					bitsOnKeydownHandler(e);
 				} else {
-					bitsOnKeydown?.(e);
+					options.onRequestOpen();
 				}
 
 				return;
 			}
 
-			if (e.key === 'Tab' && options.isOpen && options.onTabWhileOpen?.()) {
+			if (e.key === 'Tab' && options.getIsOpen() && options.onTabWhileOpen?.()) {
 				e.preventDefault();
 				e.stopPropagation();
 
 				return;
 			}
 
-			bitsOnKeydown?.(e);
+			bitsOnKeydownHandler?.(e);
 		}
-	}) as HTMLAttributes<HTMLSpanElement>;
+	} as HTMLAttributes<HTMLSpanElement>;
 }

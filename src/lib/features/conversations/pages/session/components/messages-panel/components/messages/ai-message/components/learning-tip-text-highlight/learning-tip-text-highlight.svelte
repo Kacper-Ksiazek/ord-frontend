@@ -161,7 +161,7 @@
 							activeCardColors.highlightedText,
 							'cursor-pointer'
 						),
-						isOpen,
+						getIsOpen: () => isOpen,
 						moreThanOneCardAvailable,
 						onClose: closePopover,
 						onRequestOpen: () => {

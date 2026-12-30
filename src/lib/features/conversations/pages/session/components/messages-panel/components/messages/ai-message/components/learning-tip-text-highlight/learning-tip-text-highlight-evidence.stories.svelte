@@ -5,6 +5,7 @@
 	const { Story } = defineMeta({
 		title: 'Features/Conversations/Learning tip highlight/Evidence',
 		component: LearningTipTextHighlight,
+		tags: ['!visual'],
 		parameters: {
 			layout: 'padded',
 			viewport: { defaultViewport: 'desktop1440' }
