@@ -1,3 +1,5 @@
+import { getRoundedRelativeUnit } from '$lib/utils/format-relative-or-medium-date';
+
 /** Domain-agnostic recency bucketing; labels stay in the features. */
 export type TimeBucket = 'today' | 'yesterday' | 'this_week' | 'last_week' | 'earlier';
 
@@ -43,6 +45,11 @@ export function getTimeBucket(createdAt: Date, now: Date = new Date()): TimeBuck
 	const lastWeekStart = new Date(thisWeekStart);
 	lastWeekStart.setDate(lastWeekStart.getDate() - 7);
 	if (createdAt >= lastWeekStart) {
+		return 'last_week';
+	}
+
+	const { unit, value } = getRoundedRelativeUnit(createdAt, now);
+	if (unit === 'week' && value === -1) {
 		return 'last_week';
 	}
 
