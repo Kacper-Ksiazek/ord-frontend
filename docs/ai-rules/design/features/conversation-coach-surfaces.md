@@ -13,6 +13,13 @@ level:
 Analysis/tips affordances on a message open the panel on the matching browse tab with
 `filterMessageOrder` set to the **global** message index in `messagesContext.messages`.
 
+## Above the message field
+
+- Up to three chips with phrases from the AI's messages, visible whether the panel is open or not. The
+  chip shows only the phrase; hover, focus or tap opens the same tip card as a highlight in the thread.
+- A chip is ticked while the phrase is in the draft and leaves the row once it has been sent.
+- "Ways to continue" opens here from the button next to Send.
+
 ## Summary panel tabs
 
 - **Ćwicz:** the learner fixes their own mistakes one at a time and gets phrases to use in the next

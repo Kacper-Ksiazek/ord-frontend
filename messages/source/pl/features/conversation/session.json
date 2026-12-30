@@ -6,7 +6,19 @@
 		"try_again": "Spróbuj ponownie"
 	},
 	"composer": {
-		"placeholder": "Napisz wiadomość..."
+		"placeholder": "Napisz wiadomość...",
+		"suggestions": {
+			"open": "Podpowiedz, co napisać",
+			"title": "Jak kontynuować",
+			"reload": "Pokaż inne pomysły",
+			"close": "Zamknij podpowiedzi",
+			"failed": "Nie udało się wczytać pomysłów.",
+			"retry": "Spróbuj ponownie"
+		},
+		"words": {
+			"title": "Słowa do użycia",
+			"included": "użyte"
+		}
 	},
 	"stream_error": {
 		"init": "Nie udało się rozpocząć rozmowy. Odśwież stronę i spróbuj ponownie.",
