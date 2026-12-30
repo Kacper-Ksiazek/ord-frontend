@@ -27,6 +27,18 @@
 </script>
 
 <Story
+	name="Opens on hover"
+	play={async ({ canvas, userEvent }) => {
+		const highlight = canvas.getByRole('button', { name: /fresh air/ });
+
+		await userEvent.hover(highlight);
+		await expect(await screen.findByText('Clean, pleasant outdoor air.')).toBeInTheDocument();
+		await userEvent.unhover(highlight);
+		await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+	}}
+/>
+
+<Story
 	name="Opens on click and Enter"
 	play={async ({ canvas, userEvent }) => {
 		const highlight = canvas.getByRole('button', { name: /fresh air/ });

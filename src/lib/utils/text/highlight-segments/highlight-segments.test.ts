@@ -50,6 +50,15 @@ describe('highlightText', () => {
 	});
 
 	describe('edge cases', () => {
+		it('should not include trailing spaces inside a highlighted span before punctuation', () => {
+			const result = highlightText('time to relax ?', [{ text: 'relax ', category: 'word' }]);
+
+			expect(result).toEqual([
+				{ text: 'time to ' },
+				{ text: 'relax', highlight: 'word' },
+				{ text: ' ?' }
+			]);
+		});
 		it('should return a single part with empty text when content is empty', () => {
 			const result = highlightText('', [{ text: 'x', category: 'c' }]);
 

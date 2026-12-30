@@ -11,6 +11,13 @@
 	import { Button } from '$lib/components/buttons/button';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import * as m from '$lib/paraglide/messages.js';
+	import {
+		createHighlightPopoverCoordinator,
+		setHighlightPopoverContext
+	} from '../../../contexts/highlight-popover-context.svelte';
+
+	const highlightPopoverCoordinator = createHighlightPopoverCoordinator();
+	setHighlightPopoverContext(highlightPopoverCoordinator);
 
 	/** Poll scroll position while the assistant streams so layout growth is always followed. */
 	const SCROLL_FOLLOW_INTERVAL_MS = 100;
