@@ -104,6 +104,72 @@
 				"already_saved": "“{phrase}” is already in your vocabulary.",
 				"error": "Couldn't save this phrase. Try again."
 			}
+		},
+		"browse": {
+			"search": "Search",
+			"clear": "Clear",
+			"clear_label": "Clear search and filters",
+			"expand_all": "Expand all",
+			"collapse_all": "Collapse all",
+			"categories": "Show",
+			"subcategories": "Narrow down",
+			"register_filter": "Register",
+			"all": "All",
+			"all_registers": "Any register",
+			"filters": {
+				"mistakes": "Mistakes",
+				"strengths": "Strengths",
+				"suggestions": "Suggestions",
+				"grammar": "Grammar",
+				"vocabulary": "Vocabulary",
+				"phrases": "Phrases"
+			},
+			"kinds": {
+				"mistake": "Mistake",
+				"strength": "Strength",
+				"suggestion": "Suggestion",
+				"grammar": "Grammar",
+				"word": "Word",
+				"phrase": "Phrase"
+			},
+			"severity": {
+				"minor": "Minor",
+				"moderate": "Moderate",
+				"critical": "Critical"
+			},
+			"topics": {
+				"grammar": "Grammar",
+				"vocabulary": "Vocabulary",
+				"spelling": "Spelling",
+				"punctuation": "Punctuation",
+				"fluency": "Fluency",
+				"pragmatics": "Pragmatics",
+				"communication": "Communication",
+				"structure": "Structure"
+			},
+			"register": {
+				"formal": "Formal",
+				"neutral": "Neutral",
+				"colloquial": "Colloquial"
+			},
+			"phrase_type": {
+				"literal": "Literal",
+				"idiomatic": "Idiomatic"
+			},
+			"item": {
+				"wrong": "Wrong:",
+				"correct": "Correct:",
+				"you_wrote": "You wrote:",
+				"try_instead": "Try instead:"
+			},
+			"empty": {
+				"review_title": "Nothing to review yet",
+				"review": "Corrections, strengths and suggestions for your messages will show here.",
+				"tips_title": "No tips yet",
+				"tips": "Words, phrases and grammar from the replies will show here.",
+				"filtered_title": "Nothing matches",
+				"filtered": "Try other words or clear the filters."
+			}
 		}
 	},
 	"message_toolbar": {

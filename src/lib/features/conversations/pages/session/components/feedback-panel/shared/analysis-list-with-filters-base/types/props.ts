@@ -1,5 +1,10 @@
 import type { Snippet } from 'svelte';
-import type { FilterableItem, CategoryFilterBase, CategoryCard, FilterBase } from './utility-types';
+import type {
+	FilterableItem,
+	CategoryFilterBase,
+	CategoryOption,
+	FilterBase
+} from './utility-types';
 
 export interface AnalysisListWithFiltersBaseProps<
 	TData,
@@ -8,11 +13,11 @@ export interface AnalysisListWithFiltersBaseProps<
 	TFilters extends FilterBase<TCategory, TSubcategory> = FilterBase<TCategory, TSubcategory>
 > {
 	items: FilterableItem<TData, TCategory, TSubcategory>[];
-	categories: CategoryCard<TCategory, TSubcategory>[];
+	categories: CategoryOption<TCategory, TSubcategory>[];
 	filters: TFilters;
 
-	defaultFilters?: TFilters;
-	areFiltersClearable?: boolean;
+	/** What "Clear" goes back to. */
+	defaultFilters: TFilters;
 	customFilters?: Snippet;
 	evaluateCustomFilters?: (
 		item: FilterableItem<TData, TCategory, TSubcategory>,
@@ -30,8 +35,7 @@ export interface AnalysisListWithFiltersBaseProps<
 
 	itemKey?: (item: FilterableItem<TData, TCategory, TSubcategory>) => string;
 
-	/** Full replacement for the “no data / default filters” empty state */
-	emptyNoData?: Snippet;
-	/** Message area above “Reset filters”; defaults to generic no-results copy */
-	emptyFiltered?: Snippet;
+	/** Shown when there is nothing to list and no filter to blame. */
+	emptyTitle: string;
+	emptyDescription: string;
 }

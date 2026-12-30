@@ -5,31 +5,17 @@
 		ConversationMessageSuggestionType
 	} from '$conversations/types';
 	import type { MessageAnalysisCriteria } from '$conversations/types';
-	import { Inbox, SigmaIcon } from 'lucide-svelte';
+	import * as m from '$lib/paraglide/messages.js';
 	import type {
-		CategoryCard,
+		CategoryOption,
 		FilterableItem,
 		FilterBase
 	} from '../../shared/analysis-list-with-filters-base/types/utility-types';
 	import { aggregateAnalysis, type AggregatedAnalysisItem } from './utils/aggregate-analysis';
-	import { USER_MESSAGE_ANALYSIS_ICONS_MAP } from '$conversations/pages/session/constants/user-message-analysis/icons';
-	import { getUserMessageAnalysisColorName } from '$conversations/pages/session/constants/user-message-analysis/colors';
-	import {
-		MISTAKE_SEVERITY_ICONS_MAP,
-		SUGGESTION_TYPE_ICONS_MAP
-	} from '$conversations/pages/session/constants/user-message-analysis/subcategory-icons';
 	import AnalysisListWithFiltersBase from '../../shared/analysis-list-with-filters-base/analysis-list-with-filters-base.svelte';
 	import { getSidepanelContext } from '$conversations/pages/session/contexts/sidepanel-context.svelte';
-	import {
-		MistakeCard,
-		StrengthCard,
-		SuggestionCard
-	} from '$conversations/pages/session/components/shared/user-message-analysis/cards';
-	import type {
-		ConversationMessageMistake,
-		ConversationMessageStrength,
-		ConversationMessageSuggestion
-	} from '$conversations/types';
+	import { SEVERITY_LABELS, TOPIC_LABELS } from '../../shared/browse-labels';
+	import ReviewItem from './components/review-item.svelte';
 
 	type Data = AggregatedAnalysisItem;
 	type Category = MessageAnalysisCriteria | 'ALL';
@@ -43,12 +29,14 @@
 
 	const sidepanelContext = getSidepanelContext();
 
-	let filters = $state<FilterBase<Category, Subcategory>>({
+	const defaultFilters: FilterBase<Category, Subcategory> = {
 		category: 'ALL',
 		subcategory: null,
 		searchQuery: '',
 		defaultExpandState: false
-	});
+	};
+
+	let filters = $state({ ...defaultFilters });
 
 	const aggregatedAnalyses = $derived.by<FilterableItem<Data, Category, Subcategory>[]>(() => {
 		const messageOrderFilter =
@@ -68,13 +56,11 @@
 					return null;
 				})();
 
-				const searchableText = `${item.phrase} ${item.explanation}`.toLowerCase();
-
 				return {
 					data: item,
 					category: item.type,
 					subcategory,
-					searchableText
+					searchableText: item.searchableText
 				} satisfies FilterableItem<Data, Category, Subcategory>;
 			});
 	});
@@ -106,118 +92,50 @@
 		return { categoriesCounter, subcategoriesCounter };
 	});
 
-	const categories = $derived.by<CategoryCard<Category, Subcategory>[]>(() => {
-		return [
-			{
-				id: 'ALL',
-				title: 'All',
-				value: categoriesCounter.ALL,
-				variant: 'primary',
-				icon: SigmaIcon
-			},
-
-			{
-				id: 'MISTAKES',
-				title: 'Mistakes',
-				value: categoriesCounter.MISTAKES,
-				variant: getUserMessageAnalysisColorName('MISTAKES'),
-				icon: USER_MESSAGE_ANALYSIS_ICONS_MAP.MISTAKES,
-				subcategories: [
-					{
-						id: 'MINOR',
-						title: 'Minor',
-						value: subcategoriesCounter.MINOR,
-						icon: MISTAKE_SEVERITY_ICONS_MAP.MINOR
-					},
-					{
-						id: 'MODERATE',
-						title: 'Moderate',
-						value: subcategoriesCounter.MODERATE,
-						icon: MISTAKE_SEVERITY_ICONS_MAP.MODERATE
-					},
-					{
-						id: 'CRITICAL',
-						title: 'Critical',
-						value: subcategoriesCounter.CRITICAL,
-						icon: MISTAKE_SEVERITY_ICONS_MAP.CRITICAL
-					}
-				]
-			},
-
-			{
-				id: 'STRENGTHS',
-				title: 'Strengths',
-				value: categoriesCounter.STRENGTHS,
-				variant: getUserMessageAnalysisColorName('STRENGTHS'),
-				icon: USER_MESSAGE_ANALYSIS_ICONS_MAP.STRENGTHS
-			},
-
-			{
-				id: 'SUGGESTIONS',
-				title: 'Suggestions',
-				value: categoriesCounter.SUGGESTIONS,
-				variant: getUserMessageAnalysisColorName('SUGGESTIONS'),
-				icon: USER_MESSAGE_ANALYSIS_ICONS_MAP.SUGGESTIONS,
-				subcategories: [
-					{
-						id: 'VOCABULARY',
-						title: 'Vocabulary',
-						value: subcategoriesCounter.VOCABULARY,
-						icon: SUGGESTION_TYPE_ICONS_MAP.VOCABULARY
-					},
-					{
-						id: 'STRUCTURE',
-						title: 'Structure',
-						value: subcategoriesCounter.STRUCTURE,
-						icon: SUGGESTION_TYPE_ICONS_MAP.STRUCTURE
-					}
-				]
-			}
-		];
-	});
-
-	const showCategoryLabels = $derived(filters.category === 'ALL');
+	const categories = $derived<CategoryOption<Category, Subcategory>[]>([
+		{
+			id: 'ALL',
+			title: m['features.conversation.session.summary.browse.all'](),
+			count: categoriesCounter.ALL
+		},
+		{
+			id: 'MISTAKES',
+			title: m['features.conversation.session.summary.browse.filters.mistakes'](),
+			count: categoriesCounter.MISTAKES,
+			subcategories: [
+				{ id: 'MINOR', title: SEVERITY_LABELS.MINOR(), count: subcategoriesCounter.MINOR },
+				{ id: 'MODERATE', title: SEVERITY_LABELS.MODERATE(), count: subcategoriesCounter.MODERATE },
+				{ id: 'CRITICAL', title: SEVERITY_LABELS.CRITICAL(), count: subcategoriesCounter.CRITICAL }
+			]
+		},
+		{
+			id: 'STRENGTHS',
+			title: m['features.conversation.session.summary.browse.filters.strengths'](),
+			count: categoriesCounter.STRENGTHS
+		},
+		{
+			id: 'SUGGESTIONS',
+			title: m['features.conversation.session.summary.browse.filters.suggestions'](),
+			count: categoriesCounter.SUGGESTIONS,
+			subcategories: [
+				{ id: 'VOCABULARY', title: TOPIC_LABELS.VOCABULARY(), count: subcategoriesCounter.VOCABULARY },
+				{ id: 'STRUCTURE', title: TOPIC_LABELS.STRUCTURE(), count: subcategoriesCounter.STRUCTURE }
+			]
+		}
+	]);
 </script>
 
 <AnalysisListWithFiltersBase
 	items={aggregatedAnalyses}
 	{categories}
 	bind:filters
+	{defaultFilters}
 	itemKey={(item) =>
 		`${item.data.messageOrder}-${item.data.type}-${item.data.phrase}-${item.searchableText.slice(0, 24)}`}
+	emptyTitle={m['features.conversation.session.summary.browse.empty.review_title']()}
+	emptyDescription={m['features.conversation.session.summary.browse.empty.review']()}
 >
-	{#snippet emptyNoData()}
-		<Inbox class="size-12 text-ink-subtle shrink-0" strokeWidth={1.25} aria-hidden="true" />
-		<div class="flex flex-col gap-2 max-w-sm">
-			<h3 class="heading-5 text-ink">No analysis yet</h3>
-			<p class="text-sm text-ink-muted">
-				Corrections, strengths, and suggestions will show here when available for this message.
-			</p>
-		</div>
-	{/snippet}
-	{#snippet emptyFiltered()}
-		<h3 class="heading-5 text-ink">No analysis matches your filters</h3>
-		<p class="text-sm text-ink-muted">Try changing or clearing your filters to see more items.</p>
-	{/snippet}
 	{#snippet listItem({ item, defaultExpandState })}
-		{#if item.data.type === 'MISTAKES'}
-			<MistakeCard
-				mistake={item.data.data as ConversationMessageMistake}
-				{defaultExpandState}
-				showCategoryLabel={showCategoryLabels}
-			/>
-		{:else if item.data.type === 'STRENGTHS'}
-			<StrengthCard
-				strength={item.data.data as ConversationMessageStrength}
-				{defaultExpandState}
-				showCategoryLabel={showCategoryLabels}
-			/>
-		{:else if item.data.type === 'SUGGESTIONS'}
-			<SuggestionCard
-				suggestion={item.data.data as ConversationMessageSuggestion}
-				{defaultExpandState}
-				showCategoryLabel={showCategoryLabels}
-			/>
-		{/if}
+		<ReviewItem item={item.data} showKind={filters.category === 'ALL'} {defaultExpandState} />
 	{/snippet}
 </AnalysisListWithFiltersBase>

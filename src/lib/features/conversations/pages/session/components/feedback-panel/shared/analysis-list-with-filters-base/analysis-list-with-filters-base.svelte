@@ -12,16 +12,11 @@
 	"
 >
 	import * as m from '$lib/paraglide/messages.js';
-	import { Inbox, RotateCcwIcon } from 'lucide-svelte';
 	import type { AnalysisListWithFiltersBaseProps } from './types/props';
 	import type { FilterableItem } from './types/utility-types';
-	import CategoriesAndSubcategories from './components/categories-and-subcategories.svelte';
 	import Filters from './components/filters.svelte';
 	import { applyFilters } from './utils/apply-filters';
 	import { ScrollableWrapper } from '$lib/components/utils/scrollable-wrapper';
-	import { Button } from '$lib/components/buttons/button';
-	import { cubicOut } from 'svelte/easing';
-	import { slide } from 'svelte/transition';
 	import { cn } from '$lib/utils/cn';
 
 	const PAGE_SIZE = 20;
@@ -35,24 +30,18 @@
 		itemKey = (item: FilterableItem<TData, TCategory, TSubcategory>) =>
 			`${item.category}-${item.subcategory ?? 'none'}-${item.searchableText}`,
 		evaluateCustomFilters,
-		areFiltersClearable,
 		defaultFilters,
-		emptyNoData,
-		emptyFiltered
+		emptyTitle,
+		emptyDescription
 	}: AnalysisListWithFiltersBaseProps<TData, TCategory, TSubcategory, TFilters> = $props();
 
-	let showCategoryCards = $state(true);
 	let visibleLimit = $state(PAGE_SIZE);
 	let scrollContainer: HTMLDivElement | undefined = $state(undefined);
 
-	const computedAreFiltersClearable = $derived(
-		areFiltersClearable ??
-			(defaultFilters
-				? JSON.stringify(filters) !== JSON.stringify(defaultFilters)
-				: filters.category !== ('ALL' satisfies CategoryFilterBase) ||
-					filters.subcategory !== null ||
-					filters.searchQuery.trim() !== '' ||
-					(filters.defaultExpandState ?? false) === true)
+	/** Expanding all items is a way to read the list, not a filter, so "Clear" leaves it alone. */
+	const areFiltersClearable = $derived(
+		JSON.stringify({ ...filters, defaultExpandState: null }) !==
+			JSON.stringify({ ...defaultFilters, defaultExpandState: null })
 	);
 
 	const filteredItems = $derived(
@@ -91,16 +80,10 @@
 	});
 
 	function clearFilters() {
-		if (defaultFilters) {
-			Object.assign(filters, defaultFilters);
-		} else {
-			Object.assign(filters, {
-				category: 'ALL' satisfies CategoryFilterBase,
-				subcategory: null,
-				searchQuery: '',
-				defaultExpandState: false
-			});
-		}
+		Object.assign(filters, {
+			...defaultFilters,
+			defaultExpandState: filters.defaultExpandState
+		});
 	}
 
 	function showMoreItems() {
@@ -108,36 +91,23 @@
 	}
 </script>
 
-<div class="flex h-full min-h-0 flex-col gap-4">
-	{#if showCategoryCards}
-		<div class="overflow-hidden -m-1.5 p-1.5" transition:slide={{ duration: 220, easing: cubicOut }}>
-			<CategoriesAndSubcategories {categories} bind:filters />
-		</div>
-	{/if}
+<div class="flex h-full min-h-0 flex-col gap-2">
+	<Filters {categories} bind:filters {areFiltersClearable} {customFilters} {clearFilters} />
 
-	<Filters
-		bind:filters
-		bind:showCategoryCards
-		areFiltersClearable={computedAreFiltersClearable}
-		{customFilters}
-		{clearFilters}
-	/>
-
-	<ScrollableWrapper bind:scrollContainer wrapperClass="min-h-0 flex-1" contentClass="px-0">
+	<ScrollableWrapper bind:scrollContainer wrapperClass="min-h-0 flex-1" contentClass="px-1">
 		{#if filteredItems.length > 0}
-			<div class="space-y-4">
+			<ul class="divide-y divide-line-subtle">
 				{#each visibleItems as item (itemKey(item))}
 					{@render listItem({ item, defaultExpandState: filters.defaultExpandState ?? false })}
 				{/each}
-			</div>
+			</ul>
 
 			{#if hiddenItemCount > 0}
-				<div class="flex justify-center border-t border-line-subtle pt-3">
+				<div class="flex justify-center py-3">
 					<button
 						type="button"
 						class={cn(
-							'rounded-full px-3 py-1.5 text-xs text-ink-muted transition-colors',
-							'hover:bg-accent-soft hover:text-ink',
+							'rounded-control px-3 py-1.5 text-sm text-ink-muted transition-colors hover:text-ink',
 							'focus:outline-none focus-visible:ring-2 focus-visible:ring-accent'
 						)}
 						onclick={showMoreItems}
@@ -148,43 +118,18 @@
 					</button>
 				</div>
 			{/if}
-		{:else if computedAreFiltersClearable}
-			<div
-				class="flex flex-col items-center justify-center gap-6 py-12 px-4 text-center flex-1"
-				role="status"
-				aria-live="polite"
-			>
-				<div class="flex flex-col items-center gap-3 max-w-sm">
-					{#if emptyFiltered}
-						{@render emptyFiltered()}
-					{:else}
-						<h3 class="heading-5 text-ink">No results match your filters</h3>
-						<p class="text-sm text-ink-muted">Try changing or clearing your filters to see more items.</p>
-					{/if}
-				</div>
-				<Button type="OUTLINED" variant="DELETE" onClick={clearFilters}>
-					<RotateCcwIcon class="w-4 h-4" />
-
-					Reset filters
-				</Button>
-			</div>
 		{:else}
-			<div
-				class="flex flex-col items-center justify-center gap-4 py-12 px-4 text-center"
-				role="status"
-				aria-live="polite"
-			>
-				{#if emptyNoData}
-					{@render emptyNoData()}
-				{:else}
-					<Inbox class="size-10 shrink-0 text-ink-subtle" strokeWidth={1.25} aria-hidden="true" />
-					<div class="flex max-w-sm flex-col gap-2">
-						<h3 class="heading-5 text-ink">Nothing here yet</h3>
-						<p class="text-sm text-ink-muted">
-							There’s nothing to show right now. Check back after more activity in this conversation.
-						</p>
-					</div>
-				{/if}
+			<div class="flex max-w-prose flex-col items-start gap-3 py-6" role="status">
+				<h3 class="heading-5 text-ink">
+					{areFiltersClearable
+						? m['features.conversation.session.summary.browse.empty.filtered_title']()
+						: emptyTitle}
+				</h3>
+				<p class="text-sm text-ink-muted">
+					{areFiltersClearable
+						? m['features.conversation.session.summary.browse.empty.filtered']()
+						: emptyDescription}
+				</p>
 			</div>
 		{/if}
 	</ScrollableWrapper>

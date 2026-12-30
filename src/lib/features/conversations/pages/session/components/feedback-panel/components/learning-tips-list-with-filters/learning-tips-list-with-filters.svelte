@@ -1,31 +1,22 @@
 <script lang="ts">
 	import type {
-		AIMessageGrammarTip,
-		AIMessagePhraseTip,
-		AIMessageVocabularyTip,
 		CompactConversationMessage,
 		LearningTipCategory,
 		PhraseType,
 		TipRegister
 	} from '$conversations/types';
-	import { Briefcase, Inbox, Layers, SigmaIcon, Users, Zap } from 'lucide-svelte';
+	import * as m from '$lib/paraglide/messages.js';
 	import { DropdownSelect } from '$lib/components/forms/dropdown-select';
 	import type { DropdownSelectOption } from '$lib/components/forms/dropdown-select';
 	import type {
-		CategoryCard,
+		CategoryOption,
 		FilterableItem,
 		FilterBase
 	} from '../../shared/analysis-list-with-filters-base/types/utility-types';
-	import { AI_MESSAGE_LEARNING_TIP_ICONS_MAP } from '$conversations/pages/session/constants/ai-message-learning-tips/icons';
-	import { getAiMessageLearningTipColorName } from '$conversations/pages/session/constants/ai-message-learning-tips/colors';
-	import { PHRASE_TYPE_ICONS_MAP } from '$conversations/pages/session/constants/ai-message-learning-tips/subcategory-icons';
 	import AnalysisListWithFiltersBase from '../../shared/analysis-list-with-filters-base/analysis-list-with-filters-base.svelte';
 	import { getSidepanelContext } from '$conversations/pages/session/contexts/sidepanel-context.svelte';
-	import {
-		GrammarTipCard,
-		PhraseTipCard,
-		VocabularyTipCard
-	} from '$conversations/pages/session/components/shared/ai-message-learning-tips/cards';
+	import { PHRASE_TYPE_LABELS, REGISTER_LABELS } from '../../shared/browse-labels';
+	import TipItem from './components/tip-item.svelte';
 	import {
 		aggregateLearningTips,
 		type AggregatedLearningTip
@@ -57,10 +48,10 @@
 	let filters = $state<LearningTipsFilters>({ ...defaultLearningTipsFilters });
 
 	const registerOptions: DropdownSelectOption<TipRegister | 'ALL'>[] = [
-		{ label: 'All Registers', value: 'ALL', icon: Layers },
-		{ label: 'Formal', value: 'FORMAL', icon: Briefcase },
-		{ label: 'Neutral', value: 'NEUTRAL', icon: Users },
-		{ label: 'Colloquial', value: 'COLLOQUIAL', icon: Zap }
+		{ label: m['features.conversation.session.summary.browse.all_registers'](), value: 'ALL' },
+		{ label: REGISTER_LABELS.FORMAL(), value: 'FORMAL' },
+		{ label: REGISTER_LABELS.NEUTRAL(), value: 'NEUTRAL' },
+		{ label: REGISTER_LABELS.COLLOQUIAL(), value: 'COLLOQUIAL' }
 	];
 
 	function evaluateCustomFilters(
@@ -114,57 +105,36 @@
 		return { categoriesCounter, subcategoriesCounter };
 	});
 
-	const categories = $derived.by<CategoryCard<Category, Subcategory>[]>(() => {
-		return [
-			{
-				id: 'ALL',
-				title: 'Total',
-				value: categoriesCounter.ALL,
-				variant: 'primary',
-				icon: SigmaIcon
-			},
-
-			{
-				id: 'GRAMMAR',
-				title: 'Grammar',
-				value: categoriesCounter.GRAMMAR,
-				variant: getAiMessageLearningTipColorName('GRAMMAR'),
-				icon: AI_MESSAGE_LEARNING_TIP_ICONS_MAP.GRAMMAR
-			},
-
-			{
-				id: 'VOCABULARY',
-				title: 'Vocabulary',
-				value: categoriesCounter.VOCABULARY,
-				variant: getAiMessageLearningTipColorName('VOCABULARY'),
-				icon: AI_MESSAGE_LEARNING_TIP_ICONS_MAP.VOCABULARY
-			},
-
-			{
-				id: 'PHRASES',
-				title: 'Phrases',
-				value: categoriesCounter.PHRASES,
-				variant: getAiMessageLearningTipColorName('PHRASES'),
-				icon: AI_MESSAGE_LEARNING_TIP_ICONS_MAP.PHRASES,
-				subcategories: [
-					{
-						id: 'LITERAL',
-						title: 'Literal',
-						value: subcategoriesCounter.LITERAL,
-						icon: PHRASE_TYPE_ICONS_MAP.LITERAL
-					},
-					{
-						id: 'IDIOMATIC',
-						title: 'Idiomatic',
-						value: subcategoriesCounter.IDIOMATIC,
-						icon: PHRASE_TYPE_ICONS_MAP.IDIOMATIC
-					}
-				]
-			}
-		];
-	});
-
-	const showCategoryLabels = $derived(filters.category === 'ALL');
+	const categories = $derived<CategoryOption<Category, Subcategory>[]>([
+		{
+			id: 'ALL',
+			title: m['features.conversation.session.summary.browse.all'](),
+			count: categoriesCounter.ALL
+		},
+		{
+			id: 'GRAMMAR',
+			title: m['features.conversation.session.summary.browse.filters.grammar'](),
+			count: categoriesCounter.GRAMMAR
+		},
+		{
+			id: 'VOCABULARY',
+			title: m['features.conversation.session.summary.browse.filters.vocabulary'](),
+			count: categoriesCounter.VOCABULARY
+		},
+		{
+			id: 'PHRASES',
+			title: m['features.conversation.session.summary.browse.filters.phrases'](),
+			count: categoriesCounter.PHRASES,
+			subcategories: [
+				{ id: 'LITERAL', title: PHRASE_TYPE_LABELS.LITERAL(), count: subcategoriesCounter.LITERAL },
+				{
+					id: 'IDIOMATIC',
+					title: PHRASE_TYPE_LABELS.IDIOMATIC(),
+					count: subcategoriesCounter.IDIOMATIC
+				}
+			]
+		}
+	]);
 </script>
 
 <AnalysisListWithFiltersBase
@@ -175,50 +145,20 @@
 	{evaluateCustomFilters}
 	itemKey={(item) =>
 		`${item.data.messageOrder}-${item.data.type}-${item.data.phrase}-${item.data.searchableText.slice(0, 24)}`}
+	emptyTitle={m['features.conversation.session.summary.browse.empty.tips_title']()}
+	emptyDescription={m['features.conversation.session.summary.browse.empty.tips']()}
 >
-	{#snippet emptyNoData()}
-		<Inbox class="size-12 text-ink-subtle shrink-0" strokeWidth={1.25} aria-hidden="true" />
-		<div class="flex flex-col gap-2 max-w-sm">
-			<h3 class="heading-5 text-ink">No learning tips yet</h3>
-			<p class="text-sm text-ink-muted">
-				Tips from the tutor will appear here when available for this message.
-			</p>
-		</div>
-	{/snippet}
-	{#snippet emptyFiltered()}
-		<h3 class="heading-5 text-ink">No tips match your filters</h3>
-		<p class="text-sm text-ink-muted">Try changing or clearing your filters to see more items.</p>
-	{/snippet}
 	{#snippet customFilters()}
 		<DropdownSelect
 			value={filters.register}
 			onValueChange={(v) => (filters.register = v as TipRegister | 'ALL')}
 			options={registerOptions}
-			ariaLabel="Filter by register"
-			buttonClass="w-44 shrink-0"
-			dropdownClass="w-44"
+			ariaLabel={m['features.conversation.session.summary.browse.register_filter']()}
+			buttonClass="w-auto shrink-0 border-0 bg-transparent px-0 hover:bg-transparent"
 		/>
 	{/snippet}
 
 	{#snippet listItem({ item, defaultExpandState })}
-		{#if item.data.type === 'GRAMMAR'}
-			<GrammarTipCard
-				tip={item.data.data as AIMessageGrammarTip}
-				{defaultExpandState}
-				showCategoryLabel={showCategoryLabels}
-			/>
-		{:else if item.data.type === 'VOCABULARY'}
-			<VocabularyTipCard
-				tip={item.data.data as AIMessageVocabularyTip}
-				{defaultExpandState}
-				showCategoryLabel={showCategoryLabels}
-			/>
-		{:else if item.data.type === 'PHRASES'}
-			<PhraseTipCard
-				tip={item.data.data as AIMessagePhraseTip}
-				{defaultExpandState}
-				showCategoryLabel={showCategoryLabels}
-			/>
-		{/if}
+		<TipItem tip={item.data} showKind={filters.category === 'ALL'} {defaultExpandState} />
 	{/snippet}
 </AnalysisListWithFiltersBase>

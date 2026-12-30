@@ -3,11 +3,6 @@ import type { TabsSupportedTailwindColor } from '$lib/components/navigation/tabs
 export interface TailwindColorTheme {
 	/** Base Tailwind color name used for theme identification */
 	twColor: TabsSupportedTailwindColor;
-	/** Resting surface for AiAdviceBase cards (before hover) */
-	adviceCardBg: string;
-	adviceCardBorder: string;
-	/** Stronger surface when hovering an expandable AiAdviceBase card */
-	adviceCardHover: string;
 	/** Icons inside AiAdviceBase */
 	adviceIconColor: string;
 	/** Subtle tinted chip behind category-type icons (browse-all mode) */
@@ -33,9 +28,6 @@ export interface TailwindColorTheme {
 const TailwindColorThemeMap: Partial<Record<TailwindColor, TailwindColorTheme>> = {
 	red: {
 		twColor: 'red',
-		adviceCardBg: 'bg-surface',
-		adviceCardBorder: 'border-line',
-		adviceCardHover: 'hover:bg-accent-soft',
 		adviceIconColor: 'text-ink-muted',
 		iconChipBg: 'bg-danger/10',
 		cardBorder: 'border-line',
@@ -48,9 +40,6 @@ const TailwindColorThemeMap: Partial<Record<TailwindColor, TailwindColorTheme>> 
 
 	green: {
 		twColor: 'green',
-		adviceCardBg: 'bg-surface',
-		adviceCardBorder: 'border-line',
-		adviceCardHover: 'hover:bg-accent-soft',
 		adviceIconColor: 'text-ink-muted',
 		iconChipBg: 'bg-score-perfect/10',
 		cardBorder: 'border-line',
@@ -63,9 +52,6 @@ const TailwindColorThemeMap: Partial<Record<TailwindColor, TailwindColorTheme>> 
 
 	blue: {
 		twColor: 'blue',
-		adviceCardBg: 'bg-surface',
-		adviceCardBorder: 'border-line',
-		adviceCardHover: 'hover:bg-accent-soft',
 		adviceIconColor: 'text-ink-muted',
 		iconChipBg: 'bg-info/10',
 		cardBorder: 'border-line',
@@ -79,9 +65,6 @@ const TailwindColorThemeMap: Partial<Record<TailwindColor, TailwindColorTheme>> 
 	purple: {
 		// No violet token by design: the deprecated purple theme renders neutral.
 		twColor: 'purple',
-		adviceCardBg: 'bg-surface',
-		adviceCardBorder: 'border-line',
-		adviceCardHover: 'hover:bg-accent-soft',
 		adviceIconColor: 'text-ink-muted',
 		iconChipBg: 'bg-ink/10',
 		cardBorder: 'border-line',

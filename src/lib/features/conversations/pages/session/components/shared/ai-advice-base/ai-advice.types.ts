@@ -64,28 +64,12 @@ export interface BadgesBlock extends BaseBlock {
 
 export type AiAdviceBaseBlock = TranslationBlock | ExamplesBlock | TextBlock | BadgesBlock;
 
-/**
- * Props that always should be added to all derived cards props.
- */
-export interface DerivedAiAdviceCardProps {
-	/** Whether the card can be expanded/collapsed. Defaults to true. */
-	isExpandable?: boolean;
-	/** Whether the card starts expanded or collapsed. Defaults to false (collapsed). */
-	defaultExpandState?: boolean;
-	/** Show a subtle category label (e.g. when browsing all item types). */
-	showCategoryLabel?: boolean;
-	/** Category label text paired with {@link categoryIcon}. */
-	categoryLabel?: string;
-	/** Category icon paired with {@link categoryLabel}. */
-	categoryIcon?: LucideIcon;
-}
-
-export interface AiAdviceBaseProps extends DerivedAiAdviceCardProps {
+export interface AiAdviceBaseProps {
 	color: TabsSupportedTailwindColor;
 
-	/** Not collapsible blocks */
+	/** What the tip or correction is about. */
 	headerBlocks: AiAdviceBaseBlock[];
 
-	/** Collapsible blocks */
+	/** Explanation and examples. */
 	bodyBlocks: AiAdviceBaseBlock[];
 }

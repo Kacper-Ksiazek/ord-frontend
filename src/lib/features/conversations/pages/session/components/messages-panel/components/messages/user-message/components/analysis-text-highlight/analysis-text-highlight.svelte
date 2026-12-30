@@ -65,19 +65,13 @@
 		}
 	]) satisfies Tab<MessageAnalysisCriteria>[];
 
+	let isOpen = $state(false);
+
 	function handleMouseLeave() {
 		activeCard = highlightType;
 	}
 
-	function handleHighlightClick(e: MouseEvent) {
-		e.preventDefault();
-		e.stopPropagation();
-
-		// Prevent text selection
-		if (window.getSelection) {
-			window.getSelection()?.removeAllRanges();
-		}
-
+	function showNextCard() {
 		// FLOW: Mistakes -> Suggestions -> Strengths
 		switch (activeCard) {
 			case 'MISTAKES':
@@ -109,13 +103,42 @@
 		}
 	}
 
-	function handleHighlightKeydown(e: KeyboardEvent) {
-		if (e.key === 'Enter') {
+	/**
+	 * The first click, tap or Enter opens the popover; the next ones go through its cards. `openPopover`
+	 * is the handler of `Popover.Trigger`, which ours would otherwise replace.
+	 */
+	function handleHighlightClick(e: MouseEvent, openPopover: (e: MouseEvent) => void) {
+		e.preventDefault();
+		e.stopPropagation();
+
+		// Prevent text selection
+		if (window.getSelection) {
+			window.getSelection()?.removeAllRanges();
+		}
+
+		if (disableHoverHighlight) return;
+
+		if (isOpen && moreThanOneCardAvailable) {
+			showNextCard();
+		} else {
+			openPopover(e);
+		}
+	}
+
+	function handleHighlightKeydown(e: KeyboardEvent, openPopover: (e: KeyboardEvent) => void) {
+		if (disableHoverHighlight) return;
+
+		if (e.key === 'Enter' || e.key === ' ') {
 			e.preventDefault();
 			e.stopPropagation();
-			handleHighlightClick(new MouseEvent('click'));
+
+			if (isOpen && moreThanOneCardAvailable) {
+				showNextCard();
+			} else {
+				openPopover(e);
+			}
 		}
-		if (e.key === 'Tab' && moreThanOneCardAvailable) {
+		if (e.key === 'Tab' && isOpen && moreThanOneCardAvailable) {
 			if (activeCard === 'MISTAKES' && isSuggestionCardAvailable) {
 				activeCard = 'SUGGESTIONS';
 			} else if (activeCard === 'MISTAKES' && isStrengthCardAvailable) {
@@ -134,7 +157,7 @@
 	}
 </script>
 
-<Popover.Root>
+<Popover.Root bind:open={isOpen}>
 	<Popover.Trigger openOnHover={!disableHoverHighlight} openDelay={150} closeDelay={120}>
 		{#snippet child({ props })}
 			<span
@@ -144,10 +167,10 @@
 					String(props.class ?? ''),
 					'inline rounded transition-colors box-decoration-clone',
 					activeCardColors.highlightedText,
-					moreThanOneCardAvailable && !disableHoverHighlight ? 'cursor-pointer' : 'cursor-default'
+					disableHoverHighlight ? 'cursor-default' : 'cursor-pointer'
 				)}
-				onclick={handleHighlightClick}
-				onkeydown={handleHighlightKeydown}
+				onclick={(e) => handleHighlightClick(e, props.onclick as (e: MouseEvent) => void)}
+				onkeydown={(e) => handleHighlightKeydown(e, props.onkeydown as (e: KeyboardEvent) => void)}
 				onmouseleave={handleMouseLeave}
 				onblur={handleMouseLeave}
 				onmousedown={(e) => e.preventDefault()}
@@ -224,11 +247,11 @@
 				{/if}
 
 				{#if activeCard === 'MISTAKES' && cards.MISTAKES}
-					<MistakeCard mistake={cards.MISTAKES} isExpandable={false} />
+					<MistakeCard mistake={cards.MISTAKES} />
 				{:else if activeCard === 'SUGGESTIONS' && cards.SUGGESTIONS}
-					<SuggestionCard suggestion={cards.SUGGESTIONS} isExpandable={false} />
+					<SuggestionCard suggestion={cards.SUGGESTIONS} />
 				{:else if activeCard === 'STRENGTHS' && cards.STRENGTHS}
-					<StrengthCard strength={cards.STRENGTHS} isExpandable={false} />
+					<StrengthCard strength={cards.STRENGTHS} />
 				{/if}
 			</Popover.Content>
 		</Popover.Portal>

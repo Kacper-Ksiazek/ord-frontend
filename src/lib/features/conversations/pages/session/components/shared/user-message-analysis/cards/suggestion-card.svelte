@@ -1,19 +1,15 @@
 <script lang="ts">
 	import type { ConversationMessageSuggestion } from '$conversations/types';
-	import type {
-		AiAdviceBaseBlock,
-		DerivedAiAdviceCardProps
-	} from '../../ai-advice-base/ai-advice.types';
+	import type { AiAdviceBaseBlock } from '../../ai-advice-base/ai-advice.types';
 	import { SUGGESTION_TYPE_ICONS_MAP } from '$conversations/pages/session/constants/user-message-analysis/subcategory-icons';
 	import { ArrowRight } from 'lucide-svelte';
 	import AiAdviceBase from '../../ai-advice-base/ai-advice-base.svelte';
-	import { USER_MESSAGE_ANALYSIS_ICONS_MAP } from '$conversations/pages/session/constants/user-message-analysis/icons';
 
-	interface Props extends DerivedAiAdviceCardProps {
+	interface Props {
 		suggestion: ConversationMessageSuggestion;
 	}
 
-	let { suggestion, isExpandable, defaultExpandState, showCategoryLabel = false }: Props = $props();
+	const { suggestion }: Props = $props();
 
 	function toBlocks(suggestion: ConversationMessageSuggestion): {
 		headerBlocks: AiAdviceBaseBlock[];
@@ -59,13 +55,4 @@
 	const { headerBlocks, bodyBlocks } = $derived(toBlocks(suggestion));
 </script>
 
-<AiAdviceBase
-	{color}
-	{headerBlocks}
-	{bodyBlocks}
-	{isExpandable}
-	{defaultExpandState}
-	{showCategoryLabel}
-	categoryLabel="Suggestion"
-	categoryIcon={USER_MESSAGE_ANALYSIS_ICONS_MAP.SUGGESTIONS}
-/>
+<AiAdviceBase {color} {headerBlocks} {bodyBlocks} />

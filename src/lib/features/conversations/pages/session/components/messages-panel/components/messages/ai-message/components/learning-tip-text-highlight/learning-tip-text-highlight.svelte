@@ -54,14 +54,13 @@
 		isPhraseTipAvailable && { id: 'PHRASES', label: 'Phrase', icon: PhraseIcon }
 	]) satisfies Tab<LearningTipCategory>[];
 
+	let isOpen = $state(false);
+
 	function handleMouseLeave() {
 		activeCard = highlightType;
 	}
 
-	function handleHighlightClick(e: MouseEvent) {
-		e.preventDefault();
-		e.stopPropagation();
-
+	function showNextCard() {
 		switch (activeCard) {
 			case 'GRAMMAR':
 				if (isVocabularyTipAvailable) {
@@ -92,13 +91,33 @@
 		}
 	}
 
-	function handleHighlightKeydown(e: KeyboardEvent) {
-		if (e.key === 'Enter') {
+	/**
+	 * The first click, tap or Enter opens the popover; the next ones go through its cards. `openPopover`
+	 * is the handler of `Popover.Trigger`, which ours would otherwise replace.
+	 */
+	function handleHighlightClick(e: MouseEvent, openPopover: (e: MouseEvent) => void) {
+		e.preventDefault();
+		e.stopPropagation();
+
+		if (isOpen && moreThanOneCardAvailable) {
+			showNextCard();
+		} else {
+			openPopover(e);
+		}
+	}
+
+	function handleHighlightKeydown(e: KeyboardEvent, openPopover: (e: KeyboardEvent) => void) {
+		if (e.key === 'Enter' || e.key === ' ') {
 			e.preventDefault();
 			e.stopPropagation();
-			handleHighlightClick(new MouseEvent('click'));
+
+			if (isOpen && moreThanOneCardAvailable) {
+				showNextCard();
+			} else {
+				openPopover(e);
+			}
 		}
-		if (e.key === 'Tab' && moreThanOneCardAvailable) {
+		if (e.key === 'Tab' && isOpen && moreThanOneCardAvailable) {
 			if (activeCard === 'GRAMMAR' && isVocabularyTipAvailable) {
 				activeCard = 'VOCABULARY';
 			} else if (activeCard === 'GRAMMAR' && isPhraseTipAvailable) {
@@ -115,7 +134,7 @@
 	}
 </script>
 
-<Popover.Root>
+<Popover.Root bind:open={isOpen}>
 	<Popover.Trigger openOnHover openDelay={150} closeDelay={120}>
 		{#snippet child({ props })}
 			<span
@@ -125,10 +144,10 @@
 					String(props.class ?? ''),
 					'inline rounded transition-colors box-decoration-clone',
 					activeCardColors.highlightedText,
-					moreThanOneCardAvailable ? 'cursor-pointer' : 'cursor-default'
+					'cursor-pointer'
 				)}
-				onclick={handleHighlightClick}
-				onkeydown={handleHighlightKeydown}
+				onclick={(e) => handleHighlightClick(e, props.onclick as (e: MouseEvent) => void)}
+				onkeydown={(e) => handleHighlightKeydown(e, props.onkeydown as (e: KeyboardEvent) => void)}
 				onmouseleave={handleMouseLeave}
 				onblur={handleMouseLeave}
 				role="button"
@@ -215,11 +234,11 @@
 			{/if}
 
 			{#if activeCard === 'GRAMMAR' && cards.GRAMMAR}
-				<GrammarTipCard tip={cards.GRAMMAR} isExpandable={false} />
+				<GrammarTipCard tip={cards.GRAMMAR} />
 			{:else if activeCard === 'VOCABULARY' && cards.VOCABULARY}
-				<VocabularyTipCard tip={cards.VOCABULARY} isExpandable={false} />
+				<VocabularyTipCard tip={cards.VOCABULARY} />
 			{:else if activeCard === 'PHRASES' && cards.PHRASES}
-				<PhraseTipCard tip={cards.PHRASES} isExpandable={false} />
+				<PhraseTipCard tip={cards.PHRASES} />
 			{/if}
 		</Popover.Content>
 	</Popover.Portal>

@@ -103,9 +103,9 @@
 						onCloseAutoFocus={keepFocusInMessage}
 					>
 						{#if item.type === 'PHRASES'}
-							<PhraseTipCard tip={item.tip} isExpandable={false} />
+							<PhraseTipCard tip={item.tip} />
 						{:else}
-							<VocabularyTipCard tip={item.tip} isExpandable={false} />
+							<VocabularyTipCard tip={item.tip} />
 						{/if}
 					</Popover.Content>
 				</Popover.Portal>
