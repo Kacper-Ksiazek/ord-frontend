@@ -11,6 +11,8 @@ interface BuildHighlightPopoverTriggerPropsOptions {
 	disableInteractions?: boolean;
 	preventSelectionOnClick?: boolean;
 	onClose: () => void;
+	/** When bits-ui does not toggle open (common on touch), promote click to open. */
+	onRequestOpen: () => void;
 	onCycleCard: () => void;
 	onResetActiveCard: () => void;
 	/** Return true when Tab while open should cycle cards instead of moving focus. */
@@ -51,6 +53,10 @@ export function buildHighlightPopoverTriggerProps(
 				options.onCycleCard();
 			} else {
 				bitsOnClick?.(e);
+
+				if (!options.isOpen) {
+					options.onRequestOpen();
+				}
 			}
 		},
 		onkeydown: (e: KeyboardEvent) => {

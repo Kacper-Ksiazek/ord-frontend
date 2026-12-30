@@ -14,7 +14,7 @@
 	import {
 		createHighlightPopoverCoordinator,
 		setHighlightPopoverContext
-	} from '../../../contexts/highlight-popover-context.svelte';
+	} from '../../contexts/highlight-popover-context.svelte';
 
 	const highlightPopoverCoordinator = createHighlightPopoverCoordinator();
 	setHighlightPopoverContext(highlightPopoverCoordinator);

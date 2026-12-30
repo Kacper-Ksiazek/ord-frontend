@@ -177,6 +177,9 @@
 						disableInteractions: disableHoverHighlight,
 						preventSelectionOnClick: true,
 						onClose: closePopover,
+						onRequestOpen: () => {
+							isOpen = true;
+						},
 						onCycleCard: showNextCard,
 						onResetActiveCard: handleMouseLeave,
 						onTabWhileOpen: cycleCardWithTab

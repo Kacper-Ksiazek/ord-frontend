@@ -164,6 +164,9 @@
 						isOpen,
 						moreThanOneCardAvailable,
 						onClose: closePopover,
+						onRequestOpen: () => {
+							isOpen = true;
+						},
 						onCycleCard: showNextCard,
 						onResetActiveCard: handleMouseLeave,
 						onTabWhileOpen: cycleCardWithTab

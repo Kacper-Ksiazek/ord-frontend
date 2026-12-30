@@ -41,10 +41,7 @@
 </script>
 
 <!-- Mocked tip data for local evidence only — not production. -->
-<Story
-	name="Mocked dual-hint phrase"
-	parameters={{ chromatic: { disableSnapshot: false } }}
->
+<Story name="Mocked dual-hint phrase" parameters={{ chromatic: { disableSnapshot: false } }}>
 	<p class="message-body max-w-2xl text-base leading-relaxed text-ink">
 		You might
 		<LearningTipTextHighlight
