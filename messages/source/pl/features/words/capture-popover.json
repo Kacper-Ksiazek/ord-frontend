@@ -16,6 +16,7 @@
 	"saving": "Zapisywanie…",
 	"fill_with_ai": "Uzupełnij AI",
 	"fill_progress": "Uzupełnianie {count} słów…",
+	"fill_progress_one": "Uzupełnianie {count} słowa…",
 	"fill_validation": {
 		"no_words": "Wpisz co najmniej jedno słowo przed użyciem AI.",
 		"all_already_filled": "Wszystkie słowa zostały już uzupełnione przez AI. Dodaj nowe słowo lub edytuj istniejące, aby uzupełnić ponownie.",
@@ -46,10 +47,12 @@
 	"remove_record": "Usuń wiersz słowa",
 	"toast": {
 		"fill_success": "Uzupełniono {count} słów.",
+		"fill_success_one": "Uzupełniono {count} słowo.",
 		"fill_partial_success": "Uzupełniono {filled} z {total} słów. Sprawdź wiersze z błędami.",
 		"fill_all_rows_error": "Nie udało się uzupełnić żadnego z {count} słów.",
 		"fill_error": "Nie udało się uzupełnić słów. Spróbuj ponownie.",
 		"save_success": "Zapisano {count} słów.",
+		"save_success_one": "Zapisano {count} słowo.",
 		"save_error": "Nie udało się zapisać słów. Spróbuj ponownie."
 	}
 }

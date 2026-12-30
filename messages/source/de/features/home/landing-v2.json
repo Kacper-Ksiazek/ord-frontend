@@ -28,8 +28,6 @@
 	"actions_extra": {
 		"explain_title": "Ausdruck erklären",
 		"games_title": "Spiele",
-		"soon": "Bald",
-		"games_soon_hint": "Spiele kommen bald",
 		"explain_title_short": "Erklären"
 	},
 	"recent_words_empty_action": "Erste Wörter hinzufügen",
@@ -43,8 +41,10 @@
 		"xp_bar_label": "Fortschritt bis Level {level}",
 		"streak": "{count} Tage in Folge",
 		"streak_best": "Rekord: {count} Tage",
+		"streak_best_one": "Rekord: {count} Tag",
 		"streak_days_label": "Letzte {total} Tage: an {active} aktiv",
 		"review_due": "Heute fällig: {count}",
+		"review_due_one": "Heute fällig: {count}",
 		"mastery_title": "Wortschatz-Beherrschung",
 		"mastery_summary": "{total} Wörter · {percent}% beherrscht · +{week} diese Woche",
 		"mastery_bar_label": "Wörter nach Beherrschungsstufe",
