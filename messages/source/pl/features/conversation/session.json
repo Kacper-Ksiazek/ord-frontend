@@ -55,8 +55,8 @@
 		},
 		"practice": {
 			"start": {
-				"ready": "Karty gotowe: {count}",
-				"description": "Krótka runda z tej rozmowy, po jednej karcie.",
+				"ready": "Gotowe krótkie ćwiczenia: {count}",
+				"description": "Z Twoich własnych wiadomości i zwrotów z tej rozmowy.",
 				"start": "Zacznij",
 				"preparing": "Przygotowuję...",
 				"empty_title": "Na razie jest za mało materiału do ćwiczeń",
@@ -71,8 +71,6 @@
 				"say_it_better": "Powiedz to naturalniej",
 				"same_rule": "Napisz jedno zdanie z użyciem tej zasady",
 				"rule": "Zasada: {rule}",
-				"meaning": "Znaczenie: {meaning}",
-				"gap": "luka",
 				"answer": "Twoja odpowiedź",
 				"check": "Sprawdź",
 				"checking": "Sprawdzam...",
@@ -87,13 +85,12 @@
 				"correct": "Dobrze.",
 				"half_correct": "Prawie.",
 				"incorrect": "Jeszcze nie do końca.",
-				"your_answer": "Twoja wersja: {answer}",
 				"correct_version": "Poprawna wersja:",
 				"natural_version": "Naturalnie brzmi to tak:"
 			},
 			"end": {
 				"title": "{correct} z {total}",
-				"missed": "Te karty pojawią się na początku następnej rundy.",
+				"missed": "Od nich zacznie się następna runda.",
 				"all_correct": "Wszystko dobrze.",
 				"not_saved": "Nie udało się zapisać tej rundy.",
 				"done": "Gotowe"

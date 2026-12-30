@@ -1,0 +1,35 @@
+{
+	"title": "Sätze schreiben",
+	"description": "Verwende jedes Wort in einem Satz zu einem Thema.",
+	"progress": "Thema {current} von {total}",
+	"word_label": "Dieses Wort verwenden",
+	"text_label": "Dein Text",
+	"text_field_name": "Dein Text. Dieses Wort verwenden: {word}. Thema: {topic}",
+	"word_found": "„{word}“ steht in deinem Text.",
+	"word_not_found": "Verwende hier „{word}“. Eine andere Form des Wortes ist auch in Ordnung.",
+	"length": "{length} von {maxLength} Zeichen",
+	"previous": "Zurück",
+	"next": "Weiter",
+	"finish": "Beenden",
+	"empty_topics": "Themen ohne Text: {count}",
+	"go_to_empty_topic": "Zum ersten",
+	"finish_confirm": {
+		"title": "Mit leeren Themen beenden?",
+		"description": "Themen ohne Text: {count}. Dafür gibt es keine Punkte.",
+		"confirm": "Trotzdem beenden"
+	},
+	"review": {
+		"no_text": "Du hast dieses Thema leer gelassen.",
+		"not_reviewed": "Die KI hat diesen Text nicht bewertet.",
+		"better_text": "Bessere Antwort",
+		"points": "{score} von {maxScore} Punkten",
+		"fits_topic": "Passt zum Thema",
+		"off_topic": "Thema verfehlt, keine Punkte",
+		"score": "{score}/10",
+		"criteria": {
+			"correct_word_usage": "Wortgebrauch",
+			"vocabulary": "Wortschatz",
+			"answer_length": "Länge"
+		}
+	}
+}

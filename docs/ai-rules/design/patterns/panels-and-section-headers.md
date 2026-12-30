@@ -4,6 +4,10 @@ Every block of content inside a page is a **panel** with a **section header**. T
 that makes the home screen (landing v2) read as one system, and every other screen should use it
 too. Language and tokens: [`visual-language.md`](../foundation/visual-language.md).
 
+**Exception:** screens where the learner answers something (games, the practice round) have no panels.
+Text sits straight on the page and spacing does the grouping. See [`games.md`](../features/games.md) and
+[`conversation-coach-surfaces.md`](../features/conversation-coach-surfaces.md).
+
 ## Panel
 
 Use `Panel` from `$lib/components/layout` (`<Panel gap="sm" padding="lg" contrast as="div">`); it

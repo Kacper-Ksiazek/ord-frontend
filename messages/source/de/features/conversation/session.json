@@ -55,8 +55,8 @@
 		},
 		"practice": {
 			"start": {
-				"ready": "{count} Karten bereit",
-				"description": "Eine kurze Runde aus diesem Gespräch, Karte für Karte.",
+				"ready": "Kurze Übungen bereit: {count}",
+				"description": "Aus deinen eigenen Nachrichten und den Ausdrücken aus diesem Chat.",
 				"start": "Starten",
 				"preparing": "Wird vorbereitet...",
 				"empty_title": "Noch zu wenig zum Üben",
@@ -71,8 +71,6 @@
 				"say_it_better": "Sag es natürlicher",
 				"same_rule": "Schreib einen Satz mit dieser Regel",
 				"rule": "Regel: {rule}",
-				"meaning": "Bedeutung: {meaning}",
-				"gap": "Lücke",
 				"answer": "Deine Antwort",
 				"check": "Prüfen",
 				"checking": "Wird geprüft...",
@@ -87,13 +85,12 @@
 				"correct": "Richtig.",
 				"half_correct": "Fast.",
 				"incorrect": "Noch nicht ganz.",
-				"your_answer": "Deine Version: {answer}",
 				"correct_version": "Richtige Version:",
 				"natural_version": "So klingt es natürlich:"
 			},
 			"end": {
 				"title": "{correct} von {total}",
-				"missed": "Diese Karten kommen in der nächsten Runde zuerst.",
+				"missed": "Damit beginnt die nächste Runde.",
 				"all_correct": "Alles richtig.",
 				"not_saved": "Diese Runde konnte nicht gespeichert werden.",
 				"done": "Fertig"

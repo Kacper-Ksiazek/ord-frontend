@@ -1,10 +1,8 @@
 <script lang="ts">
-	import { PencilLine } from 'lucide-svelte';
 	import type { PracticeNotice } from '$conversations/pages/session/services/use-practice-round.svelte';
 	import { MIN_ROUND_CARDS } from '$conversations/pages/session/utils/practice-round';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import { Button } from '$lib/components/buttons/button';
-	import { Panel, SectionHeader } from '$lib/components/layout';
 	import * as m from '$lib/paraglide/messages.js';
 
 	interface Props {
@@ -25,14 +23,12 @@
 	const isReady = $derived(readyCount >= MIN_ROUND_CARDS);
 </script>
 
-<Panel gap="sm" dataTestId={E2E_TEST_IDS.session.practiceStart}>
-	<SectionHeader
-		icon={PencilLine}
-		level="h3"
-		title={isReady
+<section class="flex flex-col gap-3" data-testid={E2E_TEST_IDS.session.practiceStart}>
+	<h3 class="heading-5 outline-none">
+		{isReady
 			? m['features.conversation.session.summary.practice.start.ready']({ count: readyCount })
 			: m['features.conversation.session.summary.practice.start.empty_title']()}
-	/>
+	</h3>
 
 	{#if notice}
 		<p class="text-sm font-medium text-ink" role="alert">{NOTICES[notice]()}</p>
@@ -45,7 +41,7 @@
 	</p>
 
 	{#if isReady}
-		<div data-autofocus>
+		<div class="pt-3" data-autofocus>
 			<Button
 				type="FILLED"
 				variant="PRIMARY"
@@ -59,4 +55,4 @@
 			</Button>
 		</div>
 	{/if}
-</Panel>
+</section>

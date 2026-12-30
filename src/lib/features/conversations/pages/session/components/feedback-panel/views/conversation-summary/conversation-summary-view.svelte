@@ -3,14 +3,13 @@
 	import { getMessagesContext } from '../../../../contexts/messages-context.svelte';
 	import { getSidepanelContext } from '../../../../contexts/sidepanel-context.svelte';
 	import { usePracticeRound } from '../../../../services/use-practice-round.svelte';
-	import { Button } from '$lib/components/buttons/button';
-	import { SectionHeader } from '$lib/components/layout';
+	import { IconButton } from '$lib/components/buttons/icon-button';
 	import { Tabs, getTabId, getTabPanelId } from '$lib/components/navigation/tabs';
 	import type { Tab } from '$lib/components/navigation/tabs';
 	import type { SummaryTab } from '../../../../contexts/sidepanel-context.svelte';
 	import { LearningTipsTab, PracticeTab, UserMessageReviewsTab } from './tabs';
 	import MessageFilterBanner from '../../components/message-filter-banner/message-filter-banner.svelte';
-	import { ChevronLeft, ClipboardCheck, Lightbulb, MessageSquare, PencilLine } from 'lucide-svelte';
+	import { X } from 'lucide-svelte';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -50,49 +49,45 @@
 	const mainTabs = $derived<Tab<SummaryTab>[]>([
 		{
 			id: 'practice',
-			label: m['features.conversation.session.summary.tabs.practice'](),
-			icon: PencilLine
+			label: m['features.conversation.session.summary.tabs.practice']()
 		},
 		{
 			id: 'analysis',
 			label: m['features.conversation.session.summary.tabs.analysis'](),
 			count: analysisCount,
-			icon: MessageSquare,
 			disabled: analysisCount === 0
 		},
 		{
 			id: 'learning-tips',
 			label: m['features.conversation.session.summary.tabs.learning_tips'](),
 			count: learningTipsCount,
-			icon: Lightbulb,
 			disabled: learningTipsCount === 0
 		}
 	]);
 </script>
 
 <div class="flex flex-col h-full min-h-0" data-testid={E2E_TEST_IDS.session.feedbackSummary}>
-	<div class="flex shrink-0 flex-col gap-4 pb-4">
-		<SectionHeader icon={ClipboardCheck} title={m['features.conversation.session.summary.title']()}>
-			{#snippet action()}
-				<Button
-					type="OUTLINED"
-					variant="TEXT"
-					onClick={() => {
-						sidepanelContext.isOpened = false;
-						sidepanelContext.filterMessageOrder = null;
-					}}
-				>
-					<ChevronLeft class="size-4 shrink-0" aria-hidden="true" />
-					<span>{m['features.conversation.session.summary.close']()}</span>
-				</Button>
-			{/snippet}
-		</SectionHeader>
+	<div class="flex shrink-0 items-center justify-between gap-4 pb-8">
+		<h2 class="sr-only">{m['features.conversation.session.summary.title']()}</h2>
 
 		<Tabs
+			variant="plain"
 			dataTestId={E2E_TEST_IDS.session.feedbackSummaryTabs}
 			tabs={mainTabs}
 			bind:activeTab={sidepanelContext.summaryTab}
 			idPrefix={SUMMARY_TABS_ID_PREFIX}
+		/>
+
+		<IconButton
+			icon={X}
+			type="OUTLINED"
+			variant="TEXT"
+			class="shrink-0 border-transparent bg-transparent"
+			ariaLabel={m['features.conversation.session.summary.close']()}
+			onClick={() => {
+				sidepanelContext.isOpened = false;
+				sidepanelContext.filterMessageOrder = null;
+			}}
 		/>
 	</div>
 

@@ -162,17 +162,17 @@ export default [
 						{
 							group: ['$lib/features/**'],
 							message:
-								'Use feature aliases ($auth, $conversations, $appLayouts, $words, $aiExplainer) instead of $lib/features/* paths.'
+								'Use feature aliases ($auth, $conversations, $appLayouts, $words, $aiExplainer, $games) instead of $lib/features/* paths.'
 						},
 						{
 							group: ['./**/features/**', '../**/features/**'],
 							message:
-								'Do not use relative paths into src/lib/features; use $auth, $conversations, $appLayouts, $words, or $aiExplainer.'
+								'Do not use relative paths into src/lib/features; use $auth, $conversations, $appLayouts, $words, $aiExplainer, or $games.'
 						},
 						{
-							regex: '^(\\.\\./)+(auth|conversations|app-layouts|words|ai-explainer)(/|$)',
+							regex: '^(\\.\\./)+(auth|conversations|app-layouts|words|ai-explainer|games)(/|$)',
 							message:
-								'Do not relative-import another feature; use $auth, $conversations, $appLayouts, $words, or $aiExplainer.'
+								'Do not relative-import another feature; use $auth, $conversations, $appLayouts, $words, $aiExplainer, or $games.'
 						}
 					]
 				}

@@ -1,0 +1,65 @@
+{
+	"difficulty": {
+		"EASY": "Easy",
+		"MEDIUM": "Medium",
+		"HARD": "Hard"
+	},
+	"grade": {
+		"S": "Flawless",
+		"A": "Very good",
+		"B": "Good",
+		"C": "Passed",
+		"D": "Needs practice",
+		"NA": "Not graded"
+	},
+	"timer_label": "Time played",
+	"leave": "Leave game",
+	"back_to_list": "All challenges",
+	"play_again": "Play again",
+	"try_again": "Try again",
+	"starting": {
+		"title": "Preparing your game",
+		"description": "The AI is building it from your words. This can take a while."
+	},
+	"finishing": {
+		"title": "Checking your answers",
+		"description": "This can take a while."
+	},
+	"start_error": {
+		"header": "The game could not be prepared",
+		"description": "Something went wrong while generating it. Please try again."
+	},
+	"not_enough_words": {
+		"header": "Not enough words yet",
+		"description": "This game needs more words that you are still learning. Add some to your vocabulary first.",
+		"easier_hint": "An easier difficulty needs fewer words.",
+		"add_words": "Add words"
+	},
+	"language_not_set_up": {
+		"header": "This language is not set up yet",
+		"description": "You have no level for it, so games are not available. Choose another language in the menu, then try again."
+	},
+	"finish_error": "Your answers could not be checked. They are still here, so you can finish again.",
+	"gone": {
+		"header": "This game is no longer available",
+		"description": "It was already finished or cancelled. You can start a new one."
+	},
+	"leave_confirm": {
+		"title": "Leave this game?",
+		"description": "Your answers will be lost and the game will be cancelled.",
+		"checking_description": "Your answers are still being checked. If you leave now, you will not see the review.",
+		"stay": "Keep playing",
+		"confirm": "Leave game"
+	},
+	"result": {
+		"title": "Your result",
+		"score": "{score} of {maxScore} points",
+		"reviewed_answers": "Your answers"
+	},
+	"outcome": {
+		"CORRECT": "Correct",
+		"HALF_CORRECT": "Almost",
+		"INCORRECT": "Incorrect",
+		"NO_ANSWER": "No answer"
+	}
+}

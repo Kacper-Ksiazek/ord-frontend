@@ -88,6 +88,7 @@ export const kitConfig = {
 		$appLayouts: 'src/lib/features/app-layouts',
 		$words: 'src/lib/features/words',
 		$aiExplainer: 'src/lib/features/ai-explainer',
-		$home: 'src/lib/features/home'
+		$home: 'src/lib/features/home',
+		$games: 'src/lib/features/games'
 	}
 };

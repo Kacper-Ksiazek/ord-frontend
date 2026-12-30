@@ -1,0 +1,33 @@
+{
+	"title": "Krzyżówka",
+	"description": "Rozwiąż hasła i odkryj słowo końcowe.",
+	"finish": "Zakończ",
+	"grid_label": "Plansza krzyżówki",
+	"across": "Poziomo",
+	"down": "Pionowo",
+	"word_across": "{number} poziomo",
+	"word_down": "{number} pionowo",
+	"final_word": "Słowo końcowe",
+	"final_word_hint": "Tworzą je litery w kółkach.",
+	"keyboard_hint": "Tab: następne hasło. Strzałki: ruch. Spacja: zmiana kierunku.",
+	"current_clue": "Bieżące hasło",
+	"previous_clue": "Poprzednie hasło",
+	"next_clue": "Następne hasło",
+	"cell": {
+		"position": "{word}, litera {position} z {length}",
+		"in_final_word": "należy do słowa końcowego",
+		"given": "podana od początku"
+	},
+	"complete_words": "Uzupełnione słowa: {count} z {total}",
+	"word_complete": "Uzupełnione",
+	"finish_confirm": {
+		"title": "Zakończyć z pustymi polami?",
+		"incomplete_words": "Nieuzupełnione słowa: {count}. Zostaną uznane za błędne.",
+		"incomplete_final_word": "Słowo końcowe też jest nieuzupełnione.",
+		"only_final_word": "Słowo końcowe jest nieuzupełnione i zostanie uznane za błędne.",
+		"confirm": "Zakończ mimo to"
+	},
+	"review": {
+		"your_answer": "Twoja odpowiedź: {answer}"
+	}
+}

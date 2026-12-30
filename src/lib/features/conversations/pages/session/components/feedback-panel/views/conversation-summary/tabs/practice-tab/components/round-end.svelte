@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { BookPlus, Check, Flag } from 'lucide-svelte';
+	import { BookPlus, Check } from 'lucide-svelte';
 	import { getMessagesContext } from '$conversations/pages/session/contexts/messages-context.svelte';
 	import { useSavePhrases } from '$conversations/pages/session/services/use-save-phrases.svelte';
 	import {
@@ -12,9 +12,8 @@
 	} from '$conversations/pages/session/utils/practice-round';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import { Button } from '$lib/components/buttons/button';
-	import { Panel, SectionHeader } from '$lib/components/layout';
 	import * as m from '$lib/paraglide/messages.js';
-	import CardPrompt from './card-prompt.svelte';
+	import CorrectedSentence from './corrected-sentence.svelte';
 
 	interface Props {
 		round: PracticeRound;
@@ -53,27 +52,26 @@
 	const phrases = useSavePhrases(missed.flatMap(({ phraseToSave }) => phraseToSave?.phrase ?? []));
 </script>
 
-<Panel gap="sm" dataTestId={E2E_TEST_IDS.session.practiceEnd}>
-	<SectionHeader
-		icon={Flag}
-		level="h3"
-		title={m['features.conversation.session.summary.practice.end.title']({
-			correct: round.cards.length - missed.length,
-			total: round.cards.length
-		})}
-		subtitle={missed.length > 0
-			? m['features.conversation.session.summary.practice.end.missed']()
-			: m['features.conversation.session.summary.practice.end.all_correct']()}
-	/>
+<section class="flex flex-col gap-6" data-testid={E2E_TEST_IDS.session.practiceEnd}>
+	<div class="flex flex-col gap-1">
+		<h3 class="heading-3 tabular-nums outline-none">
+			{m['features.conversation.session.summary.practice.end.title']({
+				correct: round.cards.length - missed.length,
+				total: round.cards.length
+			})}
+		</h3>
+		<p class="text-sm text-ink-muted">
+			{missed.length > 0
+				? m['features.conversation.session.summary.practice.end.missed']()
+				: m['features.conversation.session.summary.practice.end.all_correct']()}
+		</p>
+	</div>
 
 	{#if missed.length > 0}
-		<ul class="flex flex-col divide-y divide-line-subtle">
+		<ul class="flex flex-col gap-5">
 			{#each missed as { card, correctAnswer, phraseToSave } (card.id)}
-				<li class="flex flex-col gap-2 py-3 first:pt-0 last:pb-0">
-					<CardPrompt {card} />
-					<p class="leading-relaxed font-semibold [overflow-wrap:anywhere] text-ink">
-						{correctAnswer}
-					</p>
+				<li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+					<CorrectedSentence {card} {correctAnswer} class="text-lg leading-relaxed text-ink-body" />
 
 					{#if phraseToSave}
 						{@const isSaved = phrases.isSaved(phraseToSave.phrase)}
@@ -84,21 +82,21 @@
 							</p>
 						{:else}
 							<div>
-								<Button
-									type="OUTLINED"
-									variant="TEXT"
+								<button
+									type="button"
+									class="inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-ink disabled:opacity-50"
 									disabled={phrases.isBusy}
-									ariaLabel={m['features.conversation.session.summary.practice.save.label']({
+									aria-label={m['features.conversation.session.summary.practice.save.label']({
 										phrase: phraseToSave.phrase
 									})}
-									dataTestId={E2E_TEST_IDS.session.practiceSavePhrase}
-									onClick={() => phrases.save(phraseToSave)}
+									data-testid={E2E_TEST_IDS.session.practiceSavePhrase}
+									onclick={() => phrases.save(phraseToSave)}
 								>
 									<BookPlus class="size-4 shrink-0" aria-hidden="true" />
 									{phrases.isSaving(phraseToSave.phrase)
 										? m['features.conversation.session.summary.practice.save.saving']()
 										: m['features.conversation.session.summary.practice.save.save']()}
-								</Button>
+								</button>
 							</div>
 						{/if}
 					{/if}
@@ -128,4 +126,4 @@
 			{m['features.conversation.session.summary.practice.end.done']()}
 		</Button>
 	</div>
-</Panel>
+</section>

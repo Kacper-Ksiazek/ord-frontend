@@ -17,7 +17,7 @@ test.describe('Practice round journey', () => {
 			await sessionPage.goto(PRACTICE_CONVERSATION_ID);
 			await sessionPage.expectLoaded();
 			await sessionPage.openSummary();
-			await expect(practice.start).toContainText('5 cards ready');
+			await expect(practice.start).toContainText('5 short exercises ready');
 			await expect(practice.wordsToInclude.first()).toContainText('right up my street');
 		});
 
@@ -135,7 +135,7 @@ test.describe('Practice round journey', () => {
 
 		await test.step('10. Correct cards are left out of the next round', async () => {
 			await practice.doneButton.click();
-			await expect(practice.start).toContainText('3 cards ready');
+			await expect(practice.start).toContainText('3 short exercises ready');
 			await practice.startButton.click();
 			expect(api.startRequests.at(-1)).toMatchObject({
 				completedCardKeys: ['key-fix', 'key-gap', 'key-better', 'key-rule'],

@@ -38,13 +38,16 @@ Analysis/tips affordances on a message open the panel on the matching browse tab
 
 ## Practice round
 
-- **Before:** "N cards ready" and one Start button, only from 3 cards; otherwise a friendly empty state.
+- **Look:** no cards, icons or boxes: text and one button straight on the panel. The panel has one row
+  with plain text tabs and a close button.
+- **Before:** "N short exercises ready" and one Start button, only from 3 cards; otherwise a friendly empty state.
   N is an estimate from the loaded mistakes and phrases; when the API finds too few cards (400), the
   empty state replaces it until new messages, analysis or tips arrive. A round never starts by itself and nothing
   pops up over the chat.
-- **Card:** one try. Check, or Show answer (sends a blank answer), then the result, the correct or a
-  natural version, short feedback and Next. Typed text survives an API error.
-- **End:** "4 of 5" and the missed cards. No grade and no chart. A missed phrase has a Save button that
+- **Exercise:** one try. A fix or a missing phrase is typed inside the sentence itself; a whole new
+  sentence goes on a line below. Check, or Show answer (sends a blank answer), then the same sentence
+  with the wrong words struck through next to the right ones, short feedback and Next. Typed text survives an API error.
+- **End:** "4 of 5" and the missed sentences, already correct. No grade and no chart. A missed phrase has a Save button that
   adds it to the vocabulary; it is never saved automatically.
 - **Next round:** missed cards come first (`missedCardKeys`), correct ones are not repeated
   (`completedCardKeys`). `HALF_CORRECT` counts as missed.

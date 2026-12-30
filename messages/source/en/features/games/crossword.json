@@ -1,0 +1,33 @@
+{
+	"title": "Crossword",
+	"description": "Solve the clues to reveal the final word.",
+	"finish": "Finish",
+	"grid_label": "Crossword grid",
+	"across": "Across",
+	"down": "Down",
+	"word_across": "{number} across",
+	"word_down": "{number} down",
+	"final_word": "Final word",
+	"final_word_hint": "Made of the circled letters.",
+	"keyboard_hint": "Tab: next clue. Arrows: move. Space: change direction.",
+	"current_clue": "Current clue",
+	"previous_clue": "Previous clue",
+	"next_clue": "Next clue",
+	"cell": {
+		"position": "{word}, letter {position} of {length}",
+		"in_final_word": "part of the final word",
+		"given": "already filled in"
+	},
+	"complete_words": "Complete words: {count} of {total}",
+	"word_complete": "Complete",
+	"finish_confirm": {
+		"title": "Finish with empty cells?",
+		"incomplete_words": "Incomplete words: {count}. They will count as wrong.",
+		"incomplete_final_word": "The final word is incomplete too.",
+		"only_final_word": "The final word is incomplete and will count as wrong.",
+		"confirm": "Finish anyway"
+	},
+	"review": {
+		"your_answer": "Your answer: {answer}"
+	}
+}
