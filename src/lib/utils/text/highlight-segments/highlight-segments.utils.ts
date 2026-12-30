@@ -86,6 +86,50 @@ export function mergeRanges<TCategory extends string | number | symbol>(
 	return merged;
 }
 
+/** Drop leading whitespace in plain segments when it sits before trailing punctuation. */
+export function normalizePlainHighlightSegment(text: string): string {
+	return text.replace(/^(\s+)([?!.,:;…])/u, '$2');
+}
+
+const TRAILING_PUNCT_AFTER_HIGHLIGHT = /^([?!.,:;…]+)/u;
+
+/** Glue punctuation-only prefixes onto the preceding highlighted part for inline rendering. */
+export function coalesceTrailingPunctuationAfterHighlights<
+	TCategory extends string | number | symbol
+>(parts: HighlightPart<TCategory>[]): HighlightPart<TCategory>[] {
+	const result: HighlightPart<TCategory>[] = [];
+
+	for (let index = 0; index < parts.length; index += 1) {
+		const part = parts[index];
+
+		if (part.highlight) {
+			const next = parts[index + 1];
+
+			if (next && !next.highlight) {
+				const match = next.text.match(TRAILING_PUNCT_AFTER_HIGHLIGHT);
+
+				if (match) {
+					const trailingText = match[1];
+					const remainder = next.text.slice(trailingText.length);
+
+					result.push({ ...part, trailingText });
+
+					if (remainder) {
+						result.push({ text: remainder });
+					}
+
+					index += 1;
+					continue;
+				}
+			}
+		}
+
+		result.push(part);
+	}
+
+	return result;
+}
+
 function trimRangeToVisibleText<TCategory extends string | number | symbol>(
 	content: string,
 	range: HighlightRange<TCategory>
@@ -128,7 +172,9 @@ export function buildHighlightParts<TCategory extends string | number | symbol>(
 		}
 
 		if (range.start > lastIndex) {
-			parts.push({ text: content.substring(lastIndex, range.start) });
+			parts.push({
+				text: normalizePlainHighlightSegment(content.substring(lastIndex, range.start))
+			});
 		}
 
 		parts.push({
@@ -140,7 +186,7 @@ export function buildHighlightParts<TCategory extends string | number | symbol>(
 	}
 
 	if (lastIndex < content.length) {
-		parts.push({ text: content.substring(lastIndex) });
+		parts.push({ text: normalizePlainHighlightSegment(content.substring(lastIndex)) });
 	}
 
 	return parts;

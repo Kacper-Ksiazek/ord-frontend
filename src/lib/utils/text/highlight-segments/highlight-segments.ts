@@ -1,6 +1,11 @@
 import { flatMap } from 'es-toolkit';
 import type { HighlightPart, TextCategoryPair } from './highlight-segments.types';
-import { findTextRanges, mergeRanges, buildHighlightParts } from './highlight-segments.utils';
+import {
+	buildHighlightParts,
+	coalesceTrailingPunctuationAfterHighlights,
+	findTextRanges,
+	mergeRanges
+} from './highlight-segments.utils';
 
 /** Highlights text fragments in content based on text-category pairs */
 export function highlightText<TCategory extends string | number | symbol>(
@@ -22,5 +27,5 @@ export function highlightText<TCategory extends string | number | symbol>(
 
 	const mergedRanges = mergeRanges(ranges, priorityMap);
 
-	return buildHighlightParts(content, mergedRanges);
+	return coalesceTrailingPunctuationAfterHighlights(buildHighlightParts(content, mergedRanges));
 }

@@ -53,17 +53,12 @@
 			{#if highlightedParts && learningTips}
 				{#each highlightedParts as part, index (index)}
 					{#if part.highlight}
-						{@const id = `learning-tip-${part.highlight}-${messageIndex}-${index}`}
-
-						<LearningTipTextHighlight
+						{@const id = `learning-tip-${part.highlight}-${messageIndex}-${index}`}<LearningTipTextHighlight
 							{id}
 							highlightType={part.highlight}
 							highlightedText={part.text}
 							{learningTips}
-						/>
-					{:else}
-						{part.text}
-					{/if}
+						/>{part.trailingText ?? ''}{:else}{part.text}{/if}
 				{/each}
 			{:else}
 				{message}

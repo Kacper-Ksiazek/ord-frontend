@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { buildHighlightParts, findTextRanges, mergeRanges } from './highlight-segments.utils';
+import {
+	buildHighlightParts,
+	coalesceTrailingPunctuationAfterHighlights,
+	findTextRanges,
+	mergeRanges,
+	normalizePlainHighlightSegment
+} from './highlight-segments.utils';
 import type { HighlightRange } from './highlight-segments.types';
 
 describe('findTextRanges', () => {
@@ -133,6 +139,29 @@ describe('mergeRanges', () => {
 
 			expect(result).toEqual([known]);
 		});
+	});
+});
+
+describe('coalesceTrailingPunctuationAfterHighlights', () => {
+	it('should move leading punctuation onto the previous highlighted part', () => {
+		const parts = coalesceTrailingPunctuationAfterHighlights([
+			{ text: 'way to ' },
+			{ text: 'unwind', highlight: 'VOCABULARY' },
+			{ text: '! What next' }
+		]);
+
+		expect(parts).toEqual([
+			{ text: 'way to ' },
+			{ text: 'unwind', highlight: 'VOCABULARY', trailingText: '!' },
+			{ text: ' What next' }
+		]);
+	});
+});
+
+describe('normalizePlainHighlightSegment', () => {
+	it('should remove spaces before trailing punctuation', () => {
+		expect(normalizePlainHighlightSegment(' ?')).toBe('?');
+		expect(normalizePlainHighlightSegment(' sat')).toBe(' sat');
 	});
 });
 

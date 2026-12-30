@@ -152,7 +152,8 @@
 	onMount(() => highlightPopoverCoordinator.registerForceClose(id, closePopover));
 </script>
 
-<div
+<span
+	class="inline"
 	use:highlightPopoverDismissOnPointerDown={{
 		getIsOpen: () => isOpen,
 		getTriggerElement: () => triggerElement,
@@ -160,8 +161,8 @@
 		close: closePopover
 	}}
 >
-	<Popover.Root bind:open={isOpen}>
-		<Popover.Trigger openOnHover={!disableHoverHighlight} openDelay={150} closeDelay={120}>
+	<Popover.Root bind:open={isOpen}
+		><Popover.Trigger openOnHover={!disableHoverHighlight} openDelay={150} closeDelay={120}>
 			{#snippet child({ props })}
 				<span
 					{...buildHighlightPopoverTriggerProps(props, {
@@ -187,19 +188,17 @@
 					bind:this={triggerElement}
 					onmousedown={(e) => e.preventDefault()}
 				>
-					<span class="mr-0.5 inline-flex items-center">
-						<AnalysisMetricIcon criteria={activeCard} class={cn('h-3 w-3', highlightIconColor)} />
-						{#if moreThanOneCardAvailable}
-							<span class="sr-only">, multiple notes — activate to switch</span>
-						{/if}
-					</span>
-					{highlightedText}
-				</span>
+					<span class="mr-0.5 inline-flex items-center"
+						><AnalysisMetricIcon
+							criteria={activeCard}
+							class={cn('h-3 w-3', highlightIconColor)}
+						/>{#if moreThanOneCardAvailable}<span class="sr-only"
+								>, multiple notes — activate to switch</span
+							>{/if}</span
+					>{highlightedText}</span
+				>
 			{/snippet}
-		</Popover.Trigger>
-
-		{#if !disableHoverHighlight}
-			<Popover.Portal>
+		</Popover.Trigger>{#if !disableHoverHighlight}<Popover.Portal>
 				<Popover.Content
 					bind:ref={contentElement}
 					trapFocus={false}
@@ -252,7 +251,6 @@
 						<StrengthCard strength={cards.STRENGTHS} />
 					{/if}
 				</Popover.Content>
-			</Popover.Portal>
-		{/if}
-	</Popover.Root>
-</div>
+			</Popover.Portal>{/if}</Popover.Root
+	>
+</span>

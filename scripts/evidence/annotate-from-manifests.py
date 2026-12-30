@@ -11,7 +11,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 ORANGE = "#ff4d00"
 BADGE_SIZE = 24
-BADGE_OFFSET = 30
+BADGE_OFFSET = 28
+BADGE_PADDING = 4
 
 
 def annotate(manifest_path: Path) -> None:
@@ -45,8 +46,11 @@ def annotate(manifest_path: Path) -> None:
                 outline=ORANGE,
             )
 
-        badge_x = x - BADGE_OFFSET
-        badge_y = y - BADGE_OFFSET
+        img_w, img_h = image.size
+        badge_x = max(BADGE_PADDING, x - BADGE_OFFSET)
+        badge_y = max(BADGE_PADDING, y - BADGE_OFFSET)
+        badge_x = min(badge_x, img_w - BADGE_SIZE - BADGE_PADDING)
+        badge_y = min(badge_y, img_h - BADGE_SIZE - BADGE_PADDING)
         draw.ellipse(
             (
                 badge_x,

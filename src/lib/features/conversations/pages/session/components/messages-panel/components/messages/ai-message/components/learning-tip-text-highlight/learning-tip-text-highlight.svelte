@@ -141,7 +141,8 @@
 	onMount(() => highlightPopoverCoordinator.registerForceClose(id, closePopover));
 </script>
 
-<div
+<span
+	class="inline"
 	use:highlightPopoverDismissOnPointerDown={{
 		getIsOpen: () => isOpen,
 		getTriggerElement: () => triggerElement,
@@ -149,8 +150,8 @@
 		close: closePopover
 	}}
 >
-	<Popover.Root bind:open={isOpen}>
-		<Popover.Trigger openOnHover openDelay={150} closeDelay={120}>
+	<Popover.Root bind:open={isOpen}
+		><Popover.Trigger openOnHover openDelay={150} closeDelay={120}>
 			{#snippet child({ props })}
 				<span
 					{...buildHighlightPopoverTriggerProps(props, {
@@ -173,19 +174,17 @@
 					})}
 					bind:this={triggerElement}
 				>
-					<span class="mr-0.5 inline-flex items-center">
-						<ActiveIcon class={cn('h-3 w-3', activeCardColors.iconColor)} aria-hidden="true" />
-						{#if moreThanOneCardAvailable}
-							<span class="sr-only">, multiple tips — activate to switch</span>
-						{/if}
-					</span>
-
-					{highlightedText}
-				</span>
+					<span class="mr-0.5 inline-flex items-center"
+						><ActiveIcon
+							class={cn('h-3 w-3', activeCardColors.iconColor)}
+							aria-hidden="true"
+						/>{#if moreThanOneCardAvailable}<span class="sr-only"
+								>, multiple tips — activate to switch</span
+							>{/if}</span
+					>{highlightedText}</span
+				>
 			{/snippet}
-		</Popover.Trigger>
-
-		<Popover.Portal>
+		</Popover.Trigger><Popover.Portal>
 			<Popover.Content
 				bind:ref={contentElement}
 				trapFocus={false}
@@ -244,6 +243,6 @@
 					<PhraseTipCard tip={cards.PHRASES} />
 				{/if}
 			</Popover.Content>
-		</Popover.Portal>
-	</Popover.Root>
-</div>
+		</Popover.Portal></Popover.Root
+	>
+</span>

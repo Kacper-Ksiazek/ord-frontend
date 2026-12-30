@@ -47,7 +47,7 @@
 	<!-- `invisible` keeps the row's height, so the chat does not move, and takes it out of the tab order. -->
 	<div
 		class={cn(
-			'flex w-full min-w-0 shrink-0 items-center gap-2 overflow-x-auto p-1 md:flex-wrap md:overflow-visible',
+			'flex w-full min-w-0 shrink-0 flex-wrap items-center gap-2 p-1',
 			isHidden && 'invisible',
 			className
 		)}
