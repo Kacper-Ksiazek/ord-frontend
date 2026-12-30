@@ -43,6 +43,8 @@ export type ExplainPhraseFlow = ReturnType<typeof useExplainPhraseFlow>;
 export interface ExplainPhraseFlowOptions {
 	/** Called with the new explanation's id as soon as an explanation is requested (e.g. to update the URL). */
 	onExplanationStarted?: (explanationId: string) => void;
+	/** Called when a new explanation request fails before a saved answer is shown (e.g. revert a provisional URL). */
+	onExplanationFailed?: () => void;
 }
 
 export function useExplainPhraseFlow(options: ExplainPhraseFlowOptions = {}) {
@@ -410,7 +412,18 @@ export function useExplainPhraseFlow(options: ExplainPhraseFlowOptions = {}) {
 				}
 			},
 			onError: () => {
-				errorMessage = m['features.ai-explainer.explain-popover.error']();
+				const message = m['features.ai-explainer.explain-popover.error']();
+
+				errorMessage = message;
+				toast.error(message);
+
+				if (target === 'explanation') {
+					phrase = explainedPhrase;
+					explainedPhrase = '';
+					explanationId = null;
+					activeTab = 'request';
+					options.onExplanationFailed?.();
+				}
 			}
 		});
 	}
