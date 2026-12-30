@@ -8,6 +8,7 @@
 		setHighlightPopoverContext
 	} from '$conversations/pages/session/contexts/highlight-popover-context.svelte';
 	import { MOCK_INLINE_LAYOUT_CONVERSATION } from '$conversations/testing/mock-inline-layout-conversation';
+	import type { NormalizedConversationMessage } from '$conversations/types';
 
 	interface Props {
 		variant: 'ai' | 'user';
@@ -19,8 +20,21 @@
 	createSidepanelContext();
 	setHighlightPopoverContext(createHighlightPopoverCoordinator());
 
-	const aiMessage = MOCK_INLINE_LAYOUT_CONVERSATION.messages[0];
-	const userMessage = MOCK_INLINE_LAYOUT_CONVERSATION.messages[1];
+	const messages = (MOCK_INLINE_LAYOUT_CONVERSATION.messages ??
+		[]) as NormalizedConversationMessage[];
+
+	const aiMessage = messages.find(
+		(message): message is Extract<NormalizedConversationMessage, { sender: 'AI' }> =>
+			message.sender === 'AI'
+	);
+	const userMessage = messages.find(
+		(message): message is Extract<NormalizedConversationMessage, { sender: 'USER' }> =>
+			message.sender === 'USER'
+	);
+
+	if (!aiMessage || !userMessage) {
+		throw new Error('MOCK_INLINE_LAYOUT_CONVERSATION is missing AI or USER messages');
+	}
 </script>
 
 <div class="max-w-2xl">
