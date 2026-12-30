@@ -4,6 +4,7 @@
 	import { BrowseItem } from '../../../shared/browse-item';
 	import { PHRASE_TYPE_LABELS, REGISTER_LABELS } from '../../../shared/browse-labels';
 	import type { AggregatedLearningTip } from '../utils/aggregate-learning-tips';
+	import { sanitizeLearningTipNativeEquivalent } from '$conversations/shared/utils/sanitize-learning-tip-native-equivalent';
 
 	interface Props {
 		tip: AggregatedLearningTip;
@@ -28,7 +29,18 @@
 		REGISTER_LABELS[tip.register]()
 	]);
 
-	const translation = $derived(tip.data.nativeLanguageEquivalent?.trim());
+	const translation = $derived.by(() => {
+		if (tip.type === 'VOCABULARY') {
+			return tip.data.nativeLanguageEquivalent?.trim();
+		}
+
+		const phrase = tip.data.phrase;
+		return sanitizeLearningTipNativeEquivalent(
+			phrase ?? '',
+			tip.data.exampleSentences,
+			tip.data.nativeLanguageEquivalent
+		);
+	});
 
 	const explanations = $derived.by(() => {
 		if (tip.type === 'GRAMMAR') return [tip.data.grammarPoint, tip.data.explanation];
