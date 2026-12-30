@@ -4,6 +4,7 @@
 	"phrase_label": "Wort",
 	"phrase_placeholder": "hund",
 	"phrase_compact_placeholder": "Frag nach einem Wort oder Ausdruck…",
+	"phrase_compact_placeholder_short": "Wort oder Ausdruck…",
 	"compact_greeting": "Was möchtest du verstehen?",
 	"compact_greeting_named": "Was steht an, {name}?",
 	"advanced_options_label": "Erweiterte Optionen",

@@ -42,7 +42,7 @@
 		isGenerating && 'generation-in-progress rounded-control px-2 py-0.5'
 	)}
 >
-	<div class="flex min-h-8 items-center gap-2">
+	<div class="flex min-h-8 flex-wrap items-center gap-x-2 gap-y-1">
 		<div
 			class={cn(
 				'flex shrink-0 items-center gap-1.5 text-xs font-medium',
@@ -55,7 +55,7 @@
 		</div>
 
 		{#if badges}
-			<div class="flex min-w-0 items-center gap-3 overflow-x-auto">
+			<div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
 				{@render badges()}
 			</div>
 		{/if}

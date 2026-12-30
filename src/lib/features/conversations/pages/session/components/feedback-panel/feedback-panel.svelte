@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn } from '$lib/utils/cn';
-	import { isMobile } from '$lib/utils/breakpoints.svelte';
+	import { isConversationSplitLayout } from '$lib/utils/breakpoints.svelte';
 	import { getSidepanelContext } from '../../contexts/sidepanel-context.svelte';
 	import { getSidepanelWidth } from '../constants.svelte';
 	import { fade } from 'svelte/transition';
@@ -10,7 +10,7 @@
 	const sidepanelContext = getSidepanelContext();
 	const sidepanelWidth = $derived(getSidepanelWidth());
 	/** On phones the summary replaces the messages column instead of sitting beside it. */
-	const openedWidth = $derived(isMobile.current ? '100%' : `${sidepanelWidth}px`);
+	const openedWidth = $derived(isConversationSplitLayout.current ? `${sidepanelWidth}px` : '100%');
 </script>
 
 <div
