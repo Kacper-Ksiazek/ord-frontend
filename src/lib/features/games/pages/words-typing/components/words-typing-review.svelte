@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { IdentifiableReviewedWordAnswer, WordsTypingQuestion } from '$games/types';
 	import { AnswerOutcomePill } from '$games/shared/components/answer-outcome-pill';
-	import { distributeWordAnswerPoints } from '$games/shared/utils/word-answer-points';
+	import { mapApiWordAnswerPoints } from '$games/shared/utils/word-answer-points';
 	import { WORDS_TYPING_TEST_IDS } from '$games/testing/words-typing.test-ids';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -9,20 +9,18 @@
 		/** The clues, in the order they were played */
 		questions: WordsTypingQuestion[];
 		answers: IdentifiableReviewedWordAnswer[];
-		gameMaxScore: number;
-		totalScore: number;
 	}
 
-	let { questions, answers, gameMaxScore, totalScore }: Props = $props();
+	let { questions, answers }: Props = $props();
 
-	const pointsByAnswerId = $derived(distributeWordAnswerPoints(answers, gameMaxScore, totalScore));
+	const pointsByAnswerId = $derived(mapApiWordAnswerPoints(answers));
 
 	const rows = $derived(
 		questions.flatMap(({ id, clue }) => {
 			const answer = answers.find((reviewed) => reviewed.id === id);
-			const points = pointsByAnswerId.get(id);
+			const points = pointsByAnswerId?.get(id);
 
-			return answer && points ? [{ ...answer, clue, points }] : [];
+			return answer ? [{ ...answer, clue, points }] : [];
 		})
 	);
 </script>
@@ -51,12 +49,14 @@
 				</dl>
 			</div>
 			<div class="flex shrink-0 flex-col items-end gap-2">
-				<p class="caption tabular-nums" data-testid={WORDS_TYPING_TEST_IDS.reviewedAnswerPoints}>
-					{m['features.games.words-typing.review.points']({
-						score: row.points.earned,
-						maxScore: row.points.max
-					})}
-				</p>
+				{#if row.points}
+					<p class="caption tabular-nums" data-testid={WORDS_TYPING_TEST_IDS.reviewedAnswerPoints}>
+						{m['features.games.words-typing.review.points']({
+							score: row.points.earned,
+							maxScore: row.points.max
+						})}
+					</p>
+				{/if}
 				<AnswerOutcomePill answer={row} />
 			</div>
 		</li>

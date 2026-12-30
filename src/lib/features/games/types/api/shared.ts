@@ -19,7 +19,11 @@ export type WordUserAnswer = Complete<components['schemas']['WordUserAnswer']>;
 export type ReviewedWordAnswer = Complete<components['schemas']['ReviewedWordAnswer']>;
 export type IdentifiableReviewedWordAnswer = Complete<
 	components['schemas']['IdentifiableReviewedWordAnswer']
->;
+> & {
+	/** From ord-api `withDisplayPoints`; omit on older API versions. */
+	pointsEarned?: number;
+	maxPoints?: number;
+};
 
 /** What every start response has in common. */
 export interface StartedGame {

@@ -33,12 +33,7 @@
 		{/snippet}
 
 		{#snippet review(answers)}
-			<WordsTypingReview
-				questions={STARTED_GAME.instruction}
-				{answers}
-				gameMaxScore={FINISHED_GAME.maxScore}
-				totalScore={FINISHED_GAME.score}
-			/>
+			<WordsTypingReview questions={STARTED_GAME.instruction} {answers} />
 		{/snippet}
 	</GameShell>
 </QueryClientProvider>

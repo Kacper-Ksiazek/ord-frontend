@@ -15,8 +15,22 @@ export const FINISHED_GAME: FinishedWordsTypingGame = {
 	accuracy: '75.00%',
 	grade: 'B',
 	reviewedAnswers: [
-		{ id: 'q1', expectedAnswer: 'neighbour', userAnswer: 'neighbour', score: 'CORRECT' },
-		{ id: 'q2', expectedAnswer: 'souvenir', userAnswer: 'suvenir', score: 'HALF_CORRECT' }
+		{
+			id: 'q1',
+			expectedAnswer: 'neighbour',
+			userAnswer: 'neighbour',
+			score: 'CORRECT',
+			pointsEarned: 300,
+			maxPoints: 300
+		},
+		{
+			id: 'q2',
+			expectedAnswer: 'souvenir',
+			userAnswer: 'suvenir',
+			score: 'HALF_CORRECT',
+			pointsEarned: 150,
+			maxPoints: 300
+		}
 	]
 };
 

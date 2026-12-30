@@ -38,13 +38,29 @@ async function mockWordsTypingApi(page: Page): Promise<void> {
 				accuracy: '50.00%',
 				grade: 'C',
 				reviewedAnswers: [
-					{ id: CAFE_ID, expectedAnswer: 'café', userAnswer: 'cafe', score: 'HALF_CORRECT' },
-					{ id: CAT_ID, expectedAnswer: 'cat', userAnswer: 'cat', score: 'CORRECT' },
+					{
+						id: CAFE_ID,
+						expectedAnswer: 'café',
+						userAnswer: 'cafe',
+						score: 'HALF_CORRECT',
+						pointsEarned: 100,
+						maxPoints: 200
+					},
+					{
+						id: CAT_ID,
+						expectedAnswer: 'cat',
+						userAnswer: 'cat',
+						score: 'CORRECT',
+						pointsEarned: 200,
+						maxPoints: 200
+					},
 					{
 						id: MOTHER_IN_LAW_ID,
 						expectedAnswer: 'mother-in-law',
 						userAnswer: null,
-						score: 'INCORRECT'
+						score: 'INCORRECT',
+						pointsEarned: 0,
+						maxPoints: 200
 					}
 				]
 			}

@@ -8,8 +8,6 @@
 		tags: ['autodocs'],
 		parameters: { layout: 'padded' },
 		args: {
-			gameMaxScore: 600,
-			totalScore: 225,
 			questions: [
 				{ id: 'q1', word: '*********', clue: 'A person who lives next door' },
 				{ id: 'q2', word: '********', clue: 'Something you keep to remember a trip' },
@@ -17,10 +15,38 @@
 				{ id: 'q4', word: '****', clue: 'A place where you drink coffee' }
 			],
 			answers: [
-				{ id: 'q1', expectedAnswer: 'neighbour', userAnswer: 'neighbour', score: 'CORRECT' },
-				{ id: 'q2', expectedAnswer: 'souvenir', userAnswer: 'suvenir', score: 'HALF_CORRECT' },
-				{ id: 'q3', expectedAnswer: 'mother-in-law', userAnswer: 'aunt', score: 'INCORRECT' },
-				{ id: 'q4', expectedAnswer: 'café', userAnswer: null, score: 'INCORRECT' }
+				{
+					id: 'q1',
+					expectedAnswer: 'neighbour',
+					userAnswer: 'neighbour',
+					score: 'CORRECT',
+					pointsEarned: 150,
+					maxPoints: 150
+				},
+				{
+					id: 'q2',
+					expectedAnswer: 'souvenir',
+					userAnswer: 'suvenir',
+					score: 'HALF_CORRECT',
+					pointsEarned: 75,
+					maxPoints: 150
+				},
+				{
+					id: 'q3',
+					expectedAnswer: 'mother-in-law',
+					userAnswer: 'aunt',
+					score: 'INCORRECT',
+					pointsEarned: 0,
+					maxPoints: 150
+				},
+				{
+					id: 'q4',
+					expectedAnswer: 'café',
+					userAnswer: null,
+					score: 'INCORRECT',
+					pointsEarned: 0,
+					maxPoints: 150
+				}
 			]
 		}
 	});

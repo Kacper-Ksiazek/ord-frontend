@@ -22,11 +22,6 @@
 
 	{#snippet review(answers)}
 		<!-- The API reviews the answers without the clues; the start response still has them. -->
-		<WordsTypingReview
-			questions={startMutation.data?.instruction ?? []}
-			{answers}
-			gameMaxScore={finishMutation.data?.maxScore ?? 600}
-			totalScore={finishMutation.data?.score ?? 0}
-		/>
+		<WordsTypingReview questions={startMutation.data?.instruction ?? []} {answers} />
 	{/snippet}
 </GameShell>
