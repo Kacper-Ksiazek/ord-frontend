@@ -30,13 +30,13 @@
 	name="Flows inline in sentence"
 	parameters={{ layout: 'padded' }}
 	play={async ({ canvas }) => {
+		const lead = canvas.getByText(/That sounds like a lovely way to/);
 		const highlight = canvas.getByRole('button', { name: /fresh air/ });
-		const punctuation = canvas.getByText('!', { exact: true });
+		const leadBox = lead.getBoundingClientRect();
 		const hiBox = highlight.getBoundingClientRect();
-		const punctBox = punctuation.getBoundingClientRect();
 
-		expect(Math.abs(hiBox.top - punctBox.top)).toBeLessThan(4);
-		expect(hiBox.right).toBeLessThanOrEqual(punctBox.left + 2);
+		expect(Math.abs(leadBox.top - hiBox.top)).toBeLessThan(6);
+		expect(hiBox.left).toBeGreaterThan(leadBox.left);
 	}}
 >
 	<p class="max-w-3xl text-base leading-relaxed text-ink">

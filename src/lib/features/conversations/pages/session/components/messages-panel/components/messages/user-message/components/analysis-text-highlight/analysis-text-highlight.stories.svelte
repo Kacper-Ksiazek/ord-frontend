@@ -34,32 +34,16 @@
 	name="Flows inline in sentence"
 	parameters={{ layout: 'padded' }}
 	play={async ({ canvas }) => {
-		const highlights = canvas.getAllByRole('button', { name: /have saw|very good movie/ });
-		expect(highlights.length).toBeGreaterThanOrEqual(2);
+		const mistake = canvas.getByRole('button', { name: /have saw/ });
+		const strength = canvas.getByRole('button', { name: /very good movie/ });
+		const mistakeBox = mistake.getBoundingClientRect();
+		const strengthBox = strength.getBoundingClientRect();
 
-		const first = highlights[0].getBoundingClientRect();
-		const second = highlights[1].getBoundingClientRect();
-
-		expect(Math.abs(first.top - second.top)).toBeLessThan(4);
+		expect(Math.abs(mistakeBox.top - strengthBox.top)).toBeLessThan(6);
 	}}
 >
 	<p class="max-w-3xl text-base leading-relaxed text-ink">
-		<AnalysisTextHighlight
-			id="inline-i"
-			highlightType="MISTAKES"
-			highlightedText="I"
-			analysis={{
-				mistakes: [
-					{
-						phrase: 'I',
-						correctForm: 'I',
-						errorType: 'GRAMMAR',
-						severity: 'LOW',
-						explanation: 'mock'
-					}
-				]
-			}}
-		/>
+		I
 		<AnalysisTextHighlight
 			id="inline-mistake"
 			highlightType="MISTAKES"

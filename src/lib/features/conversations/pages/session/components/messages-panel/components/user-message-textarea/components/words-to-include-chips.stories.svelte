@@ -7,6 +7,8 @@
 	const longChips: PhraseToUse[] = [
 		{
 			phrase: 'disappointing',
+			meaning: 'not as good as you hoped',
+			isUsed: false,
 			type: 'VOCABULARY',
 			tip: {
 				word: 'disappointing',
@@ -19,6 +21,8 @@
 		},
 		{
 			phrase: 'What did you think of the ending',
+			meaning: 'ask for an opinion',
+			isUsed: false,
 			type: 'PHRASES',
 			tip: {
 				phrase: 'What did you think of the ending',
@@ -31,6 +35,8 @@
 		},
 		{
 			phrase: 'unwind',
+			meaning: 'relax',
+			isUsed: false,
 			type: 'VOCABULARY',
 			tip: {
 				word: 'unwind',
