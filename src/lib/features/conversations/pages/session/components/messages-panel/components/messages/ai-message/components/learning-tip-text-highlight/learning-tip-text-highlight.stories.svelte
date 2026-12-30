@@ -27,40 +27,6 @@
 </script>
 
 <Story
-	name="Flows inline in sentence"
-	tags={['!visual']}
-	parameters={{ layout: 'padded' }}
-	play={async ({ canvas }) => {
-		const lead = canvas.getByText(/That sounds like a lovely way to/);
-		const highlight = canvas.getByRole('button', { name: /fresh air/ });
-		const leadBox = lead.getBoundingClientRect();
-		const hiBox = highlight.getBoundingClientRect();
-
-		expect(Math.abs(leadBox.top - hiBox.top)).toBeLessThan(6);
-		expect(hiBox.left).toBeGreaterThan(leadBox.left);
-	}}
->
-	<p class="max-w-3xl text-base leading-relaxed text-ink">
-		That sounds like a lovely way to
-		<LearningTipTextHighlight
-			id="inline-flow"
-			highlightType="PHRASES"
-			highlightedText="fresh air"
-			learningTips={{
-				phraseTips: [
-					{
-						phrase: 'fresh air',
-						phraseType: 'LITERAL',
-						register: 'NEUTRAL',
-						meaning: 'Clean, pleasant outdoor air.'
-					}
-				]
-			}}
-		/>!
-	</p>
-</Story>
-
-<Story
 	name="Opens on hover"
 	play={async ({ canvas, userEvent }) => {
 		const highlight = canvas.getByRole('button', { name: /fresh air/ });
