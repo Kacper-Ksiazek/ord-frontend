@@ -38,15 +38,21 @@ def annotate_png(png_path: Path) -> Path | None:
     legend_lines: list[str] = []
     by_n = {item["n"]: item["label"] for item in legend}
 
+    max_right = max(
+        (int(box["x"]) + int(box["width"]) for box in boxes),
+        default=0,
+    )
+    scale = 2.0 if boxes and max_right <= w / 2 + 8 else 1.0
+
     for box in boxes:
         n = int(box["n"])
-        x1 = int(box["x"])
-        y1 = int(box["y"])
-        x2 = min(w, x1 + int(box["width"]))
-        y2 = min(h, y1 + int(box["height"]))
+        x1 = int(int(box["x"]) * scale)
+        y1 = int(int(box["y"]) * scale)
+        x2 = min(w, x1 + int(int(box["width"]) * scale))
+        y2 = min(h, y1 + int(int(box["height"]) * scale))
         draw.rectangle((x1, y1, x2, y2), outline=ORANGE, width=4)
-        # Badge above-left of frame corner — avoid covering content inside the box.
-        bx = max(BADGE_R, x1 - BADGE_R)
+        # Badge outside top-right of the frame — clear of titles and controls below.
+        bx = min(w - BADGE_R, x2 + BADGE_R)
         by = max(BADGE_R, y1 - BADGE_R)
         badge(draw, bx, by, n)
         legend_lines.append(f"{n}. {by_n.get(n, 'Region')}")

@@ -6,7 +6,12 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright';
-import { mergeRegions, boxFromLocator, type RegionsFile } from './bug09-evidence-regions.ts';
+import {
+	mergeRegions,
+	boxFromLocator,
+	boxFromElement,
+	type RegionsFile
+} from './bug09-evidence-regions.ts';
 
 const BASE_URL = process.env.EVIDENCE_BASE_URL ?? 'http://localhost:5173';
 const API_URL = process.env.PUBLIC_API_URL ?? 'http://localhost:8080';
@@ -204,7 +209,8 @@ async function withPage(
 ) {
 	const context = await browser.newContext({
 		viewport,
-		deviceScaleFactor: viewport.width <= 400 ? 2 : 1,
+		// Keep DPR at 1 so Playwright bounding boxes match screenshot pixels in annotate script.
+		deviceScaleFactor: 1,
 		isMobile: viewport.width <= 767,
 		hasTouch: viewport.width <= 767
 	});
@@ -240,26 +246,22 @@ async function main() {
 		await page.getByTestId('words-inbox-view-toggle').waitFor({ timeout: 60_000 });
 
 		const recommendTab = page.getByTestId('words-inbox-view-toggle-tab-recommend');
-		const recommendVisible = await recommendTab.isVisible().catch(() => false);
+		const recommendLabel = await recommendTab
+			.innerText()
+			.then((t) => t.trim())
+			.catch(() => '');
+		const showsRecommendationsText = /recommend/i.test(recommendLabel);
 
 		const wordsRegions = mergeRegions(
 			[
 				{
 					n: 1,
-					label: recommendVisible
-						? 'Words inbox view tabs (Recommendations label)'
-						: 'Words inbox view tabs (mobile icon-only)'
+					label: showsRecommendationsText
+						? 'Words inbox view tabs (truncated Recommendations label)'
+						: 'Words inbox view tabs (icon-only on narrow — no truncation)'
 				}
 			],
-			[
-				await boxFromLocator(
-					page,
-					recommendVisible
-						? '[data-testid="words-inbox-view-toggle-tab-recommend"]'
-						: '[data-testid="words-inbox-view-toggle"]',
-					1
-				)
-			]
+			[await boxFromLocator(page, '[data-testid="words-inbox-view-toggle"]', 1)]
 		);
 		await captureNamed(page, '390-words-mobile', wordsRegions);
 
@@ -277,13 +279,26 @@ async function main() {
 	await withPage(browser, { width: 820, height: 900 }, async (page) => {
 		await gotoAuthed(page, `/conversations/${PRACTICE_CONVERSATION_ID}`);
 		await page.getByTestId('conversation-session-page').waitFor({ timeout: 60_000 });
-		await page.getByTestId('session-summary-toggle').click();
+		await page.getByText('Hey!').first().waitFor({ timeout: 60_000 });
+		const summaryToggle = page.getByTestId('session-summary-toggle');
+		await summaryToggle.waitFor({ state: 'visible', timeout: 60_000 });
+		await page.waitForFunction(
+			() => {
+				const el = document.querySelector<HTMLButtonElement>(
+					'[data-testid="session-summary-toggle"]'
+				);
+
+				return el !== null && !el.disabled;
+			},
+			{ timeout: 60_000 }
+		);
+		await summaryToggle.click();
 		await page.getByTestId('feedback-panel').waitFor({ timeout: 30_000 });
-		await page.getByTestId('words-to-include').waitFor({ timeout: 30_000 });
 
 		const messagesVisible = await page.getByTestId('messages-panel').isVisible();
 
 		if (messagesVisible) {
+			await page.getByTestId('words-to-include').waitFor({ timeout: 30_000 });
 			const regions = mergeRegions(
 				[
 					{ n: 1, label: 'Sidebar (expanded vs icon rail)' },
@@ -300,29 +315,46 @@ async function main() {
 			);
 			await captureNamed(page, '820-conversation-sidepanel', regions);
 		} else {
+			const closeInPanel = page
+				.getByTestId('feedback-panel')
+				.getByRole('button', { name: /^Close$/ });
 			const regions = mergeRegions(
 				[
 					{ n: 1, label: 'Sidebar (icon rail at tablet width)' },
-					{ n: 2, label: 'Full-width session summary (chat hidden)' },
+					{ n: 2, label: 'Full-width session summary (messages column hidden)' },
 					{
 						n: 3,
-						label: 'Close summary control — returns to chat (PanelLeftClose in HUD)'
+						label: 'Close summary (X on panel) — returns to chat; HUD toggle is off-screen with chat'
 					}
 				],
 				[
 					await boxFromLocator(page, '[data-testid="sidebar"]', 1),
 					await boxFromLocator(page, '[data-testid="feedback-panel"]', 2),
-					await boxFromLocator(page, '[data-testid="session-summary-toggle"]', 3)
+					await boxFromElement(closeInPanel, 3)
 				]
 			);
 			await captureNamed(page, '820-conversation-sidepanel', regions);
 		}
 	});
 
+	if (TAG !== 'before') {
 	await withPage(browser, { width: 680, height: 900 }, async (page) => {
 		await gotoAuthed(page, `/conversations/${PRACTICE_CONVERSATION_ID}`);
 		await page.getByTestId('conversation-session-page').waitFor({ timeout: 60_000 });
-		await page.getByTestId('session-summary-toggle').click();
+		await page.getByText('Hey!').first().waitFor({ timeout: 60_000 });
+		const summaryToggle = page.getByTestId('session-summary-toggle');
+		await summaryToggle.waitFor({ state: 'visible', timeout: 60_000 });
+		await page.waitForFunction(
+			() => {
+				const el = document.querySelector<HTMLButtonElement>(
+					'[data-testid="session-summary-toggle"]'
+				);
+
+				return el !== null && !el.disabled;
+			},
+			{ timeout: 60_000 }
+		);
+		await summaryToggle.click();
 		await page.getByTestId('feedback-panel').waitFor({ timeout: 30_000 });
 
 		const openRegions = mergeRegions(
@@ -334,17 +366,23 @@ async function main() {
 				},
 				{
 					n: 2,
-					label: 'Close summary (same control as “View summary”) — tap to show chat again'
+					label: 'Close summary (X on panel header) — tap to show chat again'
 				}
 			],
 			[
 				await boxFromLocator(page, '[data-testid="feedback-panel"]', 1),
-				await boxFromLocator(page, '[data-testid="session-summary-toggle"]', 2)
+				await boxFromElement(
+					page.getByTestId('feedback-panel').getByRole('button', { name: /^Close$/ }),
+					2
+				)
 			]
 		);
 		await captureNamed(page, '680-after-summary-open', openRegions);
 
-		await page.getByTestId('session-summary-toggle').click();
+		await page
+			.getByTestId('feedback-panel')
+			.getByRole('button', { name: /^Close$/ })
+			.click({ timeout: 60_000 });
 		await page.getByTestId('messages-panel').waitFor({ timeout: 30_000 });
 		await page.getByTestId('words-to-include').waitFor({ timeout: 30_000 });
 
@@ -360,6 +398,7 @@ async function main() {
 		);
 		await captureNamed(page, '680-after-chat-restored', chatRegions);
 	});
+	}
 
 	await withPage(browser, { width: 1440, height: 900 }, async (page) => {
 		await gotoAuthed(page, '/words');
