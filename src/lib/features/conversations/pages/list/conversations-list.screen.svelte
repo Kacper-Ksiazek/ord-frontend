@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
 	import { page } from '$app/state';
 	import { afterNavigate, goto, replaceState } from '$app/navigation';
 	import {
@@ -100,8 +101,10 @@
 		<StatusPanel
 			variant="error"
 			header={m['features.conversation.list.load_error.header']()}
-			description={conversationsQuery.error?.message ||
-				m['features.conversation.list.load_error.description_fallback']()}
+			description={getApiErrorMessage(
+				conversationsQuery.error,
+				m['features.conversation.list.load_error.description_fallback']()
+			)}
 			primaryButton={{
 				label: m['features.conversation.list.load_error.try_again'](),
 				onClick: () => conversationsQuery.refetch()
@@ -160,8 +163,10 @@
 					{:else if activityOverviewQuery.isError}
 						<Panel gap="sm" class="items-start" role="alert">
 							<p class="text-sm text-danger">
-								{activityOverviewQuery.error?.message ??
-									m['features.conversation.list.activity.error_fallback']()}
+								{getApiErrorMessage(
+									activityOverviewQuery.error,
+									m['features.conversation.list.activity.error_fallback']()
+								)}
 							</p>
 							<Button type="OUTLINED" variant="PRIMARY" onClick={() => activityOverviewQuery.refetch()}>
 								{m['features.conversation.list.activity.try_again']()}

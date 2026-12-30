@@ -9,17 +9,7 @@ export function speakTextErrorMessage(error: unknown): string | null {
 		return null;
 	}
 
-	const fallback = m['components.utils.tts.playback_error']();
-
-	if (error instanceof Error) {
-		if (error.message === 'Request failed' || error.message === 'Playback failed') {
-			return fallback;
-		}
-
-		return error.message.trim().length > 0 ? error.message : fallback;
-	}
-
-	return getApiErrorMessage(error, fallback);
+	return getApiErrorMessage(error, m['components.utils.tts.playback_error']());
 }
 
 /** Shows a localized toast (and optional inline hint) when TTS fails. */

@@ -1,0 +1,7 @@
+{
+	"network": "No connection to the server. Check your internet and try again.",
+	"try_again_later": "Something went wrong on our side. Please try again in a moment.",
+	"language_not_set_up": "You have no level for this language yet. Choose another language in the menu.",
+	"code_expired": "This code has expired. Reload the page to get a new one.",
+	"word_exists": "This word is already in your vocabulary."
+}

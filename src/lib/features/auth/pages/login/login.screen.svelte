@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { AxiosError } from 'axios';
+	import { isAxiosError } from 'axios';
 	import { ArrowRight, Loader2, Mail, ShieldCheck } from 'lucide-svelte';
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
@@ -17,6 +17,8 @@
 	import { Input } from '$lib/components/forms/input';
 	import { OrdLogo } from '$lib/components/ord-logo';
 	import { Alert } from '$lib/components/utils/alert';
+	import { toast } from '$lib/components/utils/toast';
+	import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
 	import * as m from '$lib/paraglide/messages.js';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { AmbientBackground } from '$lib/components/utils/ambient-background';
@@ -115,11 +117,7 @@
 				otpCode = devOtp;
 			}
 		} catch (err: unknown) {
-			if (err instanceof AxiosError) {
-				error = err.response?.data?.message || m['auth.login.error_send_otp']();
-			} else {
-				error = m['auth.login.error_generic']();
-			}
+			toast.error(getApiErrorMessage(err, m['auth.login.error_send_otp']()));
 		}
 	}
 
@@ -149,10 +147,11 @@
 		} catch (err: unknown) {
 			isVerifyingOtp = false;
 
-			if (err instanceof AxiosError) {
-				error = err.response?.data?.message || m['auth.login.error_verify_otp']();
+			// A wrong or expired code belongs to the field; anything else is not about what was typed.
+			if (isAxiosError(err) && err.response?.status === 401) {
+				error = getApiErrorMessage(err, m['auth.login.error_verify_otp']());
 			} else {
-				error = m['auth.login.error_generic']();
+				toast.error(getApiErrorMessage(err, m['auth.login.error_generic']()));
 			}
 		} finally {
 			otpSubmitLock = false;

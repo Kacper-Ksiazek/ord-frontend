@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
 	import { E2E_TEST_IDS } from '$home/testing/test-ids';
 	import { TrendingUp } from 'lucide-svelte';
 	import type { Snippet } from 'svelte';
@@ -48,7 +49,10 @@
 			<StatusPanel
 				variant="error"
 				header={m['features.home.landing-v2.progress.load_error']()}
-				description={overviewQuery.error?.message}
+				description={getApiErrorMessage(
+					overviewQuery.error,
+					m['components.utils.errors.try_again_later']()
+				)}
 				primaryButton={{
 					label: m['features.home.landing-v2.progress.retry'](),
 					onClick: () => overviewQuery.refetch()

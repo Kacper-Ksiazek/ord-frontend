@@ -1,0 +1,7 @@
+{
+	"network": "Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.",
+	"try_again_later": "Coś poszło nie tak po naszej stronie. Spróbuj ponownie za chwilę.",
+	"language_not_set_up": "Nie masz jeszcze poziomu w tym języku. Wybierz inny język w menu.",
+	"code_expired": "Ten kod wygasł. Odśwież stronę, aby dostać nowy.",
+	"word_exists": "To słowo jest już w Twoim słowniku."
+}

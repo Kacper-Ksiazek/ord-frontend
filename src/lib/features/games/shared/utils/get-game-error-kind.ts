@@ -1,5 +1,5 @@
 import { isAxiosError } from 'axios';
-import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
+import { readApiErrorText } from '$lib/utils/get-api-error-message';
 
 export type GameErrorKind =
 	| 'NOT_ENOUGH_WORDS'
@@ -20,7 +20,7 @@ export function getGameErrorKind(error: unknown): GameErrorKind {
 	}
 
 	if (status === 400) {
-		const message = getApiErrorMessage(error, '');
+		const message = readApiErrorText(error);
 
 		if (/not enough words/i.test(message)) return 'NOT_ENOUGH_WORDS';
 		if (/does not have any proficiency/i.test(message)) return 'LANGUAGE_NOT_SET_UP';

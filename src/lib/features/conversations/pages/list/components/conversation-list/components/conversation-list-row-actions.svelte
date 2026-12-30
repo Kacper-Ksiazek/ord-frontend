@@ -3,9 +3,10 @@
 	import { MoreHorizontal, Pencil, Trash2 } from 'lucide-svelte';
 	import { createDeleteConversationMutation } from '$conversations/api-client';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
-	import { Alert } from '$lib/components/utils/alert';
+	import { toast } from '$lib/components/utils/toast';
 	import { Button } from '$lib/components/buttons/button';
 	import { cn } from '$lib/utils/cn';
+	import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
 	import * as m from '$lib/paraglide/messages.js';
 
 	interface Props {
@@ -18,34 +19,29 @@
 
 	let confirmOpen = $state(false);
 	let triggerRef = $state<HTMLButtonElement | null>(null);
-	let deleteError = $state<string | null>(null);
 
 	const isDeleting = $derived(
 		deleteMutation.isPending && deleteMutation.variables === conversationId
 	);
 
 	function openDeleteConfirm() {
-		deleteError = null;
 		confirmOpen = true;
 	}
 
 	function handleConfirmDelete() {
 		confirmOpen = false;
-		deleteError = null;
 
 		deleteMutation.mutate(conversationId, {
-			onError: () => {
-				deleteError = m['features.conversation.list.row_actions.delete_error']();
+			onError: (error) => {
+				toast.error(
+					getApiErrorMessage(error, m['features.conversation.list.row_actions.delete_error']())
+				);
 			}
 		});
 	}
 </script>
 
 <div class="flex flex-col items-end gap-1">
-	{#if deleteError}
-		<Alert class="max-w-xs text-left">{deleteError}</Alert>
-	{/if}
-
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger
 			bind:ref={triggerRef}

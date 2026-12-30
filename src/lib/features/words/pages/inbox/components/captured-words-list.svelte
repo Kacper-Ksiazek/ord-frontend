@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
 	import {
 		createToggleWordBookmarkMutation,
 		createWordsQuery,
@@ -135,7 +136,10 @@
 		<StatusPanel
 			variant="error"
 			header={m['features.words.inbox.load_error.header']()}
-			description={wordsQuery.error?.message || m['features.words.inbox.load_error.description']()}
+			description={getApiErrorMessage(
+				wordsQuery.error,
+				m['features.words.inbox.load_error.description']()
+			)}
 			primaryButton={{
 				label: m['features.words.inbox.load_error.try_again'](),
 				onClick: () => wordsQuery.refetch()

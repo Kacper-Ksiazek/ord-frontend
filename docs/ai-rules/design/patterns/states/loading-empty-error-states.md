@@ -43,8 +43,11 @@ When a query or mutation fails, show something the user can act on — not only 
   TanStack Query.
 - **Toasts** for action/mutation outcomes and AI in-flight feedback — see
   [`toast-notifications-and-ai-progress.md`](./toast-notifications-and-ai-progress.md).
-- **i18n** for headers and fallbacks; API `error.message` only when safe to expose.
-- **Forms:** inline errors next to fields; avoid raw stack traces in the UI.
+- **Never show text from the API or from an `Error`** (`error.message`, `response.data.message`): it can be
+  a stack trace or an id, and it is always in English. Use `getApiErrorMessage(error, fallback)`, see
+  [`user-visible-errors.md`](../../../api-design/user-visible-errors.md).
+- **Forms:** inline errors only for what the user typed (wrong code, missing field). A failed request is a
+  `toast.error`.
 
 ## Good
 

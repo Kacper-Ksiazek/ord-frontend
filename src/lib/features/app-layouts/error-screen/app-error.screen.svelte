@@ -59,7 +59,7 @@
 				{:else if page.status === 500}
 					Something went wrong on our end. Please try again later.
 				{:else}
-					{page.error?.message || 'An unexpected error occurred.'}
+					An unexpected error occurred.
 				{/if}
 			</p>
 
