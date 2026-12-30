@@ -26,6 +26,8 @@
 		"fits_topic": "Na temat",
 		"off_topic": "Nie na temat, bez punktów",
 		"score": "{score}/10",
+		"criterion_points": "{earned} z {max} pkt",
+		"gated_points_hint": "Te oceny rubryki nie zamieniają się na punkty, dopóki nie użyjesz poprawnie wymaganego słowa i odpowiedź pasuje do tematu.",
 		"criteria": {
 			"correct_word_usage": "Użycie słowa",
 			"vocabulary": "Słownictwo",

@@ -44,7 +44,9 @@
 	>
 		{#snippet action()}
 			<Pill tone="highlight">
-				{m['features.home.landing-v2.progress.review_due']({ count: mastery.dueToday })}
+				{mastery.dueToday === 1
+					? m['features.home.landing-v2.progress.review_due_one']({ count: mastery.dueToday })
+					: m['features.home.landing-v2.progress.review_due']({ count: mastery.dueToday })}
 			</Pill>
 		{/snippet}
 	</SectionHeader>

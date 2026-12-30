@@ -14,6 +14,7 @@ import {
 import { splitExplainerStream } from '$aiExplainer/shared/utils/split-explainer-stream';
 import { useTextStreamSubscription } from '$lib/services/use-text-stream-subscription.svelte';
 import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
+import { getExplainStreamErrorMessage } from '$aiExplainer/shared/utils/get-explain-stream-error-message';
 import { toast } from '$lib/components/utils/toast';
 import type { LanguageName } from '$lib/types/core/domain/languages';
 import * as m from '$lib/paraglide/messages.js';
@@ -43,6 +44,8 @@ export type ExplainPhraseFlow = ReturnType<typeof useExplainPhraseFlow>;
 export interface ExplainPhraseFlowOptions {
 	/** Called with the new explanation's id as soon as an explanation is requested (e.g. to update the URL). */
 	onExplanationStarted?: (explanationId: string) => void;
+	/** Called when a new explanation request fails before a saved answer is shown (e.g. revert a provisional URL). */
+	onExplanationFailed?: () => void;
 }
 
 export function useExplainPhraseFlow(options: ExplainPhraseFlowOptions = {}) {
@@ -409,8 +412,18 @@ export function useExplainPhraseFlow(options: ExplainPhraseFlowOptions = {}) {
 					void loadSuggestions();
 				}
 			},
-			onError: () => {
-				errorMessage = m['features.ai-explainer.explain-popover.error']();
+			onError: (streamError) => {
+				const message = getExplainStreamErrorMessage(streamError);
+
+				errorMessage = message;
+
+				if (target === 'explanation') {
+					phrase = explainedPhrase;
+					explainedPhrase = '';
+					explanationId = null;
+					activeTab = 'request';
+					options.onExplanationFailed?.();
+				}
 			}
 		});
 	}

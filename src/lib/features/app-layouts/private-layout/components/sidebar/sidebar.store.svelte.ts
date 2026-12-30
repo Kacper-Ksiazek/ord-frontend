@@ -1,4 +1,4 @@
-import { isMobile } from '$lib/utils/breakpoints.svelte';
+import { isMobile, isTablet } from '$lib/utils/breakpoints.svelte';
 
 class SidebarStore {
 	/** Desktop rail: expanded (labels) vs collapsed (icons only). Persisted in localStorage. */
@@ -11,9 +11,13 @@ class SidebarStore {
 		return isMobile.current;
 	}
 
-	/** Whether sidebar items render their text labels (always in the mobile drawer). */
+	/** Whether sidebar items render their text labels (always in the mobile drawer; icon-only rail on tablet). */
 	get showsLabels(): boolean {
-		return this.isMobile || this.isExpanded;
+		if (this.isMobile) {
+			return true;
+		}
+
+		return this.isExpanded && !isTablet.current;
 	}
 
 	toggleExpanded() {

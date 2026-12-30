@@ -66,8 +66,8 @@ Analysis/tips affordances on a message open the panel on the matching browse tab
 - **Focus** moves to the next field or button after each step (to the heading on the end screen and the
   empty state, so the result is read out), but never out of the chat when the
   learner has gone back to writing there.
-- **Resume:** the round, the results and the typed text are kept in IndexedDB per conversation. When the
-  API no longer knows the game (404), the tab offers a new round.
+- **Resume:** the round, the results, the typed text and the summary panel open/tab/filter state are kept
+  in IndexedDB per conversation. When the API no longer knows the game (404), the tab offers a new round.
 - Keep it at that. Extra steps, modes, settings and a history of rounds were rejected as too complicated.
 
 ## State (`sidepanel-context.svelte.ts`)

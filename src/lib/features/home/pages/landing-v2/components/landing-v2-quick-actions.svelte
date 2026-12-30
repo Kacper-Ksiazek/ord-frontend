@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { BookOpen, CirclePlus, Gamepad2, MessageSquarePlus, Sparkles } from 'lucide-svelte';
+	import { CHALLENGES_PATH } from '$games/shared/constants/games';
 	import { CaptureWordsPopover } from '$words';
 	import { E2E_TEST_IDS } from '$home/testing/test-ids';
 	import { Button } from '$lib/components/buttons/button';
-	import { Pill } from '$lib/components/data-display';
 	import { cn } from '$lib/utils/cn';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -70,15 +70,14 @@
 		{/if}
 	</Button>
 
-	<!-- Not-yet feature: a dashed pill plus a SOON chip, never a disabled solid button. -->
-	<span
-		class="inline-flex h-10 min-w-0 cursor-not-allowed items-center justify-center gap-2 rounded-full border border-dashed border-line px-3 text-sm font-medium whitespace-nowrap text-ink-muted sm:px-4"
-		title={m['features.home.landing-v2.actions_extra.games_soon_hint']()}
+	<Button
+		href={CHALLENGES_PATH}
+		type="OUTLINED"
+		variant="TEXT"
+		class="min-w-0 px-3 sm:px-4"
+		dataTestId={E2E_TEST_IDS.landingV2.actionGames}
 	>
-		<Gamepad2 class={iconClass} aria-hidden="true" />
+		<Gamepad2 class={cn(iconClass, 'text-ink-muted')} aria-hidden="true" />
 		{m['features.home.landing-v2.actions_extra.games_title']()}
-		<Pill class="font-semibold tracking-wide uppercase">
-			{m['features.home.landing-v2.actions_extra.soon']()}
-		</Pill>
-	</span>
+	</Button>
 </nav>

@@ -8,6 +8,7 @@ function explainPanelTestIds(prefix: string) {
 		customInstruction: `${prefix}-custom-instruction`,
 		advancedToggle: `${prefix}-advanced-toggle`,
 		submit: `${prefix}-submit`,
+		retrySubmit: `${prefix}-retry-submit`,
 		followUp: (action: string) => `${prefix}-follow-up-${action}`,
 		explanation: `${prefix}-explanation`,
 		explanationSkeleton: `${prefix}-explanation-skeleton`,
@@ -26,6 +27,8 @@ export const E2E_TEST_IDS = {
 	explainPage: {
 		root: 'explain-page',
 		notFound: 'explain-page-not-found',
+		detailLoadError: 'explain-page-detail-load-error',
+		composerHistoryError: 'explain-page-composer-history-error',
 		history: 'explain-page-history',
 		historyItem: (id: string) => `explain-page-history-item-${id}`,
 		back: 'explain-page-back',

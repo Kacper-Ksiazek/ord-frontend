@@ -26,6 +26,8 @@
 		"fits_topic": "Passt zum Thema",
 		"off_topic": "Thema verfehlt, keine Punkte",
 		"score": "{score}/10",
+		"criterion_points": "{earned} von {max} Pkt.",
+		"gated_points_hint": "Diese Rubrikwerte werden erst in Punkte umgerechnet, wenn das Wort korrekt verwendet wurde und die Antwort zum Thema passt.",
 		"criteria": {
 			"correct_word_usage": "Wortgebrauch",
 			"vocabulary": "Wortschatz",

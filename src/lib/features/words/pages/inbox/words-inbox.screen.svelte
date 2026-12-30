@@ -251,12 +251,13 @@
 				{#snippet actions()}
 					{#if learningLanguage}
 						<Tabs
-							class="min-w-0"
+							class="min-w-0 w-full sm:w-auto"
 							tabs={viewTabs}
 							bind:activeTab={() => viewMode, (id) => handleViewModeChange(id as WordsInboxViewMode)}
 							idPrefix={VIEW_TABS_ID_PREFIX}
 							dataTestId={E2E_TEST_IDS.inbox.viewToggle}
 							ariaLabel={m['features.words.inbox.view.aria_label']()}
+							iconsOnlyOnNarrow
 						/>
 					{/if}
 				{/snippet}

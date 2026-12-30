@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { detectPlatform, normalizeRegisterableHotkey } from '@tanstack/svelte-hotkeys';
+	import { toastViewportStore } from '$lib/components/utils/toast/toast-viewport.svelte';
 	import { cn } from '$lib/utils/cn';
 	import { AutoHeightTextarea } from '$lib/components/forms/auto-height-textarea';
 	import { HotkeyKbd } from '$lib/components/keyboard/hotkey-kbd';
@@ -26,6 +27,7 @@
 	let textareaComponent: AutoHeightTextarea | undefined = $state();
 
 	let suggestButton: IconButton | undefined = $state();
+	let composerAnchorEl: HTMLDivElement | undefined = $state();
 
 	const messageFlow = useMessageFlow();
 	const suggestions = useReplySuggestions();
@@ -67,73 +69,85 @@
 			});
 		}
 	}
+
+	$effect(() => {
+		const anchor = composerAnchorEl;
+
+		if (!anchor) {
+			return;
+		}
+
+		return toastViewportStore.syncAnchor(anchor);
+	});
 </script>
 
-{#if suggestions.isOpen && !isSendBlocked}
-	<div class={cn('mx-auto mb-2 w-full shrink-0', messagesMaxWidth)}>
-		<ReplySuggestions
-			replies={suggestions.replies}
-			isLoading={suggestions.isLoading}
-			hasFailed={suggestions.hasFailed}
-			onPick={pickSuggestion}
-			onReload={suggestions.load}
-			onClose={closeSuggestions}
+<div bind:this={composerAnchorEl} class="shrink-0">
+	{#if suggestions.isOpen && !isSendBlocked}
+		<div class={cn('mx-auto mb-2 w-full shrink-0', messagesMaxWidth)}>
+			<ReplySuggestions
+				replies={suggestions.replies}
+				isLoading={suggestions.isLoading}
+				hasFailed={suggestions.hasFailed}
+				onPick={pickSuggestion}
+				onReload={suggestions.load}
+				onClose={closeSuggestions}
+			/>
+		</div>
+	{/if}
+
+	<WordsToInclude draft={message} class={cn('mx-auto mb-1', messagesMaxWidth)} />
+
+	<div
+		data-testid={E2E_TEST_IDS.session.messageComposer}
+		class={cn(
+			'flex w-full min-w-0 shrink-0 items-center gap-2 rounded-control mb-2 px-4 py-2 min-h-10',
+			messagesMaxWidth,
+			'mx-auto',
+			'border border-line bg-surface',
+			isFocused && 'border-ink'
+		)}
+	>
+		<AutoHeightTextarea
+			bind:this={textareaComponent}
+			dataTestId={E2E_TEST_IDS.session.messageInput}
+			bind:value={message}
+			placeholder={m['features.conversation.session.composer.placeholder']()}
+			className="flex min-h-8 w-full min-w-0 items-center self-center"
+			textareaClass="message-body text-ink px-0 py-0 leading-8 placeholder:text-ink-muted"
+			ariaKeyShortcuts={focusHotkeyAria}
+			LINE_HEIGHT={32}
+			VERTICAL_PADDING={0}
+			onkeydown={handleKeyDown}
+			onfocus={() => (isFocused = true)}
+			onblur={() => (isFocused = false)}
 		/>
-	</div>
-{/if}
 
-<WordsToInclude draft={message} class={cn('mx-auto mb-1', messagesMaxWidth)} />
-
-<div
-	data-testid={E2E_TEST_IDS.session.messageComposer}
-	class={cn(
-		'flex w-full min-w-0 shrink-0 items-center gap-2 rounded-control mb-2 px-4 py-2 min-h-10',
-		messagesMaxWidth,
-		'mx-auto',
-		'border border-line bg-surface',
-		isFocused && 'border-ink'
-	)}
->
-	<AutoHeightTextarea
-		bind:this={textareaComponent}
-		dataTestId={E2E_TEST_IDS.session.messageInput}
-		bind:value={message}
-		placeholder={m['features.conversation.session.composer.placeholder']()}
-		className="flex min-h-8 w-full min-w-0 items-center self-center"
-		textareaClass="message-body text-ink px-0 py-0 leading-8 placeholder:text-ink-muted"
-		ariaKeyShortcuts={focusHotkeyAria}
-		LINE_HEIGHT={32}
-		VERTICAL_PADDING={0}
-		onkeydown={handleKeyDown}
-		onfocus={() => (isFocused = true)}
-		onblur={() => (isFocused = false)}
-	/>
-
-	<!-- Stays mounted while hidden so the shortcut keeps working with a draft in the field -->
-	<HotkeyKbd
-		hotkey={FOCUS_HOTKEY}
-		onActivate={() => textareaComponent?.focus()}
-		class={cn('self-center max-md:hidden', (isFocused || message) && 'hidden')}
-	/>
-
-	<div class="flex shrink-0 items-center gap-1 self-end">
-		<IconButton
-			bind:this={suggestButton}
-			icon={Sparkles}
-			type="OUTLINED"
-			variant="TEXT"
-			class="size-8 border-transparent bg-transparent"
-			ariaLabel={suggestLabel}
-			tooltip={suggestLabel}
-			ariaExpanded={suggestions.isOpen && !isSendBlocked}
-			disabled={isSendBlocked || messagesContext.messages.length === 0}
-			dataTestId={E2E_TEST_IDS.session.suggestRepliesButton}
-			onClick={suggestions.toggle}
+		<!-- Stays mounted while hidden so the shortcut keeps working with a draft in the field -->
+		<HotkeyKbd
+			hotkey={FOCUS_HOTKEY}
+			onActivate={() => textareaComponent?.focus()}
+			class={cn('self-center max-md:hidden', (isFocused || message) && 'hidden')}
 		/>
-		<SendButton
-			disabled={!message.trim() || isSendBlocked}
-			pending={isSendBlocked}
-			onclick={sendUserMessage}
-		/>
+
+		<div class="flex shrink-0 items-center gap-1 self-end">
+			<IconButton
+				bind:this={suggestButton}
+				icon={Sparkles}
+				type="OUTLINED"
+				variant="TEXT"
+				class="size-8 border-transparent bg-transparent"
+				ariaLabel={suggestLabel}
+				tooltip={suggestLabel}
+				ariaExpanded={suggestions.isOpen && !isSendBlocked}
+				disabled={isSendBlocked || messagesContext.messages.length === 0}
+				dataTestId={E2E_TEST_IDS.session.suggestRepliesButton}
+				onClick={suggestions.toggle}
+			/>
+			<SendButton
+				disabled={!message.trim() || isSendBlocked}
+				pending={isSendBlocked}
+				onclick={sendUserMessage}
+			/>
+		</div>
 	</div>
 </div>

@@ -127,7 +127,9 @@
 				? fillingRowIndices.length
 				: captureWordsPopoverStore.values.filter((row) => isRowEligibleForAiFill(row)).length;
 
-		return m['features.words.capture-popover.fill_progress']({ count });
+		return count === 1
+			? m['features.words.capture-popover.fill_progress_one']({ count })
+			: m['features.words.capture-popover.fill_progress']({ count });
 	});
 
 	function isRowBeingFilled(index: number): boolean {
@@ -297,7 +299,11 @@
 					}
 
 					aiToast.success(
-						m['features.words.capture-popover.toast.fill_success']({ count: items.length })
+						items.length === 1
+							? m['features.words.capture-popover.toast.fill_success_one']({
+									count: items.length
+								})
+							: m['features.words.capture-popover.toast.fill_success']({ count: items.length })
 					);
 				},
 				onError: (error) => {
@@ -359,7 +365,11 @@
 		saveValidationError = null;
 		resetSaveState();
 		invalidateWordCaptureQueries(queryClient);
-		toast.success(m['features.words.capture-popover.toast.save_success']({ count: savedCount }));
+		toast.success(
+			savedCount === 1
+				? m['features.words.capture-popover.toast.save_success_one']({ count: savedCount })
+				: m['features.words.capture-popover.toast.save_success']({ count: savedCount })
+		);
 		isOpen = false;
 	}
 

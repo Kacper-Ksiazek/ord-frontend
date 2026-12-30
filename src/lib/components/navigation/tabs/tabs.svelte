@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { cn } from '$lib/utils/cn';
+	import { isMobile } from '$lib/utils/breakpoints.svelte';
 	import type { TabsProps } from './tabs.types';
 	import { getTabId, getTabPanelId } from './tab-ids';
 
@@ -10,8 +11,11 @@
 		class: className = '',
 		dataTestId,
 		idPrefix,
-		ariaLabel
+		ariaLabel,
+		iconsOnlyOnNarrow = false
 	}: TabsProps = $props();
+
+	const iconsOnly = $derived(iconsOnlyOnNarrow && isMobile.current);
 
 	// Initialize activeTab if not provided
 	$effect(() => {
@@ -59,7 +63,9 @@
 	{#if tab.icon}
 		<tab.icon class="size-4" aria-hidden="true" />
 	{/if}
-	<span>{tab.label}</span>
+	{#if !iconsOnly}
+		<span class="whitespace-nowrap">{tab.label}</span>
+	{/if}
 	{#if tab.count !== undefined && tab.count >= 0}
 		<span class="text-xs tabular-nums">({tab.count})</span>
 	{/if}
@@ -75,7 +81,7 @@
 			onkeydown={handleKeydown}
 			data-testid={dataTestId}
 			class={cn(
-				'inline-flex w-fit max-w-full self-start gap-1 overflow-x-auto rounded-full border border-line bg-surface p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+				'inline-flex w-full min-w-0 max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-surface p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:w-fit sm:self-start',
 				className
 			)}
 		>
@@ -90,11 +96,12 @@
 					aria-selected={currentActiveTab === tab.id}
 					tabindex={currentActiveTab === tab.id ? 0 : -1}
 					data-testid={dataTestId ? `${dataTestId}-tab-${tab.id}` : undefined}
+					aria-label={iconsOnly ? tab.label : undefined}
 					onclick={() => !tab.disabled && (activeTab = tab.id)}
 					disabled={tab.disabled}
 					class={cn(
 						TAB_BASE,
-						'shrink-0 px-4 py-1.5',
+						'shrink-0 px-3 py-1.5 sm:px-4',
 						tab.disabled
 							? 'cursor-not-allowed text-ink-subtle opacity-50'
 							: currentActiveTab === tab.id

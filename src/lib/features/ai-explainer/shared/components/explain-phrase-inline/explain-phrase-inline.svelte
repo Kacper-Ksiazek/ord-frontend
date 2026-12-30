@@ -2,8 +2,10 @@
 	import type { Snippet } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { introStagger } from '$lib/attachments';
+	import { Button } from '$lib/components/buttons/button';
 	import Skeleton from '$lib/components/utils/skeleton.svelte';
 	import { cn } from '$lib/utils/cn';
+	import { isMobile } from '$lib/utils/breakpoints.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import { authStore } from '$auth/stores';
 	import {
@@ -28,6 +30,8 @@
 		activeExplanationId?: string | null;
 		/** Called with the id of every explanation that is started, e.g. to give it its own URL. */
 		onExplanationStarted?: (explanationId: string) => void;
+		/** Called when a new explanation request fails (e.g. revert a provisional URL). */
+		onExplanationFailed?: () => void;
 		/** A saved explanation is being fetched: shows a placeholder instead of the composer. */
 		loading?: boolean;
 		class?: string;
@@ -39,6 +43,7 @@
 		showingAnswer = $bindable(false),
 		activeExplanationId = $bindable(null),
 		onExplanationStarted,
+		onExplanationFailed,
 		loading = false,
 		class: className
 	}: Props = $props();
@@ -52,7 +57,8 @@
 	const composerIntro = introStagger({ startDelay: 0.2, interval: 0.1 });
 
 	const flow = useExplainPhraseFlow({
-		onExplanationStarted: (id) => onExplanationStarted?.(id)
+		onExplanationStarted: (id) => onExplanationStarted?.(id),
+		onExplanationFailed: () => onExplanationFailed?.()
 	});
 	const testIds = E2E_TEST_IDS.explainInline;
 	const autocomplete = usePhraseAutocomplete(() => ({
@@ -69,6 +75,11 @@
 		}
 	}
 	const greeting = $derived(explainGreeting(authStore.user?.name));
+	const phrasePlaceholder = $derived(
+		isMobile.current
+			? m['features.ai-explainer.explain-popover.phrase_compact_placeholder_short']()
+			: m['features.ai-explainer.explain-popover.phrase_compact_placeholder']()
+	);
 
 	/** Clears the current answer and returns to the empty composer. */
 	export function reset() {
@@ -152,7 +163,7 @@
 					<ExplainPhraseCompactComposer
 						bind:value={flow.phrase}
 						maxLength={EXPLAIN_PHRASE_MAX}
-						placeholder={m['features.ai-explainer.explain-popover.phrase_compact_placeholder']()}
+						placeholder={phrasePlaceholder}
 						sendAriaLabel={m['features.ai-explainer.explain-popover.explain']()}
 						phraseDataTestId={testIds.phrase}
 						sendDataTestId={testIds.submit}
@@ -177,12 +188,24 @@
 
 			<div class="min-w-0">
 				{#if flow.errorMessage}
-					<p
-						class="mx-auto mt-4 w-full max-w-2xl rounded-control border border-danger/20 bg-danger/5 px-3 py-2 text-sm text-danger"
+					<div
+						class="mx-auto mt-4 w-full max-w-2xl rounded-control border border-danger/20 bg-danger/5 px-3 py-3 text-sm text-danger"
 						role="alert"
 					>
-						{flow.errorMessage}
-					</p>
+						<p>{flow.errorMessage}</p>
+						<div class="mt-3">
+							<Button
+								type="OUTLINED"
+								variant="TEXT"
+								class="border-danger/30 text-danger hover:bg-danger/10"
+								disabled={!flow.canExplain}
+								onClick={() => flow.handleExplain()}
+								dataTestId={testIds.retrySubmit}
+							>
+								{m['features.ai-explainer.explain-popover.history_try_again']()}
+							</Button>
+						</div>
+					</div>
 				{/if}
 				{#if actions}
 					<div data-intro class="mx-auto mt-8 w-full max-w-xl">

@@ -89,7 +89,13 @@
 				{m['features.home.landing-v2.progress.streak']({ count: overview.streak.current })}
 			</h3>
 			<span class="text-xs text-ink-muted tabular-nums">
-				{m['features.home.landing-v2.progress.streak_best']({ count: overview.streak.longest })}
+				{overview.streak.longest === 1
+					? m['features.home.landing-v2.progress.streak_best_one']({
+							count: overview.streak.longest
+						})
+					: m['features.home.landing-v2.progress.streak_best']({
+							count: overview.streak.longest
+						})}
 			</span>
 		</div>
 		<ol
