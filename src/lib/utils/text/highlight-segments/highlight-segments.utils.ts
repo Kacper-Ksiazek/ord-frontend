@@ -86,6 +86,29 @@ export function mergeRanges<TCategory extends string | number | symbol>(
 	return merged;
 }
 
+function trimRangeToVisibleText<TCategory extends string | number | symbol>(
+	content: string,
+	range: HighlightRange<TCategory>
+): HighlightRange<TCategory> {
+	let start = range.start;
+	let end = range.end;
+
+	while (start < end && /\s/.test(content.charAt(start))) {
+		start += 1;
+	}
+
+	while (end > start && /\s/.test(content.charAt(end - 1))) {
+		end -= 1;
+	}
+
+	return {
+		...range,
+		start,
+		end,
+		text: content.substring(start, end)
+	};
+}
+
 export function buildHighlightParts<TCategory extends string | number | symbol>(
 	content: string,
 	mergedRanges: HighlightRange<TCategory>[]
@@ -97,7 +120,13 @@ export function buildHighlightParts<TCategory extends string | number | symbol>(
 	const parts: HighlightPart<TCategory>[] = [];
 	let lastIndex = 0;
 
-	for (const range of mergedRanges) {
+	for (const merged of mergedRanges) {
+		const range = trimRangeToVisibleText(content, merged);
+
+		if (range.start >= range.end) {
+			continue;
+		}
+
 		if (range.start > lastIndex) {
 			parts.push({ text: content.substring(lastIndex, range.start) });
 		}

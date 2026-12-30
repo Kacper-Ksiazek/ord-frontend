@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { isNil } from 'es-toolkit/predicate';
 	import { compact } from 'es-toolkit';
 	import type { AnalysisTextHighlightProps } from './analysis-text-highlight.types';
@@ -15,6 +16,9 @@
 	} from '$conversations/pages/session/components/shared/user-message-analysis/cards';
 	import { getUserMessageAnalysisColors } from '$conversations/pages/session/constants/user-message-analysis/colors';
 	import { USER_MESSAGE_ANALYSIS_ICONS_MAP } from '$conversations/pages/session/constants/user-message-analysis/icons';
+	import { getHighlightPopoverContext } from '$conversations/pages/session/contexts/highlight-popover-context.svelte';
+	import { buildHighlightPopoverTriggerProps } from '../../../shared/highlight-popover/build-highlight-popover-trigger-props';
+	import { highlightPopoverDismissOnPointerDown } from '../../../shared/highlight-popover/use-highlight-popover-dismiss.svelte';
 
 	const {
 		id,
@@ -23,6 +27,8 @@
 		analysis,
 		disableHoverHighlight = false
 	}: AnalysisTextHighlightProps = $props();
+
+	const highlightPopoverCoordinator = getHighlightPopoverContext();
 
 	const cards = {
 		MISTAKES: analysis?.mistakes?.find((m) => includesEitherWay(m.phrase ?? '', highlightedText)),
@@ -66,9 +72,41 @@
 	]) satisfies Tab<MessageAnalysisCriteria>[];
 
 	let isOpen = $state(false);
+	let triggerElement = $state<HTMLElement | null>(null);
+	let contentElement = $state<HTMLElement | null>(null);
+
+	function closePopover() {
+		isOpen = false;
+	}
 
 	function handleMouseLeave() {
 		activeCard = highlightType;
+	}
+
+	function cycleCardWithTab(): boolean {
+		if (!moreThanOneCardAvailable) {
+			return false;
+		}
+
+		if (activeCard === 'MISTAKES' && isSuggestionCardAvailable) {
+			activeCard = 'SUGGESTIONS';
+
+			return true;
+		}
+
+		if (activeCard === 'MISTAKES' && isStrengthCardAvailable) {
+			activeCard = 'STRENGTHS';
+
+			return true;
+		}
+
+		if (activeCard === 'SUGGESTIONS' && isStrengthCardAvailable) {
+			activeCard = 'STRENGTHS';
+
+			return true;
+		}
+
+		return false;
 	}
 
 	function showNextCard() {
@@ -103,157 +141,118 @@
 		}
 	}
 
-	/**
-	 * The first click, tap or Enter opens the popover; the next ones go through its cards. `openPopover`
-	 * is the handler of `Popover.Trigger`, which ours would otherwise replace.
-	 */
-	function handleHighlightClick(e: MouseEvent, openPopover: (e: MouseEvent) => void) {
-		e.preventDefault();
-		e.stopPropagation();
-
-		// Prevent text selection
-		if (window.getSelection) {
-			window.getSelection()?.removeAllRanges();
-		}
-
-		if (disableHoverHighlight) return;
-
-		if (isOpen && moreThanOneCardAvailable) {
-			showNextCard();
+	$effect(() => {
+		if (isOpen) {
+			highlightPopoverCoordinator.notifyOpened(id);
 		} else {
-			openPopover(e);
+			highlightPopoverCoordinator.notifyClosed(id);
 		}
-	}
+	});
 
-	function handleHighlightKeydown(e: KeyboardEvent, openPopover: (e: KeyboardEvent) => void) {
-		if (disableHoverHighlight) return;
-
-		if (e.key === 'Enter' || e.key === ' ') {
-			e.preventDefault();
-			e.stopPropagation();
-
-			if (isOpen && moreThanOneCardAvailable) {
-				showNextCard();
-			} else {
-				openPopover(e);
-			}
-		}
-		if (e.key === 'Tab' && isOpen && moreThanOneCardAvailable) {
-			if (activeCard === 'MISTAKES' && isSuggestionCardAvailable) {
-				activeCard = 'SUGGESTIONS';
-			} else if (activeCard === 'MISTAKES' && isStrengthCardAvailable) {
-				activeCard = 'STRENGTHS';
-			} else if (activeCard === 'SUGGESTIONS' && isStrengthCardAvailable) {
-				activeCard = 'STRENGTHS';
-			} else {
-				// Return when no condition is met
-				return;
-			}
-
-			// Callback for every condition that is met
-			e.preventDefault();
-			e.stopPropagation();
-		}
-	}
+	onMount(() => highlightPopoverCoordinator.registerForceClose(id, closePopover));
 </script>
 
-<Popover.Root bind:open={isOpen}>
-	<Popover.Trigger openOnHover={!disableHoverHighlight} openDelay={150} closeDelay={120}>
-		{#snippet child({ props })}
-			<span
-				{...props}
-				{id}
-				class={cn(
-					String(props.class ?? ''),
-					'inline rounded transition-colors box-decoration-clone',
-					activeCardColors.highlightedText,
-					disableHoverHighlight ? 'cursor-default' : 'cursor-pointer'
-				)}
-				onclick={(e) => handleHighlightClick(e, props.onclick as (e: MouseEvent) => void)}
-				onkeydown={(e) => handleHighlightKeydown(e, props.onkeydown as (e: KeyboardEvent) => void)}
-				onmouseleave={handleMouseLeave}
-				onblur={handleMouseLeave}
-				onmousedown={(e) => e.preventDefault()}
-				role="button"
-				tabindex="0"
-			>
-				<span class="mx-0.5 inline-flex items-center gap-1">
-					{#if isMistakeCardAvailable}
-						<AnalysisMetricIcon
-							criteria="MISTAKES"
-							class={cn('h-3 w-3', activeCard !== 'MISTAKES' ? 'opacity-60' : '', highlightIconColor)}
-						/>
-					{/if}
-
-					{#if isSuggestionCardAvailable}
-						<AnalysisMetricIcon
-							criteria="SUGGESTIONS"
-							class={cn('h-3 w-3', activeCard !== 'SUGGESTIONS' ? 'opacity-60' : '', highlightIconColor)}
-						/>
-					{/if}
-
-					{#if isStrengthCardAvailable}
-						<AnalysisMetricIcon
-							criteria="STRENGTHS"
-							class={cn('h-3 w-3', activeCard !== 'STRENGTHS' ? 'opacity-60' : '', highlightIconColor)}
-						/>
-					{/if}
+<div
+	use:highlightPopoverDismissOnPointerDown={{
+		getIsOpen: () => isOpen,
+		getTriggerElement: () => triggerElement,
+		getContentElement: () => contentElement,
+		close: closePopover
+	}}
+>
+	<Popover.Root bind:open={isOpen}>
+		<Popover.Trigger openOnHover={!disableHoverHighlight} openDelay={150} closeDelay={120}>
+			{#snippet child({ props })}
+				<span
+					{...buildHighlightPopoverTriggerProps(props, {
+						id,
+						className: cn(
+							String(props.class ?? ''),
+							'inline rounded transition-colors box-decoration-clone',
+							activeCardColors.highlightedText,
+							disableHoverHighlight ? 'cursor-default' : 'cursor-pointer'
+						),
+						getIsOpen: () => isOpen,
+						moreThanOneCardAvailable,
+						disableInteractions: disableHoverHighlight,
+						preventSelectionOnClick: true,
+						onClose: closePopover,
+						onRequestOpen: () => {
+							isOpen = true;
+						},
+						onCycleCard: showNextCard,
+						onResetActiveCard: handleMouseLeave,
+						onTabWhileOpen: cycleCardWithTab
+					})}
+					bind:this={triggerElement}
+					onmousedown={(e) => e.preventDefault()}
+				>
+					<span class="mr-0.5 inline-flex items-center">
+						<AnalysisMetricIcon criteria={activeCard} class={cn('h-3 w-3', highlightIconColor)} />
+						{#if moreThanOneCardAvailable}
+							<span class="sr-only">, multiple notes — activate to switch</span>
+						{/if}
+					</span>
+					{highlightedText}
 				</span>
-				{highlightedText}
-			</span>
-		{/snippet}
-	</Popover.Trigger>
+			{/snippet}
+		</Popover.Trigger>
 
-	{#if !disableHoverHighlight}
-		<Popover.Portal>
-			<Popover.Content
-				class="overlay-surface z-50 w-[min(28rem,calc(100vw-2rem))] p-3"
-				collisionPadding={12}
-				sideOffset={8}
-			>
-				{#if moreThanOneCardAvailable}
-					<div class="-mx-3 mb-3 flex items-center gap-4 border-b border-line px-3">
-						{#each availableTabs as tab (tab.id)}
-							<button
-								type="button"
-								onclick={() => (activeCard = tab.id)}
-								class={cn(
-									'-mb-px flex items-center gap-1.5 border-b-2 pb-2 text-xs font-medium',
-									activeCard === tab.id
-										? 'border-ink text-ink'
-										: 'border-transparent text-ink-muted hover:text-ink'
-								)}
-							>
-								{#if tab.icon}
-									<tab.icon class="h-3.5 w-3.5" />
-								{/if}
-								{tab.label}
-							</button>
-						{/each}
-					</div>
-				{:else}
-					<h3
-						class="-mx-3 mb-3 flex items-center gap-1.5 border-b border-line px-3 pb-2 text-xs font-medium text-ink"
-					>
-						<AnalysisMetricIcon criteria={activeCard} class="h-3.5 w-3.5 text-ink-muted" />
-						<span>
-							{activeCard === 'MISTAKES'
-								? 'Mistake'
-								: activeCard === 'STRENGTHS'
-									? 'Strength'
-									: 'Suggestion'}
-						</span>
-					</h3>
-				{/if}
+		{#if !disableHoverHighlight}
+			<Popover.Portal>
+				<Popover.Content
+					bind:ref={contentElement}
+					trapFocus={false}
+					class="overlay-surface z-50 w-[min(28rem,calc(100vw-2rem))] p-3"
+					collisionPadding={12}
+					sideOffset={8}
+					onEscapeKeydown={() => closePopover()}
+					onInteractOutside={() => closePopover()}
+				>
+					{#if moreThanOneCardAvailable}
+						<div class="-mx-3 mb-3 flex items-center gap-4 border-b border-line px-3">
+							{#each availableTabs as tab (tab.id)}
+								<button
+									type="button"
+									onclick={() => (activeCard = tab.id)}
+									class={cn(
+										'-mb-px flex items-center gap-1.5 border-b-2 pb-2 text-xs font-medium',
+										activeCard === tab.id
+											? 'border-ink text-ink'
+											: 'border-transparent text-ink-muted hover:text-ink'
+									)}
+								>
+									{#if tab.icon}
+										<tab.icon class="h-3.5 w-3.5" />
+									{/if}
+									{tab.label}
+								</button>
+							{/each}
+						</div>
+					{:else}
+						<h3
+							class="-mx-3 mb-3 flex items-center gap-1.5 border-b border-line px-3 pb-2 text-xs font-medium text-ink"
+						>
+							<AnalysisMetricIcon criteria={activeCard} class="h-3.5 w-3.5 text-ink-muted" />
+							<span>
+								{activeCard === 'MISTAKES'
+									? 'Mistake'
+									: activeCard === 'STRENGTHS'
+										? 'Strength'
+										: 'Suggestion'}
+							</span>
+						</h3>
+					{/if}
 
-				{#if activeCard === 'MISTAKES' && cards.MISTAKES}
-					<MistakeCard mistake={cards.MISTAKES} />
-				{:else if activeCard === 'SUGGESTIONS' && cards.SUGGESTIONS}
-					<SuggestionCard suggestion={cards.SUGGESTIONS} />
-				{:else if activeCard === 'STRENGTHS' && cards.STRENGTHS}
-					<StrengthCard strength={cards.STRENGTHS} />
-				{/if}
-			</Popover.Content>
-		</Popover.Portal>
-	{/if}
-</Popover.Root>
+					{#if activeCard === 'MISTAKES' && cards.MISTAKES}
+						<MistakeCard mistake={cards.MISTAKES} />
+					{:else if activeCard === 'SUGGESTIONS' && cards.SUGGESTIONS}
+						<SuggestionCard suggestion={cards.SUGGESTIONS} />
+					{:else if activeCard === 'STRENGTHS' && cards.STRENGTHS}
+						<StrengthCard strength={cards.STRENGTHS} />
+					{/if}
+				</Popover.Content>
+			</Popover.Portal>
+		{/if}
+	</Popover.Root>
+</div>
