@@ -53,7 +53,7 @@
 	<!-- `invisible` keeps the row's height, so the chat does not move, and takes it out of the tab order. -->
 	<div
 		class={cn(
-			'flex w-full shrink-0 items-center gap-2 overflow-x-auto p-1 md:flex-wrap md:overflow-visible',
+			'flex w-full min-w-0 shrink-0 flex-wrap items-center gap-2 p-1',
 			isHidden && 'invisible',
 			className
 		)}
@@ -75,7 +75,7 @@
 					openDelay={150}
 					closeDelay={120}
 					class={cn(
-						'inline-flex h-8 max-w-64 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-sm font-medium text-ink transition-colors',
+						'inline-flex h-8 max-w-full cursor-pointer items-center gap-1.5 rounded-full border px-3 text-sm font-medium text-ink transition-colors sm:max-w-64',
 						isIncluded
 							? 'border-transparent bg-score-perfect-soft'
 							: 'border-line bg-surface hover:bg-accent-soft'
@@ -84,7 +84,7 @@
 					onmousedown={(event) => event.preventDefault()}
 				>
 					<Icon class="size-3.5 shrink-0" aria-hidden="true" />
-					<span class="truncate">{item.phrase}</span>
+					<span class="min-w-0 [overflow-wrap:anywhere]">{item.phrase}</span>
 					{#if isIncluded}
 						<span class="sr-only">
 							{m['features.conversation.session.composer.words.included']()}

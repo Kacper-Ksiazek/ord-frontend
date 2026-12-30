@@ -4,6 +4,7 @@
 	import { introStagger } from '$lib/attachments';
 	import Skeleton from '$lib/components/utils/skeleton.svelte';
 	import { cn } from '$lib/utils/cn';
+	import { isMobile } from '$lib/utils/breakpoints.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import { authStore } from '$auth/stores';
 	import {
@@ -69,6 +70,11 @@
 		}
 	}
 	const greeting = $derived(explainGreeting(authStore.user?.name));
+	const phrasePlaceholder = $derived(
+		isMobile.current
+			? m['features.ai-explainer.explain-popover.phrase_compact_placeholder_short']()
+			: m['features.ai-explainer.explain-popover.phrase_compact_placeholder']()
+	);
 
 	/** Clears the current answer and returns to the empty composer. */
 	export function reset() {
@@ -152,7 +158,7 @@
 					<ExplainPhraseCompactComposer
 						bind:value={flow.phrase}
 						maxLength={EXPLAIN_PHRASE_MAX}
-						placeholder={m['features.ai-explainer.explain-popover.phrase_compact_placeholder']()}
+						placeholder={phrasePlaceholder}
 						sendAriaLabel={m['features.ai-explainer.explain-popover.explain']()}
 						phraseDataTestId={testIds.phrase}
 						sendDataTestId={testIds.submit}
