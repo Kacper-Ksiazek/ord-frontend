@@ -103,7 +103,7 @@ test.describe('Practice round journey', () => {
 			await expect(practice.answer).toHaveValue('off the beaten');
 			await page.reload();
 			await sessionPage.expectLoaded();
-			await sessionPage.openSummary();
+			await expect.poll(() => sessionPage.isSummaryOpen()).toBe(true);
 			await practice.expectPosition(3, 5);
 			await expect(practice.answer).toHaveValue('off the beaten');
 
