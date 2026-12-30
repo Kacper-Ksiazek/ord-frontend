@@ -17,8 +17,7 @@ const BASE_URL = process.env.EVIDENCE_BASE_URL ?? 'http://localhost:5173';
 const API_URL = process.env.PUBLIC_API_URL ?? 'http://localhost:8080';
 const TAG = process.env.EVIDENCE_TAG ?? 'after';
 const OUT_DIR =
-	process.env.EVIDENCE_OUT_DIR ??
-	path.join(process.cwd(), 'evidence', 'bug09-layout', TAG);
+	process.env.EVIDENCE_OUT_DIR ?? path.join(process.cwd(), 'evidence', 'bug09-layout', TAG);
 
 const PRACTICE_CONVERSATION_ID = '11111111-1111-4111-8111-111111111111';
 
@@ -44,8 +43,7 @@ const CONVERSATION = {
 	messages: [
 		{
 			sender: 'AI',
-			content:
-				'Hey! How was your weekend? Did you do anything fun, or was it more of a quiet one?',
+			content: 'Hey! How was your weekend? Did you do anything fun, or was it more of a quiet one?',
 			createdAt: '2026-12-30T10:00:00Z',
 			learningTips: {
 				grammarTips: [{ rule: 'Past simple', explanation: 'Finished events use past simple.' }],
@@ -190,11 +188,7 @@ async function gotoAuthed(page: Page, targetPath: string) {
 	});
 }
 
-async function captureNamed(
-	page: Page,
-	stem: string,
-	regions: RegionsFile
-): Promise<void> {
+async function captureNamed(page: Page, stem: string, regions: RegionsFile): Promise<void> {
 	const png = path.join(OUT_DIR, `${stem}.png`);
 	const jsonPath = path.join(OUT_DIR, `${stem}.regions.json`);
 
@@ -284,9 +278,7 @@ async function main() {
 		await summaryToggle.waitFor({ state: 'visible', timeout: 60_000 });
 		await page.waitForFunction(
 			() => {
-				const el = document.querySelector<HTMLButtonElement>(
-					'[data-testid="session-summary-toggle"]'
-				);
+				const el = document.querySelector<HTMLButtonElement>('[data-testid="session-summary-toggle"]');
 
 				return el !== null && !el.disabled;
 			},
@@ -315,9 +307,7 @@ async function main() {
 			);
 			await captureNamed(page, '820-conversation-sidepanel', regions);
 		} else {
-			const closeInPanel = page
-				.getByTestId('feedback-panel')
-				.getByRole('button', { name: /^Close$/ });
+			const closeInPanel = page.getByTestId('feedback-panel').getByRole('button', { name: /^Close$/ });
 			const regions = mergeRegions(
 				[
 					{ n: 1, label: 'Sidebar (icon rail at tablet width)' },
@@ -338,66 +328,63 @@ async function main() {
 	});
 
 	if (TAG !== 'before') {
-	await withPage(browser, { width: 680, height: 900 }, async (page) => {
-		await gotoAuthed(page, `/conversations/${PRACTICE_CONVERSATION_ID}`);
-		await page.getByTestId('conversation-session-page').waitFor({ timeout: 60_000 });
-		await page.getByText('Hey!').first().waitFor({ timeout: 60_000 });
-		const summaryToggle = page.getByTestId('session-summary-toggle');
-		await summaryToggle.waitFor({ state: 'visible', timeout: 60_000 });
-		await page.waitForFunction(
-			() => {
-				const el = document.querySelector<HTMLButtonElement>(
-					'[data-testid="session-summary-toggle"]'
-				);
+		await withPage(browser, { width: 680, height: 900 }, async (page) => {
+			await gotoAuthed(page, `/conversations/${PRACTICE_CONVERSATION_ID}`);
+			await page.getByTestId('conversation-session-page').waitFor({ timeout: 60_000 });
+			await page.getByText('Hey!').first().waitFor({ timeout: 60_000 });
+			const summaryToggle = page.getByTestId('session-summary-toggle');
+			await summaryToggle.waitFor({ state: 'visible', timeout: 60_000 });
+			await page.waitForFunction(
+				() => {
+					const el = document.querySelector<HTMLButtonElement>('[data-testid="session-summary-toggle"]');
 
-				return el !== null && !el.disabled;
-			},
-			{ timeout: 60_000 }
-		);
-		await summaryToggle.click();
-		await page.getByTestId('feedback-panel').waitFor({ timeout: 30_000 });
-
-		const openRegions = mergeRegions(
-			[
-				{
-					n: 1,
-					label:
-						'Full-width session summary at ≤1023px (messages panel hidden, not squeezed)'
+					return el !== null && !el.disabled;
 				},
-				{
-					n: 2,
-					label: 'Close summary (X on panel header) — tap to show chat again'
-				}
-			],
-			[
-				await boxFromLocator(page, '[data-testid="feedback-panel"]', 1),
-				await boxFromElement(
-					page.getByTestId('feedback-panel').getByRole('button', { name: /^Close$/ }),
-					2
-				)
-			]
-		);
-		await captureNamed(page, '680-after-summary-open', openRegions);
+				{ timeout: 60_000 }
+			);
+			await summaryToggle.click();
+			await page.getByTestId('feedback-panel').waitFor({ timeout: 30_000 });
 
-		await page
-			.getByTestId('feedback-panel')
-			.getByRole('button', { name: /^Close$/ })
-			.click({ timeout: 60_000 });
-		await page.getByTestId('messages-panel').waitFor({ timeout: 30_000 });
-		await page.getByTestId('words-to-include').waitFor({ timeout: 30_000 });
+			const openRegions = mergeRegions(
+				[
+					{
+						n: 1,
+						label: 'Full-width session summary at ≤1023px (messages panel hidden, not squeezed)'
+					},
+					{
+						n: 2,
+						label: 'Close summary (X on panel header) — tap to show chat again'
+					}
+				],
+				[
+					await boxFromLocator(page, '[data-testid="feedback-panel"]', 1),
+					await boxFromElement(
+						page.getByTestId('feedback-panel').getByRole('button', { name: /^Close$/ }),
+						2
+					)
+				]
+			);
+			await captureNamed(page, '680-after-summary-open', openRegions);
 
-		const chatRegions = mergeRegions(
-			[
-				{ n: 1, label: 'Chat + composer visible after closing summary' },
-				{ n: 2, label: 'Words to include chips (wrapped inside container)' }
-			],
-			[
-				await boxFromLocator(page, '[data-testid="messages-panel"]', 1),
-				await boxFromLocator(page, '[data-testid="words-to-include"]', 2)
-			]
-		);
-		await captureNamed(page, '680-after-chat-restored', chatRegions);
-	});
+			await page
+				.getByTestId('feedback-panel')
+				.getByRole('button', { name: /^Close$/ })
+				.click({ timeout: 60_000 });
+			await page.getByTestId('messages-panel').waitFor({ timeout: 30_000 });
+			await page.getByTestId('words-to-include').waitFor({ timeout: 30_000 });
+
+			const chatRegions = mergeRegions(
+				[
+					{ n: 1, label: 'Chat + composer visible after closing summary' },
+					{ n: 2, label: 'Words to include chips (wrapped inside container)' }
+				],
+				[
+					await boxFromLocator(page, '[data-testid="messages-panel"]', 1),
+					await boxFromLocator(page, '[data-testid="words-to-include"]', 2)
+				]
+			);
+			await captureNamed(page, '680-after-chat-restored', chatRegions);
+		});
 	}
 
 	await withPage(browser, { width: 1440, height: 900 }, async (page) => {

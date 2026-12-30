@@ -34,19 +34,16 @@ export async function boxFromLocator(
 	return boxFromRaw(n, await el.boundingBox());
 }
 
-export async function boxFromElement(
-	locator: Locator,
-	n: number
-): Promise<RegionBox | null> {
-	await locator.first().scrollIntoViewIfNeeded().catch(() => {});
+export async function boxFromElement(locator: Locator, n: number): Promise<RegionBox | null> {
+	await locator
+		.first()
+		.scrollIntoViewIfNeeded()
+		.catch(() => {});
 
 	return boxFromRaw(n, await locator.first().boundingBox());
 }
 
-export function mergeRegions(
-	legend: RegionLegend[],
-	boxes: (RegionBox | null)[]
-): RegionsFile {
+export function mergeRegions(legend: RegionLegend[], boxes: (RegionBox | null)[]): RegionsFile {
 	const filtered = boxes.filter((b): b is RegionBox => b !== null);
 
 	return { legend, boxes: filtered };
