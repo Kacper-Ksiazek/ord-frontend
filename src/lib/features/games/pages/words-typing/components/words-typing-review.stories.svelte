@@ -8,6 +8,8 @@
 		tags: ['autodocs'],
 		parameters: { layout: 'padded' },
 		args: {
+			gameMaxScore: 600,
+			totalScore: 450,
 			questions: [
 				{ id: 'q1', word: '*********', clue: 'A person who lives next door' },
 				{ id: 'q2', word: '********', clue: 'Something you keep to remember a trip' },

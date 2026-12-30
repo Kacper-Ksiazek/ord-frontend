@@ -148,6 +148,11 @@ test.describe('Words typing journey', () => {
 			await expect(reviewedAnswers.nth(1)).toContainText('mother-in-law');
 			await expect(reviewedAnswers.nth(2)).toContainText('cafe');
 			await expect(reviewedAnswers.nth(2)).toContainText('café');
+			await expect(page.getByTestId(WORDS_TYPING_TEST_IDS.reviewedAnswerPoints)).toHaveCount(
+				QUESTIONS.length
+			);
+			await expect(reviewedAnswers.nth(0)).toContainText('200 of 200 points');
+			await expect(reviewedAnswers.nth(2)).toContainText('100 of 200 points');
 		});
 
 		await test.step('08. Play again from an empty first clue', async () => {
