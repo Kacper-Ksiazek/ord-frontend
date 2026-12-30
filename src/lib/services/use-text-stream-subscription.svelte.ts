@@ -3,7 +3,7 @@ import type { Observable, Subscription } from 'rxjs';
 
 export type TextStreamHandlers = {
 	onChunk: (chunk: string) => void;
-	onError?: () => void;
+	onError?: (error: unknown) => void;
 	onComplete?: () => void;
 };
 
@@ -27,9 +27,9 @@ export function useTextStreamSubscription() {
 
 		subscription = source.subscribe({
 			next: handlers.onChunk,
-			error: () => {
+			error: (streamError) => {
 				isStreaming = false;
-				handlers.onError?.();
+				handlers.onError?.(streamError);
 			},
 			complete: () => {
 				isStreaming = false;

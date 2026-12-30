@@ -23,6 +23,8 @@
 		parseExplainRouteId
 	} from '$aiExplainer/shared/utils/explain-route';
 	import { createExplanationsQuery } from '$aiExplainer/api-client/queries/use-explanations-query';
+	import { isExplanationNotFoundError } from '$aiExplainer/shared/utils/explain-detail-error';
+	import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
 	import { E2E_TEST_IDS } from '$aiExplainer/testing/test-ids';
 
 	const explanationsQuery = createExplanationsQuery();
@@ -39,7 +41,12 @@
 	let activeExplanationId = $state<string | null>(null);
 	/** Id whose URL is being pushed; `page.url` follows asynchronously, so a reset must not fire in between. */
 	let pushedId = $state<string | null>(null);
+	/** Id of an explanation started in this session; detail fetch is owned by the inline stream until it finishes or fails. */
+	let sessionExplanationId = $state<string | null>(null);
 	let explainLoadNotFound = $state(false);
+	let explainDetailLoadFailed = $state(false);
+	let detailLoadError = $state<unknown>(null);
+	let detailLoadAttempt = $state(0);
 
 	let explainBlock = $state<ReturnType<typeof ExplainPhraseInline> | null>(null);
 
@@ -59,7 +66,10 @@
 	/** The URL names a saved explanation that is not on screen yet. */
 	const isOpening = $derived(routeId !== null && routeId !== activeExplanationId);
 	const showNotFound = $derived(invalidExplainId || explainLoadNotFound);
-	const showExplainChrome = $derived(showingAnswer || routeId !== null || showNotFound);
+	const showDetailLoadError = $derived(explainDetailLoadFailed && routeId !== null);
+	const showExplainChrome = $derived(
+		showingAnswer || routeId !== null || showNotFound || showDetailLoadError
+	);
 
 	/** `/explain?phrase=…` (e.g. from a word card) runs the explanation right away. */
 	onMount(() => {
@@ -81,31 +91,58 @@
 	/** Opening `/explain/<id>` (from the history, a reload or a shared link) loads and shows that explanation. */
 	$effect(() => {
 		const id = routeId;
+		const loadAttempt = detailLoadAttempt;
 
-		if (!id || id === activeExplanationId || !explainBlock) {
+		if (!id || id === activeExplanationId || id === sessionExplanationId || !explainBlock) {
 			return;
 		}
 
 		let cancelled = false;
 		explainLoadNotFound = false;
+		explainDetailLoadFailed = false;
+		detailLoadError = null;
 
 		queryClient
-			.fetchQuery({ queryKey: explanationKeys.detail(id), queryFn: () => httpGetExplanation(id) })
+			.fetchQuery({
+				queryKey: [...explanationKeys.detail(id), loadAttempt],
+				queryFn: () => httpGetExplanation(id)
+			})
 			.then((saved) => {
 				if (!cancelled) {
 					explainLoadNotFound = false;
+					explainDetailLoadFailed = false;
+					detailLoadError = null;
 					explainBlock?.restoreExplanation(saved);
 				}
 			})
-			.catch(() => {
+			.catch((error: unknown) => {
 				if (!cancelled) {
-					explainLoadNotFound = true;
+					if (isExplanationNotFoundError(error)) {
+						explainLoadNotFound = true;
+						explainDetailLoadFailed = false;
+						detailLoadError = null;
+					} else {
+						explainLoadNotFound = false;
+						explainDetailLoadFailed = true;
+						detailLoadError = error;
+					}
 				}
 			});
 
 		return () => {
 			cancelled = true;
 		};
+	});
+
+	$effect(() => {
+		if (routeId !== null) {
+			return;
+		}
+
+		explainLoadNotFound = false;
+		explainDetailLoadFailed = false;
+		detailLoadError = null;
+		sessionExplanationId = null;
 	});
 
 	$effect(() => {
@@ -133,6 +170,10 @@
 	/** Leaves the explanation: back to the empty composer at `/explain`. */
 	function backToComposer() {
 		explainBlock?.reset();
+		sessionExplanationId = null;
+		explainLoadNotFound = false;
+		explainDetailLoadFailed = false;
+		detailLoadError = null;
 
 		if (page.route.id?.endsWith('/[id]')) {
 			void goto('/explain');
@@ -146,10 +187,32 @@
 
 	/** A newly requested explanation gets its own URL without reloading the page or interrupting the stream. */
 	function giveExplanationItsOwnUrl(id: string) {
+		sessionExplanationId = id;
 		pushedId = id;
 		void goto(explainRoute(id), { shallow: true }).then(() => {
 			pathname = window.location.pathname;
 		});
+	}
+
+	function handleExplanationFailed() {
+		sessionExplanationId = null;
+		explainLoadNotFound = false;
+		explainDetailLoadFailed = false;
+		detailLoadError = null;
+		pushedId = null;
+
+		if (routeId !== null) {
+			void replaceState('/explain', {}).then(() => {
+				pathname = window.location.pathname;
+			});
+		}
+	}
+
+	function retryDetailLoad() {
+		explainDetailLoadFailed = false;
+		explainLoadNotFound = false;
+		detailLoadError = null;
+		detailLoadAttempt += 1;
 	}
 </script>
 
@@ -160,7 +223,7 @@
 <div class="relative">
 	<!-- Viewport-sized backdrop pinned while the page scrolls; the negative margin keeps it out of the layout.
 		It is dropped (not just hidden) while an answer is shown, so its animations stop running. -->
-	{#if !showingAnswer && !routeId && !showNotFound}
+	{#if !showingAnswer && !routeId && !showNotFound && !showDetailLoadError}
 		<div
 			class="pointer-events-none sticky top-0 z-0 -mb-[100dvh] h-dvh overflow-hidden"
 			aria-hidden="true"
@@ -214,6 +277,25 @@
 					}}
 				/>
 			</ContentCard>
+		{:else if showDetailLoadError}
+			<ContentCard data-testid={E2E_TEST_IDS.explainPage.detailLoadError}>
+				<StatusPanel
+					variant="error"
+					header={m['features.ai-explainer.explain-popover.history_load_error']()}
+					description={getApiErrorMessage(
+						detailLoadError,
+						m['components.utils.errors.try_again_later']()
+					)}
+					primaryButton={{
+						label: m['features.ai-explainer.explain-popover.history_try_again'](),
+						onClick: retryDetailLoad
+					}}
+					secondaryButton={{
+						label: m['features.ai-explainer.explain-popover.detail_not_found_primary'](),
+						onClick: () => goto('/explain')
+					}}
+				/>
+			</ContentCard>
 		{:else}
 			<ContentCard data-testid={E2E_TEST_IDS.explainPage.root}>
 				<ExplainPhraseInline
@@ -222,10 +304,26 @@
 					bind:activeExplanationId
 					loading={isOpening}
 					onExplanationStarted={giveExplanationItsOwnUrl}
+					onExplanationFailed={handleExplanationFailed}
 					greetingTag="h1"
 				>
 					{#snippet actions()}
-						{#if hasHistory}
+						{#if explanationsQuery.isError}
+							<div data-testid={E2E_TEST_IDS.explainPage.composerHistoryError}>
+								<StatusPanel
+									variant="error"
+									header={m['features.ai-explainer.explain-popover.history_load_error']()}
+									description={getApiErrorMessage(
+										explanationsQuery.error,
+										m['components.utils.errors.try_again_later']()
+									)}
+									primaryButton={{
+										label: m['features.ai-explainer.explain-popover.history_try_again'](),
+										onClick: () => explanationsQuery.refetch()
+									}}
+								/>
+							</div>
+						{:else if hasHistory}
 							<div class="flex justify-center">
 								<Button
 									href="/explain/history"
