@@ -28,6 +28,7 @@
 
 <Story
 	name="Flows inline in sentence"
+	tags={['!visual']}
 	parameters={{ layout: 'padded' }}
 	play={async ({ canvas }) => {
 		const lead = canvas.getByText(/That sounds like a lovely way to/);

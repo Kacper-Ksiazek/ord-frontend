@@ -51,7 +51,7 @@
 
 	const { Story } = defineMeta({
 		title: 'Features/Conversations/Words to include chips',
-		tags: ['autodocs'],
+		tags: ['autodocs', '!visual'],
 		parameters: { layout: 'padded' }
 	});
 

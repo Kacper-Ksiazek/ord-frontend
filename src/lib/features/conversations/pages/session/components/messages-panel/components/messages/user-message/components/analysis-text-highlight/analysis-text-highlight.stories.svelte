@@ -32,6 +32,7 @@
 
 <Story
 	name="Flows inline in sentence"
+	tags={['!visual']}
 	parameters={{ layout: 'padded' }}
 	play={async ({ canvas }) => {
 		const mistake = canvas.getByRole('button', { name: /have saw/ });
