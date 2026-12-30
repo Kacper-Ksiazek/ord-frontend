@@ -16,6 +16,7 @@
 	"saving": "Speichern…",
 	"fill_with_ai": "Mit KI ausfüllen",
 	"fill_progress": "{count} Wörter werden ausgefüllt…",
+	"fill_progress_one": "{count} Wort wird ausgefüllt…",
 	"fill_validation": {
 		"no_words": "Gib mindestens ein Wort ein, bevor du die KI nutzt.",
 		"all_already_filled": "Alle Wörter wurden bereits mit KI ausgefüllt. Füge ein neues Wort hinzu oder bearbeite ein bestehendes, um erneut auszufüllen.",
@@ -46,10 +47,12 @@
 	"remove_record": "Wortzeile entfernen",
 	"toast": {
 		"fill_success": "{count} Wörter ausgefüllt.",
+		"fill_success_one": "{count} Wort ausgefüllt.",
 		"fill_partial_success": "{filled} von {total} Wörtern ausgefüllt. Prüfe Zeilen mit Fehlern.",
 		"fill_all_rows_error": "Keines der {count} Wörter konnte ausgefüllt werden.",
 		"fill_error": "Wörter konnten nicht ausgefüllt werden. Versuche es erneut.",
 		"save_success": "{count} Wörter gespeichert.",
+		"save_success_one": "{count} Wort gespeichert.",
 		"save_error": "Wörter konnten nicht gespeichert werden. Versuche es erneut."
 	}
 }

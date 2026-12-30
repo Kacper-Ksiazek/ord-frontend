@@ -28,8 +28,6 @@
 	"actions_extra": {
 		"explain_title": "Explain a phrase",
 		"games_title": "Games",
-		"soon": "Soon",
-		"games_soon_hint": "Games are coming soon",
 		"explain_title_short": "Explain"
 	},
 	"recent_words_empty_action": "Add your first words",
@@ -43,8 +41,10 @@
 		"xp_bar_label": "Progress to level {level}",
 		"streak": "{count}-day streak",
 		"streak_best": "Best: {count} days",
+		"streak_best_one": "Best: {count} day",
 		"streak_days_label": "Last {total} days: active on {active}",
 		"review_due": "{count} words due today",
+		"review_due_one": "{count} word due today",
 		"mastery_title": "Vocabulary mastery",
 		"mastery_summary": "{total} words · {percent}% mastered · +{week} this week",
 		"mastery_bar_label": "Words by mastery level",
