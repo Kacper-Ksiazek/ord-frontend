@@ -1,5 +1,9 @@
 <script lang="ts">
 	import type { ReviewedSentence } from '$games/types';
+	import {
+		getCriterionPointsRows,
+		showsGatedPointsHint
+	} from '$games/shared/utils/sentences-writing-score-breakdown';
 	import { Check, X } from 'lucide-svelte';
 	import { SENTENCES_WRITING_TEST_IDS } from '$games/testing/sentences-writing.test-ids';
 	import { Pill } from '$lib/components/data-display';
@@ -17,20 +21,34 @@
 
 	const fitsTopic = $derived(reviewed.evaluationCriteria.fitsTopic);
 
+	const criterionPointsByKey = $derived.by(() => {
+		const rows = getCriterionPointsRows(reviewed);
+		if (!rows) {
+			return null;
+		}
+
+		return new Map(rows.map((row) => [row.key, row]));
+	});
+
 	const criteria = $derived([
 		{
 			label: m['features.games.sentences-writing.review.criteria.correct_word_usage'](),
+			pointsKey: 'correctWordUsagePoints' as const,
 			...reviewed.evaluationCriteria.correctWordUsage
 		},
 		{
 			label: m['features.games.sentences-writing.review.criteria.vocabulary'](),
+			pointsKey: 'vocabularyPoints' as const,
 			...reviewed.evaluationCriteria.vocabulary
 		},
 		{
 			label: m['features.games.sentences-writing.review.criteria.answer_length'](),
+			pointsKey: 'answerLengthPoints' as const,
 			...reviewed.evaluationCriteria.answerLength
 		}
 	]);
+
+	const gatedPointsHint = $derived(showsGatedPointsHint(reviewed));
 </script>
 
 <article class="flex flex-col gap-5" data-testid={SENTENCES_WRITING_TEST_IDS.reviewedTopic}>
@@ -86,13 +104,31 @@
 	{/if}
 
 	{#if answer}
+		{#if gatedPointsHint}
+			<p class="body-small text-ink-muted">
+				{m['features.games.sentences-writing.review.gated_points_hint']()}
+			</p>
+		{/if}
+
 		<dl class="grid gap-3 sm:grid-cols-3 sm:gap-6">
-			{#each criteria as { label, score, comment } (label)}
-				<div class="grid grid-cols-[1fr_auto] content-start gap-x-2 text-sm">
+			{#each criteria as { label, score, comment, pointsKey } (label)}
+				{@const points = criterionPointsByKey?.get(pointsKey)}
+				<div class="grid grid-cols-[1fr_auto] content-start gap-x-2 gap-y-0.5 text-sm">
 					<dt class="font-medium text-ink">{label}</dt>
 					<dd class={cn('font-medium tabular-nums', getScoreColorClasses(score).value)}>
 						{m['features.games.sentences-writing.review.score']({ score })}
 					</dd>
+					{#if points}
+						<dd
+							class="caption col-span-2 tabular-nums text-ink-muted"
+							data-testid={SENTENCES_WRITING_TEST_IDS.criterionPoints}
+						>
+							{m['features.games.sentences-writing.review.criterion_points']({
+								earned: points.earned,
+								max: points.max
+							})}
+						</dd>
+					{/if}
 					{#if comment}
 						<dd class="body-small col-span-2 min-w-0 break-words">{comment}</dd>
 					{/if}

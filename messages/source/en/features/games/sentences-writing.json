@@ -26,6 +26,8 @@
 		"fits_topic": "Fits the topic",
 		"off_topic": "Off topic, no points",
 		"score": "{score}/10",
+		"criterion_points": "{earned} of {max} pts",
+		"gated_points_hint": "These rubric scores are not converted to points until the required word is used correctly and the answer fits the topic.",
 		"criteria": {
 			"correct_word_usage": "Word use",
 			"vocabulary": "Vocabulary",

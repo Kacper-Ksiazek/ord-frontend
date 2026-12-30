@@ -38,13 +38,29 @@ async function mockWordsTypingApi(page: Page): Promise<void> {
 				accuracy: '50.00%',
 				grade: 'C',
 				reviewedAnswers: [
-					{ id: CAFE_ID, expectedAnswer: 'café', userAnswer: 'cafe', score: 'HALF_CORRECT' },
-					{ id: CAT_ID, expectedAnswer: 'cat', userAnswer: 'cat', score: 'CORRECT' },
+					{
+						id: CAFE_ID,
+						expectedAnswer: 'café',
+						userAnswer: 'cafe',
+						score: 'HALF_CORRECT',
+						pointsEarned: 100,
+						maxPoints: 200
+					},
+					{
+						id: CAT_ID,
+						expectedAnswer: 'cat',
+						userAnswer: 'cat',
+						score: 'CORRECT',
+						pointsEarned: 200,
+						maxPoints: 200
+					},
 					{
 						id: MOTHER_IN_LAW_ID,
 						expectedAnswer: 'mother-in-law',
 						userAnswer: null,
-						score: 'INCORRECT'
+						score: 'INCORRECT',
+						pointsEarned: 0,
+						maxPoints: 200
 					}
 				]
 			}
@@ -148,6 +164,11 @@ test.describe('Words typing journey', () => {
 			await expect(reviewedAnswers.nth(1)).toContainText('mother-in-law');
 			await expect(reviewedAnswers.nth(2)).toContainText('cafe');
 			await expect(reviewedAnswers.nth(2)).toContainText('café');
+			await expect(page.getByTestId(WORDS_TYPING_TEST_IDS.reviewedAnswerPoints)).toHaveCount(
+				QUESTIONS.length
+			);
+			await expect(reviewedAnswers.nth(0)).toContainText('200 of 200 points');
+			await expect(reviewedAnswers.nth(2)).toContainText('100 of 200 points');
 		});
 
 		await test.step('08. Play again from an empty first clue', async () => {

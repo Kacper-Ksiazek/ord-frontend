@@ -13,9 +13,18 @@ export type FinishSentencesWritingGameRequest = Complete<
 	components['schemas']['FinishSentencesWritingGameRequest']
 >;
 export type SentencesWritingAnswers = FinishSentencesWritingGameRequest['answers'];
+/** Present on ord-api ≥ PR #194; optional for older API responses. */
+export type SentencesWritingScoreBreakdown = {
+	answerLengthPoints: number;
+	vocabularyPoints: number;
+	correctWordUsagePoints: number;
+};
+
 export type ReviewedSentence = Complete<
 	components['schemas']['ReviewedSentencesWritingSingleTopic']
->;
+> & {
+	scoreBreakdown?: SentencesWritingScoreBreakdown;
+};
 export type FinishedSentencesWritingGame = Complete<
 	components['schemas']['FinishedGameResponseSetReviewedSentencesWritingSingleTopic']
 >;
