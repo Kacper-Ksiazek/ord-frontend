@@ -1,8 +1,40 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect } from 'storybook/test';
-	import LearningTipTextHighlight from '../../ai-message/components/learning-tip-text-highlight/learning-tip-text-highlight.svelte';
-	import AnalysisTextHighlight from '../../user-message/components/analysis-text-highlight/analysis-text-highlight.svelte';
+	import InlineHighlightLayoutHost from './inline-highlight-layout-host.svelte';
+
+	function assertPunctuationAttachedToHighlight(
+		sentence: HTMLElement,
+		highlightWord: string,
+		punctuation: string
+	) {
+		const collapsed = sentence.textContent?.replace(/\s+/g, ' ') ?? '';
+
+		expect(collapsed).toContain(`${highlightWord}${punctuation}`);
+		expect(collapsed).not.toContain(`${highlightWord} ${punctuation}`);
+
+		const trigger = [...sentence.querySelectorAll<HTMLElement>('[role="button"]')].find((el) =>
+			(el.textContent ?? '').includes(highlightWord)
+		);
+
+		expect(trigger).toBeTruthy();
+		if (!trigger) return;
+
+		let highlightRoot: HTMLElement = trigger;
+		while (highlightRoot.parentElement && highlightRoot.parentElement !== sentence) {
+			highlightRoot = highlightRoot.parentElement;
+		}
+
+		const rootRect = highlightRoot.getBoundingClientRect();
+		const probeX = rootRect.right + 0.5;
+		const probeY = rootRect.top + rootRect.height / 2;
+		const after = document.elementFromPoint(probeX, probeY);
+
+		if (after && sentence.contains(after)) {
+			const afterRect = after.getBoundingClientRect();
+			expect(afterRect.left - rootRect.right).toBeLessThan(4);
+		}
+	}
 
 	const { Story } = defineMeta({
 		title: 'Features/Conversations/Inline highlight layout',
@@ -12,81 +44,46 @@
 </script>
 
 <Story
-	name="AI phrase flows inline"
+	name="AI unwind exclamation attached"
 	play={async ({ canvas }) => {
-		const sentence = canvas.getByTestId('ai-inline-sentence');
-		const highlight = canvas.getByRole('button', { name: /fresh air/ });
-		const sentenceBox = sentence.getBoundingClientRect();
-		const hiBox = highlight.getBoundingClientRect();
-
-		expect(Math.abs(sentenceBox.top - hiBox.top)).toBeLessThan(24);
-		expect(hiBox.bottom).toBeLessThanOrEqual(sentenceBox.bottom + 4);
+		const message = await canvas.findByTestId('ai-message-0');
+		const sentence = message.querySelector('.message-body') as HTMLElement;
+		assertPunctuationAttachedToHighlight(sentence, 'unwind', '!');
 	}}
 >
-	<p class="max-w-3xl text-base leading-relaxed text-ink" data-testid="ai-inline-sentence">
-		That sounds like a lovely way to
-		<LearningTipTextHighlight
-			id="inline-flow-ai"
-			highlightType="PHRASES"
-			highlightedText="fresh air"
-			learningTips={{
-				phraseTips: [
-					{
-						phrase: 'fresh air',
-						phraseType: 'LITERAL',
-						register: 'NEUTRAL',
-						meaning: 'Clean, pleasant outdoor air.'
-					}
-				]
-			}}
-		/>!
-	</p>
+	<InlineHighlightLayoutHost variant="ai" />
 </Story>
 
 <Story
-	name="User analysis highlights share a line"
+	name="AI disappointing question attached"
 	play={async ({ canvas }) => {
-		const mistake = canvas.getByRole('button', { name: /have saw/i });
-		const strength = canvas.getByRole('button', { name: /very good movie/i });
-		const mistakeBox = mistake.getBoundingClientRect();
-		const strengthBox = strength.getBoundingClientRect();
-
-		expect(Math.abs(mistakeBox.top - strengthBox.top)).toBeLessThan(6);
+		const message = await canvas.findByTestId('ai-message-0');
+		const sentence = message.querySelector('.message-body') as HTMLElement;
+		assertPunctuationAttachedToHighlight(sentence, 'disappointing', '?');
 	}}
 >
-	<p class="max-w-3xl text-base leading-relaxed text-ink" data-testid="user-inline-sentence">
-		I
-		<AnalysisTextHighlight
-			id="inline-mistake"
-			highlightType="MISTAKES"
-			highlightedText="have saw"
-			analysis={{
-				mistakes: [
-					{
-						phrase: 'have saw',
-						correctForm: 'saw',
-						errorType: 'GRAMMAR',
-						severity: 'MODERATE',
-						explanation: 'Use the simple past.'
-					}
-				]
-			}}
-		/>
-		a
-		<AnalysisTextHighlight
-			id="inline-strength"
-			highlightType="STRENGTHS"
-			highlightedText="very good movie"
-			analysis={{
-				strengths: [
-					{
-						phrase: 'very good movie',
-						strengthType: 'VOCABULARY',
-						explanation: 'Clear vocabulary.'
-					}
-				]
-			}}
-		/>
-		yesterday.
-	</p>
+	<InlineHighlightLayoutHost variant="ai" />
+</Story>
+
+<Story
+	name="User highlights share a line"
+	play={async ({ canvas }) => {
+		const sentence = canvas
+			.getByTestId('user-message-1')
+			.querySelector('.message-body') as HTMLElement;
+		const mistake = [...sentence.querySelectorAll('[role="button"]')].find((el) =>
+			/have saw/i.test(el.textContent ?? '')
+		) as HTMLElement;
+		const strength = [...sentence.querySelectorAll('[role="button"]')].find((el) =>
+			/very good movie/i.test(el.textContent ?? '')
+		) as HTMLElement;
+
+		expect(mistake).toBeTruthy();
+		expect(strength).toBeTruthy();
+		expect(
+			Math.abs(mistake.getBoundingClientRect().top - strength.getBoundingClientRect().top)
+		).toBeLessThan(6);
+	}}
+>
+	<InlineHighlightLayoutHost variant="user" />
 </Story>

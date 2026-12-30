@@ -31,18 +31,13 @@
 	{#if highlightedParts && analysis}
 		{#each highlightedParts as part, index (index)}
 			{#if part.highlight}
-				{@const id = `highlight-${messageIndex}-${part.highlight}-${index}`}
-
-				<AnalysisTextHighlight
+				{@const id = `highlight-${messageIndex}-${part.highlight}-${index}`}<AnalysisTextHighlight
 					{id}
 					highlightType={part.highlight}
 					highlightedText={part.text}
 					{disableHoverHighlight}
 					{analysis}
-				/>
-			{:else}
-				{part.text}
-			{/if}
+				/>{part.trailingText ?? ''}{:else}{part.text}{/if}
 		{/each}
 	{:else}
 		{messageContent}

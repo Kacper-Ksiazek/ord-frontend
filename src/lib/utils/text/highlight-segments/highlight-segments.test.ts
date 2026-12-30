@@ -55,8 +55,16 @@ describe('highlightText', () => {
 
 			expect(result).toEqual([
 				{ text: 'time to ' },
-				{ text: 'relax', highlight: 'word' },
-				{ text: ' ?' }
+				{ text: 'relax', highlight: 'word', trailingText: '?' }
+			]);
+		});
+
+		it('should attach punctuation directly after a highlight without an intervening space', () => {
+			const result = highlightText('lovely way to unwind!', [{ text: 'unwind', category: 'word' }]);
+
+			expect(result).toEqual([
+				{ text: 'lovely way to ' },
+				{ text: 'unwind', highlight: 'word', trailingText: '!' }
 			]);
 		});
 		it('should return a single part with empty text when content is empty', () => {
