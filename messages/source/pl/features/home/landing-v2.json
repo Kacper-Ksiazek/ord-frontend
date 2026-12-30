@@ -28,8 +28,6 @@
 	"actions_extra": {
 		"explain_title": "Wyjaśnij frazę",
 		"games_title": "Gry",
-		"soon": "Wkrótce",
-		"games_soon_hint": "Gry pojawią się wkrótce",
 		"explain_title_short": "Wyjaśnij"
 	},
 	"recent_words_empty_action": "Dodaj pierwsze słówka",
@@ -43,8 +41,10 @@
 		"xp_bar_label": "Postęp do poziomu {level}",
 		"streak": "Seria: {count} dni",
 		"streak_best": "Rekord: {count} dni",
+		"streak_best_one": "Rekord: {count} dzień",
 		"streak_days_label": "Ostatnie {total} dni: aktywność w {active}",
 		"review_due": "Do powtórki dziś: {count}",
+		"review_due_one": "Do powtórki dziś: {count}",
 		"mastery_title": "Opanowanie słownictwa",
 		"mastery_summary": "Słówka: {total} · opanowane {percent}% · +{week} w tym tygodniu",
 		"mastery_bar_label": "Słówka według poziomu opanowania",

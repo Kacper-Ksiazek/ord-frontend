@@ -60,7 +60,7 @@
 {/snippet}
 
 {#snippet scoreHeader()}
-	<div class="flex min-w-0 flex-1 items-center gap-3 overflow-x-auto">
+	<div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
 		<div class="flex shrink-0 items-center gap-1.5 text-xs font-medium text-ink-muted">
 			<Sparkles class="size-3.5" />
 			<span>{m['features.conversation.session.scores.rating_heading']()}</span>
@@ -88,7 +88,7 @@
 			<button
 				type="button"
 				data-testid={E2E_TEST_IDS.session.messageTutorCommentToggle(messageIndex)}
-				class="flex min-h-9 w-full items-center gap-0 px-4 py-2 text-left transition-colors hover:bg-accent-soft"
+				class="flex min-h-9 w-full flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2 text-left transition-colors hover:bg-accent-soft"
 				aria-expanded={isExpanded}
 				aria-label={toggleAriaLabel}
 				onclick={() => (isExpanded = !isExpanded)}

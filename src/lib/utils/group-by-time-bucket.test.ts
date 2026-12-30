@@ -23,6 +23,12 @@ describe('getTimeBucket', () => {
 	it('returns earlier for older items', () => {
 		expect(getTimeBucket(new Date('2026-07-01T12:00:00'), now)).toBe('earlier');
 	});
+
+	it('puts items labelled “last week” in the last_week bucket even past the calendar week', () => {
+		expect(getTimeBucket(new Date('2026-12-20T12:00:00'), new Date('2026-12-30T12:00:00'))).toBe(
+			'last_week'
+		);
+	});
 });
 
 describe('groupByTimeBucket', () => {
