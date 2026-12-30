@@ -14,6 +14,7 @@ import {
 import { splitExplainerStream } from '$aiExplainer/shared/utils/split-explainer-stream';
 import { useTextStreamSubscription } from '$lib/services/use-text-stream-subscription.svelte';
 import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
+import { getExplainStreamErrorMessage } from '$aiExplainer/shared/utils/get-explain-stream-error-message';
 import { toast } from '$lib/components/utils/toast';
 import type { LanguageName } from '$lib/types/core/domain/languages';
 import * as m from '$lib/paraglide/messages.js';
@@ -411,11 +412,10 @@ export function useExplainPhraseFlow(options: ExplainPhraseFlowOptions = {}) {
 					void loadSuggestions();
 				}
 			},
-			onError: () => {
-				const message = m['features.ai-explainer.explain-popover.error']();
+			onError: (streamError) => {
+				const message = getExplainStreamErrorMessage(streamError);
 
 				errorMessage = message;
-				toast.error(message);
 
 				if (target === 'explanation') {
 					phrase = explainedPhrase;
