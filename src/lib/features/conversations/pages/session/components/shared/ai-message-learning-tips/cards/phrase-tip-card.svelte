@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { AIMessagePhraseTip } from '$conversations/types';
+	import { sanitizeLearningTipNativeEquivalent } from '$conversations/shared/utils/sanitize-learning-tip-native-equivalent';
 	import type { AiAdviceBaseBlock } from '../../ai-advice-base/ai-advice.types';
 	import { PHRASE_TYPE_ICONS_MAP } from '$conversations/pages/session/constants/ai-message-learning-tips/subcategory-icons';
 	import AiAdviceBase from '../../ai-advice-base/ai-advice-base.svelte';
@@ -40,7 +41,11 @@
 						]
 					},
 					nativeLanguage: {
-						text: tip.nativeLanguageEquivalent ?? ''
+						text: sanitizeLearningTipNativeEquivalent(
+							tip.phrase ?? '',
+							tip.exampleSentences,
+							tip.nativeLanguageEquivalent
+						)
 					}
 				}
 			],
