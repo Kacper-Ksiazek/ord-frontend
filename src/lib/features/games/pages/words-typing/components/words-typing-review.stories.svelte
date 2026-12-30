@@ -9,7 +9,7 @@
 		parameters: { layout: 'padded' },
 		args: {
 			gameMaxScore: 600,
-			totalScore: 450,
+			totalScore: 225,
 			questions: [
 				{ id: 'q1', word: '*********', clue: 'A person who lives next door' },
 				{ id: 'q2', word: '********', clue: 'Something you keep to remember a trip' },

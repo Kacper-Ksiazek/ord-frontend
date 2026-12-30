@@ -52,10 +52,16 @@ export function distributeWordAnswerPoints<T extends AnswerWithOptionalApiPoints
 		);
 	}
 
-	const pointsToEarn = answers.length * WORD_ANSWER_WAGE.CORRECT;
-	const maxPerAnswer = Math.trunc((WORD_ANSWER_WAGE.CORRECT / pointsToEarn) * gameMaxScore);
+	const maxPerAnswer = Math.trunc(gameMaxScore / answers.length);
+	const totalWage = answers.reduce((sum, answer) => sum + getWordAnswerWage(answer), 0);
 
-	const exactEarned = answers.map((answer) => (getWordAnswerWage(answer) / pointsToEarn) * gameMaxScore);
+	if (totalWage === 0) {
+		return new Map(answers.map((answer) => [answer.id, { earned: 0, max: maxPerAnswer }]));
+	}
+
+	const exactEarned = answers.map(
+		(answer) => (getWordAnswerWage(answer) / totalWage) * totalScore
+	);
 	const floored = exactEarned.map((value) => Math.trunc(value));
 
 	let remainder = totalScore - floored.reduce((sum, value) => sum + value, 0);

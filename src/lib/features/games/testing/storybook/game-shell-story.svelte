@@ -1,9 +1,11 @@
 <script lang="ts">
 	import type { FinishedWordsTypingGame, StartedWordsTypingGame } from '$games/types';
 	import { QueryClient, QueryClientProvider } from '@tanstack/svelte-query';
+	import WordsTypingReview from '$games/pages/words-typing/components/words-typing-review.svelte';
 	import { GameShell } from '$games/shared/components/game-shell';
 	import { Button } from '$lib/components/buttons/button';
 	import { Panel } from '$lib/components/layout';
+	import { FINISHED_GAME, STARTED_GAME } from './game-shell.fixtures';
 
 	interface Props {
 		/** Stands in for the start mutation */
@@ -31,13 +33,12 @@
 		{/snippet}
 
 		{#snippet review(answers)}
-			<Panel>
-				<ul class="flex flex-col gap-2">
-					{#each answers as answer (answer.id)}
-						<li class="body-small">{answer.expectedAnswer} · {answer.score}</li>
-					{/each}
-				</ul>
-			</Panel>
+			<WordsTypingReview
+				questions={STARTED_GAME.instruction}
+				{answers}
+				gameMaxScore={FINISHED_GAME.maxScore}
+				totalScore={FINISHED_GAME.score}
+			/>
 		{/snippet}
 	</GameShell>
 </QueryClientProvider>
