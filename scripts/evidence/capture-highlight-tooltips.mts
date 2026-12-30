@@ -14,8 +14,6 @@ const artifactsDir =
 	process.env.EVIDENCE_DIR ?? path.join(repoRoot, 'evidence', 'highlight-tooltips');
 const label = process.env.EVIDENCE_LABEL ?? 'capture';
 const baseUrl = process.env.E2E_BASE_URL ?? 'http://localhost:5173';
-const apiUrl = process.env.E2E_API_URL ?? process.env.PUBLIC_API_URL ?? 'http://localhost:8080';
-
 const CONVERSATION_ID = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
 const MOCK_USER = {

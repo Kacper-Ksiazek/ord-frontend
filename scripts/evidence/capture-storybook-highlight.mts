@@ -26,7 +26,10 @@ async function main() {
 	const browser = await chromium.launch();
 	const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 
-	await page.goto(`${storybookUrl}${storyPath}`, { waitUntil: 'domcontentloaded', timeout: 120_000 });
+	await page.goto(`${storybookUrl}${storyPath}`, {
+		waitUntil: 'domcontentloaded',
+		timeout: 120_000
+	});
 	await page.getByRole('button').first().waitFor({ state: 'visible', timeout: 120_000 });
 
 	await screenshot(page, '01-dual-hint-inline.png');
