@@ -1,10 +1,12 @@
 /**
- * Captures BUG-09 layout evidence screenshots against a local Vite dev server.
- * All API responses are mocked — label outputs as mocked in the PR.
+ * BUG-09 layout evidence: mocked API, element-bound region JSON, full-page PNGs.
+ *
+ * Run on `main` for BEFORE and on the fix branch for AFTER (code behaviour differs).
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright';
+import { mergeRegions, boxFromLocator, type RegionsFile } from './bug09-evidence-regions.ts';
 
 const BASE_URL = process.env.EVIDENCE_BASE_URL ?? 'http://localhost:5173';
 const API_URL = process.env.PUBLIC_API_URL ?? 'http://localhost:8080';
@@ -22,6 +24,7 @@ const MOCK_USER = {
 	selectedLearningLanguage: 'ENGLISH'
 };
 
+/** Rich enough for tips, ratings, and “Words to include” chips (mocked). */
 const CONVERSATION = {
 	id: PRACTICE_CONVERSATION_ID,
 	topic: 'Test UX 30.12: What did you do last weekend?',
@@ -36,17 +39,25 @@ const CONVERSATION = {
 	messages: [
 		{
 			sender: 'AI',
-			content: 'Hey! How was your weekend? Did you do anything fun?',
+			content:
+				'Hey! How was your weekend? Did you do anything fun, or was it more of a quiet one?',
 			createdAt: '2026-12-30T10:00:00Z',
 			learningTips: {
-				grammarTips: [{ rule: 'Past simple', explanation: 'Use past simple for finished events.' }],
+				grammarTips: [{ rule: 'Past simple', explanation: 'Finished events use past simple.' }],
 				vocabularyTips: [{ word: 'weekend', definition: 'Saturday and Sunday' }],
-				phraseTips: [{ phrase: 'anything fun', meaning: 'something enjoyable' }]
+				phraseTips: [
+					{ phrase: 'anything fun', meaning: 'something enjoyable' },
+					{
+						phrase: 'What did you think of the ending',
+						meaning: 'ask for an opinion on how something finished'
+					}
+				]
 			}
 		},
 		{
 			sender: 'USER',
-			content: 'I went to the cinema and saw a great film.',
+			content:
+				'I went to the cinema on Saturday and saw a great film. What did you think of the ending would be my question to friends.',
 			createdAt: '2026-12-30T10:01:00Z',
 			analysis: {
 				grammar: 8,
@@ -54,8 +65,18 @@ const CONVERSATION = {
 				naturalness: 7,
 				tutorComment: 'Nice flow — watch article use with cinema.',
 				mistakes: [],
-				suggestions: [{ phrase: 'went to the movies', suggestion: 'went to the cinema' }],
+				suggestions: [],
 				strengths: []
+			}
+		},
+		{
+			sender: 'AI',
+			content: 'Sounds like a solid weekend! Would you recommend the film?',
+			createdAt: '2026-12-30T10:02:00Z',
+			learningTips: {
+				grammarTips: [],
+				vocabularyTips: [{ word: 'recommend', definition: 'suggest something to others' }],
+				phraseTips: [{ phrase: 'solid weekend', meaning: 'a good, reliable weekend' }]
 			}
 		}
 	]
@@ -109,8 +130,8 @@ async function installApiMocks(page: Page) {
 						type: 'ADJECTIVE',
 						extraMark: 'FORMAL',
 						bookmarked: false,
-						translations: ['bystry', 'przenikliwy'],
-						definition: 'Having a ready insight into and understanding of things.',
+						translations: ['bystry'],
+						definition: 'Keen understanding.',
 						createdAt: '2026-12-30T10:00:00Z'
 					}
 				],
@@ -130,7 +151,25 @@ async function installApiMocks(page: Page) {
 		}
 
 		if (apiPath === '/games/conversation-round/start') {
-			await json({ gameId: 'mock-game', instruction: [] });
+			await json({
+				gameId: 'mock-game',
+				instruction: [
+					{
+						id: 'c1',
+						key: 'k1',
+						type: 'FILL_GAP',
+						sentence: 'It was ___ fun.',
+						phrase: null,
+						hint: 'enjoyable'
+					}
+				]
+			});
+
+			return;
+		}
+
+		if (apiPath === '/conversations/ongoing/user/suggest-replies') {
+			await json({ replies: [] });
 
 			return;
 		}
@@ -140,14 +179,22 @@ async function installApiMocks(page: Page) {
 }
 
 async function gotoAuthed(page: Page, targetPath: string) {
-	await page.goto(new URL(targetPath, BASE_URL).href, { waitUntil: 'networkidle', timeout: 90_000 });
+	await page.goto(new URL(targetPath, BASE_URL).href, {
+		waitUntil: 'domcontentloaded',
+		timeout: 90_000
+	});
 }
 
-async function capture(page: Page, name: string) {
-	const file = path.join(OUT_DIR, `${name}.png`);
-	await page.screenshot({ path: file, fullPage: false });
+async function captureNamed(
+	page: Page,
+	stem: string,
+	regions: RegionsFile
+): Promise<void> {
+	const png = path.join(OUT_DIR, `${stem}.png`);
+	const jsonPath = path.join(OUT_DIR, `${stem}.regions.json`);
 
-	return file;
+	await page.screenshot({ path: png, fullPage: false });
+	await writeFile(jsonPath, JSON.stringify(regions, null, 2));
 }
 
 async function withPage(
@@ -167,6 +214,22 @@ async function withPage(
 	await context.close();
 }
 
+async function captureConversationChipsVisible(page: Page) {
+	await gotoAuthed(page, `/conversations/${PRACTICE_CONVERSATION_ID}`);
+	await page.getByTestId('conversation-session-page').waitFor({ timeout: 60_000 });
+	await page.getByTestId('words-to-include').waitFor({ timeout: 30_000 });
+	await page
+		.getByTestId('message-tutor-comment-toggle-1')
+		.waitFor({ timeout: 30_000 })
+		.catch(() => {});
+
+	const regions = mergeRegions(
+		[{ n: 1, label: 'Per-message tutor rating row (Grammar / Vocabulary / Naturalness)' }],
+		[await boxFromLocator(page, '[data-testid="message-tutor-comment-toggle-1"]', 1)]
+	);
+	await captureNamed(page, '390-conversation-ratings-mobile', regions);
+}
+
 async function main() {
 	await mkdir(OUT_DIR, { recursive: true });
 
@@ -174,31 +237,134 @@ async function main() {
 
 	await withPage(browser, { width: 390, height: 844 }, async (page) => {
 		await gotoAuthed(page, '/words');
-		await page.getByTestId('words-inbox-view-toggle').waitFor({ timeout: 30_000 });
-		await capture(page, '390-words-mobile');
+		await page.getByTestId('words-inbox-view-toggle').waitFor({ timeout: 60_000 });
+
+		const recommendTab = page.getByTestId('words-inbox-view-toggle-tab-recommend');
+		const recommendVisible = await recommendTab.isVisible().catch(() => false);
+
+		const wordsRegions = mergeRegions(
+			[
+				{
+					n: 1,
+					label: recommendVisible
+						? 'Words inbox view tabs (Recommendations label)'
+						: 'Words inbox view tabs (mobile icon-only)'
+				}
+			],
+			[
+				await boxFromLocator(
+					page,
+					recommendVisible
+						? '[data-testid="words-inbox-view-toggle-tab-recommend"]'
+						: '[data-testid="words-inbox-view-toggle"]',
+					1
+				)
+			]
+		);
+		await captureNamed(page, '390-words-mobile', wordsRegions);
 
 		await gotoAuthed(page, '/explain');
-		await page.getByPlaceholder(/word|phrase|Ask|słowo|Wort/i).waitFor({ timeout: 30_000 });
-		await capture(page, '390-explain-mobile');
+		await page.getByTestId('explain-phrase-inline-phrase').waitFor({ timeout: 60_000 });
+		const explainRegions = mergeRegions(
+			[{ n: 1, label: 'Explain composer phrase input (placeholder)' }],
+			[await boxFromLocator(page, '[data-testid="explain-phrase-inline-phrase"]', 1)]
+		);
+		await captureNamed(page, '390-explain-mobile', explainRegions);
 
+		await captureConversationChipsVisible(page);
+	});
+
+	await withPage(browser, { width: 820, height: 900 }, async (page) => {
 		await gotoAuthed(page, `/conversations/${PRACTICE_CONVERSATION_ID}`);
-		await page.getByTestId('conversation-session-page').waitFor({ timeout: 30_000 });
-		await page.getByText('Rating').first().waitFor({ timeout: 30_000 });
-		await capture(page, '390-conversation-ratings-mobile');
+		await page.getByTestId('conversation-session-page').waitFor({ timeout: 60_000 });
+		await page.getByTestId('session-summary-toggle').click();
+		await page.getByTestId('feedback-panel').waitFor({ timeout: 30_000 });
+		await page.getByTestId('words-to-include').waitFor({ timeout: 30_000 });
+
+		const messagesVisible = await page.getByTestId('messages-panel').isVisible();
+
+		if (messagesVisible) {
+			const regions = mergeRegions(
+				[
+					{ n: 1, label: 'Sidebar (expanded vs icon rail)' },
+					{ n: 2, label: 'Messages column with chat + composer' },
+					{ n: 3, label: 'Words to include chips' },
+					{ n: 4, label: 'Session summary side panel' }
+				],
+				[
+					await boxFromLocator(page, '[data-testid="sidebar"]', 1),
+					await boxFromLocator(page, '[data-testid="messages-panel"]', 2),
+					await boxFromLocator(page, '[data-testid="words-to-include"]', 3),
+					await boxFromLocator(page, '[data-testid="feedback-panel"]', 4)
+				]
+			);
+			await captureNamed(page, '820-conversation-sidepanel', regions);
+		} else {
+			const regions = mergeRegions(
+				[
+					{ n: 1, label: 'Sidebar (icon rail at tablet width)' },
+					{ n: 2, label: 'Full-width session summary (chat hidden)' },
+					{
+						n: 3,
+						label: 'Close summary control — returns to chat (PanelLeftClose in HUD)'
+					}
+				],
+				[
+					await boxFromLocator(page, '[data-testid="sidebar"]', 1),
+					await boxFromLocator(page, '[data-testid="feedback-panel"]', 2),
+					await boxFromLocator(page, '[data-testid="session-summary-toggle"]', 3)
+				]
+			);
+			await captureNamed(page, '820-conversation-sidepanel', regions);
+		}
 	});
 
 	await withPage(browser, { width: 680, height: 900 }, async (page) => {
 		await gotoAuthed(page, `/conversations/${PRACTICE_CONVERSATION_ID}`);
-		await page.getByTestId('conversation-session-page').waitFor({ timeout: 30_000 });
+		await page.getByTestId('conversation-session-page').waitFor({ timeout: 60_000 });
 		await page.getByTestId('session-summary-toggle').click();
 		await page.getByTestId('feedback-panel').waitFor({ timeout: 30_000 });
-		await capture(page, '680-conversation-sidepanel');
+
+		const openRegions = mergeRegions(
+			[
+				{
+					n: 1,
+					label:
+						'Full-width session summary at ≤1023px (messages panel hidden, not squeezed)'
+				},
+				{
+					n: 2,
+					label: 'Close summary (same control as “View summary”) — tap to show chat again'
+				}
+			],
+			[
+				await boxFromLocator(page, '[data-testid="feedback-panel"]', 1),
+				await boxFromLocator(page, '[data-testid="session-summary-toggle"]', 2)
+			]
+		);
+		await captureNamed(page, '680-after-summary-open', openRegions);
+
+		await page.getByTestId('session-summary-toggle').click();
+		await page.getByTestId('messages-panel').waitFor({ timeout: 30_000 });
+		await page.getByTestId('words-to-include').waitFor({ timeout: 30_000 });
+
+		const chatRegions = mergeRegions(
+			[
+				{ n: 1, label: 'Chat + composer visible after closing summary' },
+				{ n: 2, label: 'Words to include chips (wrapped inside container)' }
+			],
+			[
+				await boxFromLocator(page, '[data-testid="messages-panel"]', 1),
+				await boxFromLocator(page, '[data-testid="words-to-include"]', 2)
+			]
+		);
+		await captureNamed(page, '680-after-chat-restored', chatRegions);
 	});
 
 	await withPage(browser, { width: 1440, height: 900 }, async (page) => {
 		await gotoAuthed(page, '/words');
-		await page.getByTestId('words-inbox-page').waitFor({ timeout: 30_000 });
-		await capture(page, '1440-words-desktop-regression');
+		await page.getByTestId('words-inbox-page').waitFor({ timeout: 60_000 });
+		await captureNamed(page, '1440-words-desktop-regression', { legend: [], boxes: [] });
 	});
 
 	await writeFile(
@@ -209,7 +375,7 @@ async function main() {
 				baseUrl: BASE_URL,
 				apiUrl: API_URL,
 				data: 'mocked',
-				viewports: ['390x844', '680x900', '1440x900'],
+				viewports: ['390x844', '680x900', '820x900', '1440x900'],
 				theme: 'light (default)',
 				capturedAt: new Date().toISOString()
 			},
