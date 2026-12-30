@@ -1,12 +1,17 @@
 <script lang="ts">
 	import { DropdownMenu } from 'bits-ui';
 	import { ChevronDown, Plus } from 'lucide-svelte';
+	import { createUpdateSelectedLearningLanguageMutation } from '$auth/api-client/mutations';
 	import { authStore } from '$auth/stores';
 	import LanguageNameFlag from '$lib/assets/images/country-flags/language-name-flag.svelte';
 	import type { LanguageName } from '$lib/types/core/domain/languages';
 	import { cn } from '$lib/utils/cn';
+	import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
 	import * as m from '$lib/paraglide/messages.js';
+	import { toast } from '$lib/components/utils/toast';
 	import { sidebarStore } from '../sidebar.store.svelte';
+
+	const updateLearningLanguageMutation = createUpdateSelectedLearningLanguageMutation();
 
 	interface Props {
 		language?: LanguageName;
@@ -53,10 +58,16 @@
 			return;
 		}
 
-		authStore.setUser({
-			...authStore.user,
-			selectedLearningLanguage: nextLanguage
-		});
+		updateLearningLanguageMutation.mutate(
+			{ selectedLearningLanguage: nextLanguage },
+			{
+				onError: (error) => {
+					toast.error(
+						getApiErrorMessage(error, m['features.app-layouts.sidebar-learning-language.update_error']())
+					);
+				}
+			}
+		);
 	}
 
 	function handleAddNewLanguage() {}
