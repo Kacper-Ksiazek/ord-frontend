@@ -50,9 +50,9 @@ export const MOCK_INLINE_LAYOUT_USER_MESSAGE = {
 	content: 'I have saw a very good movie yesterday.',
 	createdAt: '2026-12-30T10:02:00Z',
 	analysis: {
-		grammarScore: 62,
-		vocabularyScore: 70,
-		naturalnessScore: 65,
+		grammar: 62,
+		vocabulary: 70,
+		naturalness: 65,
 		mistakes: [
 			{
 				phrase: 'have saw',
