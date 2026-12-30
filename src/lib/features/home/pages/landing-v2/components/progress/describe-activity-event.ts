@@ -9,7 +9,8 @@ export interface ActivityEventView {
 const GAME_TITLES: Record<string, () => string> = {
 	WORDS_TYPING: m['features.home.landing-v2.progress.activity.game_words_typing'],
 	CROSSWORD: m['features.home.landing-v2.progress.activity.game_crossword'],
-	SENTENCES_WRITING: m['features.home.landing-v2.progress.activity.game_sentences_writing']
+	SENTENCES_WRITING: m['features.home.landing-v2.progress.activity.game_sentences_writing'],
+	CONVERSATION_ROUND: m['features.home.landing-v2.progress.activity.game_conversation_round']
 };
 
 const DIFFICULTIES: Record<string, () => string> = {
@@ -35,23 +36,42 @@ export function achievementTitle(code: string): string {
 const asString = (value: unknown) => (typeof value === 'string' ? value : '');
 const asNumber = (value: unknown) => (typeof value === 'number' ? value : 0);
 
+function describeGameDetail(metadata: Record<string, unknown>): string {
+	/** A practice round is not graded: the learner sees how much was right. */
+	if (metadata.gameType === 'CONVERSATION_ROUND') {
+		return typeof metadata.accuracy === 'number'
+			? m['features.home.landing-v2.progress.activity.game_accuracy']({
+					percent: Math.round(metadata.accuracy * 100)
+				})
+			: '';
+	}
+
+	const grade = asString(metadata.grade);
+	const difficulty = asString(metadata.difficulty);
+
+	if (!grade || !difficulty) return '';
+
+	return m['features.home.landing-v2.progress.activity.game_detail']({
+		grade,
+		difficulty: DIFFICULTIES[difficulty]?.() ?? difficulty
+	});
+}
+
 /** Event `metadata` is a free-form map whose shape depends on `kind` — read it defensively. */
 export function describeActivityEvent(event: ActivityEvent): ActivityEventView {
 	const metadata = event.metadata ?? {};
 
 	switch (event.kind) {
 		case 'GAME_COMPLETED': {
-			const gameType = asString(metadata.gameType);
-			const difficulty = asString(metadata.difficulty);
+			const getTitle =
+				GAME_TITLES[asString(metadata.gameType)] ??
+				m['features.home.landing-v2.progress.activity.game_unknown'];
 
 			return {
 				title: m['features.home.landing-v2.progress.activity.game_completed']({
-					game: GAME_TITLES[gameType]?.() ?? gameType
+					game: getTitle()
 				}),
-				detail: m['features.home.landing-v2.progress.activity.game_detail']({
-					grade: asString(metadata.grade),
-					difficulty: DIFFICULTIES[difficulty]?.() ?? difficulty
-				})
+				detail: describeGameDetail(metadata)
 			};
 		}
 		case 'WORD_MASTERED':

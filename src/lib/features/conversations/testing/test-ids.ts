@@ -67,10 +67,16 @@ export const E2E_TEST_IDS = {
 		replySuggestion: 'reply-suggestion',
 		wordsToInclude: 'words-to-include',
 		wordToInclude: 'word-to-include',
-		practiceFix: 'practice-fix',
-		practiceFixAnswer: 'practice-fix-answer',
-		practiceFixCheck: 'practice-fix-check',
-		practiceFixNext: 'practice-fix-next',
-		practicePhrases: 'practice-phrases'
+		practiceStart: 'practice-start',
+		practiceStartButton: 'practice-start-button',
+		practiceCard: 'practice-card',
+		practiceAnswer: 'practice-answer',
+		practiceCheck: 'practice-check',
+		practiceShowAnswer: 'practice-show-answer',
+		practiceResult: 'practice-result',
+		practiceNext: 'practice-next',
+		practiceEnd: 'practice-end',
+		practiceSavePhrase: 'practice-save-phrase',
+		practiceDone: 'practice-done'
 	}
 } as const;

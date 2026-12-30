@@ -1,6 +1,7 @@
 import { getIdbCacheValue, setIdbCacheValue } from '$lib/utils/idb-cache';
 import { getConversationContext } from '../contexts/conversation-context.svelte';
-import { getPracticeContext, type PracticeContext } from '../contexts/practice-context.svelte';
+import { getPracticeContext } from '../contexts/practice-context.svelte';
+import { readSavedPractice } from '../utils/practice-round';
 
 const PRACTICE_TTL_MS = 365 * 24 * 60 * 60 * 1000;
 
@@ -9,17 +10,14 @@ export function usePracticePersistence() {
 	const practice = getPracticeContext();
 	const cacheKey = `conversations:practice:${getConversationContext().id}`;
 
-	let isRestored = $state(false);
+	void getIdbCacheValue<unknown>(cacheKey).then((saved) => {
+		if (saved) Object.assign(practice, readSavedPractice(saved));
 
-	void getIdbCacheValue<PracticeContext>(cacheKey).then((saved) => {
-		const isUntouched = practice.activeId === null && practice.doneIds.length === 0;
-		if (saved && isUntouched) Object.assign(practice, saved);
-
-		isRestored = true;
+		practice.isRestored = true;
 	});
 
 	$effect(() => {
-		const progress = $state.snapshot(practice);
+		const { isRestored, ...progress } = $state.snapshot(practice);
 
 		if (isRestored) void setIdbCacheValue(cacheKey, progress, PRACTICE_TTL_MS);
 	});

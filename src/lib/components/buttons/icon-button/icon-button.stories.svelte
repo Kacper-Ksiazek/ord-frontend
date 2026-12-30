@@ -32,6 +32,17 @@
 		await expect(args.onClick).toHaveBeenCalledTimes(1);
 	}}
 />
+<Story
+	name="Expanded state"
+	tags={['!visual']}
+	args={{ ariaLabel: 'More ideas', ariaExpanded: true, tooltip: 'More ideas' }}
+	play={async ({ canvas }) => {
+		await expect(canvas.getByRole('button', { name: 'More ideas' })).toHaveAttribute(
+			'aria-expanded',
+			'true'
+		);
+	}}
+/>
 <Story name="Variants">
 	{#snippet template()}
 		<div class="flex flex-wrap items-center gap-2">

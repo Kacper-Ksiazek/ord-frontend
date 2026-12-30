@@ -8,11 +8,12 @@
 	import { AI_MESSAGE_LEARNING_TIP_ICONS_MAP } from '$conversations/pages/session/constants/ai-message-learning-tips/icons';
 	import { getMessagesContext } from '$conversations/pages/session/contexts/messages-context.svelte';
 	import { getPracticeContext } from '$conversations/pages/session/contexts/practice-context.svelte';
+	import { getSidepanelContext } from '$conversations/pages/session/contexts/sidepanel-context.svelte';
 	import {
-		collectPhrasesToUse,
 		includesPhrase,
-		SUGGESTED_PHRASES_COUNT
+		suggestPhrases
 	} from '$conversations/pages/session/utils/collect-phrases-to-use';
+	import { isWaitingForGap } from '$conversations/pages/session/utils/practice-round';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import { cn } from '$lib/utils/cn';
 	import * as m from '$lib/paraglide/messages.js';
@@ -27,11 +28,19 @@
 
 	const messagesContext = getMessagesContext();
 	const practice = getPracticeContext();
+	const sidepanel = getSidepanelContext();
 
-	const suggested = $derived(
-		collectPhrasesToUse(messagesContext.messages, practice.usedPhrases)
-			.filter((phrase) => !phrase.isUsed)
-			.slice(0, SUGGESTED_PHRASES_COUNT)
+	const suggested = $derived(suggestPhrases(messagesContext.messages, practice));
+
+	/**
+	 * The chips would show the answer beside the gap. All of them go, because a single missing one is
+	 * also a clue; a round left behind a closed panel or another tab does not hide them.
+	 */
+	const isHidden = $derived(
+		sidepanel.isOpened &&
+			sidepanel.summaryTab === 'practice' &&
+			practice.round !== null &&
+			isWaitingForGap(practice.round)
 	);
 
 	/** Hovering a chip while writing must not take the cursor out of the message field. */
@@ -41,9 +50,11 @@
 </script>
 
 {#if suggested.length > 0}
+	<!-- `invisible` keeps the row's height, so the chat does not move, and takes it out of the tab order. -->
 	<div
 		class={cn(
 			'flex w-full shrink-0 items-center gap-2 overflow-x-auto p-1 md:flex-wrap md:overflow-visible',
+			isHidden && 'invisible',
 			className
 		)}
 		role="group"

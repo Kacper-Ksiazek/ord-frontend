@@ -21,8 +21,15 @@
 		class: className = '',
 		iconClass = 'size-4',
 		onClick,
+		ariaExpanded,
 		dataTestId
 	}: IconButtonProps = $props();
+
+	let buttonElement: HTMLButtonElement | undefined = $state();
+
+	export function focus() {
+		buttonElement?.focus();
+	}
 
 	const baseClasses = $derived.by(() =>
 		cn(
@@ -40,9 +47,11 @@
 
 {#snippet button()}
 	<button
+		bind:this={buttonElement}
 		data-testid={dataTestId}
 		{disabled}
 		aria-label={ariaLabel}
+		aria-expanded={ariaExpanded}
 		type="button"
 		class={cn(baseClasses, typeVariantClasses, className)}
 		onclick={onClick}
@@ -56,10 +65,12 @@
 		<Tooltip.Trigger>
 			{#snippet child({ props: triggerProps })}
 				<button
+					bind:this={buttonElement}
 					{...mergeProps(triggerProps, {
 						'data-testid': dataTestId,
 						disabled,
 						'aria-label': ariaLabel,
+						'aria-expanded': ariaExpanded,
 						type: 'button',
 						class: cn(
 							typeof triggerProps.class === 'string' ? triggerProps.class : '',

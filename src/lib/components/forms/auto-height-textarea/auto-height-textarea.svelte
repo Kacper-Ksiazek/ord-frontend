@@ -24,6 +24,7 @@
 		onInput,
 		ariaKeyShortcuts,
 		ariaLabel,
+		ariaDescribedBy,
 		dataTestId
 	}: AutoHeightTextareaProps = $props();
 
@@ -178,6 +179,7 @@
 		bind:value
 		{disabled}
 		aria-label={ariaLabel}
+		aria-describedby={ariaDescribedBy}
 		aria-invalid={lengthConstraintActive && !isValid ? true : undefined}
 		aria-keyshortcuts={ariaKeyShortcuts}
 		{onfocus}

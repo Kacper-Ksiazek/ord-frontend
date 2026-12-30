@@ -17,19 +17,43 @@ Analysis/tips affordances on a message open the panel on the matching browse tab
 
 - Up to three chips with phrases from the AI's messages, visible whether the panel is open or not. The
   chip shows only the phrase; hover, focus or tap opens the same tip card as a highlight in the thread.
+- The whole row is hidden while an unanswered `FILL_GAP` card is on screen, because it would show the
+  answer. It keeps its height, so the chat does not move, and it is back after the answer, on another
+  tab or when the panel is closed.
 - A chip is ticked while the phrase is in the draft and leaves the row once it has been sent.
-- "Ways to continue" opens here from the button next to Send.
+- A phrase answered correctly in a practice round comes first in the row until it is used in a message.
+- "Ways to continue" opens here from the button next to Send. Picking an idea adds it to the learner's
+  own text. Closing with X returns focus to that button.
+- Returning to the browser tab must not reload the open session: that would lose the draft and requests
+  in progress. Fresh data is loaded when the session is opened.
 
 ## Summary panel tabs
 
-- **Ćwicz:** the learner fixes their own mistakes one at a time and gets phrases to use in the next
-  message. An AI review accepts any correct version and recognises phrases in other forms; progress is
-  kept in IndexedDB. Built live from the session's analysis and tips. No averages, charts or mistake counts by
-  severity: scores stay next to each message.
+- **Ćwicz:** a short round of 3 to 5 cards from this conversation, one at a time beside the chat (see
+  "Practice round"). No averages, charts or mistake counts by severity: scores stay next to each message.
 - **Przegląd** / **Wskazówki:** cross-message browse lists with filters; optional
   `filterMessageOrder` when drilled from the thread.
 - **Jump to message:** `requestScrollToMessage` / `scrollToMessageIndex` → thread scrolls via
   `data-testid`.
+
+## Practice round
+
+- **Before:** "N cards ready" and one Start button, only from 3 cards; otherwise a friendly empty state.
+  N is an estimate from the loaded mistakes and phrases; when the API finds too few cards (400), the
+  empty state replaces it until new messages, analysis or tips arrive. A round never starts by itself and nothing
+  pops up over the chat.
+- **Card:** one try. Check, or Show answer (sends a blank answer), then the result, the correct or a
+  natural version, short feedback and Next. Typed text survives an API error.
+- **End:** "4 of 5" and the missed cards. No grade and no chart. A missed phrase has a Save button that
+  adds it to the vocabulary; it is never saved automatically.
+- **Next round:** missed cards come first (`missedCardKeys`), correct ones are not repeated
+  (`completedCardKeys`). `HALF_CORRECT` counts as missed.
+- **Focus** moves to the next field or button after each step (to the heading on the end screen and the
+  empty state, so the result is read out), but never out of the chat when the
+  learner has gone back to writing there.
+- **Resume:** the round, the results and the typed text are kept in IndexedDB per conversation. When the
+  API no longer knows the game (404), the tab offers a new round.
+- Keep it at that. Extra steps, modes, settings and a history of rounds were rejected as too complicated.
 
 ## State (`sidepanel-context.svelte.ts`)
 

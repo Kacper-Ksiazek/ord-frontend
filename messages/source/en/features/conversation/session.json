@@ -13,7 +13,8 @@
 			"reload": "Show other ideas",
 			"close": "Close suggestions",
 			"failed": "Couldn't load ideas.",
-			"retry": "Try again"
+			"retry": "Try again",
+			"loaded": "Ideas ready: {count}"
 		},
 		"words": {
 			"title": "Words to include",
@@ -53,31 +54,58 @@
 			"learning_tips": "Tips"
 		},
 		"practice": {
-			"fix": {
-				"title": "Fix it yourself",
-				"remaining": "{count} left",
-				"answer_label": "Your corrected version",
-				"check": "Check",
-				"show_answer": "Show answer",
-				"result_correct": "That's right.",
-				"result_shown": "Here is the correct version:",
-				"your_answer": "You wrote: {answer}",
-				"next": "Next",
-				"got_it": "Got it",
-				"try_later": "Try again later",
-				"all_done": "All done. New ones will appear as you keep chatting.",
-				"empty": "Nothing to fix yet. When a message has a mistake, you can practise it here.",
-				"result_accepted": "That works too.",
-				"result_rejected": "Not quite yet.",
-				"result_unreviewed": "Compare your version with this one:",
-				"suggested_version": "Another way to say it:",
-				"checking": "Checking...",
-				"try_again": "Try again"
+			"start": {
+				"ready": "{count} cards ready",
+				"description": "A short round from this conversation, one card at a time.",
+				"start": "Start",
+				"preparing": "Preparing...",
+				"empty_title": "Not enough to practice yet",
+				"empty": "Keep chatting. After a few more messages, a short round will be waiting here.",
+				"failed": "Couldn't start the round. Try again.",
+				"expired": "That round is no longer available."
 			},
-			"phrases": {
-				"title": "Use it in your next message",
-				"used": "Already used:",
-				"empty": "Useful phrases from the conversation will appear here."
+			"card": {
+				"position": "{position} of {total}",
+				"fix_mistake": "Fix the marked part",
+				"fill_gap": "Fill the gap",
+				"say_it_better": "Say it more naturally",
+				"same_rule": "Write one sentence with this rule",
+				"rule": "Rule: {rule}",
+				"meaning": "Meaning: {meaning}",
+				"gap": "gap",
+				"answer": "Your answer",
+				"check": "Check",
+				"checking": "Checking...",
+				"show_answer": "Show answer",
+				"failed": "Couldn't check your answer. Your text is still here.",
+				"try_again": "Try again",
+				"next": "Next",
+				"see_result": "See result",
+				"show_answer_failed": "Couldn't show the answer. Press “Show answer” again."
+			},
+			"result": {
+				"correct": "That's right.",
+				"half_correct": "Almost.",
+				"incorrect": "Not quite yet.",
+				"your_answer": "You wrote: {answer}",
+				"correct_version": "Correct version:",
+				"natural_version": "A natural way to say it:"
+			},
+			"end": {
+				"title": "{correct} of {total}",
+				"missed": "These cards come first in the next round.",
+				"all_correct": "Everything right.",
+				"not_saved": "Couldn't save this round.",
+				"done": "Done"
+			},
+			"save": {
+				"save": "Save",
+				"saving": "Saving...",
+				"label": "Save “{phrase}” to your vocabulary",
+				"saved": "In your vocabulary",
+				"success": "Added “{phrase}” to your vocabulary.",
+				"already_saved": "“{phrase}” is already in your vocabulary.",
+				"error": "Couldn't save this phrase. Try again."
 			}
 		}
 	},

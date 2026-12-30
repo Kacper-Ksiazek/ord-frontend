@@ -1,10 +1,10 @@
-import type { CompactConversationMessage } from '$conversations/types';
+import type { CompactConversationMessage, ConversationRoundCard } from '$conversations/types';
 import type { PhraseToUse } from './collect-phrases-to-use.types';
 
 export type { PhraseToUse } from './collect-phrases-to-use.types';
 
 /** How many phrases to suggest at once; more would be a list to work through, not a nudge. */
-export const SUGGESTED_PHRASES_COUNT = 3;
+const SUGGESTED_PHRASES_COUNT = 3;
 
 /** Padded with spaces, so that `includes` only matches whole words. */
 function toSearchable(text: string): string {
@@ -69,4 +69,34 @@ export function collectPhrasesToUse(
 	}
 
 	return [...phrases.values()];
+}
+
+/** Phrases to suggest above the message field: not used yet, the ones just practiced first. */
+export function suggestPhrases(
+	messages: CompactConversationMessage[],
+	{ usedPhrases, practicedPhrases }: { usedPhrases: string[]; practicedPhrases: string[] }
+): PhraseToUse[] {
+	const practiced = new Set(practicedPhrases.map(toSearchable));
+	const getRank = ({ phrase }: PhraseToUse) => (practiced.has(toSearchable(phrase)) ? 0 : 1);
+
+	return collectPhrasesToUse(messages, usedPhrases)
+		.filter(({ isUsed }) => !isUsed)
+		.toSorted((a, b) => getRank(a) - getRank(b))
+		.slice(0, SUGGESTED_PHRASES_COUNT);
+}
+
+/** The gap may hold another form of the phrase, so the meaning shown on the card also identifies it. */
+export function findPhraseForCard(
+	phrases: PhraseToUse[],
+	{ type, hint }: ConversationRoundCard,
+	correctAnswer: string
+): PhraseToUse | undefined {
+	if (type !== 'FILL_GAP') return undefined;
+
+	const answer = toSearchable(correctAnswer);
+
+	return (
+		phrases.find(({ phrase }) => toSearchable(phrase) === answer) ??
+		phrases.find(({ meaning }) => hint && meaning.trim() === hint.trim())
+	);
 }

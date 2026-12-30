@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { CompactConversationMessage } from '$conversations/types';
-import { collectPhrasesToUse, includesPhrase } from './collect-phrases-to-use';
+import type { CompactConversationMessage, ConversationRoundCard } from '$conversations/types';
+import {
+	collectPhrasesToUse,
+	findPhraseForCard,
+	includesPhrase,
+	suggestPhrases
+} from './collect-phrases-to-use';
 
 function aiMessage(...phrases: string[]): CompactConversationMessage {
 	return {
@@ -65,5 +70,57 @@ describe('includesPhrase', () => {
 		expect(includesPhrase('It was, frankly, RIGHT up my street!', 'right up my street')).toBe(true);
 		expect(includesPhrase('I start now', 'art')).toBe(false);
 		expect(includesPhrase('anything', '')).toBe(false);
+	});
+});
+
+describe('suggestPhrases', () => {
+	const messages = [aiMessage('one', 'two', 'three', 'four')];
+	const suggest = (practicedPhrases: string[], usedPhrases: string[] = [], list = messages) =>
+		suggestPhrases(list, { practicedPhrases, usedPhrases }).map(({ phrase }) => phrase);
+
+	it('suggests three phrases, the practiced one first', () => {
+		expect(suggest([])).toEqual(['one', 'two', 'three']);
+		expect(suggest(['Four'])).toEqual(['four', 'one', 'two']);
+	});
+
+	it('stops suggesting a practiced phrase once it has been used', () => {
+		expect(suggest(['four'], ['four'])).toEqual(['one', 'two', 'three']);
+		expect(suggest(['four'], [], [...messages, userMessage('Four of us')])).not.toContain('four');
+	});
+});
+
+describe('findPhraseForCard', () => {
+	const phrases = collectPhrasesToUse([
+		{
+			sender: 'AI',
+			content: '',
+			learningTips: {
+				phraseTips: [
+					{ phrase: 'gravitate towards', meaning: 'to be attracted to' },
+					{ phrase: 'by and large', meaning: 'mostly' }
+				]
+			},
+			createdAt: ''
+		}
+	]);
+	const card: ConversationRoundCard = {
+		id: '1',
+		key: 'k',
+		type: 'FILL_GAP',
+		sentence: 'I ___ it.',
+		phrase: null,
+		hint: 'to be attracted to'
+	};
+
+	it('finds the phrase by its text, or by its meaning when the gap holds another form', () => {
+		expect(findPhraseForCard(phrases, card, 'By and large')?.phrase).toBe('by and large');
+		expect(findPhraseForCard(phrases, card, 'gravitated towards')?.phrase).toBe('gravitate towards');
+	});
+
+	it('finds nothing for other cards, or when neither the text nor the meaning is known', () => {
+		expect(findPhraseForCard(phrases, { ...card, hint: null }, 'other')).toBeUndefined();
+		expect(findPhraseForCard(phrases, { ...card, type: 'SAME_RULE' }, 'by and large')).toBe(
+			undefined
+		);
 	});
 });

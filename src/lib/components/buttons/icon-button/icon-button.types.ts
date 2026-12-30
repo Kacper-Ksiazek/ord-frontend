@@ -12,6 +12,8 @@ export interface IconButtonProps {
 	class?: string;
 	iconClass?: string;
 	onClick?: (event: MouseEvent) => void;
+	/** For a button that opens and closes something nearby (`aria-expanded`) */
+	ariaExpanded?: boolean;
 	/** Stable selector for E2E tests (`data-testid`) */
 	dataTestId?: string;
 }

@@ -2,6 +2,7 @@
 	import { size } from 'es-toolkit/compat';
 	import { getMessagesContext } from '../../../../contexts/messages-context.svelte';
 	import { getSidepanelContext } from '../../../../contexts/sidepanel-context.svelte';
+	import { usePracticeRound } from '../../../../services/use-practice-round.svelte';
 	import { Button } from '$lib/components/buttons/button';
 	import { SectionHeader } from '$lib/components/layout';
 	import { Tabs, getTabId, getTabPanelId } from '$lib/components/navigation/tabs';
@@ -17,6 +18,8 @@
 
 	const messagesContext = getMessagesContext();
 	const sidepanelContext = getSidepanelContext();
+	/** Created here, not in the tab, so a check in progress survives a look at Review or Tips. */
+	const practiceRound = usePracticeRound();
 	const messages = $derived(messagesContext.messages);
 
 	const userMessages = $derived(messages.filter((msg) => msg.sender === 'USER'));
@@ -105,7 +108,7 @@
 				aria-labelledby={getTabId(SUMMARY_TABS_ID_PREFIX, 'practice')}
 				class="flex h-full min-h-0 flex-col overflow-hidden"
 			>
-				<PracticeTab />
+				<PracticeTab flow={practiceRound} />
 			</div>
 		{/if}
 

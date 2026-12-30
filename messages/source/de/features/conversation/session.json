@@ -13,7 +13,8 @@
 			"reload": "Andere Ideen zeigen",
 			"close": "Vorschläge schließen",
 			"failed": "Ideen konnten nicht geladen werden.",
-			"retry": "Erneut versuchen"
+			"retry": "Erneut versuchen",
+			"loaded": "Ideen bereit: {count}"
 		},
 		"words": {
 			"title": "Wörter zum Einbauen",
@@ -53,31 +54,58 @@
 			"learning_tips": "Tipps"
 		},
 		"practice": {
-			"fix": {
-				"title": "Selbst korrigieren",
-				"remaining": "Noch {count}",
-				"answer_label": "Deine korrigierte Version",
-				"check": "Prüfen",
-				"show_answer": "Lösung zeigen",
-				"result_correct": "Richtig.",
-				"result_shown": "Das ist die richtige Version:",
-				"your_answer": "Deine Version: {answer}",
-				"next": "Weiter",
-				"got_it": "Verstanden",
-				"try_later": "Später noch mal",
-				"all_done": "Alles erledigt. Neue Beispiele erscheinen, während du weiterschreibst.",
-				"empty": "Noch nichts zu korrigieren. Fehler aus deinen Nachrichten kannst du hier üben.",
-				"result_accepted": "Das geht auch.",
-				"result_rejected": "Noch nicht ganz.",
-				"result_unreviewed": "Vergleiche deine Version mit dieser:",
-				"suggested_version": "Man kann auch sagen:",
-				"checking": "Wird geprüft...",
-				"try_again": "Erneut versuchen"
+			"start": {
+				"ready": "{count} Karten bereit",
+				"description": "Eine kurze Runde aus diesem Gespräch, Karte für Karte.",
+				"start": "Starten",
+				"preparing": "Wird vorbereitet...",
+				"empty_title": "Noch zu wenig zum Üben",
+				"empty": "Schreib weiter. Nach ein paar Nachrichten wartet hier eine kurze Runde.",
+				"failed": "Die Runde konnte nicht gestartet werden. Bitte erneut versuchen.",
+				"expired": "Diese Runde ist nicht mehr verfügbar."
 			},
-			"phrases": {
-				"title": "Verwende es in deiner nächsten Nachricht",
-				"used": "Schon verwendet:",
-				"empty": "Hier erscheinen nützliche Ausdrücke aus dem Gespräch."
+			"card": {
+				"position": "{position} von {total}",
+				"fix_mistake": "Korrigiere die markierte Stelle",
+				"fill_gap": "Fülle die Lücke",
+				"say_it_better": "Sag es natürlicher",
+				"same_rule": "Schreib einen Satz mit dieser Regel",
+				"rule": "Regel: {rule}",
+				"meaning": "Bedeutung: {meaning}",
+				"gap": "Lücke",
+				"answer": "Deine Antwort",
+				"check": "Prüfen",
+				"checking": "Wird geprüft...",
+				"show_answer": "Lösung zeigen",
+				"failed": "Deine Antwort konnte nicht geprüft werden. Dein Text ist noch da.",
+				"try_again": "Erneut versuchen",
+				"next": "Weiter",
+				"see_result": "Ergebnis ansehen",
+				"show_answer_failed": "Die Lösung konnte nicht gezeigt werden. Drücke noch einmal auf „Lösung zeigen“."
+			},
+			"result": {
+				"correct": "Richtig.",
+				"half_correct": "Fast.",
+				"incorrect": "Noch nicht ganz.",
+				"your_answer": "Deine Version: {answer}",
+				"correct_version": "Richtige Version:",
+				"natural_version": "So klingt es natürlich:"
+			},
+			"end": {
+				"title": "{correct} von {total}",
+				"missed": "Diese Karten kommen in der nächsten Runde zuerst.",
+				"all_correct": "Alles richtig.",
+				"not_saved": "Diese Runde konnte nicht gespeichert werden.",
+				"done": "Fertig"
+			},
+			"save": {
+				"save": "Speichern",
+				"saving": "Wird gespeichert...",
+				"label": "„{phrase}“ im Wortschatz speichern",
+				"saved": "In deinem Wortschatz",
+				"success": "„{phrase}“ wurde zu deinem Wortschatz hinzugefügt.",
+				"already_saved": "„{phrase}“ ist schon in deinem Wortschatz.",
+				"error": "Dieser Ausdruck konnte nicht gespeichert werden. Bitte erneut versuchen."
 			}
 		}
 	},
