@@ -22,6 +22,7 @@ export function createUpdateSelectedLearningLanguageMutation() {
 			}
 
 			void queryClient.invalidateQueries({ queryKey: authKeys.currentUser() });
+			void queryClient.invalidateQueries({ queryKey: authKeys.languageProficiencies() });
 			void queryClient.invalidateQueries({ queryKey: progressKeys.all });
 			void queryClient.invalidateQueries({ queryKey: wordCaptureKeys.all });
 			void queryClient.invalidateQueries({ queryKey: explanationKeys.all });

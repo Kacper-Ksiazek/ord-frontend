@@ -4,6 +4,8 @@ export const E2E_TEST_IDS = {
 		root: 'sidebar',
 		toggle: 'sidebar-toggle',
 		userEmail: 'sidebar-user-email',
+		learningLanguageTrigger: 'sidebar-learning-language-trigger',
+		learningLanguageMenu: 'sidebar-learning-language-menu',
 		logout: 'sidebar-logout'
 	}
 } as const;
