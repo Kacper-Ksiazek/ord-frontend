@@ -2,7 +2,6 @@ import type { Page } from '@playwright/test';
 import { test as pagesTest } from './pages.fixture';
 import { isE2eAuthConfigured, workerEmail } from './test-env';
 import { ensureE2eWorkerAccount } from '@e2e/shared/helpers/ensure-e2e-worker-account';
-import { waitForLearningLanguageStartup } from '@e2e/shared/helpers/wait-for-learning-language-startup';
 import { LoginPage } from '@e2e/auth';
 
 type AuthFixtures = {
@@ -25,9 +24,7 @@ export const test = pagesTest.extend<AuthFixtures>({
 			const email = workerEmail(testInfo.workerIndex);
 
 			await loginPage.loginWithOtp(email);
-			await waitForLearningLanguageStartup(page);
 			await ensureE2eWorkerAccount(page, testInfo.workerIndex);
-			await waitForLearningLanguageStartup(page);
 
 			await use(page);
 		},
