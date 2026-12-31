@@ -3,6 +3,7 @@ import { emailForWorker, isE2eAuthConfigured, testEnv } from '@e2e/shared/fixtur
 import { resolveOtpCode } from '@e2e/shared/helpers/otp';
 import { createSidebarComponent } from '@e2e/app-layouts';
 import { createConversationsListPage } from '@e2e/conversations/list';
+import { waitForLearningLanguageStartup } from '@e2e/shared/helpers/wait-for-learning-language-startup';
 
 function wrongOtpCode(correctCode: string): string {
 	const wrong = correctCode
@@ -35,6 +36,7 @@ test.describe('Auth journey', () => {
 
 		await test.step('02. Log in with OTP', async () => {
 			await loginPage.loginWithOtp(email, undefined, { assumeOnLoginPage: true });
+			await waitForLearningLanguageStartup(page);
 		});
 
 		await test.step('03. Access conversations and see user in sidebar', async () => {

@@ -6,6 +6,8 @@ type MeResponse = {
 	selectedLearningLanguage?: string | null;
 };
 
+type LanguageProficienciesResponse = Record<string, unknown>;
+
 const E2E_INIT_ACCOUNT_BODY = {
 	name: 'E2E Worker',
 	nativeLanguage: 'POLISH',
@@ -35,6 +37,8 @@ export async function ensureE2eWorkerAccount(page: Page, workerIndex: number): P
 	const me = (await meResponse.json()) as MeResponse;
 
 	if (me.isAccountInitialized && me.selectedLearningLanguage) {
+		await ensureSelectedLearningLanguageMatchesProficiencies(page, me.selectedLearningLanguage);
+
 		return;
 	}
 
@@ -54,5 +58,59 @@ export async function ensureE2eWorkerAccount(page: Page, workerIndex: number): P
 	}
 
 	// Refresh auth store user loaded from OTP verify response.
+	await page.reload({ waitUntil: 'domcontentloaded' });
+
+	const meAfterInit = (await page.request
+		.get(`${testEnv.apiUrl}/api/v1/users/me`)
+		.then((r) => r.json())) as MeResponse;
+
+	if (meAfterInit.selectedLearningLanguage) {
+		await ensureSelectedLearningLanguageMatchesProficiencies(
+			page,
+			meAfterInit.selectedLearningLanguage
+		);
+	}
+}
+
+async function ensureSelectedLearningLanguageMatchesProficiencies(
+	page: Page,
+	selectedLearningLanguage: string
+): Promise<void> {
+	const proficienciesResponse = await page.request.get(
+		`${testEnv.apiUrl}/api/v1/language-proficiencies`
+	);
+
+	if (!proficienciesResponse.ok()) {
+		return;
+	}
+
+	const proficiencies = (await proficienciesResponse.json()) as LanguageProficienciesResponse;
+	const learningLanguages = Object.keys(proficiencies);
+
+	if (learningLanguages.length === 0) {
+		return;
+	}
+
+	if (learningLanguages.includes(selectedLearningLanguage)) {
+		return;
+	}
+
+	const fallbackLanguage = learningLanguages.includes('ENGLISH') ? 'ENGLISH' : learningLanguages[0];
+
+	const updateResponse = await page.request.put(
+		`${testEnv.apiUrl}/api/v1/users/me/selected-learning-language`,
+		{
+			data: { selectedLearningLanguage: fallbackLanguage }
+		}
+	);
+
+	if (!updateResponse.ok()) {
+		const body = await updateResponse.text();
+
+		throw new Error(
+			`Failed to align selected learning language for E2E worker (${updateResponse.status()}): ${body}`
+		);
+	}
+
 	await page.reload({ waitUntil: 'domcontentloaded' });
 }

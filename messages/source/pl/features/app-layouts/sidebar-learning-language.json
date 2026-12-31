@@ -1,4 +1,6 @@
 {
 	"add_new": "Dodaj nowy",
+	"load_error": "Nie udało się wczytać Twoich języków. Spróbuj ponownie w ustawieniach.",
+	"loading": "Wczytywanie języków…",
 	"update_error": "Nie udało się zapisać języka nauki. Spróbuj ponownie."
 }

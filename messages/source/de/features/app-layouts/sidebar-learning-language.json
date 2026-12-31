@@ -1,4 +1,6 @@
 {
 	"add_new": "Neu hinzufügen",
+	"load_error": "Deine Sprachen konnten nicht geladen werden. Versuche es in den Einstellungen erneut.",
+	"loading": "Sprachen werden geladen…",
 	"update_error": "Lernsprache konnte nicht gespeichert werden. Bitte erneut versuchen."
 }

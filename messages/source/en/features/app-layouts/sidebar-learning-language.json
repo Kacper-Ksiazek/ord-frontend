@@ -1,4 +1,6 @@
 {
 	"add_new": "Add new",
+	"load_error": "Could not load your languages. Try again from settings.",
+	"loading": "Loading languages…",
 	"update_error": "Could not save your learning language. Try again."
 }

@@ -17,15 +17,24 @@ export function createUpdateSelectedLearningLanguageMutation() {
 			httpPutUpdateSelectedLearningLanguage(body),
 		onSuccess: (me) => {
 			const current = authStore.user;
+			const previousLanguage = current?.selectedLearningLanguage;
+
 			if (current) {
 				authStore.setUser(applyMeResponseToUser(current, me));
 			}
 
 			void queryClient.invalidateQueries({ queryKey: authKeys.currentUser() });
-			void queryClient.invalidateQueries({ queryKey: progressKeys.all });
-			void queryClient.invalidateQueries({ queryKey: wordCaptureKeys.all });
-			void queryClient.invalidateQueries({ queryKey: explanationKeys.all });
-			void queryClient.invalidateQueries({ queryKey: conversationKeys.all });
+			void queryClient.invalidateQueries({ queryKey: authKeys.languageProficiencies() });
+
+			const languageChanged =
+				me.selectedLearningLanguage !== undefined && me.selectedLearningLanguage !== previousLanguage;
+
+			if (languageChanged) {
+				void queryClient.invalidateQueries({ queryKey: progressKeys.all });
+				void queryClient.invalidateQueries({ queryKey: wordCaptureKeys.all });
+				void queryClient.invalidateQueries({ queryKey: explanationKeys.all });
+				void queryClient.invalidateQueries({ queryKey: conversationKeys.all });
+			}
 		}
 	}));
 }

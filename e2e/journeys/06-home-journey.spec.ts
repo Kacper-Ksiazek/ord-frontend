@@ -2,6 +2,7 @@ import { test, expect } from '@e2e/shared/fixtures/auth.fixture';
 import { testEnv } from '@e2e/shared/fixtures/test-env';
 import { uniqueE2eWord } from '@e2e/shared/helpers/unique-e2e-word';
 import { createHomePage } from '@e2e/home';
+import { beginLearningLanguageStartupWait } from '@e2e/shared/helpers/wait-for-learning-language-startup';
 
 const PROGRESS_API_PATH = /\/api\/v1\/progress\/(overview|events)/;
 
@@ -13,6 +14,7 @@ test.describe('Home journey', () => {
 		const word = uniqueE2eWord('home', testInfo.workerIndex);
 
 		await test.step('01. Open home and load progress from the API', async () => {
+			const languageStartup = beginLearningLanguageStartupWait(authenticatedPage);
 			const overviewResponse = authenticatedPage.waitForResponse(
 				(response) => response.url().includes('/api/v1/progress/overview') && response.ok()
 			);
@@ -22,7 +24,7 @@ test.describe('Home journey', () => {
 
 			await homePage.goto();
 			await homePage.expectLoaded();
-			await Promise.all([overviewResponse, eventsResponse]);
+			await Promise.all([languageStartup, overviewResponse, eventsResponse]);
 
 			await expect(homePage.overview).toContainText(/Level \d+/);
 			await expect(homePage.mastery).toBeVisible();
@@ -44,7 +46,9 @@ test.describe('Home journey', () => {
 
 			expect(createResponse.ok()).toBe(true);
 
+			const languageStartup = beginLearningLanguageStartupWait(authenticatedPage);
 			await homePage.goto();
+			await languageStartup;
 			await homePage.expectLoaded();
 			await expect(homePage.recentWord(word)).toBeVisible();
 			await expect(homePage.activity).toContainText(word);
@@ -67,7 +71,9 @@ test.describe('Home journey', () => {
 				await route.continue();
 			});
 
+			const languageStartup = beginLearningLanguageStartupWait(authenticatedPage);
 			await homePage.goto();
+			await languageStartup;
 			await expect(homePage.overviewError).toBeVisible();
 			await expect(homePage.overview).toBeHidden();
 

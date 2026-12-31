@@ -1,4 +1,4 @@
-import { createQuery } from '@tanstack/svelte-query';
+import { createQuery, keepPreviousData } from '@tanstack/svelte-query';
 import type { ActivityEventsResponse, GetProgressEventsParams } from '$home/types';
 import { httpGetProgressEvents } from '../api/http-get-progress-events';
 import { progressKeys } from '../keys';
@@ -9,7 +9,8 @@ export function createProgressEventsQuery(getParams: () => GetProgressEventsPara
 
 		return {
 			queryKey: progressKeys.events(params),
-			queryFn: () => httpGetProgressEvents(params)
+			queryFn: () => httpGetProgressEvents(params),
+			placeholderData: keepPreviousData
 		};
 	});
 }
