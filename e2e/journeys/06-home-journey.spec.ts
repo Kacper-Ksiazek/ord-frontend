@@ -2,6 +2,7 @@ import { test, expect } from '@e2e/shared/fixtures/auth.fixture';
 import { testEnv } from '@e2e/shared/fixtures/test-env';
 import { uniqueE2eWord } from '@e2e/shared/helpers/unique-e2e-word';
 import { createHomePage } from '@e2e/home';
+import { waitForLearningLanguageStartup } from '@e2e/shared/helpers/wait-for-learning-language-startup';
 
 const PROGRESS_API_PATH = /\/api\/v1\/progress\/(overview|events)/;
 
@@ -21,6 +22,7 @@ test.describe('Home journey', () => {
 			);
 
 			await homePage.goto();
+			await waitForLearningLanguageStartup(authenticatedPage);
 			await homePage.expectLoaded();
 			await Promise.all([overviewResponse, eventsResponse]);
 
@@ -45,6 +47,7 @@ test.describe('Home journey', () => {
 			expect(createResponse.ok()).toBe(true);
 
 			await homePage.goto();
+			await waitForLearningLanguageStartup(authenticatedPage);
 			await homePage.expectLoaded();
 			await expect(homePage.recentWord(word)).toBeVisible();
 			await expect(homePage.activity).toContainText(word);
@@ -68,6 +71,7 @@ test.describe('Home journey', () => {
 			});
 
 			await homePage.goto();
+			await waitForLearningLanguageStartup(authenticatedPage);
 			await expect(homePage.overviewError).toBeVisible();
 			await expect(homePage.overview).toBeHidden();
 

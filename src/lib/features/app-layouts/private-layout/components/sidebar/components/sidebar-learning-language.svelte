@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { DropdownMenu } from 'bits-ui';
 	import { ChevronDown, Plus } from 'lucide-svelte';
 	import { createUpdateSelectedLearningLanguageMutation } from '$auth/api-client/mutations';
@@ -98,16 +99,25 @@
 		}
 
 		hasReconciledSelectedLanguage = true;
-		updateLearningLanguageMutation.mutate(
-			{ selectedLearningLanguage: learningLanguages[0] },
-			{
-				onError: (error) => {
-					toast.error(
-						getApiErrorMessage(error, m['features.app-layouts.sidebar-learning-language.update_error']())
-					);
+		const nextLanguage = learningLanguages[0];
+
+		void (async () => {
+			// Let progress/home queries schedule before a reconcile PUT invalidates them.
+			await tick();
+			updateLearningLanguageMutation.mutate(
+				{ selectedLearningLanguage: nextLanguage },
+				{
+					onError: (error) => {
+						toast.error(
+							getApiErrorMessage(
+								error,
+								m['features.app-layouts.sidebar-learning-language.update_error']()
+							)
+						);
+					}
 				}
-			}
-		);
+			);
+		})();
 	});
 
 	function handleLanguageSelect(nextLanguage: LanguageName) {
