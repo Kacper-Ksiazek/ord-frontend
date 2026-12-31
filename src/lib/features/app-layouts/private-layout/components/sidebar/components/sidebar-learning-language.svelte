@@ -109,10 +109,7 @@
 				{
 					onError: (error) => {
 						toast.error(
-							getApiErrorMessage(
-								error,
-								m['features.app-layouts.sidebar-learning-language.update_error']()
-							)
+							getApiErrorMessage(error, m['features.app-layouts.sidebar-learning-language.update_error']())
 						);
 					}
 				}

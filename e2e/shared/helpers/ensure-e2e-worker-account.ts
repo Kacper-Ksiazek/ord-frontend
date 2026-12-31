@@ -60,9 +60,9 @@ export async function ensureE2eWorkerAccount(page: Page, workerIndex: number): P
 	// Refresh auth store user loaded from OTP verify response.
 	await page.reload({ waitUntil: 'domcontentloaded' });
 
-	const meAfterInit = (await page.request.get(`${testEnv.apiUrl}/api/v1/users/me`).then((r) =>
-		r.json()
-	)) as MeResponse;
+	const meAfterInit = (await page.request
+		.get(`${testEnv.apiUrl}/api/v1/users/me`)
+		.then((r) => r.json())) as MeResponse;
 
 	if (meAfterInit.selectedLearningLanguage) {
 		await ensureSelectedLearningLanguageMatchesProficiencies(
@@ -95,9 +95,7 @@ async function ensureSelectedLearningLanguageMatchesProficiencies(
 		return;
 	}
 
-	const fallbackLanguage = learningLanguages.includes('ENGLISH')
-		? 'ENGLISH'
-		: learningLanguages[0];
+	const fallbackLanguage = learningLanguages.includes('ENGLISH') ? 'ENGLISH' : learningLanguages[0];
 
 	const updateResponse = await page.request.put(
 		`${testEnv.apiUrl}/api/v1/users/me/selected-learning-language`,

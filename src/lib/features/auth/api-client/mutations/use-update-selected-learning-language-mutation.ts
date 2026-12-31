@@ -27,8 +27,7 @@ export function createUpdateSelectedLearningLanguageMutation() {
 			void queryClient.invalidateQueries({ queryKey: authKeys.languageProficiencies() });
 
 			const languageChanged =
-				me.selectedLearningLanguage !== undefined &&
-				me.selectedLearningLanguage !== previousLanguage;
+				me.selectedLearningLanguage !== undefined && me.selectedLearningLanguage !== previousLanguage;
 
 			if (languageChanged) {
 				void queryClient.invalidateQueries({ queryKey: progressKeys.all });
