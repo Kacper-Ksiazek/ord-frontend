@@ -205,13 +205,22 @@ async function installApiMocks(page: Page) {
 	});
 }
 
+function captureWordsDraftStorageKey(): string {
+	const email = MOCK_USER.email;
+	if (label === 'before-main') {
+		return `capture_words_draft_${email}`;
+	}
+	return `capture_words_draft_${email}_ENGLISH`;
+}
+
 async function seedAuth(context: BrowserContext, englishDraft: boolean) {
+	const draftKey = captureWordsDraftStorageKey();
 	await context.addInitScript(
-		({ user, draft }) => {
+		({ user, draft, key }) => {
 			localStorage.setItem('ord_app_user', JSON.stringify(user));
 			if (draft) {
 				localStorage.setItem(
-					'capture_words_draft_learner-mock@ord.test_ENGLISH',
+					key,
 					JSON.stringify([
 						{
 							isDescriptionEnabled: false,
@@ -225,7 +234,7 @@ async function seedAuth(context: BrowserContext, englishDraft: boolean) {
 				);
 			}
 		},
-		{ user: MOCK_USER, draft: englishDraft }
+		{ user: MOCK_USER, draft: englishDraft, key: draftKey }
 	);
 }
 
@@ -237,7 +246,11 @@ async function captureHomeLoading(
 	slowResponses = true;
 	await page.setViewportSize(viewport);
 	await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
-	await page.waitForTimeout(400);
+	await page
+		.getByTestId('landing-v2-page')
+		.waitFor({ state: 'visible', timeout: 60_000 })
+		.catch(() => undefined);
+	await page.waitForTimeout(500);
 	await shot(page, `home-loading-${tag}`, [
 		{
 			id: 1,
@@ -247,7 +260,8 @@ async function captureHomeLoading(
 		{
 			id: 2,
 			label: 'Progress skeleton or placeholder while overview loads',
-			locator: '[data-testid="landing-v2-progress-section"]'
+			locator:
+				'[data-testid="landing-v2-progress-section"], [data-testid="landing-v2-recent-words-skeleton"]'
 		}
 	]);
 	slowResponses = false;
@@ -257,12 +271,17 @@ async function captureConversations(page: Page) {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	slowResponses = true;
 	const navigation = page.goto(`${baseUrl}/conversations`, { waitUntil: 'domcontentloaded' });
-	await page.waitForTimeout(350);
+	await page
+		.getByTestId('conversations-list-skeleton')
+		.waitFor({ state: 'visible', timeout: 15_000 })
+		.catch(() => undefined);
+	await page.waitForTimeout(120);
 	await shot(page, 'conversations-loading-1440x900', [
 		{
 			id: 1,
 			label: 'Conversation list skeleton while mocked API is delayed',
-			locator: '[data-testid="conversations-page"]'
+			locator:
+				'[data-testid="conversations-list-skeleton"], [data-testid="conversations-page"], [data-testid="conversations-list"]'
 		}
 	]);
 	await navigation;
@@ -307,13 +326,40 @@ async function captureLanguageSwitch(page: Page) {
 	]);
 	languagePutDelayMs = 0;
 	await page.waitForTimeout(2200);
-	await shot(page, 'mobile-german-no-draft-badge-390x844', [
+	const menuButton = page.getByRole('button', { name: /open menu/i });
+	if ((await menuButton.getAttribute('aria-expanded')) !== 'true') {
+		await menuButton.click();
+	}
+	await page.getByTestId('sidebar').waitFor({ state: 'visible', timeout: 10_000 });
+	await page.waitForFunction(() => {
+		const el = document.querySelector('[data-testid="sidebar-capture-words"]');
+
+		if (!el) return false;
+
+		const rect = el.getBoundingClientRect();
+
+		return rect.width > 0 && rect.x >= 0 && rect.x < window.innerWidth;
+	});
+	await page.waitForTimeout(200);
+	const badgeShotLabel =
+		label === 'before-main'
+			? 'German selected — Add words badge incorrectly shows English draft count (mocked)'
+			: 'German selected — no Add words badge when only English draft exists (mocked)';
+	const badgeFrames: Frame[] = [
 		{
 			id: 1,
-			label: 'German selected — no Add words badge when only English draft exists (mocked)',
+			label: badgeShotLabel,
 			locator: '[data-testid="sidebar-capture-words"]'
 		}
-	]);
+	];
+	if (label === 'before-main') {
+		badgeFrames.push({
+			id: 2,
+			label: 'Draft count badge on Add words (English draft should not apply to German)',
+			locator: '[data-testid="sidebar-capture-words-draft-badge"]'
+		});
+	}
+	await shot(page, 'mobile-german-no-draft-badge-390x844', badgeFrames);
 }
 
 async function captureResize(page: Page) {

@@ -1,1 +1,1 @@
-1 German selected — no Add words badge when only English draft exists (mocked)
+1 German selected — Add words badge incorrectly shows English draft count (mocked)
