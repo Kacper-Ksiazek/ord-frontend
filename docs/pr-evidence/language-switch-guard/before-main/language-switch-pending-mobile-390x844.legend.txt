@@ -1,0 +1,3 @@
+1. Switcher may show German while PUT is still in flight (mocked 2.5s delay)
+2. Main content stays fully bright and interactive — stale English data remains actionable
+3. Add words and other actions stay clickable during the switch

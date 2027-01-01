@@ -1,0 +1,34 @@
+{
+	"file": "language-switch-pending-mobile-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Learning-language switcher during slow PUT (mocked)",
+			"x": 12,
+			"y": 176,
+			"width": 263,
+			"height": 48
+		},
+		{
+			"id": 2,
+			"label": "Home main content while label shows German but data may be stale",
+			"x": 0,
+			"y": 56,
+			"width": 390,
+			"height": 788
+		},
+		{
+			"id": 3,
+			"label": "Quick actions (Add words) on home",
+			"x": 32,
+			"y": 286,
+			"width": 326,
+			"height": 136
+		}
+	],
+	"legend": [
+		"1. Switcher shows Switching… with spinner while PUT is in flight (mocked delay)",
+		"2. Main content is dimmed, inert, and aria-busy until the new language data is ready",
+		"3. Home quick actions cannot be used while the guard is active"
+	]
+}

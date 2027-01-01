@@ -1,0 +1,34 @@
+{
+	"file": "language-switch-pending-mobile-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Learning-language switcher during slow PUT (mocked)",
+			"x": 12,
+			"y": 176,
+			"width": 263,
+			"height": 48
+		},
+		{
+			"id": 2,
+			"label": "Home main content while label shows German but data may be stale",
+			"x": 0,
+			"y": 56,
+			"width": 390,
+			"height": 788
+		},
+		{
+			"id": 3,
+			"label": "Quick actions (Add words) on home",
+			"x": 32,
+			"y": 286,
+			"width": 326,
+			"height": 136
+		}
+	],
+	"legend": [
+		"1. Switcher may show German while PUT is still in flight (mocked 2.5s delay)",
+		"2. Main content stays fully bright and interactive — stale English data remains actionable",
+		"3. Add words and other actions stay clickable during the switch"
+	]
+}

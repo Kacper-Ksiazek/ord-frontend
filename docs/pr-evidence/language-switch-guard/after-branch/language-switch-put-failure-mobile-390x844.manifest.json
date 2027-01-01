@@ -1,0 +1,25 @@
+{
+	"file": "language-switch-put-failure-mobile-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Switcher after failed PUT (mocked 500)",
+			"x": 12,
+			"y": 176,
+			"width": 263,
+			"height": 48
+		},
+		{
+			"id": 2,
+			"label": "Error toast",
+			"x": 72,
+			"y": 936.125,
+			"width": 260,
+			"height": 54.375
+		}
+	],
+	"legend": [
+		"1. After mocked PUT 500, switcher reverts to English and is enabled again",
+		"2. One clear error toast; main content guard is cleared"
+	]
+}

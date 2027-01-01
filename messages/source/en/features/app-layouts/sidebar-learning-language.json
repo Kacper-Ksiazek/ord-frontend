@@ -3,5 +3,6 @@
 	"load_error": "Could not load your languages. Try again from settings.",
 	"loading": "Loading languages…",
 	"switching": "Switching…",
+	"switch_timeout": "Learning language switch timed out. Your previous language was restored.",
 	"update_error": "Could not save your learning language. Try again."
 }
