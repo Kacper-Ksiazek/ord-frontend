@@ -1,0 +1,1 @@
+1 BEFORE: headword breaks mid-word beside type pills; translation ellipsis with no expand

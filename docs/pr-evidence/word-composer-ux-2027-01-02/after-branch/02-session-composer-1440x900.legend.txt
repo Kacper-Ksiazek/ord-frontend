@@ -1,0 +1,1 @@
+1 AFTER: composer has visible bottom spacing including safe-area padding on phones (gap to viewport bottom: 20px)

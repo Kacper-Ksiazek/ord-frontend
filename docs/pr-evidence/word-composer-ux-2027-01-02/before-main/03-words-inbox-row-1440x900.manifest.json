@@ -1,0 +1,29 @@
+{
+  "file": "03-words-inbox-row-1440x900.png",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "clip": {
+    "x": 271,
+    "y": 179.25,
+    "width": 1114,
+    "height": 207.75
+  },
+  "frames": [
+    {
+      "id": 1,
+      "label": "BEFORE: vocabulary row truncates long headword and translation",
+      "x": 12,
+      "y": 72,
+      "width": 1090,
+      "height": 123.75
+    }
+  ],
+  "meta": {
+    "label": "before-main",
+    "mock": "yes",
+    "viewport": "1440x900",
+    "word": "perspicacious"
+  }
+}

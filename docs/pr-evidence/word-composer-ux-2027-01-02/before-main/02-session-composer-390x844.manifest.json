@@ -1,0 +1,29 @@
+{
+  "file": "02-session-composer-390x844.png",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "clip": {
+    "x": 0,
+    "y": 668,
+    "width": 393,
+    "height": 186
+  },
+  "frames": [
+    {
+      "id": 1,
+      "label": "BEFORE: composer bottom border flush with viewport — little or no bottom gap (gap to viewport bottom: 8px)",
+      "x": 10,
+      "y": 112,
+      "width": 369,
+      "height": 62
+    }
+  ],
+  "meta": {
+    "label": "before-main",
+    "mock": "yes",
+    "viewport": "390x844",
+    "composerBottomGapPx": "8"
+  }
+}

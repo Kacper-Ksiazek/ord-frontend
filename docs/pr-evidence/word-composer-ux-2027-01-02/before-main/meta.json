@@ -1,0 +1,12 @@
+{
+  "label": "before-main",
+  "baseUrl": "http://localhost:5173",
+  "data": "mocked",
+  "word": "perspicacious",
+  "viewports": [
+    "390x844",
+    "1440x900"
+  ],
+  "theme": "light",
+  "capturedAt": "2027-01-01T23:28:04.749Z"
+}
