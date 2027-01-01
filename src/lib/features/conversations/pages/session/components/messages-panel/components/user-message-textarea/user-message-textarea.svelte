@@ -81,7 +81,10 @@
 	});
 </script>
 
-<div bind:this={composerAnchorEl} class="shrink-0">
+<div
+	bind:this={composerAnchorEl}
+	class="shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]"
+>
 	{#if suggestions.isOpen && !isSendBlocked}
 		<div class={cn('mx-auto mb-2 w-full shrink-0', messagesMaxWidth)}>
 			<ReplySuggestions
