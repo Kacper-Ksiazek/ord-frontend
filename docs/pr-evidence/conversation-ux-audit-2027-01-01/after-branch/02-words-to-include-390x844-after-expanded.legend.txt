@@ -1,0 +1,1 @@
+1 AFTER expanded: one row — label, horizontal chip scroll, edge fade, collapse control — block height 36px

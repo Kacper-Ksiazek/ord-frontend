@@ -1,0 +1,1 @@
+1 AFTER expanded: one row; height must stay ≤ BEFORE at this width — block height 36px

@@ -1,0 +1,31 @@
+{
+	"file": "02-words-to-include-680x900-after-expanded.png",
+	"viewport": {
+		"width": 680,
+		"height": 900
+	},
+	"clip": {
+		"x": 0,
+		"y": 720,
+		"width": 691,
+		"height": 140
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "AFTER expanded: one row; height must stay ≤ BEFORE at this width — block height 36px",
+			"x": 8,
+			"y": 78,
+			"width": 663,
+			"height": 44
+		}
+	],
+	"meta": {
+		"label": "after-branch",
+		"issue": "words-layout",
+		"viewport": "680x900",
+		"mode": "after-expanded",
+		"blockHeightPx": "36",
+		"mock": "yes"
+	}
+}

@@ -18,7 +18,9 @@
 		},
 		"words": {
 			"title": "Wörter zum Einbauen",
-			"included": "verwendet"
+			"included": "verwendet",
+			"collapse": "Vorschläge einklappen",
+			"expand": "Vorschläge anzeigen"
 		}
 	},
 	"stream_error": {

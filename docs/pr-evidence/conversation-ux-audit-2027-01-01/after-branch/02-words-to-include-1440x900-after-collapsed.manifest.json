@@ -1,0 +1,31 @@
+{
+	"file": "02-words-to-include-1440x900-after-collapsed.png",
+	"viewport": {
+		"width": 1440,
+		"height": 900
+	},
+	"clip": {
+		"x": 317.5,
+		"y": 724,
+		"width": 1044,
+		"height": 136
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "AFTER collapsed: one slim header line — suggestions hidden — block height 32px",
+			"x": 14,
+			"y": 78,
+			"width": 1016,
+			"height": 40
+		}
+	],
+	"meta": {
+		"label": "after-branch",
+		"issue": "words-layout",
+		"viewport": "1440x900",
+		"mode": "after-collapsed",
+		"blockHeightPx": "32",
+		"mock": "yes"
+	}
+}

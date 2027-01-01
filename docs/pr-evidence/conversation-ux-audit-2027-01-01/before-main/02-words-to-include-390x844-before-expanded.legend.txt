@@ -1,0 +1,1 @@
+1 BEFORE: label + chips wrap to multiple rows — wastes vertical chat space — block height 80px

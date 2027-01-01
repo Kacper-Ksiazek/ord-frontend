@@ -1,0 +1,45 @@
+{
+	"file": "01-summary-filter-after-tab-switch-1440x900.png",
+	"viewport": {
+		"width": 1440,
+		"height": 900
+	},
+	"clip": {
+		"x": 799,
+		"y": 0,
+		"width": 643,
+		"height": 278
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "Review tab label with total count",
+			"x": 104,
+			"y": 20,
+			"width": 74,
+			"height": 50
+		},
+		{
+			"id": 2,
+			"label": "Leftover AI-reply message filter",
+			"x": 18,
+			"y": 94,
+			"width": 607,
+			"height": 72
+		},
+		{
+			"id": 3,
+			"label": "Empty review list / zero sub-counts",
+			"x": 22,
+			"y": 158,
+			"width": 599,
+			"height": 44
+		}
+	],
+	"meta": {
+		"label": "before-main",
+		"issue": "summary-filter",
+		"viewport": "1440x900",
+		"mock": "yes"
+	}
+}

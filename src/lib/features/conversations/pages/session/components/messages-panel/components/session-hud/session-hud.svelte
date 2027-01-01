@@ -4,6 +4,7 @@
 	import { Pill } from '$lib/components/data-display';
 	import { getConversationContext } from '$conversations/pages/session/contexts/conversation-context.svelte';
 	import {
+		clearSummaryMessageFilter,
 		getSidepanelContext,
 		openSummary
 	} from '$conversations/pages/session/contexts/sidepanel-context.svelte';
@@ -29,7 +30,7 @@
 	function toggleSummary() {
 		if (sidepanelContext.isOpened) {
 			sidepanelContext.isOpened = false;
-			sidepanelContext.filterMessageOrder = null;
+			clearSummaryMessageFilter(sidepanelContext);
 		} else {
 			openSummary(sidepanelContext, 'practice');
 		}

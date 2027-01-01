@@ -6,7 +6,10 @@
 	import { IconButton } from '$lib/components/buttons/icon-button';
 	import { Tabs, getTabId, getTabPanelId } from '$lib/components/navigation/tabs';
 	import type { Tab } from '$lib/components/navigation/tabs';
-	import type { SummaryTab } from '../../../../contexts/sidepanel-context.svelte';
+	import {
+		clearSummaryMessageFilter,
+		type SummaryTab
+	} from '../../../../contexts/sidepanel-context.svelte';
 	import { LearningTipsTab, PracticeTab, UserMessageReviewsTab } from './tabs';
 	import MessageFilterBanner from '../../components/message-filter-banner/message-filter-banner.svelte';
 	import { X } from 'lucide-svelte';
@@ -86,7 +89,7 @@
 			ariaLabel={m['features.conversation.session.summary.close']()}
 			onClick={() => {
 				sidepanelContext.isOpened = false;
-				sidepanelContext.filterMessageOrder = null;
+				clearSummaryMessageFilter(sidepanelContext);
 			}}
 		/>
 	</div>

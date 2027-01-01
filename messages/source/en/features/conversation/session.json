@@ -18,7 +18,9 @@
 		},
 		"words": {
 			"title": "Words to include",
-			"included": "included"
+			"included": "included",
+			"collapse": "Collapse suggestions",
+			"expand": "Show suggestions"
 		}
 	},
 	"stream_error": {

@@ -2,6 +2,8 @@
 	import type { ConversationUserMessageAnalysisDTO } from '$conversations/types';
 	import type { MessageAnalysisCriteria } from '$conversations/types';
 	import {
+		clearSummaryMessageFilter,
+		getActiveSummaryMessageFilter,
 		getSidepanelContext,
 		openSummaryForMessage
 	} from '$conversations/pages/session/contexts/sidepanel-context.svelte';
@@ -32,7 +34,7 @@
 	const isSelected = $derived(
 		sidepanelContext.isOpened &&
 			sidepanelContext.summaryTab === 'analysis' &&
-			sidepanelContext.filterMessageOrder === messageIndex
+			getActiveSummaryMessageFilter(sidepanelContext) === messageIndex
 	);
 
 	const findings = $derived(
@@ -64,11 +66,11 @@
 	onPreviewContentClick={(e) => {
 		const isSameMessageFilter =
 			sidepanelContext.summaryTab === 'analysis' &&
-			sidepanelContext.filterMessageOrder === messageIndex;
+			getActiveSummaryMessageFilter(sidepanelContext) === messageIndex;
 
 		if (sidepanelContext.isOpened && isSameMessageFilter) {
 			sidepanelContext.isOpened = false;
-			sidepanelContext.filterMessageOrder = null;
+			clearSummaryMessageFilter(sidepanelContext);
 		} else {
 			openSummaryForMessage(sidepanelContext, 'analysis', messageIndex);
 		}

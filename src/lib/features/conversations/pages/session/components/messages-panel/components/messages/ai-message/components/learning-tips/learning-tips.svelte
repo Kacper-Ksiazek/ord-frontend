@@ -12,6 +12,8 @@
 	import AiMessageLearningTipIcon from '$conversations/pages/session/components/shared/ai-message-learning-tips/ai-message-learning-tip-icon.svelte';
 	import TextWithThreeDotsAnimation from '$lib/components/utils/text-with-three-dots-animation.svelte';
 	import {
+		clearSummaryMessageFilter,
+		getActiveSummaryMessageFilter,
 		getSidepanelContext,
 		openSummaryForMessage
 	} from '$conversations/pages/session/contexts/sidepanel-context.svelte';
@@ -32,7 +34,7 @@
 	const isSelected = $derived(
 		sidepanelContext.isOpened &&
 			sidepanelContext.summaryTab === 'learning-tips' &&
-			sidepanelContext.filterMessageOrder === messageIndex
+			getActiveSummaryMessageFilter(sidepanelContext) === messageIndex
 	);
 
 	const grammarTipsCount = $derived(size(learningTips?.grammarTips));
@@ -72,11 +74,11 @@
 	onPreviewContentClick={(e) => {
 		const isSameMessageFilter =
 			sidepanelContext.summaryTab === 'learning-tips' &&
-			sidepanelContext.filterMessageOrder === messageIndex;
+			getActiveSummaryMessageFilter(sidepanelContext) === messageIndex;
 
 		if (sidepanelContext.isOpened && isSameMessageFilter) {
 			sidepanelContext.isOpened = false;
-			sidepanelContext.filterMessageOrder = null;
+			clearSummaryMessageFilter(sidepanelContext);
 		} else {
 			openSummaryForMessage(sidepanelContext, 'learning-tips', messageIndex);
 		}
