@@ -152,11 +152,36 @@ const MOCK_CONVERSATION = {
 	]
 };
 
-const BADGE_MARGIN = 12;
-const BADGE_OFFSET = 28;
+const BADGE_MARGIN = 16;
+/** Badges sit above-left of the clip so they do not cover chip text. */
+const BADGE_OFFSET = 36;
 const BADGE_SIZE = 24;
-const BADGE_PADDING = 4;
+const BADGE_PADDING = 6;
 const BADGE_HEADROOM = BADGE_OFFSET + BADGE_SIZE + BADGE_PADDING;
+
+const WORDS_VIEWPORTS = [
+	{ width: 390, height: 844, tag: '390x844' },
+	{ width: 680, height: 900, tag: '680x900' },
+	{ width: 1440, height: 900, tag: '1440x900' }
+] as const;
+
+const WORDS_LEGEND_BEFORE: Record<string, string> = {
+	'390x844': 'BEFORE: label + chips wrap to multiple rows — wastes vertical chat space',
+	'680x900': 'BEFORE: single wrapped row at this width (baseline height)',
+	'1440x900': 'BEFORE: single inline row — desktop baseline height'
+};
+
+const WORDS_LEGEND_AFTER_EXPANDED: Record<string, string> = {
+	'390x844': 'AFTER expanded: one row — label, horizontal chip scroll, edge fade, collapse control',
+	'680x900': 'AFTER expanded: one row; height must stay ≤ BEFORE at this width',
+	'1440x900': 'AFTER expanded: one row; height must stay ≤ BEFORE desktop'
+};
+
+const WORDS_LEGEND_AFTER_COLLAPSED: Record<string, string> = {
+	'390x844': 'AFTER collapsed: one slim header line — suggestions hidden',
+	'680x900': 'AFTER collapsed: one slim header line — suggestions hidden',
+	'1440x900': 'AFTER collapsed: one slim header line — suggestions hidden'
+};
 
 type ShotManifest = {
 	file: string;
@@ -166,12 +191,22 @@ type ShotManifest = {
 	meta: Record<string, string>;
 };
 
+type FramePad = number | { top: number; right: number; bottom: number; left: number };
+
 type FrameSpec = {
 	id: number;
 	label: string;
 	locator: Locator;
-	pad?: number;
+	pad?: FramePad;
 };
+
+function expandPad(pad: FramePad = 6) {
+	if (typeof pad === 'number') {
+		return { top: pad, right: pad, bottom: pad, left: pad };
+	}
+
+	return pad;
+}
 
 async function installApiMocks(page: Page) {
 	await page.route('**/api/v1/**', async (route) => {
@@ -242,11 +277,11 @@ async function collectFrames(
 	for (const spec of specs) {
 		const box = await spec.locator.boundingBox();
 		if (!box) continue;
-		const pad = spec.pad ?? 6;
-		let x = box.x - pad;
-		let y = box.y - pad;
-		const width = box.width + pad * 2;
-		const height = box.height + pad * 2;
+		const pad = expandPad(spec.pad);
+		let x = box.x - pad.left;
+		let y = box.y - pad.top;
+		const width = box.width + pad.left + pad.right;
+		const height = box.height + pad.top + pad.bottom;
 		if (clip) {
 			x -= clip.x;
 			y -= clip.y;
@@ -352,48 +387,109 @@ async function captureSummaryFilterBug(page: Page, outDir: string) {
 	});
 }
 
-async function captureWordsLayout(page: Page, outDir: string, width: number, height: number) {
-	await page.setViewportSize({ width, height });
-	await openMockSession(page);
+async function measureWordsBlockHeight(page: Page): Promise<number> {
+	return page.getByTestId('words-to-include').evaluate((el) => {
+		const { height } = el.getBoundingClientRect();
+		return Math.round(height * 100) / 100;
+	});
+}
 
+async function captureWordsShot(
+	page: Page,
+	outDir: string,
+	viewportTag: string,
+	mode: 'before-expanded' | 'after-expanded' | 'after-collapsed',
+	legendBase: string
+) {
 	const wordsRow = page.getByTestId('words-to-include');
 	await wordsRow.scrollIntoViewIfNeeded();
 	await wordsRow.waitFor({ state: 'visible', timeout: 60_000 });
 
+	if (mode === 'after-collapsed') {
+		const toggle = page.getByTestId('words-to-include-toggle');
+		if ((await wordsRow.getAttribute('data-collapsed')) !== 'true') {
+			await toggle.click();
+			await page.waitForFunction(
+				() =>
+					document.querySelector('[data-testid="words-to-include"]')?.getAttribute('data-collapsed') ===
+					'true',
+				undefined,
+				{ timeout: 10_000 }
+			);
+		}
+	} else if ((await wordsRow.getAttribute('data-collapsed')) === 'true') {
+		await page.getByTestId('words-to-include-toggle').click();
+		await page.waitForFunction(
+			() =>
+				document.querySelector('[data-testid="words-to-include"]')?.getAttribute('data-collapsed') ===
+				'false',
+			undefined,
+			{ timeout: 10_000 }
+		);
+	}
+
+	await page.waitForTimeout(120);
+
+	const blockHeightPx = await measureWordsBlockHeight(page);
+	const frameLabel = `${legendBase} — block height ${blockHeightPx}px`;
+
 	const specs: FrameSpec[] = [
-		{ id: 1, label: 'Words to include row height + layout', locator: wordsRow, pad: 8 }
+		{
+			id: 1,
+			label: frameLabel,
+			locator: wordsRow,
+			pad: { top: 4, right: 8, bottom: 4, left: 8 }
+		}
 	];
 
-	const chips = wordsRow.getByTestId('word-to-include');
-	const chipCount = await chips.count();
-	if (chipCount >= 2) {
-		specs.push({
-			id: 2,
-			label: 'First suggestion chip',
-			locator: chips.nth(0),
-			pad: 4
-		});
-		specs.push({
-			id: 3,
-			label: 'Last suggestion chip (scroll row)',
-			locator: chips.nth(Math.min(2, chipCount - 1)),
-			pad: 4
-		});
-	}
+	const box = await wordsRow.boundingBox();
+	if (!box) throw new Error('words-to-include missing layout box');
 
-	const boxes: Array<{ x: number; y: number; width: number; height: number }> = [];
-	for (const spec of specs) {
-		const box = await spec.locator.boundingBox();
-		if (box) boxes.push(box);
-	}
-	const clip = await boxClip(boxes, BADGE_MARGIN);
-	const tag = `${width}x${height}`;
-	await shot(page, outDir, `02-words-to-include-${tag}`, clip, specs, {
+	const clip = await boxClip([box], BADGE_MARGIN);
+	const fileBase = `02-words-to-include-${viewportTag}-${mode}`;
+	await shot(page, outDir, fileBase, clip, specs, {
 		label,
 		issue: 'words-layout',
-		viewport: tag,
+		viewport: viewportTag,
+		mode,
+		blockHeightPx: String(blockHeightPx),
 		mock: 'yes'
 	});
+
+	return blockHeightPx;
+}
+
+async function captureWordsLayout(
+	page: Page,
+	outDir: string,
+	width: number,
+	height: number,
+	isBeforeMain: boolean
+) {
+	await page.setViewportSize({ width, height });
+	await openMockSession(page);
+
+	const tag = `${width}x${height}`;
+
+	if (isBeforeMain) {
+		await captureWordsShot(page, outDir, tag, 'before-expanded', WORDS_LEGEND_BEFORE[tag] ?? tag);
+		return;
+	}
+
+	await captureWordsShot(
+		page,
+		outDir,
+		tag,
+		'after-expanded',
+		WORDS_LEGEND_AFTER_EXPANDED[tag] ?? tag
+	);
+	await captureWordsShot(
+		page,
+		outDir,
+		tag,
+		'after-collapsed',
+		WORDS_LEGEND_AFTER_COLLAPSED[tag] ?? tag
+	);
 }
 
 async function main() {
@@ -401,12 +497,22 @@ async function main() {
 
 	const browser = await chromium.launch();
 
-	for (const job of [
-		(page: Page) => captureSummaryFilterBug(page, outRoot),
-		(page: Page) => captureWordsLayout(page, outRoot, 390, 844),
-		(page: Page) => captureWordsLayout(page, outRoot, 680, 900),
-		(page: Page) => captureWordsLayout(page, outRoot, 1440, 900)
-	]) {
+	const isBeforeMain = label === 'before-main';
+	const captureWordsOnly = process.env.WORDS_EVIDENCE_ONLY === '1';
+
+	const jobs: Array<(page: Page) => Promise<void>> = [];
+
+	if (!captureWordsOnly) {
+		jobs.push((page) => captureSummaryFilterBug(page, outRoot));
+	}
+
+	for (const viewport of WORDS_VIEWPORTS) {
+		jobs.push((page) =>
+			captureWordsLayout(page, outRoot, viewport.width, viewport.height, isBeforeMain)
+		);
+	}
+
+	for (const job of jobs) {
 		const context = await browser.newContext({
 			colorScheme: 'light',
 			reducedMotion: 'reduce',

@@ -24,6 +24,10 @@
 	function assertChipsFullyVisible(container: HTMLElement) {
 		assertChipLabelsNotTruncated(container);
 
+		const row = container.querySelector<HTMLElement>('[data-testid="words-to-include"]');
+		expect(row).not.toBeNull();
+		if (!row) return;
+
 		const containerRect = container.getBoundingClientRect();
 
 		for (const chip of container.querySelectorAll<HTMLElement>('[data-testid="word-to-include"]')) {
@@ -33,22 +37,23 @@
 			expect(rect.top).toBeGreaterThanOrEqual(containerRect.top - 0.5);
 			expect(rect.bottom).toBeLessThanOrEqual(containerRect.bottom + 0.5);
 		}
+
+		expect(row.getBoundingClientRect().height).toBeLessThanOrEqual(44);
 	}
 
 	function assertCompactHorizontalRow(container: HTMLElement) {
 		assertChipLabelsNotTruncated(container);
 
 		const row = container.querySelector<HTMLElement>('[data-testid="words-to-include"]');
-		expect(row).toBeTruthy();
+		expect(row).not.toBeNull();
+		if (!row) return;
+
+		expect(row.getAttribute('data-collapsed')).toBe('false');
+		expect(row.getBoundingClientRect().height).toBeLessThanOrEqual(44);
 
 		const chips = [...container.querySelectorAll<HTMLElement>('[data-testid="word-to-include"]')];
 		const tops = chips.map((chip) => chip.getBoundingClientRect().top);
 		expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(2);
-
-		const rowElement = container.querySelector<HTMLElement>('[data-testid="words-to-include"]');
-		expect(rowElement).not.toBeNull();
-		if (!rowElement) return;
-		expect(rowElement.getBoundingClientRect().height).toBeLessThanOrEqual(80);
 
 		const containerRect = container.getBoundingClientRect();
 		const first = chips[0].getBoundingClientRect();
@@ -61,6 +66,9 @@
 		expect(scrollStrip).not.toBeNull();
 		if (!scrollStrip) return;
 		expect(scrollStrip.scrollWidth).toBeGreaterThan(scrollStrip.clientWidth);
+
+		const fade = container.querySelector<HTMLElement>('[data-testid="words-to-include-scroll-fade"]');
+		expect(fade).toBeTruthy();
 	}
 </script>
 

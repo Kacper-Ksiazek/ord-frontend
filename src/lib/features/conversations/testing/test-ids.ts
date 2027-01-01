@@ -68,6 +68,7 @@ export const E2E_TEST_IDS = {
 		wordsToInclude: 'words-to-include',
 		wordsToIncludeToggle: 'words-to-include-toggle',
 		wordsToIncludeScroll: 'words-to-include-scroll',
+		wordsToIncludeScrollFade: 'words-to-include-scroll-fade',
 		wordToInclude: 'word-to-include',
 		practiceStart: 'practice-start',
 		practiceStartButton: 'practice-start-button',
