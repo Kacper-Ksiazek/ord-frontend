@@ -1,4 +1,4 @@
-import { createQuery } from '@tanstack/svelte-query';
+import { createQuery, keepPreviousData } from '@tanstack/svelte-query';
 import type { ConversationSummaryDTO } from '$conversations/types';
 import type { GetConversationsFilters } from '$conversations/types';
 import { httpGetConversations } from '../api/http-get-conversations';
@@ -10,7 +10,8 @@ export function createConversationsQuery(getFilters: () => GetConversationsFilte
 
 		return {
 			queryKey: conversationKeys.list(filters),
-			queryFn: () => httpGetConversations(filters)
+			queryFn: () => httpGetConversations(filters),
+			placeholderData: keepPreviousData
 		};
 	});
 }

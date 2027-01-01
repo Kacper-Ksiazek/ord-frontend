@@ -1,0 +1,1 @@
+1 Main content should align to the viewport after desktop→mobile resize (no horizontal drift)

@@ -15,6 +15,23 @@ export function createUpdateSelectedLearningLanguageMutation() {
 	return createMutation(() => ({
 		mutationFn: (body: UpdateSelectedLearningLanguageBody) =>
 			httpPutUpdateSelectedLearningLanguage(body),
+		onMutate: (body) => {
+			const previousUser = authStore.user;
+
+			if (previousUser) {
+				authStore.setUser({
+					...previousUser,
+					selectedLearningLanguage: body.selectedLearningLanguage
+				});
+			}
+
+			return { previousUser };
+		},
+		onError: (_error, _body, context) => {
+			if (context?.previousUser) {
+				authStore.setUser(context.previousUser);
+			}
+		},
 		onSuccess: (me) => {
 			const current = authStore.user;
 			const previousLanguage = current?.selectedLearningLanguage;

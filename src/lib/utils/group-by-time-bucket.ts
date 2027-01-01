@@ -1,32 +1,24 @@
-import { getRoundedRelativeUnit } from '$lib/utils/format-relative-or-medium-date';
-
 /** Domain-agnostic recency bucketing; labels stay in the features. */
-export type TimeBucket = 'today' | 'yesterday' | 'this_week' | 'last_week' | 'earlier';
+export type TimeBucket = 'today' | 'yesterday' | 'last_7_days' | 'earlier';
 
 export type TimeBucketGroup<T> = {
 	bucket: TimeBucket;
 	items: T[];
 };
 
-const BUCKET_ORDER: TimeBucket[] = ['today', 'yesterday', 'this_week', 'last_week', 'earlier'];
+const BUCKET_ORDER: TimeBucket[] = ['today', 'yesterday', 'last_7_days', 'earlier'];
 
 function startOfDay(date: Date): Date {
 	return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
-function startOfWeekMonday(date: Date): Date {
-	const dayStart = startOfDay(date);
-	const day = dayStart.getDay();
-	const daysFromMonday = (day + 6) % 7;
-	dayStart.setDate(dayStart.getDate() - daysFromMonday);
-
-	return dayStart;
 }
 
 export function getTimeBucket(createdAt: Date, now: Date = new Date()): TimeBucket {
 	const today = startOfDay(now);
 	const yesterday = new Date(today);
 	yesterday.setDate(yesterday.getDate() - 1);
+	const lastSevenDaysStart = new Date(today);
+	lastSevenDaysStart.setDate(lastSevenDaysStart.getDate() - 6);
+
 	const itemDay = startOfDay(createdAt);
 
 	if (itemDay.getTime() === today.getTime()) {
@@ -37,20 +29,8 @@ export function getTimeBucket(createdAt: Date, now: Date = new Date()): TimeBuck
 		return 'yesterday';
 	}
 
-	const thisWeekStart = startOfWeekMonday(now);
-	if (createdAt >= thisWeekStart) {
-		return 'this_week';
-	}
-
-	const lastWeekStart = new Date(thisWeekStart);
-	lastWeekStart.setDate(lastWeekStart.getDate() - 7);
-	if (createdAt >= lastWeekStart) {
-		return 'last_week';
-	}
-
-	const { unit, value } = getRoundedRelativeUnit(createdAt, now);
-	if (unit === 'week' && value === -1) {
-		return 'last_week';
+	if (itemDay.getTime() >= lastSevenDaysStart.getTime()) {
+		return 'last_7_days';
 	}
 
 	return 'earlier';

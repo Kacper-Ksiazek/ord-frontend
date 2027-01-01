@@ -59,10 +59,10 @@
 				}}
 			/>
 		</div>
+	{:else if overviewQuery.isPending && !overview}
+		<Skeleton class="h-32 w-full rounded-card" />
 	{:else if overview}
 		<ProgressOverview {overview} />
-	{:else}
-		<Skeleton class="h-32 w-full rounded-card" />
 	{/if}
 
 	{#if afterOverview}

@@ -1,0 +1,2 @@
+1 Welcome / quick actions area while data is still loading (mocked API delay)
+2 Progress skeleton or placeholder while overview loads

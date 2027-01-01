@@ -30,8 +30,7 @@
 	"buckets": {
 		"today": "Heute",
 		"yesterday": "Gestern",
-		"this_week": "Diese Woche",
-		"last_week": "Letzte Woche",
+		"last_7_days": "Letzte 7 Tage",
 		"earlier": "Früher"
 	},
 	"row": {

@@ -73,11 +73,7 @@ let languagePutDelayMs = 0;
 
 type Frame = { id: number; label: string; locator: string };
 
-async function writeManifest(
-	file: string,
-	page: Page,
-	frames: Frame[]
-) {
+async function writeManifest(file: string, page: Page, frames: Frame[]) {
 	const manifestFrames: Array<{
 		id: number;
 		label: string;
@@ -212,23 +208,30 @@ async function seedAuth(context: BrowserContext, englishDraft: boolean) {
 		({ user, draft }) => {
 			localStorage.setItem('ord_app_user', JSON.stringify(user));
 			if (draft) {
-				localStorage.setItem('capture_words_draft_learner-mock@ord.test_ENGLISH', JSON.stringify([
-					{
-						isDescriptionEnabled: false,
-						word: 'mockdraft',
-						translation: '',
-						type: null,
-						definition: '',
-						isAiGenerated: false
-					}
-				]));
+				localStorage.setItem(
+					'capture_words_draft_learner-mock@ord.test_ENGLISH',
+					JSON.stringify([
+						{
+							isDescriptionEnabled: false,
+							word: 'mockdraft',
+							translation: '',
+							type: null,
+							definition: '',
+							isAiGenerated: false
+						}
+					])
+				);
 			}
 		},
 		{ user: MOCK_USER, draft: englishDraft }
 	);
 }
 
-async function captureHomeLoading(page: Page, viewport: { width: number; height: number }, tag: string) {
+async function captureHomeLoading(
+	page: Page,
+	viewport: { width: number; height: number },
+	tag: string
+) {
 	slowResponses = true;
 	await page.setViewportSize(viewport);
 	await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
@@ -319,7 +322,8 @@ async function captureResize(page: Page) {
 	await shot(page, 'mobile-after-resize-390x844', [
 		{
 			id: 1,
-			label: 'Main content should align to the viewport after desktop→mobile resize (no horizontal drift)',
+			label:
+				'Main content should align to the viewport after desktop→mobile resize (no horizontal drift)',
 			locator: '[data-testid="landing-v2-page"]'
 		}
 	]);

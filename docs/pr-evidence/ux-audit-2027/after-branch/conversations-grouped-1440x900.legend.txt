@@ -1,0 +1,2 @@
+1 Shared time-bucket section heading (Last 7 days / Earlier)
+2 Conversation row grouped under activity date (mocked)
