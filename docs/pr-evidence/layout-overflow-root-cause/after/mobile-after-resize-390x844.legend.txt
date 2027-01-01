@@ -1,1 +1,1 @@
-1. Same resize steps: app shell fits 390px viewport (document scrollWidth 390px) — mocked data
+1. main + #141 layout fixes: same journey passes; E2E also asserts no elements paint past viewport — mocked data

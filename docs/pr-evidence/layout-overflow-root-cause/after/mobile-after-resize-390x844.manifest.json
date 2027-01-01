@@ -3,15 +3,15 @@
 	"frames": [
 		{
 			"id": 1,
-			"label": "App shell (.app-bg-col) constrained to viewport width after root-cause fixes",
-			"x": 0,
-			"y": 0,
-			"width": 390,
-			"height": 844
+			"label": "Current shell (.app-bg-col w-full) + stricter painted-bounds E2E",
+			"x": 16,
+			"y": 80,
+			"width": 358,
+			"height": 740
 		}
 	],
 	"legend": [
-		"1. Same resize steps: app shell fits 390px viewport (scrollWidth 390px) — mocked data"
+		"1. main + #141 layout fixes: same journey passes; E2E also asserts no elements paint past viewport — mocked data"
 	],
 	"overlay": [
 		"document.scrollWidth=390",

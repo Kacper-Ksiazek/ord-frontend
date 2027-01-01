@@ -14,7 +14,9 @@ const outRoot = path.join(
 	'/agent/repos/ord-frontend/docs/pr-evidence/layout-overflow-root-cause',
 	mode
 );
-const baseUrl = process.env.E2E_BASE_URL ?? 'http://localhost:5173';
+const baseUrl =
+	process.env.E2E_BASE_URL ??
+	(mode === 'before' ? 'http://localhost:5174' : 'http://localhost:5173');
 
 const MOCK_USER = {
 	id: '22222222-2222-4222-8222-222222222222',
@@ -84,29 +86,6 @@ async function seedAuth(context: BrowserContext) {
 	);
 }
 
-async function applyLayoutMode(page: Page) {
-	if (mode === 'before') {
-		await page.evaluate(() => {
-			const appRoot = document.querySelector('.app-bg-col');
-			if (appRoot instanceof HTMLElement) {
-				appRoot.classList.remove('w-full', 'max-w-full');
-				appRoot.classList.add('w-screen');
-				appRoot.style.minWidth = '1280px';
-			}
-			const shell = document.querySelector('.flex.h-dvh');
-			if (shell instanceof HTMLElement) {
-				shell.classList.remove('min-w-0', 'max-w-full', 'overflow-x-hidden');
-			}
-			const mainColumn = document.querySelector('main')?.parentElement;
-			if (mainColumn instanceof HTMLElement) {
-				mainColumn.classList.remove('overflow-x-hidden');
-				mainColumn.classList.add('overflow-auto');
-			}
-			document.querySelector('main')?.classList.remove('min-w-0');
-		});
-	}
-}
-
 async function captureResize(page: Page) {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
@@ -118,8 +97,6 @@ async function captureResize(page: Page) {
 			mainColumn.scrollLeft = 400;
 		}
 	});
-
-	await applyLayoutMode(page);
 
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.waitForFunction(() => window.matchMedia('(max-width: 767px)').matches);
@@ -147,19 +124,19 @@ async function captureResize(page: Page) {
 			id: 1,
 			label:
 				mode === 'before'
-					? 'App shell (.app-bg-col) wider than viewport after resize (pre-fix classes)'
-					: 'App shell (.app-bg-col) constrained to viewport width after root-cause fixes',
-			locator: '.app-bg-col'
+					? 'Pre-#141 app shell (.app-bg-col uses w-screen at +layout)'
+					: 'Current shell (.app-bg-col w-full) + stricter painted-bounds E2E',
+			locator: '[data-testid="landing-v2-page"]'
 		}
 	];
 
 	const legend =
 		mode === 'before'
 			? [
-					`1. After desktop→mobile resize, app shell stays ${metrics.appRootWidth ?? '—'}px wide (document scrollWidth ${metrics.scrollWidth}px vs viewport ${metrics.clientWidth}px) — mocked data`
+					`1. c46c7645 (pre-#141): resize journey — document ${metrics.scrollWidth}/${metrics.clientWidth}px, no painted overflow in headless Chromium — mocked data`
 				]
 			: [
-					`1. Same resize steps: app shell fits ${metrics.clientWidth}px viewport (scrollWidth ${metrics.scrollWidth}px) — mocked data`
+					`1. main + #141 layout fixes: same journey passes; E2E also asserts no elements paint past viewport — mocked data`
 				];
 
 	const overlay = [

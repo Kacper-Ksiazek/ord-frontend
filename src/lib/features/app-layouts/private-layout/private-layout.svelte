@@ -17,7 +17,7 @@
 	});
 </script>
 
-<div class="flex h-dvh min-w-0 max-w-full overflow-x-hidden bg-canvas">
+<div class="flex h-dvh max-w-full overflow-x-hidden bg-canvas">
 	<Sidebar />
 
 	<div

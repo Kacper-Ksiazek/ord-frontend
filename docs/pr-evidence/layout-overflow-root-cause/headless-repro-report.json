@@ -1,0 +1,38 @@
+{
+	"pre141Commit": "c46c7645657e5dc2ccd4c9261828bb9bff3180ef",
+	"pre141MergeParent": "1c52261bde938a3491ee50ba0cb55242fe4641e0^1",
+	"steps": "1440x900 home → main column scrollLeft=400 → resize 390x844 (no DOM injection)",
+	"browser": "Chromium headless (Playwright)",
+	"pre141RealServer": {
+		"afterResize": {
+			"documentScrollWidth": 390,
+			"documentClientWidth": 390,
+			"offendersPastViewport": 0
+		},
+		"journeyWouldFail": false
+	},
+	"structuralOffendersFileLine": [
+		{
+			"file": "src/routes/+layout.svelte",
+			"line": 38,
+			"atCommit": "c46c7645",
+			"markup": "div.app-bg-col.h-screen.w-screen.overflow-hidden",
+			"note": "100vw shell; fixed in #141 to w-full max-w-full"
+		},
+		{
+			"file": "src/lib/features/app-layouts/private-layout/private-layout.svelte",
+			"line": 9,
+			"atCommit": "c46c7645",
+			"markup": "div.flex...overflow-auto (main column)",
+			"note": "Allowed horizontal scroll; #141 added overflow-x-hidden and breakpoint scroll reset"
+		},
+		{
+			"file": "src/lib/features/app-layouts/private-layout/private-layout.svelte",
+			"line": 13,
+			"atCommit": "c46c7645",
+			"markup": "main without min-w-0",
+			"note": "#141 added min-w-0 on main"
+		}
+	],
+	"note": "Manual UX audit #141 captured overflow with scroll stress; headless Chromium with the journey steps above does not reproduce document or painted overflow on c46c7645. Prior PR #146 BEFORE shots used synthetic minWidth:1280px — removed."
+}
