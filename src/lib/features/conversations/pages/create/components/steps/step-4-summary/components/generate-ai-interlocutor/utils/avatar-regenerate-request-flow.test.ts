@@ -69,10 +69,7 @@ function simulateClientAuthoritativeFlow(requestCount: number) {
 	for (let i = 0; i < requestCount; i++) {
 		const poolExhaustedForRequest =
 			shownAvatarIdsInFlow.length >= CONVERSATION_INTERLOCUTOR_AVATAR_POOL_SIZE;
-		const excludeAvatarIds = buildExcludeAvatarIdsForRequest(
-			shownAvatarIdsInFlow,
-			currentAvatarId
-		);
+		const excludeAvatarIds = buildExcludeAvatarIdsForRequest(shownAvatarIdsInFlow, currentAvatarId);
 
 		requestBodies.push({
 			recentInterlocutors: [...recentInterlocutors],

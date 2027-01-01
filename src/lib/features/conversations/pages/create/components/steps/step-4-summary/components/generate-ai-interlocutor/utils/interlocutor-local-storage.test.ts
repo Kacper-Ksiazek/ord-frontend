@@ -30,9 +30,7 @@ describe('interlocutor localStorage', () => {
 	});
 
 	it('returns stored recent interlocutors with avatarId intact', () => {
-		vi.mocked(getStorageItem).mockReturnValue([
-			{ avatarId: 'AVATAR_GAMMA', name: 'Prior' }
-		]);
+		vi.mocked(getStorageItem).mockReturnValue([{ avatarId: 'AVATAR_GAMMA', name: 'Prior' }]);
 
 		expect(getRecentInterlocutorsFromLocalStorage()).toEqual([
 			{ avatarId: 'AVATAR_GAMMA', name: 'Prior' }

@@ -48,9 +48,7 @@ describe('recordAvatarShownInCreateFlow', () => {
 	});
 
 	it('resets accumulation after a pool-exhausted regenerate', () => {
-		expect(
-			recordAvatarShownInCreateFlow(POOL, 'AVATAR_ALPHA', true)
-		).toEqual(['AVATAR_ALPHA']);
+		expect(recordAvatarShownInCreateFlow(POOL, 'AVATAR_ALPHA', true)).toEqual(['AVATAR_ALPHA']);
 	});
 
 	it('does not duplicate ids when the api returns an already shown avatar', () => {

@@ -70,11 +70,7 @@
 			}
 
 			setShownAvatarIdsInCreateFlow(
-				recordAvatarShownInCreateFlow(
-					shownAvatarIdsInFlow,
-					result.avatarId,
-					poolExhaustedForRequest
-				)
+				recordAvatarShownInCreateFlow(shownAvatarIdsInFlow, result.avatarId, poolExhaustedForRequest)
 			);
 
 			saveNewInterlocutorToLocalStorage({
