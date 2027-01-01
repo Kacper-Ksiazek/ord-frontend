@@ -1,0 +1,23 @@
+{
+	"file": "mobile-after-resize-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "App shell (.app-bg-col) wider than viewport after resize (pre-fix classes)",
+			"x": 0,
+			"y": 0,
+			"width": 1280,
+			"height": 844
+		}
+	],
+	"legend": [
+		"1. After desktop→mobile resize, app shell stays 1280px wide (document scrollWidth 1280px vs viewport 390px) — mocked data"
+	],
+	"overlay": [
+		"document.scrollWidth=1280",
+		"document.clientWidth=390",
+		"document.scrollLeft=0",
+		".app-bg-col width=1280",
+		"overflow=true"
+	]
+}

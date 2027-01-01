@@ -1,0 +1,23 @@
+{
+	"file": "mobile-after-resize-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "App shell (.app-bg-col) constrained to viewport width after root-cause fixes",
+			"x": 0,
+			"y": 0,
+			"width": 390,
+			"height": 844
+		}
+	],
+	"legend": [
+		"1. Same resize steps: app shell fits 390px viewport (scrollWidth 390px) — mocked data"
+	],
+	"overlay": [
+		"document.scrollWidth=390",
+		"document.clientWidth=390",
+		"document.scrollLeft=0",
+		".app-bg-col width=390",
+		"overflow=false"
+	]
+}

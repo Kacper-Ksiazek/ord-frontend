@@ -1,0 +1,1 @@
+1. Same resize steps: app shell fits 390px viewport (document scrollWidth 390px) — mocked data
