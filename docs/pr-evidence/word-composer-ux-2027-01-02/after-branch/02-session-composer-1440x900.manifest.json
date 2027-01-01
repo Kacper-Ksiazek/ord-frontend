@@ -1,0 +1,29 @@
+{
+	"file": "02-session-composer-1440x900.png",
+	"viewport": {
+		"width": 1440,
+		"height": 900
+	},
+	"clip": {
+		"x": 321.5,
+		"y": 712,
+		"width": 1036,
+		"height": 186
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "AFTER: composer has visible bottom spacing including safe-area padding on phones (gap to viewport bottom: 20px)",
+			"x": 12,
+			"y": 112,
+			"width": 1012,
+			"height": 62
+		}
+	],
+	"meta": {
+		"label": "after-branch",
+		"mock": "yes",
+		"viewport": "1440x900",
+		"composerBottomGapPx": "20"
+	}
+}
