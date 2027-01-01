@@ -101,7 +101,8 @@ describe('avatar regenerate request flow (mocked API evidence)', () => {
 		const { requestBodies, avatarSequence } = simulateMainBranchFlow(REQUEST_COUNT);
 
 		expect(requestBodies.every((body) => body.excludeAvatarIds === undefined)).toBe(true);
-		expect(requestBodies[7]?.recentInterlocutors?.[0]?.avatarId).toBe('AVATAR_DELTA');
+		expect(requestBodies[7]?.recentInterlocutors).toHaveLength(7);
+		expect(requestBodies[7]?.recentInterlocutors?.[0]?.avatarId).toBe('AVATAR_GAMMA');
 
 		expect(avatarSequence).toEqual([...MOCK_PRODUCTION_REPEAT_PATTERN]);
 		expect(new Set(avatarSequence).size).toBe(4);
