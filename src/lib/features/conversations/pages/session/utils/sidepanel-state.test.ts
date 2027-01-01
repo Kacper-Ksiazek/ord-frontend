@@ -12,7 +12,8 @@ describe('readSavedSidepanel', () => {
 		).toEqual({
 			isOpened: true,
 			summaryTab: 'analysis',
-			filterMessageOrder: 2
+			filterMessageOrder: 2,
+			filterMessageOrderForTab: 'analysis'
 		});
 	});
 
@@ -26,7 +27,8 @@ describe('readSavedSidepanel', () => {
 		).toEqual({
 			isOpened: true,
 			summaryTab: 'practice',
-			filterMessageOrder: null
+			filterMessageOrder: null,
+			filterMessageOrderForTab: null
 		});
 	});
 
@@ -34,7 +36,8 @@ describe('readSavedSidepanel', () => {
 		expect(readSavedSidepanel(null)).toEqual({
 			isOpened: false,
 			summaryTab: 'practice',
-			filterMessageOrder: null
+			filterMessageOrder: null,
+			filterMessageOrderForTab: null
 		});
 	});
 });

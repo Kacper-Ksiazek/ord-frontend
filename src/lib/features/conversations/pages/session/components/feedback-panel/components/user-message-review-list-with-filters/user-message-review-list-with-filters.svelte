@@ -13,7 +13,10 @@
 	} from '../../shared/analysis-list-with-filters-base/types/utility-types';
 	import { aggregateAnalysis, type AggregatedAnalysisItem } from './utils/aggregate-analysis';
 	import AnalysisListWithFiltersBase from '../../shared/analysis-list-with-filters-base/analysis-list-with-filters-base.svelte';
-	import { getSidepanelContext } from '$conversations/pages/session/contexts/sidepanel-context.svelte';
+	import {
+		getActiveSummaryMessageFilter,
+		getSidepanelContext
+	} from '$conversations/pages/session/contexts/sidepanel-context.svelte';
 	import { SEVERITY_LABELS, TOPIC_LABELS } from '../../shared/browse-labels';
 	import ReviewItem from './components/review-item.svelte';
 
@@ -39,8 +42,7 @@
 	let filters = $state({ ...defaultFilters });
 
 	const aggregatedAnalyses = $derived.by<FilterableItem<Data, Category, Subcategory>[]>(() => {
-		const messageOrderFilter =
-			sidepanelContext.summaryTab === 'analysis' ? sidepanelContext.filterMessageOrder : null;
+		const messageOrderFilter = getActiveSummaryMessageFilter(sidepanelContext);
 
 		return aggregateAnalysis(Array.isArray(data) ? data : [data])
 			.filter((item) => messageOrderFilter == null || item.messageOrder === messageOrderFilter)

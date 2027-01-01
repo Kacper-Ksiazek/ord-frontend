@@ -14,7 +14,10 @@
 		FilterBase
 	} from '../../shared/analysis-list-with-filters-base/types/utility-types';
 	import AnalysisListWithFiltersBase from '../../shared/analysis-list-with-filters-base/analysis-list-with-filters-base.svelte';
-	import { getSidepanelContext } from '$conversations/pages/session/contexts/sidepanel-context.svelte';
+	import {
+		getActiveSummaryMessageFilter,
+		getSidepanelContext
+	} from '$conversations/pages/session/contexts/sidepanel-context.svelte';
 	import { PHRASE_TYPE_LABELS, REGISTER_LABELS } from '../../shared/browse-labels';
 	import TipItem from './components/tip-item.svelte';
 	import {
@@ -64,8 +67,7 @@
 	}
 
 	const aggregatedTips = $derived.by<FilterableItem<Data, Category, Subcategory>[]>(() => {
-		const messageOrderFilter =
-			sidepanelContext.summaryTab === 'learning-tips' ? sidepanelContext.filterMessageOrder : null;
+		const messageOrderFilter = getActiveSummaryMessageFilter(sidepanelContext);
 
 		return aggregateLearningTips(Array.isArray(data) ? data : [data])
 			.filter((tip) => messageOrderFilter == null || tip.messageOrder === messageOrderFilter)

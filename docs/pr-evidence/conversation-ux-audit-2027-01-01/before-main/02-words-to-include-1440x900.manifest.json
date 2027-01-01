@@ -1,0 +1,45 @@
+{
+	"file": "02-words-to-include-1440x900.png",
+	"viewport": {
+		"width": 1440,
+		"height": 900
+	},
+	"clip": {
+		"x": 323.5,
+		"y": 730,
+		"width": 1032,
+		"height": 124
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "Words to include row height + layout",
+			"x": 8,
+			"y": 60,
+			"width": 1016,
+			"height": 56
+		},
+		{
+			"id": 2,
+			"label": "First suggestion chip",
+			"x": 127,
+			"y": 68,
+			"width": 131,
+			"height": 40
+		},
+		{
+			"id": 3,
+			"label": "Last suggestion chip (scroll row)",
+			"x": 423,
+			"y": 68,
+			"width": 120,
+			"height": 40
+		}
+	],
+	"meta": {
+		"label": "before-main",
+		"issue": "words-layout",
+		"viewport": "1440x900",
+		"mock": "yes"
+	}
+}

@@ -18,7 +18,9 @@
 		},
 		"words": {
 			"title": "Słowa do użycia",
-			"included": "użyte"
+			"included": "użyte",
+			"collapse": "Zwiń podpowiedzi",
+			"expand": "Pokaż podpowiedzi"
 		}
 	},
 	"stream_error": {

@@ -4,6 +4,7 @@
 	import { X } from 'lucide-svelte';
 	import {
 		clearSummaryMessageFilter,
+		getActiveSummaryMessageFilter,
 		getSidepanelContext
 	} from '$conversations/pages/session/contexts/sidepanel-context.svelte';
 	import { getMessagesContext } from '$conversations/pages/session/contexts/messages-context.svelte';
@@ -11,7 +12,7 @@
 	const sidepanelContext = getSidepanelContext();
 	const messagesContext = getMessagesContext();
 
-	const filterIndex = $derived(sidepanelContext.filterMessageOrder);
+	const filterIndex = $derived(getActiveSummaryMessageFilter(sidepanelContext));
 
 	const filteredPreview = $derived.by(() => {
 		if (filterIndex == null) {
