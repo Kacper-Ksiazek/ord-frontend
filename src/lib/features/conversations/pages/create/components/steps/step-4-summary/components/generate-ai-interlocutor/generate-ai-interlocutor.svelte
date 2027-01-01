@@ -2,7 +2,9 @@
 	import { createGenerateAiInterlocutorMutation } from '$conversations/api-client';
 	import {
 		getCreateConversationPayload,
-		setCreateConversationPayload
+		getShownAvatarIdsInCreateFlow,
+		setCreateConversationPayload,
+		setShownAvatarIdsInCreateFlow
 	} from '$conversations/pages/create/stores';
 	import AIInterlocutorAvatar from '$conversations/shared/components/ai-interlocutor-avatar.svelte';
 	import type { ConversationAIInterlocutorAvatarId } from '$conversations/types';
@@ -11,7 +13,10 @@
 	import { IconButton } from '$lib/components/buttons/icon-button';
 	import { Panel } from '$lib/components/layout';
 	import {
+		CONVERSATION_INTERLOCUTOR_AVATAR_POOL_SIZE,
+		buildExcludeAvatarIdsForRequest,
 		getRecentInterlocutorsFromLocalStorage,
+		recordAvatarShownInCreateFlow,
 		saveNewInterlocutorToLocalStorage
 	} from './utils';
 	import { RefreshCw } from 'lucide-svelte';
@@ -41,12 +46,21 @@
 		isGenerating = true;
 
 		try {
+			const shownAvatarIdsInFlow = getShownAvatarIdsInCreateFlow();
+			const poolExhaustedForRequest =
+				shownAvatarIdsInFlow.length >= CONVERSATION_INTERLOCUTOR_AVATAR_POOL_SIZE;
+			const excludeAvatarIds = buildExcludeAvatarIdsForRequest(
+				shownAvatarIdsInFlow,
+				payload.aiInterlocutorAvatarId
+			);
+
 			const result = await handleGenerateInterlocutor({
 				topic: payload.topic,
 				conversationType: payload.type,
 				language: payload.language,
 				additionalContext: undefined,
-				recentInterlocutors: getRecentInterlocutorsFromLocalStorage()
+				recentInterlocutors: getRecentInterlocutorsFromLocalStorage(),
+				...(excludeAvatarIds.length > 0 ? { excludeAvatarIds } : {})
 			});
 
 			if (!result.avatarId || !result.name) {
@@ -54,6 +68,10 @@
 
 				return;
 			}
+
+			setShownAvatarIdsInCreateFlow(
+				recordAvatarShownInCreateFlow(shownAvatarIdsInFlow, result.avatarId, poolExhaustedForRequest)
+			);
 
 			saveNewInterlocutorToLocalStorage({
 				avatarId: result.avatarId,
@@ -71,6 +89,13 @@
 			isGenerating = false;
 		}
 	}
+
+	// Restore flow memory when returning to step 4 with an existing interlocutor.
+	$effect(() => {
+		if (payload.aiInterlocutorAvatarId && getShownAvatarIdsInCreateFlow().length === 0) {
+			setShownAvatarIdsInCreateFlow([payload.aiInterlocutorAvatarId]);
+		}
+	});
 
 	// Auto-fetch on mount, but only if not already generated and requirements are met
 	$effect(() => {

@@ -1,0 +1,82 @@
+{
+	"label": "Mocked API evidence (labeled mock data — not production traffic)",
+	"scenario": "Create conversation step 4: initial suggest-ai-interlocutor + 7 regenerates",
+	"BEFORE_main": {
+		"description": "Client never sends excludeAvatarIds; mock server returns production-like repeat pattern (2026-01-01)",
+		"requestBodies": [
+			{ "step": "initial", "recentInterlocutors": [], "excludeAvatarIds": null },
+			{
+				"step": "regenerate-1",
+				"recentInterlocutors": [{ "avatarId": "AVATAR_ALPHA", "name": "Mock 1" }],
+				"excludeAvatarIds": null
+			},
+			{
+				"step": "regenerate-2",
+				"recentInterlocutors": [
+					{ "avatarId": "AVATAR_ALPHA", "name": "Mock 2" },
+					{ "avatarId": "AVATAR_ALPHA", "name": "Mock 1" }
+				],
+				"excludeAvatarIds": null
+			}
+		],
+		"avatarSequenceShown": [
+			"AVATAR_ALPHA",
+			"AVATAR_ALPHA",
+			"AVATAR_BETA",
+			"AVATAR_GAMMA",
+			"AVATAR_GAMMA",
+			"AVATAR_DELTA",
+			"AVATAR_GAMMA",
+			"AVATAR_DELTA"
+		],
+		"distinctAvatars": 4
+	},
+	"AFTER_branch": {
+		"description": "Client authoritative excludeAvatarIds; mock server honors exclusion (picks first available id)",
+		"requestBodies": [
+			{ "step": "initial", "recentInterlocutors": [], "excludeAvatarIds": [] },
+			{
+				"step": "regenerate-1",
+				"recentInterlocutors": [{ "avatarId": "AVATAR_ALPHA", "name": "Mock 1" }],
+				"excludeAvatarIds": ["AVATAR_ALPHA"]
+			},
+			{
+				"step": "regenerate-2",
+				"recentInterlocutors": [
+					{ "avatarId": "AVATAR_BETA", "name": "Mock 2" },
+					{ "avatarId": "AVATAR_ALPHA", "name": "Mock 1" }
+				],
+				"excludeAvatarIds": ["AVATAR_ALPHA", "AVATAR_BETA"]
+			},
+			{
+				"step": "regenerate-7",
+				"recentInterlocutors": "… seven prior mock entries …",
+				"excludeAvatarIds": [
+					"AVATAR_ALPHA",
+					"AVATAR_BETA",
+					"AVATAR_GAMMA",
+					"AVATAR_DELTA",
+					"AVATAR_EPSILON",
+					"AVATAR_ZETA",
+					"AVATAR_ETA"
+				]
+			}
+		],
+		"avatarSequenceShown": [
+			"AVATAR_ALPHA",
+			"AVATAR_BETA",
+			"AVATAR_GAMMA",
+			"AVATAR_DELTA",
+			"AVATAR_EPSILON",
+			"AVATAR_ZETA",
+			"AVATAR_ETA",
+			"AVATAR_THETA"
+		],
+		"distinctAvatars": 8,
+		"poolExhaustedRegenerate": {
+			"excludeAvatarIds": ["AVATAR_THETA"],
+			"nextAvatar": "AVATAR_ALPHA"
+		}
+	},
+	"automatedTest": "src/lib/features/conversations/pages/create/components/steps/step-4-summary/components/generate-ai-interlocutor/utils/avatar-regenerate-request-flow.test.ts"
+}

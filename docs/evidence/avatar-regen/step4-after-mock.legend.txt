@@ -1,0 +1,2 @@
+1 Distinct avatars — client sends excludeAvatarIds
+2 Each click adds shown ids to excludeAvatarIds
