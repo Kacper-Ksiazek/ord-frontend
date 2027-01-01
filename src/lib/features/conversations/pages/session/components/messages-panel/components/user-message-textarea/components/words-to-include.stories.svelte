@@ -45,9 +45,12 @@
 		const tops = chips.map((chip) => chip.getBoundingClientRect().top);
 		expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(2);
 
-		const containerRect = container.getBoundingClientRect();
-		expect(containerRect.height).toBeLessThanOrEqual(88);
+		const rowElement = container.querySelector<HTMLElement>('[data-testid="words-to-include"]');
+		expect(rowElement).not.toBeNull();
+		if (!rowElement) return;
+		expect(rowElement.getBoundingClientRect().height).toBeLessThanOrEqual(72);
 
+		const containerRect = container.getBoundingClientRect();
 		const first = chips[0].getBoundingClientRect();
 		expect(first.left).toBeGreaterThanOrEqual(containerRect.left - 0.5);
 		expect(first.right).toBeLessThanOrEqual(containerRect.right + 0.5);
@@ -55,8 +58,9 @@
 		const scrollStrip = container.querySelector<HTMLElement>(
 			'[data-testid="words-to-include-scroll"]'
 		);
-		expect(scrollStrip).toBeTruthy();
-		expect(scrollStrip!.scrollWidth).toBeGreaterThan(scrollStrip!.clientWidth);
+		expect(scrollStrip).not.toBeNull();
+		if (!scrollStrip) return;
+		expect(scrollStrip.scrollWidth).toBeGreaterThan(scrollStrip.clientWidth);
 	}
 </script>
 
