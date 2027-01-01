@@ -1,21 +1,21 @@
 {
-  "file": "mobile-language-switch-pending-390x844.png",
-  "frames": [
-    {
-      "id": 1,
-      "label": "Learning-language switcher shows pending state while PUT is in flight (mocked delay)",
-      "x": 12,
-      "y": 176,
-      "width": 263,
-      "height": 48
-    },
-    {
-      "id": 2,
-      "label": "Add words badge should follow per-language draft only",
-      "x": 12,
-      "y": 626,
-      "width": 263,
-      "height": 40
-    }
-  ]
+	"file": "mobile-language-switch-pending-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Learning-language switcher shows pending state while PUT is in flight (mocked delay)",
+			"x": 12,
+			"y": 176,
+			"width": 263,
+			"height": 48
+		},
+		{
+			"id": 2,
+			"label": "Add words badge should follow per-language draft only",
+			"x": 12,
+			"y": 626,
+			"width": 263,
+			"height": 40
+		}
+	]
 }

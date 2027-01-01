@@ -1,0 +1,2 @@
+1 Shortcut quick actions within welcome header
+2 Progress section sits closer below welcome (reduced vertical gap)

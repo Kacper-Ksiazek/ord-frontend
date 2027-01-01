@@ -1,13 +1,13 @@
 {
-  "file": "mobile-german-no-draft-badge-390x844.png",
-  "frames": [
-    {
-      "id": 1,
-      "label": "German selected — no Add words badge when only English draft exists (mocked)",
-      "x": -276,
-      "y": 626,
-      "width": 263,
-      "height": 40
-    }
-  ]
+	"file": "mobile-german-no-draft-badge-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "German selected — no Add words badge when only English draft exists (mocked)",
+			"x": -276,
+			"y": 626,
+			"width": 263,
+			"height": 40
+		}
+	]
 }

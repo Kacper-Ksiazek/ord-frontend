@@ -85,6 +85,8 @@ async function writeManifest(file: string, page: Page, frames: Frame[]) {
 
 	for (const frame of frames) {
 		const el = page.locator(frame.locator).first();
+		const visible = await el.isVisible().catch(() => false);
+		if (!visible) continue;
 		const box = await el.boundingBox();
 		if (!box) continue;
 		manifestFrames.push({
@@ -269,8 +271,9 @@ async function captureConversations(page: Page) {
 	await shot(page, 'conversations-grouped-1440x900', [
 		{
 			id: 1,
-			label: 'Shared time-bucket section heading (Last 7 days / Earlier)',
-			locator: '#conversations-section-last_7_days, #conversations-section-this_week'
+			label: 'Recency section heading (This week on main / Last 7 days on fix branch)',
+			locator:
+				'#conversations-section-last_7_days, #conversations-section-THIS_WEEK, #conversations-section-this_week'
 		},
 		{
 			id: 2,

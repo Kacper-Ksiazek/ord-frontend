@@ -1,0 +1,2 @@
+1 Recency section heading (This week on main / Last 7 days on fix branch)
+2 Conversation row grouped under activity date (mocked)
