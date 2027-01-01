@@ -1,0 +1,13 @@
+{
+  "file": "mobile-after-resize-390x844.png",
+  "frames": [
+    {
+      "id": 1,
+      "label": "Main content should align to the viewport after desktop→mobile resize (no horizontal drift)",
+      "x": 16,
+      "y": 80,
+      "width": 358,
+      "height": 740
+    }
+  ]
+}

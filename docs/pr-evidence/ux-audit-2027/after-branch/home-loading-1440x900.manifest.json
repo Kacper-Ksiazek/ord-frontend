@@ -1,0 +1,21 @@
+{
+  "file": "home-loading-1440x900.png",
+  "frames": [
+    {
+      "id": 1,
+      "label": "Welcome / quick actions area while data is still loading (mocked API delay)",
+      "x": 288,
+      "y": 32,
+      "width": 1104,
+      "height": 836
+    },
+    {
+      "id": 2,
+      "label": "Progress skeleton or placeholder while overview loads",
+      "x": 288,
+      "y": 351,
+      "width": 1104,
+      "height": 451
+    }
+  ]
+}
