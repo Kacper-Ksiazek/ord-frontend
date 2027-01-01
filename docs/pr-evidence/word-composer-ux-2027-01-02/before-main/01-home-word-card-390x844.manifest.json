@@ -1,29 +1,29 @@
 {
-  "file": "01-home-word-card-390x844.png",
-  "viewport": {
-    "width": 390,
-    "height": 844
-  },
-  "clip": {
-    "x": 19,
-    "y": 444,
-    "width": 916,
-    "height": 417.875
-  },
-  "frames": [
-    {
-      "id": 1,
-      "label": "BEFORE: headword breaks mid-word beside type pills; translation ellipsis with no expand",
-      "x": 12,
-      "y": 72,
-      "width": 892,
-      "height": 333.875
-    }
-  ],
-  "meta": {
-    "label": "before-main",
-    "mock": "yes",
-    "viewport": "390x844",
-    "word": "perspicacious"
-  }
+	"file": "01-home-word-card-390x844.png",
+	"viewport": {
+		"width": 390,
+		"height": 844
+	},
+	"clip": {
+		"x": 19,
+		"y": 444,
+		"width": 916,
+		"height": 417.875
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "BEFORE: headword breaks mid-word beside type pills; translation ellipsis with no expand",
+			"x": 12,
+			"y": 72,
+			"width": 892,
+			"height": 333.875
+		}
+	],
+	"meta": {
+		"label": "before-main",
+		"mock": "yes",
+		"viewport": "390x844",
+		"word": "perspicacious"
+	}
 }

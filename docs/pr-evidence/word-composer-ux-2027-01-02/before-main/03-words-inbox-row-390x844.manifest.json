@@ -1,29 +1,29 @@
 {
-  "file": "03-words-inbox-row-390x844.png",
-  "viewport": {
-    "width": 390,
-    "height": 844
-  },
-  "clip": {
-    "x": 0,
-    "y": 331.25,
-    "width": 368,
-    "height": 325.625
-  },
-  "frames": [
-    {
-      "id": 1,
-      "label": "BEFORE: vocabulary row truncates long headword and translation",
-      "x": 11,
-      "y": 72,
-      "width": 344,
-      "height": 241.625
-    }
-  ],
-  "meta": {
-    "label": "before-main",
-    "mock": "yes",
-    "viewport": "390x844",
-    "word": "perspicacious"
-  }
+	"file": "03-words-inbox-row-390x844.png",
+	"viewport": {
+		"width": 390,
+		"height": 844
+	},
+	"clip": {
+		"x": 0,
+		"y": 331.25,
+		"width": 368,
+		"height": 325.625
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "BEFORE: vocabulary row truncates long headword and translation",
+			"x": 11,
+			"y": 72,
+			"width": 344,
+			"height": 241.625
+		}
+	],
+	"meta": {
+		"label": "before-main",
+		"mock": "yes",
+		"viewport": "390x844",
+		"word": "perspicacious"
+	}
 }
