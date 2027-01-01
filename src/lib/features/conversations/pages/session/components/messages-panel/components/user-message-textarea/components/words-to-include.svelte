@@ -116,7 +116,7 @@
 		<span
 			class="shrink-0 text-xs font-medium text-ink-muted max-sm:max-w-[5.75rem] max-sm:truncate"
 			aria-hidden="true"
-			title={title}
+			{title}
 		>
 			{title}
 		</span>
@@ -127,7 +127,7 @@
 			</span>
 			<span class="min-w-0 flex-1" aria-hidden="true"></span>
 		{:else}
-			<div class="relative min-h-8 min-w-0 flex-1 overflow-hidden">
+			<div class="relative min-h-8 w-0 min-w-0 flex-1 overflow-hidden">
 				<div
 					bind:this={scrollEl}
 					data-testid={E2E_TEST_IDS.session.wordsToIncludeScroll}

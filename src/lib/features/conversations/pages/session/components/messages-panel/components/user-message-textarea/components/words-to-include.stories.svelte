@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import { expect } from 'storybook/test';
+	import { expect, waitFor } from 'storybook/test';
 	import WordsToIncludeStoryHost from './words-to-include-story-host.svelte';
 
 	const { Story } = defineMeta({
@@ -41,7 +41,7 @@
 		expect(row.getBoundingClientRect().height).toBeLessThanOrEqual(44);
 	}
 
-	function assertCompactHorizontalRow(container: HTMLElement) {
+	async function assertCompactHorizontalRow(container: HTMLElement) {
 		assertChipLabelsNotTruncated(container);
 
 		const row = container.querySelector<HTMLElement>('[data-testid="words-to-include"]');
@@ -55,11 +55,6 @@
 		const tops = chips.map((chip) => chip.getBoundingClientRect().top);
 		expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(2);
 
-		const containerRect = container.getBoundingClientRect();
-		const first = chips[0].getBoundingClientRect();
-		expect(first.left).toBeGreaterThanOrEqual(containerRect.left - 0.5);
-		expect(first.right).toBeLessThanOrEqual(containerRect.right + 0.5);
-
 		const scrollStrip = container.querySelector<HTMLElement>(
 			'[data-testid="words-to-include-scroll"]'
 		);
@@ -67,8 +62,21 @@
 		if (!scrollStrip) return;
 		expect(scrollStrip.scrollWidth).toBeGreaterThan(scrollStrip.clientWidth);
 
-		const fade = container.querySelector<HTMLElement>('[data-testid="words-to-include-scroll-fade"]');
-		expect(fade).toBeTruthy();
+		const stripRect = scrollStrip.getBoundingClientRect();
+		const first = chips[0].getBoundingClientRect();
+		expect(first.left).toBeGreaterThanOrEqual(stripRect.left - 0.5);
+		expect(first.top).toBeGreaterThanOrEqual(stripRect.top - 0.5);
+		expect(first.bottom).toBeLessThanOrEqual(stripRect.bottom + 0.5);
+
+		const rowRect = row.getBoundingClientRect();
+		expect(rowRect.right).toBeLessThanOrEqual(container.getBoundingClientRect().right + 0.5);
+
+		await waitFor(() => {
+			const fade = container.querySelector<HTMLElement>(
+				'[data-testid="words-to-include-scroll-fade"]'
+			);
+			expect(fade).toBeTruthy();
+		});
 	}
 </script>
 
@@ -76,7 +84,7 @@
 	name="Chips fully visible at 390"
 	play={async ({ canvas }) => {
 		const container = canvas.getByTestId('words-chips-story-container');
-		assertCompactHorizontalRow(container);
+		await assertCompactHorizontalRow(container);
 	}}
 >
 	<WordsToIncludeStoryHost maxWidthPx={390} />
