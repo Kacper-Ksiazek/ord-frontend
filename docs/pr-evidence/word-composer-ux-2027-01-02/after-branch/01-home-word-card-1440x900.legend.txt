@@ -1,0 +1,1 @@
+1 AFTER: headword uses full card width with natural wrap/hyphens; translation clamped with Show more

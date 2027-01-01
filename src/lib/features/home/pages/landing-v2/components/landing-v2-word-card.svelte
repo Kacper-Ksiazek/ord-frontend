@@ -8,6 +8,8 @@
 	import { Badge } from '$lib/components/utils/badge';
 	import { E2E_TEST_IDS } from '$home/testing/test-ids';
 	import { cn } from '$lib/utils/cn';
+	import { languageNameToBcp47 } from '$lib/utils/language-name-to-bcp47';
+	import ClampedReadableText from '$words/shared/components/clamped-readable-text.svelte';
 	import type { WordListItem } from '$words';
 	import type { LanguageName } from '$lib/types/core/domain/languages';
 	import * as m from '$lib/paraglide/messages.js';
@@ -26,6 +28,7 @@
 
 	const id = $derived(word.id ?? '');
 	const sourceWord = $derived(word.sourceWord ?? '');
+	const headwordLang = $derived(languageNameToBcp47(language));
 	const definition = $derived(word.definition?.trim() || word.translation?.trim() || sourceWord);
 
 	const MS_PER_DAY = 86_400_000;
@@ -50,17 +53,15 @@
 	data-testid={E2E_TEST_IDS.landingV2.recentWordCard(id)}
 >
 	<header class="flex flex-col gap-2.5">
-		<div class="flex items-start justify-between gap-3">
-			<div class="min-w-0">
-				<h3 class="text-lg leading-snug font-semibold tracking-tight break-words text-ink">
-					{sourceWord}
-				</h3>
-				{#if word.translation}
-					<p class="truncate text-sm text-ink-muted">{word.translation}</p>
-				{/if}
-			</div>
+		<div class="flex min-w-0 flex-col gap-1.5">
+			<h3
+				lang={headwordLang}
+				class="min-w-0 text-lg leading-snug font-semibold tracking-tight text-ink hyphens-auto [overflow-wrap:anywhere]"
+			>
+				{sourceWord}
+			</h3>
 			{#if word.type || word.extraMark}
-				<div class="flex shrink-0 flex-wrap items-center justify-end gap-1.5 pt-0.5">
+				<div class="flex flex-wrap items-center gap-1.5">
 					{#if word.type}
 						<Badge color={getWordTypeBadgeColor(word.type)}>{getWordTypeLabel(word.type)}</Badge>
 					{/if}
@@ -68,6 +69,9 @@
 						<WordExtraMarkBadge mark={word.extraMark} />
 					{/if}
 				</div>
+			{/if}
+			{#if word.translation}
+				<ClampedReadableText text={word.translation} lineClamp={2} />
 			{/if}
 		</div>
 

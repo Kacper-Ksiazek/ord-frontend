@@ -1,0 +1,29 @@
+{
+	"file": "01-home-word-card-1440x900.png",
+	"viewport": {
+		"width": 1440,
+		"height": 900
+	},
+	"clip": {
+		"x": 295,
+		"y": 474,
+		"width": 376.65625,
+		"height": 444.375
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "AFTER: headword uses full card width with natural wrap/hyphens; translation clamped with Show more",
+			"x": 12,
+			"y": 72,
+			"width": 352.65625,
+			"height": 360.375
+		}
+	],
+	"meta": {
+		"label": "after-branch",
+		"mock": "yes",
+		"viewport": "1440x900",
+		"word": "perspicacious"
+	}
+}
