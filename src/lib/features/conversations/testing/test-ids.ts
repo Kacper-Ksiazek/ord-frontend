@@ -67,6 +67,7 @@ export const E2E_TEST_IDS = {
 		replySuggestion: 'reply-suggestion',
 		wordsToInclude: 'words-to-include',
 		wordsToIncludeToggle: 'words-to-include-toggle',
+		wordsToIncludeScroll: 'words-to-include-scroll',
 		wordToInclude: 'word-to-include',
 		practiceStart: 'practice-start',
 		practiceStartButton: 'practice-start-button',

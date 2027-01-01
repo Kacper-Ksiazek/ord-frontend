@@ -81,6 +81,7 @@
 
 		{#if !isCollapsed}
 			<div
+				data-testid={E2E_TEST_IDS.session.wordsToIncludeScroll}
 				class={cn(
 					'flex min-w-0 flex-nowrap items-center gap-2 overflow-x-auto pb-0.5',
 					'[scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5'
