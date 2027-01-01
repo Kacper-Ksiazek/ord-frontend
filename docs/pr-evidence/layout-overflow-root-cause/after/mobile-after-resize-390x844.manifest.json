@@ -1,0 +1,23 @@
+{
+	"file": "mobile-after-resize-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Current shell (.app-bg-col w-full) + stricter painted-bounds E2E",
+			"x": 16,
+			"y": 80,
+			"width": 358,
+			"height": 740
+		}
+	],
+	"legend": [
+		"1. main + #141 layout fixes: same journey passes; E2E also asserts no elements paint past viewport — mocked data"
+	],
+	"overlay": [
+		"document.scrollWidth=390",
+		"document.clientWidth=390",
+		"document.scrollLeft=0",
+		".app-bg-col width=390",
+		"overflow=false"
+	]
+}

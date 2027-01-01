@@ -1,0 +1,1 @@
+1. c46c7645 (pre-#141): resize journey — document 390/390px, no painted overflow in headless Chromium — mocked data
