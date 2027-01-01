@@ -1,0 +1,1 @@
+1 BEFORE: composer bottom border flush with viewport — little or no bottom gap (gap to viewport bottom: 8px)
