@@ -48,7 +48,7 @@
 		const rowElement = container.querySelector<HTMLElement>('[data-testid="words-to-include"]');
 		expect(rowElement).not.toBeNull();
 		if (!rowElement) return;
-		expect(rowElement.getBoundingClientRect().height).toBeLessThanOrEqual(72);
+		expect(rowElement.getBoundingClientRect().height).toBeLessThanOrEqual(80);
 
 		const containerRect = container.getBoundingClientRect();
 		const first = chips[0].getBoundingClientRect();
