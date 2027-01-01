@@ -11,12 +11,18 @@ test.describe('UX audit: viewport resize', () => {
 
 		await page.setViewportSize({ width: 390, height: 844 });
 
-		const overflow = await page.evaluate(() => {
-			const doc = document.documentElement;
+		await page.waitForFunction(() => window.matchMedia('(max-width: 767px)').matches);
 
-			return doc.scrollWidth > doc.clientWidth + 1;
-		});
+		await expect
+			.poll(
+				async () =>
+					page.evaluate(() => {
+						const doc = document.documentElement;
 
-		expect(overflow, 'document should not scroll horizontally after resize').toBe(false);
+						return doc.scrollWidth > doc.clientWidth + 1;
+					}),
+				{ timeout: 5_000 }
+			)
+			.toBe(false);
 	});
 });

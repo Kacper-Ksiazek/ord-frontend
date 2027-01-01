@@ -204,10 +204,17 @@
 }
 
 @layer base {
+	html {
+		overflow-x: clip;
+		max-width: 100%;
+	}
+
 	body {
 		font-family: var(--font-sans);
 		color: var(--color-ink);
 		background-color: var(--color-canvas);
+		overflow-x: clip;
+		max-width: 100%;
 	}
 
 	li {

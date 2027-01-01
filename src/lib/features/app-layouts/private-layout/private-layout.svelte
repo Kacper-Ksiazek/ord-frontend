@@ -12,6 +12,7 @@
 		mainScrollEl?.scrollTo({ left: 0 });
 		if (typeof document !== 'undefined') {
 			document.documentElement.scrollLeft = 0;
+			document.body.scrollLeft = 0;
 		}
 	});
 </script>
