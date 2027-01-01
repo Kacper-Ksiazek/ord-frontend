@@ -35,7 +35,7 @@ describe('capture-words-popover.storage', () => {
 				}
 			]);
 
-			const result = readCaptureWordsDraftFromStorage('user@example.com');
+			const result = readCaptureWordsDraftFromStorage('user@example.com', 'ENGLISH');
 
 			expect(result).toEqual([
 				{
@@ -52,7 +52,7 @@ describe('capture-words-popover.storage', () => {
 		it('should return null for invalid stored data', () => {
 			vi.mocked(getStorageItem).mockReturnValue([{ word: 123 }]);
 
-			const result = readCaptureWordsDraftFromStorage('user@example.com');
+			const result = readCaptureWordsDraftFromStorage('user@example.com', 'ENGLISH');
 
 			expect(result).toBeNull();
 		});
@@ -60,7 +60,7 @@ describe('capture-words-popover.storage', () => {
 
 	describe('writeCaptureWordsDraftToStorage', () => {
 		it('should persist sanitized rows', () => {
-			writeCaptureWordsDraftToStorage('user@example.com', [
+			writeCaptureWordsDraftToStorage('user@example.com', 'GERMAN', [
 				{
 					isDescriptionEnabled: false,
 					word: 'run',
@@ -71,7 +71,7 @@ describe('capture-words-popover.storage', () => {
 				}
 			]);
 
-			expect(setStorageItem).toHaveBeenCalledWith('capture_words_draft_user@example.com', [
+			expect(setStorageItem).toHaveBeenCalledWith('capture_words_draft_user@example.com_GERMAN', [
 				{
 					isDescriptionEnabled: false,
 					word: 'run',
@@ -86,9 +86,9 @@ describe('capture-words-popover.storage', () => {
 
 	describe('clearCaptureWordsDraftFromStorage', () => {
 		it('should remove stored draft', () => {
-			clearCaptureWordsDraftFromStorage('user@example.com');
+			clearCaptureWordsDraftFromStorage('user@example.com', 'ENGLISH');
 
-			expect(removeStorageItem).toHaveBeenCalledWith('capture_words_draft_user@example.com');
+			expect(removeStorageItem).toHaveBeenCalledWith('capture_words_draft_user@example.com_ENGLISH');
 		});
 	});
 });

@@ -35,7 +35,7 @@
 
 <QueryClientProvider client={queryClient}>
 	<Tooltip.Provider delayDuration={200}>
-		<div class="app-bg-col h-screen w-screen overflow-hidden">
+		<div class="app-bg-col h-dvh w-full max-w-full overflow-hidden">
 			{@render children()}
 		</div>
 	</Tooltip.Provider>

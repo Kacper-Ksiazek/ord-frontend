@@ -45,7 +45,7 @@
 </script>
 
 <header
-	class="relative isolate flex flex-col items-center justify-center gap-8 overflow-hidden rounded-card bg-linear-to-b from-accent-soft/60 via-surface to-surface px-4 py-12 text-center sm:min-h-[28rem] sm:gap-10 sm:py-24 lg:min-h-[32rem]"
+	class="relative isolate flex flex-col items-center justify-center gap-6 overflow-hidden rounded-card bg-linear-to-b from-accent-soft/60 via-surface to-surface px-4 py-10 text-center sm:gap-8 sm:py-14"
 >
 	<!-- Soft glow behind the greeting -->
 	<div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">

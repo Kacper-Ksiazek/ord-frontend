@@ -1,0 +1,2 @@
+1. Welcome block uses taller min-height and padding (large empty band above progress)
+2. Extra vertical gap before Your progress on desktop

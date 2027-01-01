@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { DropdownMenu } from 'bits-ui';
-	import { ChevronDown, Plus } from 'lucide-svelte';
+	import { ChevronDown, LoaderCircle, Plus } from 'lucide-svelte';
 	import { createUpdateSelectedLearningLanguageMutation } from '$auth/api-client/mutations';
 	import { createLanguageProficienciesQuery } from '$auth/api-client/queries';
 	import { authStore } from '$auth/stores';
@@ -68,6 +68,7 @@
 	const canSwitchLanguage = $derived(learningLanguages.length > 1);
 	const isProficienciesLoading = $derived(languageProficienciesQuery.isPending);
 	const showMenuLoadingState = $derived(isProficienciesLoading && learningLanguages.length === 0);
+	const isSwitchingLanguage = $derived(updateLearningLanguageMutation.isPending);
 
 	const triggerTitle = $derived(`Currently learning: ${displayLabel}`);
 	const triggerAriaLabel = $derived(`Change learning language, currently ${displayLabel}`);
@@ -144,17 +145,29 @@
 			class={triggerClasses}
 			aria-label={triggerAriaLabel}
 			title={showsLabels ? undefined : triggerTitle}
-			disabled={showMenuLoadingState}
+			disabled={showMenuLoadingState || isSwitchingLanguage}
+			aria-busy={isSwitchingLanguage}
 		>
 			<LanguageNameFlag language={displayLanguage} class={showsLabels ? undefined : 'h-5 w-8'} />
 
 			{#if showsLabels}
 				<div class="flex h-8 min-w-0 flex-1 flex-col justify-center overflow-hidden text-left">
 					<p class="truncate text-xs leading-4 text-ink-muted">Currently learning</p>
-					<p class="truncate text-sm font-semibold leading-4 text-ink">{displayLabel}</p>
+					<p class="truncate text-sm font-semibold leading-4 text-ink">
+						{#if isSwitchingLanguage}
+							{m['features.app-layouts.sidebar-learning-language.switching']()}
+						{:else}
+							{displayLabel}
+						{/if}
+					</p>
 				</div>
 
-				{#if canSwitchLanguage || showMenuLoadingState}
+				{#if isSwitchingLanguage}
+					<LoaderCircle
+						class="ml-auto h-4 w-4 shrink-0 animate-spin text-ink-subtle"
+						aria-hidden="true"
+					/>
+				{:else if canSwitchLanguage || showMenuLoadingState}
 					<ChevronDown class="ml-auto h-4 w-4 shrink-0 text-ink-subtle" aria-hidden="true" />
 				{/if}
 			{/if}

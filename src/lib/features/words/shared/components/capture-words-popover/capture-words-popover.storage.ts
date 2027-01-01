@@ -1,3 +1,4 @@
+import type { LanguageName } from '$lib/types/core/domain/languages';
 import { WORD_EXTRA_MARKS, WORD_TYPES } from '$words/shared/constants/enum-values';
 import type { WordExtraMark, WordType } from '$words/types';
 import { getStorageItem, removeStorageItem, setStorageItem } from '$lib/utils/local-storage';
@@ -8,8 +9,8 @@ export type PersistedCaptureFormRow = Omit<CaptureFormRow, 'aiError'>;
 
 const STORAGE_KEY_PREFIX = 'capture_words_draft';
 
-function getStorageKey(userKey: string): string {
-	return `${STORAGE_KEY_PREFIX}_${userKey}`;
+function getStorageKey(userKey: string, language: LanguageName): string {
+	return `${STORAGE_KEY_PREFIX}_${userKey}_${language}`;
 }
 
 function isWordType(value: unknown): value is WordType {
@@ -55,13 +56,14 @@ function parsePersistedRow(value: unknown): PersistedCaptureFormRow | null {
 }
 
 export function readCaptureWordsDraftFromStorage(
-	userKey: string
+	userKey: string,
+	language: LanguageName
 ): PersistedCaptureFormRow[] | null {
 	if (typeof localStorage === 'undefined') {
 		return null;
 	}
 
-	const raw = getStorageItem<unknown>(getStorageKey(userKey));
+	const raw = getStorageItem<unknown>(getStorageKey(userKey, language));
 
 	if (!Array.isArray(raw)) {
 		return null;
@@ -81,6 +83,7 @@ export function readCaptureWordsDraftFromStorage(
 
 export function writeCaptureWordsDraftToStorage(
 	userKey: string,
+	language: LanguageName,
 	rows: PersistedCaptureFormRow[]
 ): void {
 	if (typeof localStorage === 'undefined') {
@@ -97,9 +100,9 @@ export function writeCaptureWordsDraftToStorage(
 		isAiGenerated: row.isAiGenerated
 	}));
 
-	setStorageItem(getStorageKey(userKey), sanitizedRows);
+	setStorageItem(getStorageKey(userKey, language), sanitizedRows);
 }
 
-export function clearCaptureWordsDraftFromStorage(userKey: string): void {
-	removeStorageItem(getStorageKey(userKey));
+export function clearCaptureWordsDraftFromStorage(userKey: string, language: LanguageName): void {
+	removeStorageItem(getStorageKey(userKey, language));
 }

@@ -218,8 +218,8 @@
 	function clearPersistedDraft() {
 		const userKey = authStore.user?.email;
 
-		if (userKey) {
-			clearCaptureWordsDraftFromStorage(userKey);
+		if (userKey && learningLanguage) {
+			clearCaptureWordsDraftFromStorage(userKey, learningLanguage);
 		}
 	}
 
@@ -473,20 +473,23 @@
 		});
 	}
 
-	let hydratedForUser = $state<string | null>(null);
+	let hydratedDraftKey = $state<string | null>(null);
 
 	$effect(() => {
 		const userKey = authStore.user?.email ?? null;
+		const language = learningLanguage ?? null;
+		const nextKey = userKey && language ? `${userKey}:${language}` : null;
 
-		if (userKey !== hydratedForUser) {
-			hydratedForUser = userKey;
-			captureWordsPopoverStore.hydrateFromStorage(userKey);
+		if (nextKey !== hydratedDraftKey) {
+			hydratedDraftKey = nextKey;
+			captureWordsPopoverStore.hydrateFromStorage(userKey, language);
 		}
 	});
 
 	$effect(() => {
 		const userKey = authStore.user?.email ?? null;
-		if (!userKey) return;
+		const language = learningLanguage;
+		if (!userKey || !language) return;
 
 		for (const row of captureWordsPopoverStore.values) {
 			void row.isDescriptionEnabled;
@@ -498,7 +501,7 @@
 			void row.isAiGenerated;
 		}
 
-		captureWordsPopoverStore.persistDraft(userKey);
+		captureWordsPopoverStore.persistDraft(userKey, language);
 	});
 
 	$effect(() => {

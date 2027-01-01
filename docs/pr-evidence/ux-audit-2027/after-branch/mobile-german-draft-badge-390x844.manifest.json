@@ -1,0 +1,17 @@
+{
+	"file": "mobile-german-draft-badge-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "German selected — Add words row",
+			"x": 12,
+			"y": 626,
+			"width": 263,
+			"height": 40
+		}
+	],
+	"legend": [
+		"1. German is selected after EN-only draft in storage",
+		"2. No draft badge — German has no saved draft words"
+	]
+}

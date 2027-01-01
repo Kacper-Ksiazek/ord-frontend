@@ -1,0 +1,16 @@
+{
+	"file": "home-language-switch-words-loading-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Recent words panel while German words API is in flight",
+			"x": 37,
+			"y": 777.5,
+			"width": 316,
+			"height": 367.375
+		}
+	],
+	"legend": [
+		"1. After EN→DE, previous English words stay visible during the German refetch (keepPreviousData)"
+	]
+}

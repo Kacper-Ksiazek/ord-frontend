@@ -1,0 +1,1 @@
+1. After EN→DE, recent words collapse to a loading skeleton (previous English list cleared while refetching)

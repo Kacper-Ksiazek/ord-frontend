@@ -1,0 +1,1 @@
+1. After the same resize, document fits the viewport (390px ≤ 390px) — no horizontal drift

@@ -44,7 +44,7 @@
 
 	const hideFilterBarClearButton = $derived(
 		viewMode === 'list' &&
-			!conversationsQuery.isLoading &&
+			!(conversationsQuery.isPending && !conversationsQuery.data) &&
 			(conversationsQuery.data?.length ?? 0) === 0 &&
 			filtersState.hasActiveFilters
 	);

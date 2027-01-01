@@ -6,6 +6,7 @@
 	import type { SavedExplanation } from '$aiExplainer/types';
 	import { Panel } from '$lib/components/layout';
 	import { groupByTimeBucket, type TimeBucket } from '$lib/utils/group-by-time-bucket';
+	import { getTimeBucketLabel } from '$lib/utils/time-bucket-label';
 	import { formatRelativeOrMediumDate } from '$lib/utils/format-relative-or-medium-date';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -60,17 +61,7 @@
 </script>
 
 {#snippet bucketLabel(bucket: TimeBucket)}
-	{#if bucket === 'today'}
-		{m['features.ai-explainer.explain-popover.history_buckets.today']()}
-	{:else if bucket === 'yesterday'}
-		{m['features.ai-explainer.explain-popover.history_buckets.yesterday']()}
-	{:else if bucket === 'this_week'}
-		{m['features.ai-explainer.explain-popover.history_buckets.this_week']()}
-	{:else if bucket === 'last_week'}
-		{m['features.ai-explainer.explain-popover.history_buckets.last_week']()}
-	{:else}
-		{m['features.ai-explainer.explain-popover.history_buckets.earlier']()}
-	{/if}
+	{getTimeBucketLabel(bucket)}
 {/snippet}
 
 {#if items.length > 0}

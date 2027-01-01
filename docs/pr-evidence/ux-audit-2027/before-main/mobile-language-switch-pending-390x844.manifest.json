@@ -1,0 +1,25 @@
+{
+	"file": "mobile-language-switch-pending-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Learning-language switcher pending",
+			"x": 12,
+			"y": 176,
+			"width": 263,
+			"height": 48
+		},
+		{
+			"id": 2,
+			"label": "Add words control in sidebar",
+			"x": 12,
+			"y": 626,
+			"width": 263,
+			"height": 40
+		}
+	],
+	"legend": [
+		"1. While PUT is in flight, switcher has no switching feedback (mocked delay)",
+		"2. Add words row during pending switch (draft badge not scoped per language)"
+	]
+}

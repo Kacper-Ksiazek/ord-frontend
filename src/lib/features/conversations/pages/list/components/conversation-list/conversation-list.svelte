@@ -7,8 +7,9 @@
 	import type { ConversationListFiltersState } from '$conversations/pages/list/state/conversation-list-state.svelte';
 	import { Panel } from '$lib/components/layout';
 	import { StatusPanel } from '$lib/components/utils/status-panel';
-	import type { RecencyBucket } from '$conversations/types';
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
+	import type { TimeBucket } from '$lib/utils/group-by-time-bucket';
+	import { getTimeBucketLabel } from '$lib/utils/time-bucket-label';
 	import * as m from '$lib/paraglide/messages.js';
 
 	interface Props {
@@ -21,22 +22,15 @@
 	const groupedConversations = $derived(
 		groupConversationsByRecencyBucket(conversationsQuery.data ?? [])
 	);
-
-	function recencyLabel(section: RecencyBucket): string {
-		const key = `features.conversation.list.filters.recency.${section}` as keyof typeof m;
-		const messageFn = m[key] as (() => string) | undefined;
-
-		return messageFn?.() ?? section;
-	}
 </script>
 
-{#snippet recencyBucketLabel(section: RecencyBucket)}
+{#snippet recencyBucketLabel(section: TimeBucket)}
 	<h2 id="conversations-section-{section}" class="heading-5 mb-2 text-ink-muted">
-		{recencyLabel(section)}
+		{getTimeBucketLabel(section)}
 	</h2>
 {/snippet}
 
-{#if conversationsQuery.isLoading}
+{#if conversationsQuery.isPending && !conversationsQuery.data}
 	<ConversationListSkeleton />
 {:else if conversationsQuery.data?.length === 0}
 	{#if filtersState.hasActiveFilters}
