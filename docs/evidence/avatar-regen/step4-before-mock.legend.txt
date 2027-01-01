@@ -1,0 +1,2 @@
+1 Repeats — no client excludeAvatarIds
+2 Regenerate sends recentInterlocutors only
