@@ -1,31 +1,31 @@
 {
-	"file": "02-words-to-include-390x844-before-expanded.png",
-	"viewport": {
-		"width": 390,
-		"height": 844
-	},
-	"clip": {
-		"x": 0,
-		"y": 620,
-		"width": 401,
-		"height": 184
-	},
-	"frames": [
-		{
-			"id": 1,
-			"label": "BEFORE: label + chips wrap to multiple rows — wastes vertical chat space — block height 80px",
-			"x": 8,
-			"y": 78,
-			"width": 373,
-			"height": 88
-		}
-	],
-	"meta": {
-		"label": "before-main",
-		"issue": "words-layout",
-		"viewport": "390x844",
-		"mode": "before-expanded",
-		"blockHeightPx": "80",
-		"mock": "yes"
-	}
+  "file": "02-words-to-include-390x844-before-expanded.png",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "clip": {
+    "x": 0,
+    "y": 620,
+    "width": 401,
+    "height": 184
+  },
+  "frames": [
+    {
+      "id": 1,
+      "label": "BEFORE: label + chips wrap to multiple rows — wastes vertical chat space — block height 80px",
+      "x": 8,
+      "y": 78,
+      "width": 373,
+      "height": 88
+    }
+  ],
+  "meta": {
+    "label": "before-main",
+    "issue": "words-layout",
+    "viewport": "390x844",
+    "mode": "before-expanded",
+    "blockHeightPx": "80",
+    "mock": "yes"
+  }
 }

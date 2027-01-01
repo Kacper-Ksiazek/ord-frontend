@@ -483,6 +483,9 @@ async function captureWordsLayout(
 		'after-expanded',
 		WORDS_LEGEND_AFTER_EXPANDED[tag] ?? tag
 	);
+
+	// Fresh navigation: collapse toggle + clip screenshots can detach the target in Chromium.
+	await openMockSession(page);
 	await captureWordsShot(
 		page,
 		outDir,

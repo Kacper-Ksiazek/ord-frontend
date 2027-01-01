@@ -1,45 +1,45 @@
 {
-	"file": "01-summary-filter-after-tab-switch-1440x900.png",
-	"viewport": {
-		"width": 1440,
-		"height": 900
-	},
-	"clip": {
-		"x": 809,
-		"y": 0,
-		"width": 623,
-		"height": 194
-	},
-	"frames": [
-		{
-			"id": 1,
-			"label": "Review tab label with total count",
-			"x": 94,
-			"y": 20,
-			"width": 74,
-			"height": 50
-		},
-		{
-			"id": 2,
-			"label": "No AI-reply filter banner on Review tab",
-			"x": 12,
-			"y": 20,
-			"width": 224,
-			"height": 50
-		},
-		{
-			"id": 3,
-			"label": "Review categories and list (All = 7)",
-			"x": 8,
-			"y": 90,
-			"width": 607,
-			"height": 52
-		}
-	],
-	"meta": {
-		"label": "after-branch",
-		"issue": "summary-filter",
-		"viewport": "1440x900",
-		"mock": "yes"
-	}
+  "file": "01-summary-filter-after-tab-switch-1440x900.png",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "clip": {
+    "x": 803,
+    "y": 0,
+    "width": 635,
+    "height": 214
+  },
+  "frames": [
+    {
+      "id": 1,
+      "label": "Review tab label with total count",
+      "x": 100,
+      "y": 20,
+      "width": 74,
+      "height": 50
+    },
+    {
+      "id": 2,
+      "label": "No AI-reply filter banner on Review tab",
+      "x": 18,
+      "y": 20,
+      "width": 224,
+      "height": 50
+    },
+    {
+      "id": 3,
+      "label": "Review categories and list (All = 7)",
+      "x": 14,
+      "y": 90,
+      "width": 607,
+      "height": 52
+    }
+  ],
+  "meta": {
+    "label": "after-branch",
+    "issue": "summary-filter",
+    "viewport": "1440x900",
+    "mock": "yes"
+  }
 }

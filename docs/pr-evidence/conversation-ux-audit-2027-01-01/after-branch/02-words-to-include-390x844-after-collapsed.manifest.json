@@ -1,31 +1,31 @@
 {
-	"file": "02-words-to-include-390x844-after-collapsed.png",
-	"viewport": {
-		"width": 390,
-		"height": 844
-	},
-	"clip": {
-		"x": 0,
-		"y": 668,
-		"width": 401,
-		"height": 136
-	},
-	"frames": [
-		{
-			"id": 1,
-			"label": "AFTER collapsed: one slim header line — suggestions hidden — block height 32px",
-			"x": 8,
-			"y": 78,
-			"width": 373,
-			"height": 40
-		}
-	],
-	"meta": {
-		"label": "after-branch",
-		"issue": "words-layout",
-		"viewport": "390x844",
-		"mode": "after-collapsed",
-		"blockHeightPx": "32",
-		"mock": "yes"
-	}
+  "file": "02-words-to-include-390x844-after-collapsed.png",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "clip": {
+    "x": 0,
+    "y": 668,
+    "width": 401,
+    "height": 136
+  },
+  "frames": [
+    {
+      "id": 1,
+      "label": "AFTER collapsed: one slim header line — suggestions hidden — block height 32px",
+      "x": 8,
+      "y": 78,
+      "width": 373,
+      "height": 40
+    }
+  ],
+  "meta": {
+    "label": "after-branch",
+    "issue": "words-layout",
+    "viewport": "390x844",
+    "mode": "after-collapsed",
+    "blockHeightPx": "32",
+    "mock": "yes"
+  }
 }
