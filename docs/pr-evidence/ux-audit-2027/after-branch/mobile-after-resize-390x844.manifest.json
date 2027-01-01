@@ -1,0 +1,22 @@
+{
+	"file": "mobile-after-resize-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Landing content after resize",
+			"x": 16,
+			"y": 80,
+			"width": 358,
+			"height": 740
+		}
+	],
+	"legend": [
+		"1. After the same resize, document fits the viewport (390px ≤ 390px) — no horizontal drift"
+	],
+	"overlay": [
+		"document.scrollWidth=390",
+		"document.clientWidth=390",
+		"document.scrollLeft=0",
+		"overflow=false"
+	]
+}

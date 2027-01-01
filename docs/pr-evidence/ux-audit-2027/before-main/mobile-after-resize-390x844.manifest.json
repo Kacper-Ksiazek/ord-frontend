@@ -1,0 +1,22 @@
+{
+	"file": "mobile-after-resize-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Landing content after resize",
+			"x": 16,
+			"y": 80,
+			"width": 1248,
+			"height": 740
+		}
+	],
+	"legend": [
+		"1. After desktop→mobile resize, document is wider than the viewport (1280px vs 390px) — user can scroll horizontally"
+	],
+	"overlay": [
+		"document.scrollWidth=1280",
+		"document.clientWidth=390",
+		"document.scrollLeft=0",
+		"overflow=true"
+	]
+}

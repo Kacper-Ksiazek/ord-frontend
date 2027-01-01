@@ -1,0 +1,2 @@
+1. Heading now says Last 7 days for activity in the rolling 7-day window
+2. Same row sits under Last 7 days (mocked)

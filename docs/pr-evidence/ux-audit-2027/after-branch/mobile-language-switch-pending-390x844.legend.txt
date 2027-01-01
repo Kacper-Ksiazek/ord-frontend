@@ -1,0 +1,2 @@
+1. Switcher shows Switching… and spinner while PUT is in flight (mocked delay)
+2. Add words row during pending switch (per-language draft rules apply)

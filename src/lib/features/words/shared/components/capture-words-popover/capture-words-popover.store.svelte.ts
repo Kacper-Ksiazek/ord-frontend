@@ -1,3 +1,4 @@
+import type { LanguageName } from '$lib/types/core/domain/languages';
 import { CAPTURE_WORDS_POPOVER_MAX_COUNT } from './capture-words-popover.constants';
 import type { CaptureFormRow } from './capture-words-popover.types';
 import {
@@ -8,14 +9,14 @@ import {
 class CaptureWordsPopoverStore {
 	values = $state<CaptureFormRow[]>([]);
 
-	hydrateFromStorage(userKey: string | null) {
-		if (!userKey) {
+	hydrateFromStorage(userKey: string | null, language: LanguageName | null) {
+		if (!userKey || !language) {
 			this.values = [createEmptyRow()];
 
 			return;
 		}
 
-		const stored = readCaptureWordsDraftFromStorage(userKey);
+		const stored = readCaptureWordsDraftFromStorage(userKey, language);
 
 		if (stored && stored.length > 0) {
 			this.values = stored.map((row) => ({
@@ -30,7 +31,7 @@ class CaptureWordsPopoverStore {
 		this.values = [createEmptyRow()];
 	}
 
-	persistDraft(userKey: string) {
+	persistDraft(userKey: string, language: LanguageName) {
 		const snapshot = this.values.map((row) => ({
 			isDescriptionEnabled: row.isDescriptionEnabled,
 			word: row.word,
@@ -41,7 +42,7 @@ class CaptureWordsPopoverStore {
 			isAiGenerated: row.isAiGenerated
 		}));
 
-		writeCaptureWordsDraftToStorage(userKey, snapshot);
+		writeCaptureWordsDraftToStorage(userKey, language, snapshot);
 	}
 
 	addEmptyRecord() {

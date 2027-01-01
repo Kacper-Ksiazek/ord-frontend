@@ -14,6 +14,7 @@
 	import CapturedWordsListSkeleton from './captured-words-list-skeleton.svelte';
 	import { E2E_TEST_IDS } from '$words/testing/test-ids';
 	import { groupByTimeBucket, type TimeBucket } from '$lib/utils/group-by-time-bucket';
+	import { getTimeBucketLabel } from '$lib/utils/time-bucket-label';
 	import { getWordDetailContext, toggleWordDetail } from '../contexts/word-detail-context.svelte';
 	import { cn } from '$lib/utils/cn';
 	import { getWordBookmarked } from '$words/api-client/utils/normalize-word-list-item';
@@ -30,7 +31,7 @@
 	const bookmarkMutation = createToggleWordBookmarkMutation();
 
 	const items = $derived(wordsQuery.data?.data ?? []);
-	const bucketGroups = $derived(groupByTimeBucket(items));
+	const bucketGroups = $derived(groupByTimeBucket<WordListItem>(items));
 	const wordDetailContext = getWordDetailContext();
 	const isDetailPanelOpen = $derived(wordDetailContext.isOpened);
 
@@ -44,21 +45,6 @@
 
 	function isDetailSelected(itemId: string) {
 		return wordDetailContext.isOpened && wordDetailContext.selectedWordId === itemId;
-	}
-
-	function bucketLabel(bucket: TimeBucket) {
-		switch (bucket) {
-			case 'today':
-				return m['features.words.inbox.buckets.today']();
-			case 'yesterday':
-				return m['features.words.inbox.buckets.yesterday']();
-			case 'this_week':
-				return m['features.words.inbox.buckets.this_week']();
-			case 'last_week':
-				return m['features.words.inbox.buckets.last_week']();
-			default:
-				return m['features.words.inbox.buckets.earlier']();
-		}
 	}
 
 	function isBookmarkToggling(itemId: string) {
@@ -117,7 +103,7 @@
 
 {#snippet bucketHeading(bucket: TimeBucket)}
 	<h2 class="heading-5 mb-2 text-ink-muted">
-		{bucketLabel(bucket)}
+		{getTimeBucketLabel(bucket)}
 	</h2>
 {/snippet}
 
@@ -129,7 +115,7 @@
 			description={m['features.words.capture-popover.save_no_language']()}
 		/>
 	</Panel>
-{:else if wordsQuery.isLoading}
+{:else if wordsQuery.isPending && !wordsQuery.data}
 	<CapturedWordsListSkeleton compact={isDetailPanelOpen} />
 {:else if wordsQuery.isError}
 	<Panel padding="none" gap="sm" as="div">

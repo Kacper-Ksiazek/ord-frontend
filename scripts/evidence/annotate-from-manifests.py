@@ -30,7 +30,7 @@ def annotate(manifest_path: Path) -> None:
     except OSError:
         font = ImageFont.load_default()
 
-    legend: list[str] = []
+    legend: list[str] = list(data.get("legend", []))
 
     for frame in sorted(data.get("frames", []), key=lambda item: item["id"]):
         x = float(frame["x"])
@@ -61,7 +61,21 @@ def annotate(manifest_path: Path) -> None:
             fill=ORANGE,
         )
         draw.text((badge_x + 7, badge_y + 3), str(index), fill="white", font=font)
-        legend.append(f"{index} {label}")
+        if not legend:
+            legend.append(f"{index} {label}")
+
+    overlay_lines: list[str] = list(data.get("overlay", []))
+    if overlay_lines:
+        img_w, img_h = image.size
+        line_height = 18
+        y = max(BADGE_PADDING, img_h - BADGE_PADDING - line_height * len(overlay_lines))
+        for line in overlay_lines:
+            draw.rectangle(
+                (8, y - 2, img_w - 8, y + line_height),
+                fill=(255, 255, 255, 220),
+            )
+            draw.text((12, y), line, fill=ORANGE, font=font)
+            y += line_height
 
     out = image_path.with_name(image_path.stem + ".annotated.png")
     rgb = Image.new("RGB", image.size, (255, 255, 255))

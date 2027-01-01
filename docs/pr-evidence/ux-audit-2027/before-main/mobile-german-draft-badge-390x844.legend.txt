@@ -1,0 +1,2 @@
+1. German is selected after EN draft was saved (only English draft in storage)
+2. Badge still shows 1 — English draft incorrectly counts for German

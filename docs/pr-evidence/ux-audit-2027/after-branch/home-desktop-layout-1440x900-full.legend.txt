@@ -1,0 +1,2 @@
+1. Welcome block tightened (less min-height / padding)
+2. Smaller gap before Your progress on desktop

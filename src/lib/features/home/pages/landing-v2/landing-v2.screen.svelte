@@ -32,8 +32,11 @@
 
 <PageContentContainer class="max-w-[1440px]">
 	<ContentCard data-testid={E2E_TEST_IDS.landingV2.page}>
-		<div class="flex flex-col gap-8">
-			<LandingV2Welcome name={authStore.user?.name} isFirstVisit={wordsTotal === 0}>
+		<div class="flex flex-col gap-5 md:gap-6">
+			<LandingV2Welcome
+				name={authStore.user?.name}
+				isFirstVisit={!wordsQuery.isPending && wordsTotal === 0}
+			>
 				<LandingV2QuickActions {wordsTotal} />
 			</LandingV2Welcome>
 
@@ -56,7 +59,7 @@
 						<LandingV2RecentWords
 							words={recentWords}
 							{language}
-							isPending={wordsQuery.isPending}
+							isPending={wordsQuery.isPending && !wordsQuery.data}
 							onExplain={explainPhrase}
 						/>
 					{/if}

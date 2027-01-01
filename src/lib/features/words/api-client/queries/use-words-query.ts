@@ -1,4 +1,4 @@
-import { createQuery } from '@tanstack/svelte-query';
+import { createQuery, keepPreviousData } from '@tanstack/svelte-query';
 import type { GetWordsParams, WordsPaginatedDataResponse } from '$words/types';
 import { httpGetWords } from '../api/http-get-words';
 import { wordCaptureKeys } from '../keys';
@@ -18,7 +18,8 @@ export function createWordsQuery(getParams: () => GetWordsParams | null = () => 
 
 				return httpGetWords(params);
 			},
-			enabled: params !== null
+			enabled: params !== null,
+			placeholderData: keepPreviousData
 		};
 	});
 }

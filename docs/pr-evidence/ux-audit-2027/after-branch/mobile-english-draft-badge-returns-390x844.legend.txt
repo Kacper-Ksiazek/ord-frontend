@@ -1,0 +1,2 @@
+1. English re-selected after visiting German
+2. Badge 1 returns — English draft is restored from per-language storage

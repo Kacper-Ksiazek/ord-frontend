@@ -1,0 +1,1 @@
+1. List shows skeleton while conversations load (same on both — not a regression target)

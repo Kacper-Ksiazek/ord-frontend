@@ -1,0 +1,16 @@
+{
+	"file": "conversations-loading-1440x900.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Conversation list skeleton while mocked API is delayed",
+			"x": 288,
+			"y": 32,
+			"width": 1104,
+			"height": 836
+		}
+	],
+	"legend": [
+		"1. List shows skeleton while conversations load (same on both — not a regression target)"
+	]
+}
