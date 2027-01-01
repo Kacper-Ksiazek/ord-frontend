@@ -1,0 +1,2 @@
+1. German is selected after EN-only draft in storage
+2. No draft badge — German has no saved draft words

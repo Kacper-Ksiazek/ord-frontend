@@ -9,5 +9,8 @@
 			"width": 1104,
 			"height": 836
 		}
+	],
+	"legend": [
+		"1. List shows skeleton while conversations load (same on both — not a regression target)"
 	]
 }

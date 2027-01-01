@@ -1,1 +1,1 @@
-1 Conversation list skeleton while mocked API is delayed
+1. List shows skeleton while conversations load (unchanged behaviour)

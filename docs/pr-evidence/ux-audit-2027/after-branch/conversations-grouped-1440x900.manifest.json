@@ -3,7 +3,7 @@
 	"frames": [
 		{
 			"id": 1,
-			"label": "Recency section heading (This week on main / Last 7 days on fix branch)",
+			"label": "Recency section heading",
 			"x": 288,
 			"y": 361.625,
 			"width": 1104,
@@ -17,5 +17,9 @@
 			"width": 1102,
 			"height": 79.375
 		}
+	],
+	"legend": [
+		"1. Heading now says Last 7 days for activity in the rolling 7-day window",
+		"2. Same row sits under Last 7 days (mocked)"
 	]
 }

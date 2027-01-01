@@ -1,2 +1,2 @@
-1 Recency section heading (This week on main / Last 7 days on fix branch)
-2 Conversation row grouped under activity date (mocked)
+1. Heading says This week although the row is from 30.12 (outside the calendar week)
+2. Row sits under that misleading bucket (mocked)

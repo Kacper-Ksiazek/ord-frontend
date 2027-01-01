@@ -1,0 +1,1 @@
+1. After EN→DE, previous English words stay visible during the German refetch (keepPreviousData)

@@ -3,7 +3,7 @@
 	"frames": [
 		{
 			"id": 1,
-			"label": "Learning-language switcher shows pending state while PUT is in flight (mocked delay)",
+			"label": "Learning-language switcher pending",
 			"x": 12,
 			"y": 176,
 			"width": 263,
@@ -11,11 +11,15 @@
 		},
 		{
 			"id": 2,
-			"label": "Add words badge should follow per-language draft only",
+			"label": "Add words control in sidebar",
 			"x": 12,
 			"y": 626,
 			"width": 263,
 			"height": 40
 		}
+	],
+	"legend": [
+		"1. Switcher shows Switching… and spinner while PUT is in flight (mocked delay)",
+		"2. Add words row during pending switch (per-language draft rules apply)"
 	]
 }

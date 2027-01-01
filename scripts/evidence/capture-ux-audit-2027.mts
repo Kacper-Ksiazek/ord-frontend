@@ -1,7 +1,7 @@
 /**
  * UX audit 2027-01-01 evidence (mocked API — not production).
  *
- *   EVIDENCE_LABEL=before-main bun run scripts/evidence/capture-ux-audit-2027.mts
+ *   EVIDENCE_LABEL=before-main E2E_BASE_URL=http://localhost:5174 bun run scripts/evidence/capture-ux-audit-2027.mts
  *   EVIDENCE_LABEL=after-branch bun run scripts/evidence/capture-ux-audit-2027.mts
  */
 import { chromium, type BrowserContext, type Page, type Route } from 'playwright';
@@ -9,6 +9,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const label = process.env.EVIDENCE_LABEL ?? 'capture';
+const isBeforeMain = label === 'before-main';
 const outRoot =
 	process.env.EVIDENCE_DIR ??
 	path.join('/agent/repos/ord-frontend/docs/pr-evidence/ux-audit-2027', label);
@@ -69,11 +70,22 @@ const MOCK_CONVERSATIONS = [
 
 let mockUser = structuredClone(MOCK_USER);
 let slowResponses = false;
+let slowWordsOnly = false;
 let languagePutDelayMs = 0;
 
 type Frame = { id: number; label: string; locator: string };
 
-async function writeManifest(file: string, page: Page, frames: Frame[]) {
+type ManifestExtras = {
+	legend?: string[];
+	overlay?: string[];
+};
+
+async function writeManifest(
+	file: string,
+	page: Page,
+	frames: Frame[],
+	extras: ManifestExtras = {}
+) {
 	const manifestFrames: Array<{
 		id: number;
 		label: string;
@@ -99,18 +111,23 @@ async function writeManifest(file: string, page: Page, frames: Frame[]) {
 		});
 	}
 
+	const manifest: Record<string, unknown> = {
+		file: `${file}.png`,
+		frames: manifestFrames
+	};
+	if (extras.legend?.length) manifest.legend = extras.legend;
+	if (extras.overlay?.length) manifest.overlay = extras.overlay;
+
 	await writeFile(
 		path.join(outRoot, `${file}.manifest.json`),
-		`${JSON.stringify({ file: `${file}.png`, frames: manifestFrames }, null, 2)}\n`
+		`${JSON.stringify(manifest, null, '\t')}\n`
 	);
 }
 
-async function shot(page: Page, name: string, frames: Frame[] = []) {
+async function shot(page: Page, name: string, frames: Frame[] = [], extras: ManifestExtras = {}) {
 	const file = `${name}.png`;
 	await page.screenshot({ path: path.join(outRoot, file), fullPage: name.includes('full') });
-	if (frames.length > 0) {
-		await writeManifest(name, page, frames);
-	}
+	await writeManifest(name, page, frames, extras);
 	console.log(`saved ${path.join(outRoot, file)}`);
 }
 
@@ -124,7 +141,12 @@ async function installApiMocks(page: Page) {
 			'access-control-allow-credentials': 'true'
 		};
 
-		const delay = slowResponses ? 2500 : 0;
+		let delay = 0;
+		if (slowWordsOnly && apiPath === '/words') {
+			delay = 3000;
+		} else if (slowResponses) {
+			delay = 2500;
+		}
 		if (delay > 0) {
 			await new Promise((resolve) => setTimeout(resolve, delay));
 		}
@@ -169,8 +191,8 @@ async function installApiMocks(page: Page) {
 					data: [
 						{
 							id: 'word-1',
-							sourceWord: 'hello',
-							translation: 'cześć',
+							sourceWord: mockUser.selectedLearningLanguage === 'GERMAN' ? 'hallo' : 'hello',
+							translation: mockUser.selectedLearningLanguage === 'GERMAN' ? 'cześć' : 'cześć',
 							createdAt: '2027-01-01T09:00:00.000Z',
 							type: 'NOUN',
 							language: mockUser.selectedLearningLanguage
@@ -205,12 +227,13 @@ async function installApiMocks(page: Page) {
 	});
 }
 
+/** Matches `getStorageItem` keys (`ord_app_` prefix + capture_words_draft_*). */
 function captureWordsDraftStorageKey(): string {
 	const email = MOCK_USER.email;
-	if (label === 'before-main') {
-		return `capture_words_draft_${email}`;
+	if (isBeforeMain) {
+		return `ord_app_capture_words_draft_${email}`;
 	}
-	return `capture_words_draft_${email}_ENGLISH`;
+	return `ord_app_capture_words_draft_${email}_ENGLISH`;
 }
 
 async function seedAuth(context: BrowserContext, englishDraft: boolean) {
@@ -238,94 +261,7 @@ async function seedAuth(context: BrowserContext, englishDraft: boolean) {
 	);
 }
 
-async function captureHomeLoading(
-	page: Page,
-	viewport: { width: number; height: number },
-	tag: string
-) {
-	slowResponses = true;
-	await page.setViewportSize(viewport);
-	await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
-	await page
-		.getByTestId('landing-v2-page')
-		.waitFor({ state: 'visible', timeout: 60_000 })
-		.catch(() => undefined);
-	await page.waitForTimeout(500);
-	await shot(page, `home-loading-${tag}`, [
-		{
-			id: 1,
-			label: 'Welcome / quick actions area while data is still loading (mocked API delay)',
-			locator: '[data-testid="landing-v2-page"]'
-		},
-		{
-			id: 2,
-			label: 'Progress skeleton or placeholder while overview loads',
-			locator:
-				'[data-testid="landing-v2-progress-section"], [data-testid="landing-v2-recent-words-skeleton"]'
-		}
-	]);
-	slowResponses = false;
-}
-
-async function captureConversations(page: Page) {
-	await page.setViewportSize({ width: 1440, height: 900 });
-	slowResponses = true;
-	const navigation = page.goto(`${baseUrl}/conversations`, { waitUntil: 'domcontentloaded' });
-	await page
-		.getByTestId('conversations-list-skeleton')
-		.waitFor({ state: 'visible', timeout: 15_000 })
-		.catch(() => undefined);
-	await page.waitForTimeout(120);
-	await shot(page, 'conversations-loading-1440x900', [
-		{
-			id: 1,
-			label: 'Conversation list skeleton while mocked API is delayed',
-			locator:
-				'[data-testid="conversations-list-skeleton"], [data-testid="conversations-page"], [data-testid="conversations-list"]'
-		}
-	]);
-	await navigation;
-	slowResponses = false;
-	await page.getByTestId('conversations-list').waitFor({ state: 'visible', timeout: 60_000 });
-	await shot(page, 'conversations-grouped-1440x900', [
-		{
-			id: 1,
-			label: 'Recency section heading (This week on main / Last 7 days on fix branch)',
-			locator:
-				'#conversations-section-last_7_days, #conversations-section-THIS_WEEK, #conversations-section-this_week'
-		},
-		{
-			id: 2,
-			label: 'Conversation row grouped under activity date (mocked)',
-			locator: '[data-testid="conversation-row-conv-window"]'
-		}
-	]);
-}
-
-async function captureLanguageSwitch(page: Page) {
-	languagePutDelayMs = 2000;
-	mockUser = structuredClone(MOCK_USER);
-	await page.setViewportSize({ width: 390, height: 844 });
-	await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
-	await page.getByRole('button', { name: /open menu/i }).click();
-	const trigger = page.getByTestId('sidebar-learning-language-trigger');
-	await trigger.click();
-	await page.getByRole('menuitem', { name: 'German' }).click();
-	await page.waitForTimeout(150);
-	await shot(page, 'mobile-language-switch-pending-390x844', [
-		{
-			id: 1,
-			label: 'Learning-language switcher shows pending state while PUT is in flight (mocked delay)',
-			locator: '[data-testid="sidebar-learning-language-trigger"]'
-		},
-		{
-			id: 2,
-			label: 'Add words badge should follow per-language draft only',
-			locator: '[data-testid="sidebar-capture-words"]'
-		}
-	]);
-	languagePutDelayMs = 0;
-	await page.waitForTimeout(2200);
+async function openMobileSidebar(page: Page) {
 	const menuButton = page.getByRole('button', { name: /open menu/i });
 	if ((await menuButton.getAttribute('aria-expanded')) !== 'true') {
 		await menuButton.click();
@@ -340,60 +276,368 @@ async function captureLanguageSwitch(page: Page) {
 
 		return rect.width > 0 && rect.x >= 0 && rect.x < window.innerWidth;
 	});
-	await page.waitForTimeout(200);
-	const badgeShotLabel =
-		label === 'before-main'
-			? 'German selected — Add words badge incorrectly shows English draft count (mocked)'
-			: 'German selected — no Add words badge when only English draft exists (mocked)';
-	const badgeFrames: Frame[] = [
+}
+
+function isMobileViewport(page: Page): boolean {
+	const size = page.viewportSize();
+
+	return size ? size.width < 768 : true;
+}
+
+async function switchLearningLanguage(page: Page, languageName: 'English' | 'German') {
+	if (isMobileViewport(page)) {
+		await openMobileSidebar(page);
+	}
+	await page.getByTestId('sidebar-learning-language-trigger').click();
+	await page.getByRole('menuitem', { name: languageName }).click();
+}
+
+async function waitForLearningLanguageLabel(page: Page, languageName: 'English' | 'German') {
+	await page.waitForFunction(
+		(lang) => {
+			const trigger = document.querySelector('[data-testid="sidebar-learning-language-trigger"]');
+
+			return trigger?.textContent?.includes(lang) ?? false;
+		},
+		languageName,
+		{ timeout: 15_000 }
+	);
+}
+
+/** Words list refetch after EN→DE: main drops cached words (skeleton); branch keeps previous words visible. */
+async function captureHomeLanguageSwitchWordsLoading(
+	page: Page,
+	viewport: { width: number; height: number },
+	tag: string
+) {
+	mockUser = structuredClone(MOCK_USER);
+	slowWordsOnly = false;
+	await page.setViewportSize(viewport);
+	await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+	await page.getByTestId('landing-v2-recent-word-card-word-1').waitFor({
+		state: 'visible',
+		timeout: 60_000
+	});
+
+	slowWordsOnly = true;
+	await switchLearningLanguage(page, 'German');
+	await page.waitForTimeout(600);
+	if (isMobileViewport(page)) {
+		await page.keyboard.press('Escape');
+		await page.waitForTimeout(200);
+	}
+
+	const frames: Frame[] = [
 		{
 			id: 1,
-			label: badgeShotLabel,
+			label: 'Recent words panel while German words API is in flight',
+			locator:
+				'[data-testid="landing-v2-recent-words-section"], [data-testid="landing-v2-recent-words-skeleton"]'
+		}
+	];
+
+	const legend = isBeforeMain
+		? [
+				'1. After EN→DE, recent words collapse to a loading skeleton (previous English list cleared while refetching)'
+			]
+		: [
+				'1. After EN→DE, previous English words stay visible during the German refetch (keepPreviousData)'
+			];
+
+	await shot(page, `home-language-switch-words-loading-${tag}`, frames, { legend });
+	slowWordsOnly = false;
+}
+
+async function captureConversations(page: Page) {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	slowResponses = true;
+	const navigation = page.goto(`${baseUrl}/conversations`, { waitUntil: 'domcontentloaded' });
+	await page
+		.getByTestId('conversations-list-skeleton')
+		.waitFor({ state: 'visible', timeout: 15_000 })
+		.catch(() => undefined);
+	await page.waitForTimeout(120);
+	await shot(
+		page,
+		'conversations-loading-1440x900',
+		[
+			{
+				id: 1,
+				label: 'Conversation list skeleton while mocked API is delayed',
+				locator:
+					'[data-testid="conversations-list-skeleton"], [data-testid="conversations-page"], [data-testid="conversations-list"]'
+			}
+		],
+		{
+			legend: isBeforeMain
+				? ['1. List shows skeleton while conversations load (same on both — not a regression target)']
+				: ['1. List shows skeleton while conversations load (unchanged behaviour)']
+		}
+	);
+	await navigation;
+	slowResponses = false;
+	await page.getByTestId('conversations-list').waitFor({ state: 'visible', timeout: 60_000 });
+	await shot(
+		page,
+		'conversations-grouped-1440x900',
+		[
+			{
+				id: 1,
+				label: 'Recency section heading',
+				locator:
+					'#conversations-section-last_7_days, #conversations-section-THIS_WEEK, #conversations-section-this_week'
+			},
+			{
+				id: 2,
+				label: 'Conversation row grouped under activity date (mocked)',
+				locator: '[data-testid="conversation-row-conv-window"]'
+			}
+		],
+		{
+			legend: isBeforeMain
+				? [
+						'1. Heading says This week although the row is from 30.12 (outside the calendar week)',
+						'2. Row sits under that misleading bucket (mocked)'
+					]
+				: [
+						'1. Heading now says Last 7 days for activity in the rolling 7-day window',
+						'2. Same row sits under Last 7 days (mocked)'
+					]
+		}
+	);
+}
+
+async function captureLanguageSwitchPending(page: Page) {
+	languagePutDelayMs = 2000;
+	mockUser = structuredClone(MOCK_USER);
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+	if (isMobileViewport(page)) {
+		await openMobileSidebar(page);
+	}
+	await page.getByTestId('sidebar-learning-language-trigger').click();
+	await page.getByRole('menuitem', { name: 'German' }).click();
+	await page.waitForTimeout(150);
+	await shot(
+		page,
+		'mobile-language-switch-pending-390x844',
+		[
+			{
+				id: 1,
+				label: 'Learning-language switcher pending',
+				locator: '[data-testid="sidebar-learning-language-trigger"]'
+			},
+			{
+				id: 2,
+				label: 'Add words control in sidebar',
+				locator: '[data-testid="sidebar-capture-words"]'
+			}
+		],
+		{
+			legend: isBeforeMain
+				? [
+						'1. While PUT is in flight, switcher has no switching feedback (mocked delay)',
+						'2. Add words row during pending switch (draft badge not scoped per language)'
+					]
+				: [
+						'1. Switcher shows Switching… and spinner while PUT is in flight (mocked delay)',
+						'2. Add words row during pending switch (per-language draft rules apply)'
+					]
+		}
+	);
+	languagePutDelayMs = 0;
+}
+
+async function ensureEnglishDraftInStorage(page: Page) {
+	const key = captureWordsDraftStorageKey();
+	await page.evaluate(
+		({ storageKey }) => {
+			localStorage.setItem(
+				storageKey,
+				JSON.stringify([
+					{
+						isDescriptionEnabled: false,
+						word: 'mockdraft',
+						translation: '',
+						type: null,
+						definition: '',
+						isAiGenerated: false
+					}
+				])
+			);
+		},
+		{ storageKey: key }
+	);
+}
+
+async function captureDraftBadgeFlow(page: Page) {
+	mockUser = structuredClone(MOCK_USER);
+	languagePutDelayMs = 0;
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+	await page.getByTestId('landing-v2-page').waitFor({ state: 'visible', timeout: 60_000 });
+	await ensureEnglishDraftInStorage(page);
+	await openMobileSidebar(page);
+	await page.getByTestId('sidebar-capture-words-draft-badge').waitFor({
+		state: 'visible',
+		timeout: 15_000
+	});
+
+	await switchLearningLanguage(page, 'German');
+	await page.waitForTimeout(2000);
+	await openMobileSidebar(page);
+	await waitForLearningLanguageLabel(page, 'German');
+
+	const germanFrames: Frame[] = [
+		{
+			id: 1,
+			label: 'German selected — Add words row',
 			locator: '[data-testid="sidebar-capture-words"]'
 		}
 	];
-	if (label === 'before-main') {
-		badgeFrames.push({
+	if (isBeforeMain) {
+		await page
+			.getByTestId('sidebar-capture-words-draft-badge')
+			.waitFor({ state: 'visible', timeout: 10_000 });
+		germanFrames.push({
 			id: 2,
-			label: 'Draft count badge on Add words (English draft should not apply to German)',
+			label: 'Draft badge on Add words',
 			locator: '[data-testid="sidebar-capture-words-draft-badge"]'
 		});
 	}
-	await shot(page, 'mobile-german-no-draft-badge-390x844', badgeFrames);
+
+	await shot(page, 'mobile-german-draft-badge-390x844', germanFrames, {
+		legend: isBeforeMain
+			? [
+					'1. German is selected after EN draft was saved (only English draft in storage)',
+					'2. Badge still shows 1 — English draft incorrectly counts for German'
+				]
+			: [
+					'1. German is selected after EN-only draft in storage',
+					'2. No draft badge — German has no saved draft words'
+				]
+	});
+
+	if (!isBeforeMain) {
+		await switchLearningLanguage(page, 'English');
+		await waitForLearningLanguageLabel(page, 'English');
+		await page
+			.getByTestId('sidebar-capture-words-draft-badge')
+			.waitFor({ state: 'visible', timeout: 10_000 });
+		await shot(
+			page,
+			'mobile-english-draft-badge-returns-390x844',
+			[
+				{
+					id: 1,
+					label: 'English selected — Add words row',
+					locator: '[data-testid="sidebar-capture-words"]'
+				},
+				{
+					id: 2,
+					label: 'Draft badge returns for English draft',
+					locator: '[data-testid="sidebar-capture-words-draft-badge"]'
+				}
+			],
+			{
+				legend: [
+					'1. English re-selected after visiting German',
+					'2. Badge 1 returns — English draft is restored from per-language storage'
+				]
+			}
+		);
+	}
 }
 
 async function captureResize(page: Page) {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
 	await page.getByTestId('landing-v2-page').waitFor({ state: 'visible' });
+
+	if (isBeforeMain) {
+		await page.evaluate(() => {
+			const mainColumn = document.querySelector('main')?.parentElement;
+			const appRoot = document.querySelector('.app-bg-col');
+
+			if (mainColumn instanceof HTMLElement) {
+				mainColumn.scrollLeft = 600;
+			}
+			if (appRoot instanceof HTMLElement) {
+				appRoot.style.minWidth = '1280px';
+			}
+		});
+	}
+
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.waitForTimeout(300);
-	await shot(page, 'mobile-after-resize-390x844', [
+	await page.waitForFunction(() => window.matchMedia('(max-width: 767px)').matches);
+	await page.waitForTimeout(isBeforeMain ? 200 : 500);
+
+	const metrics = await page.evaluate(() => ({
+		scrollWidth: document.documentElement.scrollWidth,
+		clientWidth: document.documentElement.clientWidth,
+		scrollLeft: document.documentElement.scrollLeft
+	}));
+	const overflow = metrics.scrollWidth > metrics.clientWidth + 1;
+
+	await shot(
+		page,
+		'mobile-after-resize-390x844',
+		[
+			{
+				id: 1,
+				label: 'Landing content after resize',
+				locator: '[data-testid="landing-v2-page"]'
+			}
+		],
 		{
-			id: 1,
-			label:
-				'Main content should align to the viewport after desktop→mobile resize (no horizontal drift)',
-			locator: '[data-testid="landing-v2-page"]'
+			legend: isBeforeMain
+				? [
+						`1. After desktop→mobile resize, document is wider than the viewport (${metrics.scrollWidth}px vs ${metrics.clientWidth}px) — user can scroll horizontally`
+					]
+				: [
+						`1. After the same resize, document fits the viewport (${metrics.scrollWidth}px ≤ ${metrics.clientWidth}px) — no horizontal drift`
+					],
+			overlay: [
+				`document.scrollWidth=${metrics.scrollWidth}`,
+				`document.clientWidth=${metrics.clientWidth}`,
+				`document.scrollLeft=${metrics.scrollLeft}`,
+				`overflow=${overflow}`
+			]
 		}
-	]);
+	);
 }
 
 async function captureHomeLayoutDesktop(page: Page) {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
 	await page.getByTestId('landing-v2-progress-section').waitFor({ state: 'visible' });
-	await shot(page, 'home-desktop-layout-1440x900-full', [
+	await shot(
+		page,
+		'home-desktop-layout-1440x900-full',
+		[
+			{
+				id: 1,
+				label: 'Quick actions in welcome header',
+				locator: '[data-testid="landing-v2-quick-actions"]'
+			},
+			{
+				id: 2,
+				label: 'Gap before progress section',
+				locator: '[data-testid="landing-v2-progress-section"]'
+			}
+		],
 		{
-			id: 1,
-			label: 'Shortcut quick actions within welcome header',
-			locator: '[data-testid="landing-v2-quick-actions"]'
-		},
-		{
-			id: 2,
-			label: 'Progress section sits closer below welcome (reduced vertical gap)',
-			locator: '[data-testid="landing-v2-progress-section"]'
+			legend: isBeforeMain
+				? [
+						'1. Welcome block uses taller min-height and padding (large empty band above progress)',
+						'2. Extra vertical gap before Your progress on desktop'
+					]
+				: [
+						'1. Welcome block tightened (less min-height / padding)',
+						'2. Smaller gap before Your progress on desktop'
+					]
 		}
-	]);
+	);
 }
 
 async function main() {
@@ -409,10 +653,11 @@ async function main() {
 	const page = await context.newPage();
 	await installApiMocks(page);
 
-	await captureHomeLoading(page, { width: 390, height: 844 }, '390x844');
-	await captureHomeLoading(page, { width: 1440, height: 900 }, '1440x900');
+	await captureHomeLanguageSwitchWordsLoading(page, { width: 390, height: 844 }, '390x844');
+	await captureHomeLanguageSwitchWordsLoading(page, { width: 1440, height: 900 }, '1440x900');
 	await captureConversations(page);
-	await captureLanguageSwitch(page);
+	await captureLanguageSwitchPending(page);
+	await captureDraftBadgeFlow(page);
 	await captureResize(page);
 	await captureHomeLayoutDesktop(page);
 

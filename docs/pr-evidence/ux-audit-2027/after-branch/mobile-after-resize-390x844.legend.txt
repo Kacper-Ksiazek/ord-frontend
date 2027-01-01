@@ -1,1 +1,1 @@
-1 Main content should align to the viewport after desktop→mobile resize (no horizontal drift)
+1. After the same resize, document fits the viewport (390px ≤ 390px) — no horizontal drift

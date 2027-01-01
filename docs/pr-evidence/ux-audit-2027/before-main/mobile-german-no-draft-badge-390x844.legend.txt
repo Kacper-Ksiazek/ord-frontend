@@ -1,1 +1,0 @@
-1 German selected — Add words badge incorrectly shows English draft count (mocked)

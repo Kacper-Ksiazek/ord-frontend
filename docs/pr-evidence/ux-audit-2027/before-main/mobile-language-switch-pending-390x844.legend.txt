@@ -1,2 +1,2 @@
-1 Learning-language switcher shows pending state while PUT is in flight (mocked delay)
-2 Add words badge should follow per-language draft only
+1. While PUT is in flight, switcher has no switching feedback (mocked delay)
+2. Add words row during pending switch (draft badge not scoped per language)

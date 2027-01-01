@@ -1,0 +1,25 @@
+{
+	"file": "mobile-german-draft-badge-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "German selected — Add words row",
+			"x": 12,
+			"y": 626,
+			"width": 263,
+			"height": 40
+		},
+		{
+			"id": 2,
+			"label": "Draft badge on Add words",
+			"x": 34,
+			"y": 630,
+			"width": 16,
+			"height": 14
+		}
+	],
+	"legend": [
+		"1. German is selected after EN draft was saved (only English draft in storage)",
+		"2. Badge still shows 1 — English draft incorrectly counts for German"
+	]
+}
