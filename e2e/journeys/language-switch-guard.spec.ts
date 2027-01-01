@@ -10,6 +10,20 @@ test.describe('Learning language switch guard', () => {
 	test('blocks main content during a slow language switch so Add words cannot open', async ({
 		authenticatedPage: page
 	}) => {
+		await page.route('**/api/v1/language-proficiencies', async (route) => {
+			if (route.request().method() !== 'GET') {
+				await route.continue();
+
+				return;
+			}
+
+			await route.fulfill({
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify({ ENGLISH: 'B1', GERMAN: 'B2' })
+			});
+		});
+
 		await page.route('**/api/v1/users/me/selected-learning-language', async (route) => {
 			if (route.request().method() !== 'PUT') {
 				await route.continue();
