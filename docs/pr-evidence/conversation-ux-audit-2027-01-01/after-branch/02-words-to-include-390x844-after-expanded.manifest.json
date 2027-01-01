@@ -1,31 +1,31 @@
 {
-  "file": "02-words-to-include-390x844-after-expanded.png",
-  "viewport": {
-    "width": 390,
-    "height": 844
-  },
-  "clip": {
-    "x": 0,
-    "y": 664,
-    "width": 401,
-    "height": 140
-  },
-  "frames": [
-    {
-      "id": 1,
-      "label": "AFTER expanded: one row — label, horizontal chip scroll, edge fade, collapse control — block height 36px",
-      "x": 8,
-      "y": 78,
-      "width": 373,
-      "height": 44
-    }
-  ],
-  "meta": {
-    "label": "after-branch",
-    "issue": "words-layout",
-    "viewport": "390x844",
-    "mode": "after-expanded",
-    "blockHeightPx": "36",
-    "mock": "yes"
-  }
+	"file": "02-words-to-include-390x844-after-expanded.png",
+	"viewport": {
+		"width": 390,
+		"height": 844
+	},
+	"clip": {
+		"x": 0,
+		"y": 664,
+		"width": 401,
+		"height": 140
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "AFTER expanded: one row — label, horizontal chip scroll, edge fade, collapse control — block height 36px",
+			"x": 8,
+			"y": 78,
+			"width": 373,
+			"height": 44
+		}
+	],
+	"meta": {
+		"label": "after-branch",
+		"issue": "words-layout",
+		"viewport": "390x844",
+		"mode": "after-expanded",
+		"blockHeightPx": "36",
+		"mock": "yes"
+	}
 }
