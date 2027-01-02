@@ -1,28 +1,28 @@
 {
-  "file": "03-list-after-delete-390x844.png",
-  "viewport": {
-    "width": 390,
-    "height": 844
-  },
-  "clip": {
-    "x": 108.765625,
-    "y": 418.75,
-    "width": 148.453125,
-    "height": 126
-  },
-  "frames": [
-    {
-      "id": 1,
-      "label": "AFTER: word removed from list; empty state after successful delete",
-      "x": 12,
-      "y": 72,
-      "width": 124.453125,
-      "height": 42
-    }
-  ],
-  "meta": {
-    "label": "after-branch",
-    "mock": "yes",
-    "viewport": "390x844"
-  }
+	"file": "03-list-after-delete-390x844.png",
+	"viewport": {
+		"width": 390,
+		"height": 844
+	},
+	"clip": {
+		"x": 108.765625,
+		"y": 418.75,
+		"width": 148.453125,
+		"height": 126
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "AFTER: word removed from list; empty state after successful delete",
+			"x": 12,
+			"y": 72,
+			"width": 124.453125,
+			"height": 42
+		}
+	],
+	"meta": {
+		"label": "after-branch",
+		"mock": "yes",
+		"viewport": "390x844"
+	}
 }
