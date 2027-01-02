@@ -2,6 +2,7 @@
 	import { cn } from '$lib/utils/cn';
 	import * as m from '$lib/paraglide/messages.js';
 	import { elementExceedsClampedHeight } from '$lib/utils/text/element-exceeds-clamped-height';
+	import { E2E_TEST_IDS } from '$words/testing/test-ids';
 
 	interface Props {
 		text: string;
@@ -74,6 +75,7 @@
 	{#if showToggle}
 		<button
 			type="button"
+			data-testid={E2E_TEST_IDS.inbox.clampedTranslationToggle}
 			class="mt-0.5 text-left text-xs font-medium text-ink underline-offset-2 hover:underline"
 			onclick={(event) => {
 				event.stopPropagation();

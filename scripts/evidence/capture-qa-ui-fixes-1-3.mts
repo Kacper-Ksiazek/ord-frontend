@@ -67,21 +67,28 @@ const MOCK_WORDS = [
 	}
 ];
 
+/** Realistic catalog names; last entry is an explicit stress label for wrap/width. */
 const MOCK_BANKS = [
 	{
 		id: 'bank-legal',
-		name: 'Legal & Formal extended label',
+		name: 'Legal & Formal',
 		bankGroup: { name: 'Themes', color: '#7c3aed' }
 	},
 	{
 		id: 'bank-business',
-		name: 'Business English vocabulary pack',
+		name: 'Business English',
 		bankGroup: { name: 'Themes', color: '#2563eb' }
 	},
 	{
 		id: 'bank-everyday',
-		name: 'Everyday Vocabulary essentials',
+		name: 'Everyday Vocabulary',
 		bankGroup: { name: 'Themes', color: '#ea580c' }
+	},
+	{
+		id: 'bank-stress',
+		name:
+			'International negotiations and cross-cultural business presentations workshop pack (stress label)',
+		bankGroup: { name: 'Themes', color: '#0d9488' }
 	}
 ];
 
@@ -120,8 +127,13 @@ const LEGEND = {
 		a11y: 'BEFORE: Send icon button has no accessible name in the accessibility tree'
 	},
 	'after-branch': {
-		showMore: 'AFTER: No Show more when translation fits; long rows still clamp and expand in place',
-		bankMenu: 'AFTER: Bank dropdown menu width matches trigger and stays inside the column',
+		showMore: 'AFTER: No Show more when the Polish translation already fits (verbatim row)',
+		showMoreLongCollapsed:
+			'AFTER: Long translation stays clamped with Show more (contingency row, mocked)',
+		showMoreLongExpanded:
+			'AFTER: Show more expands translation in place; Show less visible; detail panel still closed',
+		bankMenu:
+			'AFTER: Bank menu ≥ trigger width, realistic labels wrap (incl. stress label), stays inside column',
 		a11y: 'AFTER: Send button exposes localized aria-label (Send message / Wyślij wiadomość / …)'
 	}
 } as const;
@@ -309,23 +321,76 @@ async function captureBankDropdown(page: Page, outDir: string, viewportTag: stri
 	await bankTrigger.waitFor({ state: 'visible', timeout: 60_000 });
 	await bankTrigger.click();
 
-	const menu = page.locator('[data-testid="words-inbox-filter-bank-option-bank-business"]');
-	await menu.waitFor({ state: 'visible', timeout: 15_000 });
+	const menuPanel = page.getByRole('menu');
+	await menuPanel.waitFor({ state: 'visible', timeout: 15_000 });
 
 	const key = legendKey();
 	const triggerBox = await bankTrigger.boundingBox();
-	const menuBox = await menu.locator('xpath=ancestor::*[@role="menu"]').first().boundingBox();
+	const menuBox = await menuPanel.boundingBox();
 	if (!triggerBox || !menuBox) throw new Error('bank dropdown missing layout');
 
 	const clip = await boxClip([triggerBox, menuBox], BADGE_MARGIN);
-	const specs: FrameSpec[] = [
-		{ id: 1, label: LEGEND[key].bankMenu, locator: page.getByTestId('words-inbox-filters') }
-	];
+	const specs: FrameSpec[] = [{ id: 1, label: LEGEND[key].bankMenu, locator: menuPanel }];
 	await shot(page, outDir, `02-words-bank-dropdown-${viewportTag}`, clip, specs, {
 		label,
 		mock: 'yes',
 		viewport: viewportTag
 	});
+
+	await page.keyboard.press('Escape');
+}
+
+async function captureShowMoreLong(page: Page, outDir: string, viewportTag: string) {
+	if (label !== 'after-branch') {
+		return;
+	}
+
+	await page.goto(`${baseUrl}/words`, { waitUntil: 'domcontentloaded' });
+	await page.getByTestId('words-inbox-page').waitFor({ state: 'visible', timeout: 90_000 });
+
+	const row = page.getByTestId(`words-inbox-row-${WORD_CLAMPED_ID}`);
+	await row.waitFor({ state: 'visible', timeout: 60_000 });
+	await row.scrollIntoViewIfNeeded();
+
+	const toggle = row.getByTestId('words-inbox-clamped-translation-toggle');
+	await toggle.waitFor({ state: 'visible', timeout: 15_000 });
+
+	const key = legendKey();
+	let box = await row.boundingBox();
+	if (!box) throw new Error('long row missing layout');
+
+	let clip = await boxClip([box], BADGE_MARGIN);
+	await shot(
+		page,
+		outDir,
+		`04-words-show-more-long-collapsed-${viewportTag}`,
+		clip,
+		[{ id: 1, label: LEGEND[key].showMoreLongCollapsed, locator: row }],
+		{ label, mock: 'yes', viewport: viewportTag, word: 'contingency' }
+	);
+
+	await toggle.click();
+	await page.getByText('Show less').waitFor({ state: 'visible', timeout: 5_000 });
+	await expectDetailPanelClosed(row);
+
+	box = await row.boundingBox();
+	if (!box) throw new Error('long row missing layout after expand');
+	clip = await boxClip([box], BADGE_MARGIN);
+	await shot(
+		page,
+		outDir,
+		`05-words-show-more-long-expanded-${viewportTag}`,
+		clip,
+		[{ id: 1, label: LEGEND[key].showMoreLongExpanded, locator: row }],
+		{ label, mock: 'yes', viewport: viewportTag, word: 'contingency' }
+	);
+}
+
+async function expectDetailPanelClosed(row: Locator) {
+	const pressed = await row.getByRole('button').getAttribute('aria-pressed');
+	if (pressed !== 'false') {
+		throw new Error(`Expected word detail to stay closed (aria-pressed=false), got ${pressed}`);
+	}
 }
 
 async function captureSendA11y(page: Page, outDir: string, viewportTag: string) {
@@ -377,6 +442,7 @@ async function runViewport(outDir: string, width: number, height: number) {
 	await installApiMocks(page);
 
 	await captureShowMoreRow(page, outDir, viewportTag);
+	await captureShowMoreLong(page, outDir, viewportTag);
 	await captureBankDropdown(page, outDir, viewportTag);
 	await captureSendA11y(page, outDir, viewportTag);
 

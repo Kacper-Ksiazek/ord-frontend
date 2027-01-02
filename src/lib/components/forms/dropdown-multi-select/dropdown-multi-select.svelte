@@ -13,6 +13,7 @@
 		ariaLabel = 'Select options',
 		buttonClass = '',
 		dropdownClass = '',
+		menuAlign = 'start',
 		icon,
 		optionLeading,
 		dataTestId
@@ -76,12 +77,12 @@
 	<DropdownMenu.Portal>
 		<DropdownMenu.Content
 			class={cn(
-				'overlay-surface z-50 mt-1 max-h-72 w-(--bits-floating-anchor-width) overflow-y-auto p-1',
+				'overlay-surface z-50 mt-1 max-h-72 min-w-(--bits-floating-anchor-width) w-max max-w-[min(24rem,calc(100vw-2rem))] overflow-y-auto p-1',
 				dropdownClass
 			)}
-			align="start"
+			align={menuAlign}
 			sideOffset={4}
-			collisionPadding={8}
+			collisionPadding={16}
 		>
 			{#each options as option (option.value)}
 				{@const Icon = option.icon}
@@ -93,22 +94,22 @@
 						toggleValue(option.value);
 					}}
 					class={cn(
-						'flex w-full cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-sm',
+						'flex w-full cursor-pointer items-start gap-2 rounded-control px-2 py-1.5 text-sm',
 						'text-ink outline-none hover:bg-accent-soft data-highlighted:bg-accent-soft',
 						selected && 'bg-accent-soft font-medium',
 						'form-input-text'
 					)}
 				>
-					<span class="flex w-full items-center gap-2" data-testid={optionTestId(option.value)}>
-						<Check class={cn('size-4 shrink-0', selected ? 'opacity-100' : 'opacity-0')} />
+					<span class="flex w-full min-w-0 items-start gap-2" data-testid={optionTestId(option.value)}>
+						<Check class={cn('mt-0.5 size-4 shrink-0', selected ? 'opacity-100' : 'opacity-0')} />
 
 						{#if optionLeading}
 							{@render optionLeading(option)}
 						{:else if Icon}
-							<Icon class="size-4" />
+							<Icon class="mt-0.5 size-4 shrink-0" />
 						{/if}
 
-						<span class="truncate">{option.label}</span>
+						<span class="min-w-0 break-words [overflow-wrap:anywhere]">{option.label}</span>
 					</span>
 				</DropdownMenu.Item>
 			{/each}
