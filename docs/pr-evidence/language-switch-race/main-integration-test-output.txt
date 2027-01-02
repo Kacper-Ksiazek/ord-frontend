@@ -1,0 +1,148 @@
+config_option_deprecated_alias
+The `config.alias` option is deprecated, and will be removed in a future version of SvelteKit. Use subpath imports instead: https://svelte.dev/docs/kit/$lib
+https://svelte.dev/e/kit/config_option_deprecated_alias
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+config_option_deprecated_alias
+The `config.alias` option is deprecated, and will be removed in a future version of SvelteKit. Use subpath imports instead: https://svelte.dev/docs/kit/$lib
+https://svelte.dev/e/kit/config_option_deprecated_alias
+config_option_deprecated_alias
+The `config.alias` option is deprecated, and will be removed in a future version of SvelteKit. Use subpath imports instead: https://svelte.dev/docs/kit/$lib
+https://svelte.dev/e/kit/config_option_deprecated_alias
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+config_option_deprecated_alias
+The `config.alias` option is deprecated, and will be removed in a future version of SvelteKit. Use subpath imports instead: https://svelte.dev/docs/kit/$lib
+https://svelte.dev/e/kit/config_option_deprecated_alias
+config_option_deprecated_alias
+The `config.alias` option is deprecated, and will be removed in a future version of SvelteKit. Use subpath imports instead: https://svelte.dev/docs/kit/$lib
+https://svelte.dev/e/kit/config_option_deprecated_alias
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:48 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:49 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:49 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:49 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:49 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:49 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:49 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:49 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:49 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+7:48:49 PM [vite-plugin-svelte] no Svelte config found at /agent/repos/ord-frontend - using default configuration.
+
+ RUN  v4.1.11 /agent/repos/ord-frontend
+
+Unit tests — starting...
+ ❯ |server| src/lib/features/auth/api-client/mutations/use-update-selected-learning-language-mutation.integration.test.ts (2 tests | 1 failed | 1 skipped) 11ms
+     ↓ keeps ENGLISH when a held GERMAN PUT finishes after EN succeeds (branch / PR #150)
+     × origin/main callbacks let stale GERMAN onSuccess win after overlapping PUTs 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |server| src/lib/features/auth/api-client/mutations/use-update-selected-learning-language-mutation.integration.test.ts > updateSelectedLearningLanguage mutation (integration) > origin/main callbacks let stale GERMAN onSuccess win after overlapping PUTs
+AssertionError: expected 'GERMAN' to be 'ENGLISH' // Object.is equality
+
+Expected: "ENGLISH"
+Received: "GERMAN"
+
+ ❯ src/lib/features/auth/api-client/mutations/use-update-selected-learning-language-mutation.integration.test.ts:129:53
+    127|    );
+    128|
+    129|    expect(authStore.user?.selectedLearningLanguage).toBe('ENGLISH');
+       |                                                     ^
+    130|   }
+    131|  );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  19:48:49
+   Duration  1.26s (transform 624ms, setup 0ms, import 1.13s, tests 11ms, environment 0ms)
+
+
+============================================================
+  2 tests in 00:01
+============================================================
+  Passed:  0
+  Failed:  1
+  Errors:  0
+  Skipped: 1
+
+Failed tests (1):
+------------------------------------------------------------
+  [FAIL] /agent/repos/ord-frontend/src/lib/features/auth/api-client/mutations/use-update-selected-learning-language-mutation.integration.test.ts
+         updateSelectedLearningLanguage mutation (integration) > origin/main callbacks let stale GERMAN onSuccess win after overlapping PUTs
+         expected 'GERMAN' to be 'ENGLISH' // Object.is equality
+
+Result: FAILED
+
+error: "vitest" exited with code 1

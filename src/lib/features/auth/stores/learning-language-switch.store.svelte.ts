@@ -37,8 +37,8 @@ class LearningLanguageSwitchStore {
 		return { generation: this.generation, signal: this.abortController.signal };
 	}
 
-	beginAwaitingData(target: LanguageName, generation: number) {
-		if (!this.isActiveGeneration(generation)) {
+	beginAwaitingData(target: LanguageName, generation?: number) {
+		if (generation !== undefined && !this.isActiveGeneration(generation)) {
 			return;
 		}
 
