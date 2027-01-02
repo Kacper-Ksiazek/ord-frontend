@@ -1,0 +1,1 @@
+1 BEFORE: Send icon button has no accessible name in the accessibility tree

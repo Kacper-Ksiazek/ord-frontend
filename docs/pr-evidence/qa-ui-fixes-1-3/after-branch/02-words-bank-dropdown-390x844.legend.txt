@@ -1,0 +1,1 @@
+1 AFTER: Bank dropdown menu width matches trigger and stays inside the column

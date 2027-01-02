@@ -1,0 +1,28 @@
+{
+  "file": "02-words-bank-dropdown-1440x900.png",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "clip": {
+    "x": 1170,
+    "y": 85.75,
+    "width": 216,
+    "height": 262.25
+  },
+  "frames": [
+    {
+      "id": 1,
+      "label": "AFTER: Bank dropdown menu width matches trigger and stays inside the column",
+      "x": -888,
+      "y": 72,
+      "width": 1092,
+      "height": 100
+    }
+  ],
+  "meta": {
+    "label": "after-branch",
+    "mock": "yes",
+    "viewport": "1440x900"
+  }
+}
