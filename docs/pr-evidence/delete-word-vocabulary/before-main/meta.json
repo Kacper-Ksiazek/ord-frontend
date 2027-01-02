@@ -1,0 +1,12 @@
+{
+  "label": "before-main",
+  "baseUrl": "http://localhost:5173",
+  "data": "mocked (local Playwright + route mocks)",
+  "word": "ephemeral",
+  "viewports": [
+    "390x844",
+    "1440x900"
+  ],
+  "theme": "light",
+  "capturedAt": "2027-01-02T19:04:12.548Z"
+}

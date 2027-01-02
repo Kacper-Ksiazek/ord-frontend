@@ -1,0 +1,37 @@
+{
+  "file": "01-word-detail-header-1440x900.png",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "clip": {
+    "x": 654,
+    "y": 85.75,
+    "width": 756,
+    "height": 800.25
+  },
+  "frames": [
+    {
+      "id": 1,
+      "label": "AFTER: delete control (trash) added beside close in word detail header",
+      "x": 12,
+      "y": 72,
+      "width": 732,
+      "height": 716.25
+    },
+    {
+      "id": 2,
+      "label": "AFTER: delete button uses danger styling in the detail chrome",
+      "x": 623,
+      "y": 93,
+      "width": 52,
+      "height": 52
+    }
+  ],
+  "meta": {
+    "label": "after-branch",
+    "mock": "yes",
+    "viewport": "1440x900",
+    "word": "ephemeral"
+  }
+}

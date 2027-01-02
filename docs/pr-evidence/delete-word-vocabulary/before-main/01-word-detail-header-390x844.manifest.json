@@ -1,0 +1,29 @@
+{
+  "file": "01-word-detail-header-390x844.png",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "clip": {
+    "x": 0,
+    "y": 133.75,
+    "width": 394,
+    "height": 704.25
+  },
+  "frames": [
+    {
+      "id": 1,
+      "label": "BEFORE: word detail header has bookmark and close only — no delete control",
+      "x": 10,
+      "y": 72,
+      "width": 370,
+      "height": 620.25
+    }
+  ],
+  "meta": {
+    "label": "before-main",
+    "mock": "yes",
+    "viewport": "390x844",
+    "word": "ephemeral"
+  }
+}
