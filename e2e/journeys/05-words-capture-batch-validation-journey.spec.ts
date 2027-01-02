@@ -25,8 +25,10 @@ test.describe('05 — Add words batch validation', () => {
 			await wordsInboxPage.expectLoaded();
 			await capture.openFromSidebar();
 			await capture.fillWord(0, 'qatestbook');
+			await capture.addRow();
 			await capture.fillWord(1, 'qatestapple');
 			await capture.clickFillWithAi();
+			await capture.waitForFillComplete(0);
 			await capture.waitForFillComplete(1);
 
 			const translationInput = authenticatedPage.getByTestId(
