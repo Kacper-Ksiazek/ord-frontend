@@ -129,6 +129,7 @@
 	{#if bankOptions.length > 0}
 		<DropdownMultiSelect
 			dataTestId={E2E_TEST_IDS.inbox.filterBank}
+			menuAlign="end"
 			values={filtersState.filters.bankIds}
 			onValuesChange={(next) => {
 				filtersState.filters.bankIds = next;

@@ -24,6 +24,7 @@ export const E2E_TEST_IDS = {
 		filterWordType: 'words-inbox-filter-word-type',
 		filterExtraMark: 'words-inbox-filter-extra-mark',
 		filterBank: 'words-inbox-filter-bank',
+		clampedTranslationToggle: 'words-inbox-clamped-translation-toggle',
 		filterClear: 'words-inbox-filter-clear',
 		filterPopover: 'words-inbox-filter-popover',
 		filterPopoverTrigger: 'words-inbox-filter-popover-trigger',

@@ -1,0 +1,1 @@
+1 AFTER: Show more expands translation in place; Show less visible; detail panel still closed
