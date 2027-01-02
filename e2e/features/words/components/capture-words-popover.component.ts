@@ -54,6 +54,7 @@ export class CaptureWordsPopoverComponent {
 			? this.page.waitForResponse(
 					(response) => {
 						const path = new URL(response.url()).pathname;
+
 						return (
 							response.request().method() === 'POST' &&
 							(path === '/api/v1/words/' || path === '/api/v1/words/batch')
