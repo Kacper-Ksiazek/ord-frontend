@@ -1,6 +1,6 @@
 import { test, expect } from '@e2e/shared/fixtures/auth.fixture';
 import { isE2eAuthConfigured } from '@e2e/shared/fixtures/test-env';
-import { createCaptureWordsPopoverComponent } from '@e2e/words';
+import { createCaptureWordsPopoverComponent, createWordsInboxPage } from '@e2e/words';
 import { E2E_TEST_IDS } from '$words/testing/test-ids';
 
 test.describe('05 — Add words batch validation', () => {
@@ -20,6 +20,9 @@ test.describe('05 — Add words batch validation', () => {
 		});
 
 		await test.step('01. Prepare two filled rows, then exceed the translation limit on one', async () => {
+			const wordsInboxPage = createWordsInboxPage(authenticatedPage);
+			await wordsInboxPage.goto();
+			await wordsInboxPage.expectLoaded();
 			await capture.openFromSidebar();
 			await capture.fillWord(0, 'qatestbook');
 			await capture.fillWord(1, 'qatestapple');
