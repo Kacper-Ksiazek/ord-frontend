@@ -115,7 +115,10 @@ test.describe('Learning language switch race (last choice wins)', () => {
 		await page.getByRole('menuitem', { name: 'English', exact: true }).click({ force: true });
 
 		await expect(page.getByText('hello').first()).toBeVisible({ timeout: 15_000 });
-		fulfillGermanPut?.();
+
+		if (fulfillGermanPut) {
+			fulfillGermanPut();
+		}
 
 		await expect(trigger.getByText('English', { exact: true })).toBeVisible({ timeout: 15_000 });
 		await expect(page.getByTestId(homeIds.landingV2.recentWordsSection)).toContainText('hello');

@@ -252,7 +252,9 @@ async function captureRoundTripRace(page: Page) {
 	await germanPutSent;
 
 	await page.getByTestId('sidebar-learning-language-trigger').click({ force: true });
-	await page.getByTestId('sidebar-learning-language-menu').waitFor({ state: 'visible', timeout: 10_000 });
+	await page
+		.getByTestId('sidebar-learning-language-menu')
+		.waitFor({ state: 'visible', timeout: 10_000 });
 	await page.getByRole('menuitem', { name: 'English', exact: true }).click({ force: true });
 	await page.getByTestId('landing-v2-recent-word-card-word-en-1').waitFor({ state: 'visible' });
 
