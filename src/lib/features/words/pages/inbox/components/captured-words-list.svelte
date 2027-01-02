@@ -11,6 +11,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { WordListRow } from '$words/shared/components/word-list-row';
 	import WordBookmarkButton from './word-bookmark-button.svelte';
+	import WordDeleteButton from './word-delete-button.svelte';
 	import CapturedWordsListSkeleton from './captured-words-list-skeleton.svelte';
 	import { E2E_TEST_IDS } from '$words/testing/test-ids';
 	import { groupByTimeBucket, type TimeBucket } from '$lib/utils/group-by-time-bucket';
@@ -67,7 +68,7 @@
 			data-testid={E2E_TEST_IDS.inbox.row(itemId)}
 		>
 			{#if itemId}
-				<div class="flex shrink-0 self-center">
+				<div class="flex shrink-0 items-center gap-0.5 self-center">
 					<WordBookmarkButton
 						bookmarked={getWordBookmarked(item)}
 						disabled={isBookmarkToggling(itemId)}
@@ -78,6 +79,11 @@
 						onToggle={() => {
 							bookmarkMutation.mutate({ wordId: itemId, bookmarkedOnlyFilter });
 						}}
+					/>
+					<WordDeleteButton
+						wordId={itemId}
+						{sourceWord}
+						dataTestId={E2E_TEST_IDS.inbox.rowDelete(itemId)}
 					/>
 				</div>
 			{/if}

@@ -1,0 +1,1 @@
+1 AFTER: confirmation dialog before permanent delete

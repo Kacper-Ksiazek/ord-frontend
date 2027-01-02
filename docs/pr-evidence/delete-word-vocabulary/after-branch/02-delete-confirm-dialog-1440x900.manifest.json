@@ -1,0 +1,28 @@
+{
+	"file": "02-delete-confirm-dialog-1440x900.png",
+	"viewport": {
+		"width": 1440,
+		"height": 900
+	},
+	"clip": {
+		"x": 492,
+		"y": 260,
+		"width": 456,
+		"height": 320
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "AFTER: confirmation dialog before permanent delete",
+			"x": 12,
+			"y": 72,
+			"width": 432,
+			"height": 236
+		}
+	],
+	"meta": {
+		"label": "after-branch",
+		"mock": "yes",
+		"viewport": "1440x900"
+	}
+}
