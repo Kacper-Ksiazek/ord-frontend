@@ -24,13 +24,8 @@ export function createUpdateSelectedLearningLanguageMutation() {
 	const queryClient = useQueryClient();
 
 	return createMutation(() => ({
-		mutationFn: (body: UpdateSelectedLearningLanguageBody) =>
-			putSelectedLearningLanguageWithTimeout(body, {
-				timeoutMs: SELECTED_LEARNING_LANGUAGE_PUT_TIMEOUT_MS,
-				timeoutMessage: m['features.app-layouts.sidebar-learning-language.switch_timeout']()
-			}),
 		onMutate: (body) => {
-			learningLanguageSwitchStore.beginPut(body.selectedLearningLanguage);
+			const attempt = learningLanguageSwitchStore.beginPut(body.selectedLearningLanguage);
 
 			const previousUser = authStore.user
 				? (JSON.parse(JSON.stringify(authStore.user)) as UserDTO)
@@ -43,14 +38,27 @@ export function createUpdateSelectedLearningLanguageMutation() {
 				});
 			}
 
-			return { previousUser };
+			return { previousUser, generation: attempt.generation };
 		},
+		mutationFn: (body: UpdateSelectedLearningLanguageBody) =>
+			putSelectedLearningLanguageWithTimeout(body, {
+				timeoutMs: SELECTED_LEARNING_LANGUAGE_PUT_TIMEOUT_MS,
+				timeoutMessage: m['features.app-layouts.sidebar-learning-language.switch_timeout'](),
+				signal: learningLanguageSwitchStore.inFlightPutAbortSignal
+			}),
 		onError: (error, _body, context) => {
+			if (
+				context?.generation !== undefined &&
+				!learningLanguageSwitchStore.isActiveGeneration(context.generation)
+			) {
+				return;
+			}
+
 			if (context?.previousUser) {
 				authStore.setUser(context.previousUser);
 			}
 
-			learningLanguageSwitchStore.finish();
+			learningLanguageSwitchStore.finish(context?.generation);
 
 			void queryClient.invalidateQueries({ queryKey: progressKeys.all });
 			void queryClient.invalidateQueries({ queryKey: wordCaptureKeys.all });
@@ -67,6 +75,13 @@ export function createUpdateSelectedLearningLanguageMutation() {
 			toast.error(toastMessage);
 		},
 		onSuccess: (me, _body, context) => {
+			if (
+				context?.generation !== undefined &&
+				!learningLanguageSwitchStore.isActiveGeneration(context.generation)
+			) {
+				return;
+			}
+
 			const previousLanguage = context?.previousUser?.selectedLearningLanguage;
 			const current = authStore.user;
 
@@ -78,16 +93,17 @@ export function createUpdateSelectedLearningLanguageMutation() {
 			void queryClient.invalidateQueries({ queryKey: authKeys.languageProficiencies() });
 
 			const languageChanged = shouldInvalidateLanguageScopedQueries(me, previousLanguage);
+			const generation = context?.generation;
 
-			if (languageChanged && me.selectedLearningLanguage) {
-				learningLanguageSwitchStore.beginAwaitingData(me.selectedLearningLanguage);
+			if (languageChanged && me.selectedLearningLanguage && generation !== undefined) {
+				learningLanguageSwitchStore.beginAwaitingData(me.selectedLearningLanguage, generation);
 
 				void queryClient.invalidateQueries({ queryKey: progressKeys.all });
 				void queryClient.invalidateQueries({ queryKey: wordCaptureKeys.all });
 				void queryClient.invalidateQueries({ queryKey: explanationKeys.all });
 				void queryClient.invalidateQueries({ queryKey: conversationKeys.all });
 			} else {
-				learningLanguageSwitchStore.finish();
+				learningLanguageSwitchStore.finish(generation);
 			}
 		}
 	}));
