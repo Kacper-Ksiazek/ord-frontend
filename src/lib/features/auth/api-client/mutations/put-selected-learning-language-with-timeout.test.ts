@@ -41,8 +41,10 @@ describe('putSelectedLearningLanguageWithTimeout', () => {
 			{ timeoutMs: 10_000, timeoutMessage: 'timed out' }
 		);
 
+		const rejection = expect(pending).rejects.toThrow('timed out');
+
 		await vi.advanceTimersByTimeAsync(10_000);
-		await expect(pending).rejects.toThrow('timed out');
+		await rejection;
 		expect(httpPutUpdateSelectedLearningLanguage).toHaveBeenCalledTimes(1);
 	});
 });
