@@ -1,0 +1,1 @@
+1 AFTER: Bank menu ≥ trigger width, realistic labels wrap (incl. stress label), stays inside column

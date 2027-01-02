@@ -1,0 +1,28 @@
+{
+	"file": "02-words-bank-dropdown-390x844.png",
+	"viewport": {
+		"width": 390,
+		"height": 844
+	},
+	"clip": {
+		"x": 0,
+		"y": 229.75,
+		"width": 788,
+		"height": 298.25
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "BEFORE: Bank filter menu extends past the trigger and column edge (~33px overhang)",
+			"x": -6,
+			"y": 120.25,
+			"width": 764,
+			"height": 166
+		}
+	],
+	"meta": {
+		"label": "before-main",
+		"mock": "yes",
+		"viewport": "390x844"
+	}
+}

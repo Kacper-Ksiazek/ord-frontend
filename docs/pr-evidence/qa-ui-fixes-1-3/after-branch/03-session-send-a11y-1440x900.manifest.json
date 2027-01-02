@@ -1,0 +1,24 @@
+{
+	"file": "03-session-send-a11y-1440x900.png",
+	"viewport": {
+		"width": 1440,
+		"height": 900
+	},
+	"clip": null,
+	"frames": [
+		{
+			"id": 1,
+			"label": "AFTER: Send button exposes localized aria-label (Send message / Wyślij wiadomość / …)",
+			"x": 1284.5,
+			"y": 833,
+			"width": 44,
+			"height": 44
+		}
+	],
+	"meta": {
+		"label": "after-branch",
+		"mock": "yes",
+		"viewport": "1440x900",
+		"ariaLabel": "Send message"
+	}
+}

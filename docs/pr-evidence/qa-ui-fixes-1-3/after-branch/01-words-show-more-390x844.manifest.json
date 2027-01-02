@@ -1,0 +1,29 @@
+{
+	"file": "01-words-show-more-390x844.png",
+	"viewport": {
+		"width": 390,
+		"height": 844
+	},
+	"clip": {
+		"x": 0,
+		"y": 371.25,
+		"width": 368,
+		"height": 328.375
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "AFTER: No Show more when the Polish translation already fits (verbatim row)",
+			"x": 11,
+			"y": 72,
+			"width": 344,
+			"height": 244.375
+		}
+	],
+	"meta": {
+		"label": "after-branch",
+		"mock": "yes",
+		"viewport": "390x844",
+		"word": "verbatim"
+	}
+}

@@ -1,0 +1,29 @@
+{
+	"file": "05-words-show-more-long-expanded-390x844.png",
+	"viewport": {
+		"width": 390,
+		"height": 844
+	},
+	"clip": {
+		"x": 0,
+		"y": 479.125,
+		"width": 368,
+		"height": 544
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "AFTER: Show more expands translation in place; Show less visible; detail panel still closed",
+			"x": 11,
+			"y": 72,
+			"width": 344,
+			"height": 460
+		}
+	],
+	"meta": {
+		"label": "after-branch",
+		"mock": "yes",
+		"viewport": "390x844",
+		"word": "contingency"
+	}
+}
