@@ -1,0 +1,28 @@
+{
+	"file": "03-success-batch-save-1440x900.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Both words saved atomically via POST /api/v1/words/batch (mocked)",
+			"x": 288,
+			"y": 219.75,
+			"width": 1080,
+			"height": 257.5
+		},
+		{
+			"id": 2,
+			"label": "Popover closed after save success",
+			"x": 288,
+			"y": 32,
+			"width": 1104,
+			"height": 836
+		}
+	],
+	"legend": [
+		"1. Valid two-row batch reached the mocked batch endpoint once and both rows appear in the inbox.",
+		"2. Word count updated after a successful atomic save."
+	],
+	"overlay": [
+		"mocked local API — not production"
+	]
+}

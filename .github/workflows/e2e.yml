@@ -14,8 +14,7 @@ concurrency:
 
 env:
   GITHUB_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
-  # Built from the ord-api ref below until POST /api/v1/words/batch is on `main` (ord-api#204).
-  ORD_API_IMAGE: ord-api-e2e:ci
+  ORD_API_IMAGE: ghcr.io/kacper-ksiazek/ord-api:latest
 
 jobs:
   e2e:
@@ -34,12 +33,16 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Kacper-Ksiazek/ord-api
-          ref: cursor/add-words-batch-atomic-1b8f
+          ref: main
           path: ord-api
           persist-credentials: false
 
-      - name: Build ord-api image for E2E
-        run: docker build --provenance=false --sbom=false -t ord-api-e2e:ci ord-api
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Start E2E backend stack
         run: docker compose -f ord-api/docker-compose.e2e.yml up -d --wait

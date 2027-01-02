@@ -1,0 +1,28 @@
+{
+	"file": "01-inline-validation-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Save summary lists row 2 and the 255-character translation limit",
+			"x": 37,
+			"y": 182.328125,
+			"width": 316,
+			"height": 66
+		},
+		{
+			"id": 2,
+			"label": "Inline error under translation on row 2 (no generic save-failure panel)",
+			"x": 50,
+			"y": 659.328125,
+			"width": 242,
+			"height": 40
+		}
+	],
+	"legend": [
+		"1. Validation summary names word 2 and the 255-character API limit before any network save.",
+		"2. Per-field message under the translation input; batch endpoint was not called (mocked stack)."
+	],
+	"overlay": [
+		"mocked local API — not production"
+	]
+}
