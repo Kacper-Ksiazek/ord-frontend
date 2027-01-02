@@ -38,10 +38,20 @@
 		"progress_completed": "Ukończone",
 		"bookmarked": "Zakładka",
 		"add_bookmark": "Dodaj „{word}” do zakładek",
-		"remove_bookmark": "Usuń „{word}” z zakładek"
+		"remove_bookmark": "Usuń „{word}” z zakładek",
+		"delete_word": "Usuń „{word}”"
+	},
+	"delete_confirm": {
+		"title": "Usunąć słowo?",
+		"description": "„{word}” zostanie usunięte z Twojego słownictwa, wraz z postępem nauki i notatkami. Tej operacji nie można cofnąć.",
+		"confirm": "Usuń",
+		"cancel": "Anuluj"
 	},
 	"toast": {
-		"bookmark_error": "Nie udało się zaktualizować zakładki. Spróbuj ponownie."
+		"bookmark_error": "Nie udało się zaktualizować zakładki. Spróbuj ponownie.",
+		"delete_success": "Usunięto „{word}”",
+		"delete_success_generic": "Słowo usunięte",
+		"delete_error": "Nie udało się usunąć słowa. Spróbuj ponownie."
 	},
 	"load_error": {
 		"header": "Nie udało się załadować słów",
