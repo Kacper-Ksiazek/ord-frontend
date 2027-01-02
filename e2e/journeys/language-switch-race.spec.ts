@@ -43,7 +43,7 @@ test.describe('Learning language switch race (last choice wins)', () => {
 
 		await installEnDeProficienciesMock(page);
 
-		let fulfillGermanPut: (() => void) | null = null;
+		const germanPutGate: { release: (() => void) | null } = { release: null };
 
 		await page.route('**/api/v1/users/me/selected-learning-language', async (route) => {
 			if (route.request().method() !== 'PUT') {
@@ -56,7 +56,7 @@ test.describe('Learning language switch race (last choice wins)', () => {
 
 			if (body.selectedLearningLanguage === 'GERMAN') {
 				await new Promise<void>((resolve) => {
-					fulfillGermanPut = resolve;
+					germanPutGate.release = resolve;
 				});
 			}
 
@@ -116,9 +116,7 @@ test.describe('Learning language switch race (last choice wins)', () => {
 
 		await expect(page.getByText('hello').first()).toBeVisible({ timeout: 15_000 });
 
-		if (fulfillGermanPut) {
-			fulfillGermanPut();
-		}
+		germanPutGate.release?.();
 
 		await expect(trigger.getByText('English', { exact: true })).toBeVisible({ timeout: 15_000 });
 		await expect(page.getByTestId(homeIds.landingV2.recentWordsSection)).toContainText('hello');
