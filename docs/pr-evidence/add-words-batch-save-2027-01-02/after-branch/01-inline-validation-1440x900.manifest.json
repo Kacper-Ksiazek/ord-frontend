@@ -22,7 +22,5 @@
 		"1. Validation summary names word 2 and the 255-character API limit before any network save.",
 		"2. Per-field message under the translation input; batch endpoint was not called (mocked stack)."
 	],
-	"overlay": [
-		"mocked local API — not production"
-	]
+	"overlay": ["mocked local API — not production"]
 }

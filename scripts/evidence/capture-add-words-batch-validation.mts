@@ -84,13 +84,7 @@ async function writeManifest(
 	);
 }
 
-async function shot(
-	page: Page,
-	name: string,
-	frames: Frame[],
-	legend: string[],
-	fullPage = false
-) {
+async function shot(page: Page, name: string, frames: Frame[], legend: string[], fullPage = false) {
 	const file = `${name}.png`;
 	await page.screenshot({ path: path.join(outDir, file), fullPage });
 	await writeManifest(name, page, frames, legend, MOCK_OVERLAY);
@@ -137,7 +131,9 @@ async function installApiMocks(page: Page) {
 			body = { total: state.overviewTotal, bookmarked: 0 };
 		} else if (apiPath.startsWith('/words/batch') && request.method() === 'POST') {
 			state.batchRequestCount += 1;
-			const payload = request.postDataJSON() as { words: { sourceWord: string; translation: string }[] };
+			const payload = request.postDataJSON() as {
+				words: { sourceWord: string; translation: string }[];
+			};
 			const created = (payload.words ?? []).map((word, index) => {
 				const id = `mock-word-${state.inboxWords.length + index + 1}`;
 				return {
@@ -273,7 +269,9 @@ async function captureValidationState(page: Page, viewportName: string) {
 	});
 
 	await page.getByTestId('capture-words-popover-save').click();
-	await page.getByTestId('capture-words-popover-save-validation-alert').waitFor({ state: 'visible' });
+	await page
+		.getByTestId('capture-words-popover-save-validation-alert')
+		.waitFor({ state: 'visible' });
 	await page
 		.getByTestId('capture-words-popover-translation-field-error-1')
 		.waitFor({ state: 'visible' });
@@ -358,8 +356,12 @@ async function captureSuccessPath(page: Page, viewportName: string) {
 	}
 
 	await page.getByTestId('words-inbox-list').waitFor({ state: 'visible', timeout: 30_000 });
-	await expect(page.getByTestId('words-inbox-list').getByText('qatestbook', { exact: true })).toBeVisible();
-	await expect(page.getByTestId('words-inbox-list').getByText('qatestapple', { exact: true })).toBeVisible();
+	await expect(
+		page.getByTestId('words-inbox-list').getByText('qatestbook', { exact: true })
+	).toBeVisible();
+	await expect(
+		page.getByTestId('words-inbox-list').getByText('qatestapple', { exact: true })
+	).toBeVisible();
 
 	await shot(
 		page,
