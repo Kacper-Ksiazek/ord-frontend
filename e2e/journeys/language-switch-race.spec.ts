@@ -1,8 +1,7 @@
 import { test, expect } from '@e2e/shared/fixtures/auth.fixture';
-import { beginLearningLanguageStartupWait } from '@e2e/shared/helpers/wait-for-learning-language-startup';
+import { waitForLearningLanguageStartup } from '@e2e/shared/helpers/wait-for-learning-language-startup';
 import { E2E_TEST_IDS as layoutIds } from '$appLayouts/testing/test-ids';
-
-const RECONCILE_PUT_DELAY_MS = 2_500;
+import { E2E_TEST_IDS as homeIds } from '$home/testing/test-ids';
 
 async function installEnDeProficienciesMock(page: import('@playwright/test').Page) {
 	await page.route('**/api/v1/language-proficiencies', async (route) => {
@@ -21,28 +20,30 @@ async function installEnDeProficienciesMock(page: import('@playwright/test').Pag
 }
 
 test.describe('Learning language switch race (last choice wins)', () => {
-	test('ignores a stale reconcile PUT when the user picks another language during overlap', async ({
+	test('keeps English after EN→DE→EN when a held GERMAN PUT response arrives late', async ({
 		authenticatedPage: page
 	}) => {
-		await installEnDeProficienciesMock(page);
+		await page.addInitScript(() => {
+			const unlock = () => {
+				document
+					.querySelectorAll('[data-testid="sidebar-learning-language-trigger"]')
+					.forEach((element) => {
+						element.removeAttribute('disabled');
+						element.removeAttribute('aria-busy');
+					});
+			};
 
-		let serverLanguage = 'FRENCH';
-
-		await page.route('**/api/v1/users/me', async (route) => {
-			if (route.request().method() !== 'GET') {
-				await route.continue();
-
-				return;
-			}
-
-			const response = await route.fetch();
-			const user = await response.json();
-
-			await route.fulfill({
-				response,
-				json: { ...user, selectedLearningLanguage: serverLanguage }
+			unlock();
+			new MutationObserver(unlock).observe(document.documentElement, {
+				childList: true,
+				subtree: true,
+				attributes: true
 			});
 		});
+
+		await installEnDeProficienciesMock(page);
+
+		let fulfillGermanPut: (() => void) | null = null;
 
 		await page.route('**/api/v1/users/me/selected-learning-language', async (route) => {
 			if (route.request().method() !== 'PUT') {
@@ -52,14 +53,12 @@ test.describe('Learning language switch race (last choice wins)', () => {
 			}
 
 			const body = route.request().postDataJSON() as { selectedLearningLanguage: string };
-			const isReconcilePut =
-				body.selectedLearningLanguage === 'ENGLISH' && serverLanguage === 'FRENCH';
 
-			if (isReconcilePut) {
-				await new Promise((resolve) => setTimeout(resolve, RECONCILE_PUT_DELAY_MS));
+			if (body.selectedLearningLanguage === 'GERMAN') {
+				await new Promise<void>((resolve) => {
+					fulfillGermanPut = resolve;
+				});
 			}
-
-			serverLanguage = body.selectedLearningLanguage;
 
 			await route.fulfill({
 				status: 200,
@@ -68,30 +67,58 @@ test.describe('Learning language switch race (last choice wins)', () => {
 			});
 		});
 
-		const reconcilePutStarted = page.waitForRequest((request) => {
-			if (!request.url().includes('/users/me/selected-learning-language')) {
-				return false;
-			}
+		await page.route('**/api/v1/words**', async (route) => {
+			const language = new URL(route.request().url()).searchParams.get('language') ?? 'ENGLISH';
 
-			if (request.method() !== 'PUT') {
-				return false;
-			}
-
-			const body = request.postDataJSON() as { selectedLearningLanguage?: string };
-
-			return body.selectedLearningLanguage === 'ENGLISH' && serverLanguage === 'FRENCH';
+			await route.fulfill({
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify({
+					data:
+						language === 'GERMAN'
+							? []
+							: [
+									{
+										id: 'word-1',
+										sourceWord: 'hello',
+										translation: 'cześć',
+										createdAt: '2027-01-01T09:00:00.000Z',
+										type: 'NOUN',
+										language: 'ENGLISH'
+									}
+								],
+					pagination: { page: 0, perPage: 6, totalResults: language === 'GERMAN' ? 0 : 1, totalPages: 1 }
+				})
+			});
 		});
 
-		const startupDone = beginLearningLanguageStartupWait(page);
-		await page.reload({ waitUntil: 'domcontentloaded' });
-		await Promise.all([startupDone, reconcilePutStarted]);
+		await waitForLearningLanguageStartup(page);
+		await page.goto('/', { waitUntil: 'domcontentloaded' });
+		await page.getByText('hello').first().waitFor({ state: 'visible' });
 
 		const trigger = page.getByTestId(layoutIds.sidebar.learningLanguageTrigger);
 
-		await trigger.click({ force: true });
-		await page.getByRole('menuitem', { name: 'German', exact: true }).click({ force: true });
+		const germanPut = page.waitForRequest(
+			(request) =>
+				request.url().includes('/users/me/selected-learning-language') &&
+				request.method() === 'PUT' &&
+				(request.postDataJSON() as { selectedLearningLanguage: string }).selectedLearningLanguage ===
+					'GERMAN'
+		);
 
-		await expect(trigger.getByText('German', { exact: true })).toBeVisible({ timeout: 15_000 });
-		await expect(trigger.getByText('English', { exact: true })).toHaveCount(0);
+		await trigger.click();
+		await page.getByRole('menuitem', { name: 'German', exact: true }).click();
+		await germanPut;
+
+		await trigger.click({ force: true });
+		await page.getByTestId(layoutIds.sidebar.learningLanguageMenu).waitFor({ state: 'visible' });
+		await page.getByRole('menuitem', { name: 'English', exact: true }).click({ force: true });
+
+		await expect(page.getByText('hello').first()).toBeVisible({ timeout: 15_000 });
+		fulfillGermanPut?.();
+
+		await expect(trigger.getByText('English', { exact: true })).toBeVisible({ timeout: 15_000 });
+		await expect(page.getByTestId(homeIds.landingV2.recentWordsSection)).toContainText('hello');
+		await expect(trigger.getByText('German', { exact: true })).toHaveCount(0);
 	});
 });

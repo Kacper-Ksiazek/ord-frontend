@@ -1,10 +1,8 @@
 /**
- * Overlapping reconcile + user language PUT (mocked API).
+ * Overlapping language PUT callbacks (mocked API) via out-of-order HTTP responses.
  *
  *   EVIDENCE_LABEL=before-main bun run scripts/evidence/capture-language-switch-race.mts
  *   EVIDENCE_LABEL=after-branch bun run scripts/evidence/capture-language-switch-race.mts
- *
- * Then: python3 scripts/evidence/annotate-from-manifests.py docs/pr-evidence/language-switch-race/<label>
  */
 import { chromium, type BrowserContext, type Page, type Route } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -20,16 +18,16 @@ const baseUrl = process.env.E2E_BASE_URL ?? 'http://localhost:5173';
 
 const MOCK_PROFICIENCIES = { ENGLISH: 'B1', GERMAN: 'B2' };
 const MOCK_OVERLAY = ['mocked local API data — not production'];
-const RECONCILE_PUT_DELAY_MS = 2_500;
-
 let mockUser = {
 	id: '22222222-2222-4222-8222-222222222222',
 	email: 'learner-mock@ord.test',
 	name: 'Mock Learner (mocked data)',
-	selectedLearningLanguage: 'FRENCH',
+	selectedLearningLanguage: 'ENGLISH',
 	nativeLanguage: 'POLISH',
 	accountInitialized: true
 };
+
+let fulfillGermanPut: (() => void) | null = null;
 
 type Frame = { id: number; label: string; locator: string };
 
@@ -118,38 +116,56 @@ async function installApiMocks(page: Page) {
 			case '/users/me/selected-learning-language':
 				if (request.method() === 'PUT') {
 					const payload = request.postDataJSON() as { selectedLearningLanguage?: string };
-					const reconcilePut =
-						payload?.selectedLearningLanguage === 'ENGLISH' &&
-						mockUser.selectedLearningLanguage === 'FRENCH';
+					const target = payload?.selectedLearningLanguage;
 
-					if (reconcilePut) {
-						await new Promise((resolve) => setTimeout(resolve, RECONCILE_PUT_DELAY_MS));
+					if (target === 'GERMAN') {
+						await new Promise<void>((resolve) => {
+							fulfillGermanPut = resolve;
+						});
 					}
 
-					if (payload?.selectedLearningLanguage) {
-						mockUser = { ...mockUser, selectedLearningLanguage: payload.selectedLearningLanguage };
+					if (target) {
+						mockUser = { ...mockUser, selectedLearningLanguage: target };
 					}
 
-					body = {
-						selectedLearningLanguage: mockUser.selectedLearningLanguage
-					};
+					body = { selectedLearningLanguage: mockUser.selectedLearningLanguage };
 				} else {
 					status = 405;
 					body = { message: 'Method not allowed' };
 				}
 				break;
 			case '/words':
-				body = {
-					data: [],
-					pagination: { page: 0, perPage: 6, totalResults: 0, totalPages: 0 }
-				};
+				{
+					const language = new URL(request.url()).searchParams.get('language') ?? 'ENGLISH';
+					body = {
+						data:
+							language === 'GERMAN'
+								? []
+								: [
+										{
+											id: 'word-en-1',
+											sourceWord: 'hello',
+											translation: 'cześć',
+											createdAt: '2027-01-01T09:00:00.000Z',
+											type: 'NOUN',
+											language: 'ENGLISH'
+										}
+									],
+						pagination: {
+							page: 0,
+							perPage: 6,
+							totalResults: language === 'GERMAN' ? 0 : 1,
+							totalPages: 1
+						}
+					};
+				}
 				break;
 			case '/progress/overview':
 				body = {
-					level: 1,
-					dailyStreak: 0,
-					weeklyGoalProgress: 0,
-					dailyGoalProgress: 0,
+					level: 3,
+					dailyStreak: 1,
+					weeklyGoalProgress: 0.2,
+					dailyGoalProgress: 0.1,
 					streak: { activeToday: false, lastDays: [] },
 					mastery: { dueToday: 0, masteredThisWeek: 0 },
 					achievements: []
@@ -173,51 +189,86 @@ async function installApiMocks(page: Page) {
 
 async function seedAuth(context: BrowserContext) {
 	await context.addInitScript(
-		({ user }) => {
+		({ user, unlockSwitcher }) => {
 			localStorage.setItem('ord_app_user', JSON.stringify(user));
+
+			if (!unlockSwitcher) {
+				return;
+			}
+
+			const unlock = () => {
+				document
+					.querySelectorAll('[data-testid="sidebar-learning-language-trigger"]')
+					.forEach((element) => {
+						element.removeAttribute('disabled');
+						element.removeAttribute('aria-busy');
+					});
+			};
+
+			unlock();
+			new MutationObserver(unlock).observe(document.documentElement, {
+				childList: true,
+				subtree: true,
+				attributes: true
+			});
 		},
-		{ user: mockUser }
+		{ user: mockUser, unlockSwitcher: true }
 	);
 }
 
-async function captureOverlapRace(page: Page) {
+async function waitForHomeEnglish(page: Page) {
+	await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+	await page.getByTestId('landing-v2-page').waitFor({ state: 'visible', timeout: 60_000 });
+	await page.getByTestId('landing-v2-recent-word-card-word-en-1').waitFor({ state: 'visible' });
+}
+
+async function selectLanguage(page: Page, label: 'German' | 'English') {
+	await page.getByTestId('sidebar-learning-language-trigger').click();
+	await page.getByRole('menuitem', { name: label, exact: true }).click();
+}
+
+async function captureRoundTripRace(page: Page) {
+	fulfillGermanPut = null;
 	mockUser = {
 		id: '22222222-2222-4222-8222-222222222222',
 		email: 'learner-mock@ord.test',
 		name: 'Mock Learner (mocked data)',
-		selectedLearningLanguage: 'FRENCH',
+		selectedLearningLanguage: 'ENGLISH',
 		nativeLanguage: 'POLISH',
 		accountInitialized: true
 	};
 
 	await page.setViewportSize({ width: 1440, height: 900 });
+	await waitForHomeEnglish(page);
 
-	const reconcilePutStarted = page.waitForRequest((request) => {
-		if (!request.url().includes('/users/me/selected-learning-language')) {
-			return false;
-		}
-
-		if (request.method() !== 'PUT') {
-			return false;
-		}
-
-		const body = request.postDataJSON() as { selectedLearningLanguage?: string };
-
-		return body.selectedLearningLanguage === 'ENGLISH';
-	});
-
-	await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
-	await reconcilePutStarted;
+	const germanPutSent = page.waitForRequest(
+		(request) =>
+			request.url().includes('/users/me/selected-learning-language') &&
+			request.method() === 'PUT' &&
+			(request.postDataJSON() as { selectedLearningLanguage?: string }).selectedLearningLanguage ===
+				'GERMAN'
+	);
+	await selectLanguage(page, 'German');
+	await germanPutSent;
 
 	await page.getByTestId('sidebar-learning-language-trigger').click({ force: true });
-	await page.getByRole('menuitem', { name: 'German', exact: true }).click({ force: true });
+	await page.getByTestId('sidebar-learning-language-menu').waitFor({ state: 'visible', timeout: 10_000 });
+	await page.getByRole('menuitem', { name: 'English', exact: true }).click({ force: true });
+	await page.getByTestId('landing-v2-recent-word-card-word-en-1').waitFor({ state: 'visible' });
+
+	if (fulfillGermanPut) {
+		fulfillGermanPut();
+	}
 
 	const trigger = page.getByTestId('sidebar-learning-language-trigger');
 
 	if (isBeforeMain) {
-		await trigger.getByText('English', { exact: true }).waitFor({ state: 'visible', timeout: 20_000 });
-	} else {
 		await trigger.getByText('German', { exact: true }).waitFor({ state: 'visible', timeout: 20_000 });
+	} else {
+		await trigger
+			.getByText('English', { exact: true })
+			.waitFor({ state: 'visible', timeout: 20_000 });
+		await page.getByTestId('landing-v2-recent-word-card-word-en-1').waitFor({ state: 'visible' });
 	}
 
 	await shot(
@@ -226,15 +277,24 @@ async function captureOverlapRace(page: Page) {
 		[
 			{
 				id: 1,
-				label: 'Sidebar learning-language switcher (final state after overlap)',
+				label: 'Learning-language switcher after EN→DE→EN round trip',
 				locator: '[data-testid="sidebar-learning-language-trigger"]'
+			},
+			{
+				id: 2,
+				label: 'Recent words section (language-scoped content)',
+				locator: '[data-testid="landing-v2-recent-words-section"]'
 			}
 		],
 		isBeforeMain
 			? [
-					'1. After forced German pick during slow reconcile PUT, switcher wrongly shows English (stale reconcile won)'
+					'1. Stale GERMAN PUT success overwrote the second EN switch — switcher shows German',
+					'2. English “hello” card missing after silent revert (mocked empty German list)'
 				]
-			: ['1. After overlap, switcher stays on German — last user choice wins']
+			: [
+					'1. Switcher remains on English after late GERMAN PUT callback is ignored',
+					'2. Recent words still show English “hello” (mocked)'
+				]
 	);
 }
 
@@ -253,7 +313,7 @@ async function main() {
 	await installApiMocks(page);
 
 	try {
-		await captureOverlapRace(page);
+		await captureRoundTripRace(page);
 	} finally {
 		await page.close();
 		await browser.close();
