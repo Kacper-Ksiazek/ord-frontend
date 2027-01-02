@@ -11,24 +11,25 @@
 		},
 		{
 			"id": 2,
-			"label": "Home main content while label shows German but data may be stale",
-			"x": 0,
-			"y": 56,
-			"width": 390,
-			"height": 788
+			"label": "Home dashboard card (progress + recent words)",
+			"x": 16,
+			"y": 80,
+			"width": 358,
+			"height": 740
 		},
 		{
 			"id": 3,
-			"label": "Quick actions (Add words) on home",
+			"label": "Quick actions row including Add words",
 			"x": 32,
-			"y": 286,
+			"y": 280,
 			"width": 326,
 			"height": 136
 		}
 	],
 	"legend": [
-		"1. Switcher shows Switching… with spinner while PUT is in flight (mocked delay)",
-		"2. Main content is dimmed, inert, and aria-busy until the new language data is ready",
-		"3. Home quick actions cannot be used while the guard is active"
-	]
+		"1. Switcher shows Switching… while mocked PUT is delayed (2.5s)",
+		"2. Dashboard is dimmed with aria-busy on private-layout main during the guard",
+		"3. Quick actions are inside the guarded main column and cannot be used"
+	],
+	"overlay": ["mocked local API data — not production"]
 }

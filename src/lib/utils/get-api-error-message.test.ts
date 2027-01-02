@@ -38,8 +38,14 @@ describe('getApiErrorMessage', () => {
 		expect(getApiErrorMessage(offline, 'fallback')).toMatch(/connection/i);
 	});
 
+	it('shows a plain Error message when it is learner-facing copy', () => {
+		expect(getApiErrorMessage(new Error('Learning language switch timed out.'), 'fallback')).toBe(
+			'Learning language switch timed out.'
+		);
+	});
+
 	it('uses the fallback for anything else', () => {
-		expect(getApiErrorMessage(new Error('boom'), 'fallback')).toBe('fallback');
+		expect(getApiErrorMessage(new Error(''), 'fallback')).toBe('fallback');
 		expect(getApiErrorMessage(null, 'fallback')).toBe('fallback');
 	});
 });

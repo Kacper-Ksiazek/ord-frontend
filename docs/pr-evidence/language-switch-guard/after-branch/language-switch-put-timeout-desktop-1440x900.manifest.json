@@ -1,0 +1,35 @@
+{
+	"file": "language-switch-put-timeout-desktop-1440x900.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Switcher after 10s PUT timeout — English restored",
+			"x": 12,
+			"y": 176,
+			"width": 215,
+			"height": 48
+		},
+		{
+			"id": 2,
+			"label": "Timeout error toast",
+			"x": 1044,
+			"y": 794.75,
+			"width": 380,
+			"height": 89.25
+		},
+		{
+			"id": 3,
+			"label": "English recent word after timeout rollback",
+			"x": 313,
+			"y": 567.5,
+			"width": 1054,
+			"height": 281.25
+		}
+	],
+	"legend": [
+		"1. Hung mocked PUT aborts at 10s; switcher returns to English",
+		"2. Timeout error toast is shown (rollback)",
+		"3. English “hello” visible again — mocked words by language query param"
+	],
+	"overlay": ["mocked local API data — not production"]
+}

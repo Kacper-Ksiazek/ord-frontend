@@ -1,3 +1,3 @@
-1. Switcher may show German while PUT is still in flight (mocked 2.5s delay)
-2. Main content stays fully bright and interactive — stale English data remains actionable
-3. Add words and other actions stay clickable during the switch
+1. Switcher shows Switching… while mocked PUT is delayed (2.5s)
+2. Dashboard stays at full opacity — stale English “hello” still shown under German label
+3. Quick actions stay clickable (no main-content guard on main)

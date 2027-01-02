@@ -1,2 +1,3 @@
-1. After mocked PUT 500, switcher reverts to English and is enabled again
-2. One clear error toast; main content guard is cleared
+1. Switcher shows English again and is enabled after mocked PUT 500 rollback
+2. One error alert toast is visible
+3. Recent words show English “hello”, not German “hallo”

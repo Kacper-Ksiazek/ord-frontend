@@ -1,3 +1,3 @@
-1. Switcher shows Switching… with spinner while PUT is in flight (mocked delay)
-2. Main content is dimmed, inert, and aria-busy until the new language data is ready
-3. Home quick actions cannot be used while the guard is active
+1. Switcher shows Switching… while mocked PUT is delayed (2.5s)
+2. Dashboard is dimmed with aria-busy on private-layout main during the guard
+3. Quick actions are inside the guarded main column and cannot be used

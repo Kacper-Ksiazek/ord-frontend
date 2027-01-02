@@ -1,6 +1,7 @@
 import { createMutation, useQueryClient } from '@tanstack/svelte-query';
 import { authStore, learningLanguageSwitchStore } from '$auth/stores';
 import type { UpdateSelectedLearningLanguageBody } from '$auth/types';
+import type { UserDTO } from '$auth/types';
 import { applyMeResponseToUser } from '$auth/utils/apply-me-response-to-user';
 import { shouldInvalidateLanguageScopedQueries } from '$auth/utils/should-invalidate-language-scoped-queries';
 import { progressKeys } from '$home/api-client';
@@ -10,42 +11,34 @@ import { wordCaptureKeys } from '$words/api-client/keys';
 import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
 import * as m from '$lib/paraglide/messages.js';
 import { toast } from '$lib/components/utils/toast';
-import { httpPutUpdateSelectedLearningLanguage } from '../api/http-put-update-selected-learning-language';
+import {
+	DEFAULT_SELECTED_LEARNING_LANGUAGE_PUT_TIMEOUT_MS,
+	putSelectedLearningLanguageWithTimeout
+} from './put-selected-learning-language-with-timeout';
 import { authKeys } from '../keys';
 
-export const SELECTED_LEARNING_LANGUAGE_PUT_TIMEOUT_MS = 10_000;
+export const SELECTED_LEARNING_LANGUAGE_PUT_TIMEOUT_MS =
+	DEFAULT_SELECTED_LEARNING_LANGUAGE_PUT_TIMEOUT_MS;
 
 export function createUpdateSelectedLearningLanguageMutation() {
 	const queryClient = useQueryClient();
 
 	return createMutation(() => ({
-		mutationFn: async (body: UpdateSelectedLearningLanguageBody) => {
-			const controller = new AbortController();
-			const timeoutId = setTimeout(
-				() => controller.abort(),
-				SELECTED_LEARNING_LANGUAGE_PUT_TIMEOUT_MS
-			);
-
-			try {
-				return await httpPutUpdateSelectedLearningLanguage(body, controller.signal);
-			} catch (error) {
-				if (controller.signal.aborted) {
-					throw new Error(m['features.app-layouts.sidebar-learning-language.switch_timeout']());
-				}
-
-				throw error;
-			} finally {
-				clearTimeout(timeoutId);
-			}
-		},
+		mutationFn: (body: UpdateSelectedLearningLanguageBody) =>
+			putSelectedLearningLanguageWithTimeout(body, {
+				timeoutMs: SELECTED_LEARNING_LANGUAGE_PUT_TIMEOUT_MS,
+				timeoutMessage: m['features.app-layouts.sidebar-learning-language.switch_timeout']()
+			}),
 		onMutate: (body) => {
 			learningLanguageSwitchStore.beginPut(body.selectedLearningLanguage);
 
-			const previousUser = authStore.user;
+			const previousUser = authStore.user
+				? (JSON.parse(JSON.stringify(authStore.user)) as UserDTO)
+				: undefined;
 
-			if (previousUser) {
+			if (authStore.user) {
 				authStore.setUser({
-					...previousUser,
+					...authStore.user,
 					selectedLearningLanguage: body.selectedLearningLanguage
 				});
 			}
@@ -58,6 +51,12 @@ export function createUpdateSelectedLearningLanguageMutation() {
 			}
 
 			learningLanguageSwitchStore.finish();
+
+			void queryClient.invalidateQueries({ queryKey: progressKeys.all });
+			void queryClient.invalidateQueries({ queryKey: wordCaptureKeys.all });
+			void queryClient.invalidateQueries({ queryKey: explanationKeys.all });
+			void queryClient.invalidateQueries({ queryKey: conversationKeys.all });
+
 			toast.error(
 				getApiErrorMessage(error, m['features.app-layouts.sidebar-learning-language.update_error']())
 			);
