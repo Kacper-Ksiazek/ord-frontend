@@ -1,0 +1,1 @@
+1 BEFORE: Show more on verbatim although the Polish translation is fully visible (no clamp)

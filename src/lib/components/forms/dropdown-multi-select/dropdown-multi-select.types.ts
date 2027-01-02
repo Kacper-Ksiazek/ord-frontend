@@ -13,6 +13,8 @@ export interface DropdownMultiSelectProps<T extends string> {
 	ariaLabel?: string;
 	buttonClass?: string;
 	dropdownClass?: string;
+	/** Menu alignment vs trigger; use `end` for filters on the right edge of a row. */
+	menuAlign?: 'start' | 'end';
 	icon?: Snippet;
 	optionLeading?: Snippet<[DropdownMultiSelectOption<T>]>;
 	onValuesChange?: (values: T[]) => void;

@@ -1,0 +1,1 @@
+1 AFTER: Send button exposes localized aria-label (Send message / Wyślij wiadomość / …)

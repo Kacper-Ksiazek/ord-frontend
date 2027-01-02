@@ -1,0 +1,28 @@
+{
+	"file": "02-words-bank-dropdown-1440x900.png",
+	"viewport": {
+		"width": 1440,
+		"height": 900
+	},
+	"clip": {
+		"x": 966,
+		"y": 85.75,
+		"width": 420,
+		"height": 346.25
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "AFTER: Bank menu ≥ trigger width, realistic labels wrap (incl. stress label), stays inside column",
+			"x": 12,
+			"y": 120.25,
+			"width": 396,
+			"height": 214
+		}
+	],
+	"meta": {
+		"label": "after-branch",
+		"mock": "yes",
+		"viewport": "1440x900"
+	}
+}

@@ -1,0 +1,1 @@
+1 AFTER: No Show more when the Polish translation already fits (verbatim row)

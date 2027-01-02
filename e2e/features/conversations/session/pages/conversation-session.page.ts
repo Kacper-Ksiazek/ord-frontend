@@ -105,6 +105,7 @@ export class ConversationSessionPage {
 	async expectComposerReady(): Promise<void> {
 		await this.messageComposer.waitFor({ state: 'visible' });
 		await this.messageInput.waitFor({ state: 'visible' });
+		await expect(this.sendButton).toHaveAttribute('aria-label', /\S+/);
 		// Send stays disabled until the user types, but loses cursor-wait when AI finishes generating.
 		await expect
 			.poll(

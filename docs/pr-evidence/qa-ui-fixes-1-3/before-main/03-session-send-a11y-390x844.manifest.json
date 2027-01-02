@@ -1,0 +1,29 @@
+{
+	"file": "03-session-send-a11y-390x844.png",
+	"viewport": {
+		"width": 390,
+		"height": 844
+	},
+	"clip": {
+		"x": 0,
+		"y": 696,
+		"width": 393,
+		"height": 146
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "BEFORE: Send icon button has no accessible name in the accessibility tree",
+			"x": 318,
+			"y": 81,
+			"width": 44,
+			"height": 44
+		}
+	],
+	"meta": {
+		"label": "before-main",
+		"mock": "yes",
+		"viewport": "390x844",
+		"ariaLabel": "(none)"
+	}
+}
