@@ -12,5 +12,7 @@ export async function httpPostCreateWord(body: CreateWordRequest): Promise<Creat
 }
 
 export async function httpPostCreateWords(body: CreateWordRequest[]): Promise<CreatedWord[]> {
-	return Promise.all(body.map((request) => httpPostCreateWord(request)));
+	const { data } = await api.post<CreatedWord[]>('/api/v1/words/batch', { words: body });
+
+	return data;
 }

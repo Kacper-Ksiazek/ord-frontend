@@ -1,0 +1,2 @@
+1. Generic “Could not save words” toast after a batch save with an overlong translation (production QA — not mocked).
+2. No inline field error showing which row or field exceeded the API limit.

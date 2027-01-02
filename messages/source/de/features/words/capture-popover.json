@@ -31,6 +31,13 @@
 	},
 	"save_no_words": "Gib mindestens ein Wort ein, um zu speichern.",
 	"save_incomplete_row": "Wort {index} hat keine Übersetzung, Beschreibung oder keinen Typ. Fülle alle Felder aus oder nutze Mit KI ausfüllen.",
+	"save_field_too_long": "Wort {index}: {field} darf höchstens {max} Zeichen lang sein.",
+	"save_field_labels": {
+		"word": "Wort",
+		"translation": "Übersetzung",
+		"definition": "Beschreibung"
+	},
+	"save_validation_summary": "Korrigiere die markierten Felder und speichere erneut.",
 	"save_no_language": "Lege zuerst eine Lernsprache in deinem Profil fest.",
 	"save_success": {
 		"header": "Wörter gespeichert",
