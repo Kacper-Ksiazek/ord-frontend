@@ -41,6 +41,7 @@
 	import WordDetailPanelSkeleton from './word-detail-panel-skeleton.svelte';
 	import WordDetailPanelAiSkeleton from './word-detail-panel-ai-skeleton.svelte';
 	import WordDetailPanelDetailsPendingSkeleton from './word-detail-panel-details-pending-skeleton.svelte';
+	import WordDeleteButton from './word-delete-button.svelte';
 	import { E2E_TEST_IDS } from '$words/testing/test-ids';
 	import { toast } from '$lib/components/utils/toast';
 	import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
@@ -189,6 +190,11 @@
 		closeWordDetail(wordDetailContext);
 	}
 
+	function handleWordDeleted() {
+		resetManualEditing();
+		closeWordDetail(wordDetailContext);
+	}
+
 	$effect(() => {
 		void wordDetailContext.selectedWordId;
 		resetManualEditing();
@@ -279,15 +285,25 @@
 					{/if}
 				</div>
 
-				<IconButton
-					class="shrink-0"
-					type="OUTLINED"
-					variant="TEXT"
-					icon={X}
-					ariaLabel={m['features.words.inbox.detail.close']()}
-					dataTestId={E2E_TEST_IDS.inbox.detailClose}
-					onClick={handleClose}
-				/>
+				<div class="flex shrink-0 items-center gap-1">
+					{#if selectedWordId && headerSourceWord}
+						<WordDeleteButton
+							wordId={selectedWordId}
+							sourceWord={headerSourceWord}
+							dataTestId={E2E_TEST_IDS.inbox.detailDelete}
+							onDeleted={handleWordDeleted}
+						/>
+					{/if}
+					<IconButton
+						class="shrink-0"
+						type="OUTLINED"
+						variant="TEXT"
+						icon={X}
+						ariaLabel={m['features.words.inbox.detail.close']()}
+						dataTestId={E2E_TEST_IDS.inbox.detailClose}
+						onClick={handleClose}
+					/>
+				</div>
 			</div>
 
 			<div class="flex min-h-0 flex-1 flex-col overflow-hidden">

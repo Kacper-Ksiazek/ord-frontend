@@ -42,7 +42,7 @@ function toggleBookmarkInList(
 	};
 }
 
-function removeWordFromList(
+export function removeWordFromList(
 	data: WordsPaginatedDataResponse | undefined,
 	wordId: string
 ): WordsPaginatedDataResponse | undefined {

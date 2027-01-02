@@ -38,10 +38,20 @@
 		"progress_completed": "Abgeschlossen",
 		"bookmarked": "Lesezeichen",
 		"add_bookmark": "„{word}“ als Lesezeichen speichern",
-		"remove_bookmark": "Lesezeichen für „{word}“ entfernen"
+		"remove_bookmark": "Lesezeichen für „{word}“ entfernen",
+		"delete_word": "„{word}“ löschen"
+	},
+	"delete_confirm": {
+		"title": "Wort löschen?",
+		"description": "„{word}“ wird aus deinem Wortschatz entfernt – einschließlich Lernfortschritt und manueller Notizen. Das kann nicht rückgängig gemacht werden.",
+		"confirm": "Löschen",
+		"cancel": "Abbrechen"
 	},
 	"toast": {
-		"bookmark_error": "Lesezeichen konnte nicht aktualisiert werden. Bitte erneut versuchen."
+		"bookmark_error": "Lesezeichen konnte nicht aktualisiert werden. Bitte erneut versuchen.",
+		"delete_success": "„{word}“ gelöscht",
+		"delete_success_generic": "Wort gelöscht",
+		"delete_error": "Wort konnte nicht gelöscht werden. Bitte erneut versuchen."
 	},
 	"load_error": {
 		"header": "Wörter konnten nicht geladen werden",
