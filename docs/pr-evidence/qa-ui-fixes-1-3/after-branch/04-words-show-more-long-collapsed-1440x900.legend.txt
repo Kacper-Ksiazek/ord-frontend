@@ -1,0 +1,1 @@
+1 AFTER: Long translation stays clamped with Show more (contingency row, mocked)

@@ -32,6 +32,8 @@
 		const collapsed = isCollapsed;
 		const translation = text;
 
+		const clampLines = lineClamp ?? 2;
+
 		if (!el || !clampingEnabled) {
 			isOverflowing = false;
 
@@ -43,10 +45,13 @@
 				return;
 			}
 
-			isOverflowing = elementExceedsClampedHeight(el);
+			isOverflowing = elementExceedsClampedHeight(el, clampLines);
 		}
 
 		measure();
+		globalThis.requestAnimationFrame(() => {
+			measure();
+		});
 
 		const resizeObserver = new globalThis.ResizeObserver(() => {
 			void translation;

@@ -52,7 +52,7 @@ const MOCK_WORDS = [
 		type: 'NOUN',
 		extraMark: 'FORMAL',
 		translation:
-			'zdarzenie losowe, okoliczność przypadkowa, sytuacja nieprzewidziana wymagająca szybkiej reakcji i elastycznego planowania awaryjnego',
+			'zdarzenie losowe, okoliczność przypadkowa, sytuacja nieprzewidziana wymagająca szybkiej reakcji i elastycznego planowania awaryjnego oraz koordynacji wielu interesariuszy w krótkim czasie, gdy trzeba jednocześnie dbać o bezpieczeństwo ludzi, ciągłość działania organizacji i zgodność z procedurami',
 		definition:
 			'A future event or circumstance which is possible but cannot be predicted with certainty.',
 		bookmarked: false,
@@ -277,7 +277,11 @@ async function shot(
 ) {
 	const frames = await collectFrames(clip, frameSpecs);
 	const file = `${name}.png`;
-	await page.screenshot({ path: path.join(outDir, file), clip: clip ?? undefined });
+	await page.screenshot({
+		path: path.join(outDir, file),
+		clip: clip ?? undefined,
+		timeout: 60_000
+	});
 	const manifest: ShotManifest = {
 		file,
 		viewport: page.viewportSize() ?? { width: 1440, height: 900 },
@@ -353,7 +357,7 @@ async function captureShowMoreLong(page: Page, outDir: string, viewportTag: stri
 	await row.scrollIntoViewIfNeeded();
 
 	const toggle = row.getByTestId('words-inbox-clamped-translation-toggle');
-	await toggle.waitFor({ state: 'visible', timeout: 15_000 });
+	await toggle.waitFor({ state: 'visible', timeout: 30_000 });
 
 	const key = legendKey();
 	let box = await row.boundingBox();
@@ -386,8 +390,12 @@ async function captureShowMoreLong(page: Page, outDir: string, viewportTag: stri
 	);
 }
 
+function rowDetailActivator(row: Locator) {
+	return row.locator('div[role="button"][aria-pressed]');
+}
+
 async function expectDetailPanelClosed(row: Locator) {
-	const pressed = await row.getByRole('button').getAttribute('aria-pressed');
+	const pressed = await rowDetailActivator(row).getAttribute('aria-pressed');
 	if (pressed !== 'false') {
 		throw new Error(`Expected word detail to stay closed (aria-pressed=false), got ${pressed}`);
 	}
@@ -417,11 +425,9 @@ async function captureSendA11y(page: Page, outDir: string, viewportTag: string) 
 	);
 
 	const composer = page.getByTestId('session-message-composer');
-	const box = await composer.boundingBox();
-	if (!box) throw new Error('composer missing layout');
-	const clip = await boxClip([box], BADGE_MARGIN);
+	await composer.waitFor({ state: 'visible', timeout: 60_000 });
 	const specs: FrameSpec[] = [{ id: 1, label: LEGEND[key].a11y, locator: send }];
-	await shot(page, outDir, `03-session-send-a11y-${viewportTag}`, clip, specs, {
+	await shot(page, outDir, `03-session-send-a11y-${viewportTag}`, null, specs, {
 		label,
 		mock: 'yes',
 		viewport: viewportTag,

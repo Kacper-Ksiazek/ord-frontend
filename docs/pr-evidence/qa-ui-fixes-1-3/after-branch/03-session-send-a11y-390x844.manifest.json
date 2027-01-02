@@ -4,18 +4,13 @@
 		"width": 390,
 		"height": 844
 	},
-	"clip": {
-		"x": 0,
-		"y": 696,
-		"width": 393,
-		"height": 146
-	},
+	"clip": null,
 	"frames": [
 		{
 			"id": 1,
 			"label": "AFTER: Send button exposes localized aria-label (Send message / Wyślij wiadomość / …)",
 			"x": 318,
-			"y": 81,
+			"y": 777,
 			"width": 44,
 			"height": 44
 		}

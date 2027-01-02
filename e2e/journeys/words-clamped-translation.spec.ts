@@ -20,7 +20,7 @@ const MOCK_WORDS = [
 		language: 'ENGLISH',
 		type: 'NOUN',
 		translation:
-			'zdarzenie losowe, okoliczność przypadkowa, sytuacja nieprzewidziana wymagająca szybkiej reakcji i elastycznego planowania awaryjnego',
+			'zdarzenie losowe, okoliczność przypadkowa, sytuacja nieprzewidziana wymagająca szybkiej reakcji i elastycznego planowania awaryjnego oraz koordynacji wielu interesariuszy w krótkim czasie, gdy trzeba jednocześnie dbać o bezpieczeństwo ludzi, ciągłość działania organizacji i zgodność z procedurami',
 		createdAt: '2027-01-01T10:00:00Z',
 		updatedAt: '2027-01-01T10:00:00Z'
 	}
@@ -83,10 +83,11 @@ test.describe('Vocabulary translation Show more', () => {
 
 		await toggle.click();
 		await expect(toggle).toHaveText(/Show less/i);
-		await expect(longRow.getByRole('button')).toHaveAttribute('aria-pressed', 'false');
+		const detailActivator = longRow.locator('div[role="button"][aria-pressed]');
+		await expect(detailActivator).toHaveAttribute('aria-pressed', 'false');
 
 		await toggle.click();
 		await expect(toggle).toHaveText(/Show more/i);
-		await expect(longRow.getByRole('button')).toHaveAttribute('aria-pressed', 'false');
+		await expect(detailActivator).toHaveAttribute('aria-pressed', 'false');
 	});
 });

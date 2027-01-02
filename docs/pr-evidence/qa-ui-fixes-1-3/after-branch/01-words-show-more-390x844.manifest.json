@@ -8,16 +8,16 @@
 		"x": 0,
 		"y": 371.25,
 		"width": 368,
-		"height": 280
+		"height": 328.375
 	},
 	"frames": [
 		{
 			"id": 1,
-			"label": "AFTER: No Show more when translation fits; long rows still clamp and expand in place",
+			"label": "AFTER: No Show more when the Polish translation already fits (verbatim row)",
 			"x": 11,
 			"y": 72,
 			"width": 344,
-			"height": 196
+			"height": 244.375
 		}
 	],
 	"meta": {

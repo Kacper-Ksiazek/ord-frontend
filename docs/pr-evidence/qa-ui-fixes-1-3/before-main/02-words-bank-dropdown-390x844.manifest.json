@@ -7,17 +7,17 @@
 	"clip": {
 		"x": 0,
 		"y": 229.75,
-		"width": 370,
-		"height": 262.25
+		"width": 788,
+		"height": 298.25
 	},
 	"frames": [
 		{
 			"id": 1,
 			"label": "BEFORE: Bank filter menu extends past the trigger and column edge (~33px overhang)",
-			"x": 10,
-			"y": -24,
-			"width": 346,
-			"height": 196
+			"x": -6,
+			"y": 120.25,
+			"width": 764,
+			"height": 166
 		}
 	],
 	"meta": {

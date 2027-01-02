@@ -1,1 +1,1 @@
-1 AFTER: No Show more when translation fits; long rows still clamp and expand in place
+1 AFTER: No Show more when the Polish translation already fits (verbatim row)

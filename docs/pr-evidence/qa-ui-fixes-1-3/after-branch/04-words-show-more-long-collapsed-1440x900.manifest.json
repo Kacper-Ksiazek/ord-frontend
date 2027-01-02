@@ -1,0 +1,29 @@
+{
+	"file": "04-words-show-more-long-collapsed-1440x900.png",
+	"viewport": {
+		"width": 1440,
+		"height": 900
+	},
+	"clip": {
+		"x": 271,
+		"y": 398.75,
+		"width": 1114,
+		"height": 249.625
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "AFTER: Long translation stays clamped with Show more (contingency row, mocked)",
+			"x": 12,
+			"y": 72,
+			"width": 1090,
+			"height": 165.625
+		}
+	],
+	"meta": {
+		"label": "after-branch",
+		"mock": "yes",
+		"viewport": "1440x900",
+		"word": "contingency"
+	}
+}

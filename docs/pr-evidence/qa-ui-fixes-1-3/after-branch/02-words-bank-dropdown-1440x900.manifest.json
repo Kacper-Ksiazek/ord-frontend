@@ -5,19 +5,19 @@
 		"height": 900
 	},
 	"clip": {
-		"x": 1170,
+		"x": 966,
 		"y": 85.75,
-		"width": 216,
-		"height": 262.25
+		"width": 420,
+		"height": 346.25
 	},
 	"frames": [
 		{
 			"id": 1,
-			"label": "AFTER: Bank dropdown menu width matches trigger and stays inside the column",
-			"x": -888,
-			"y": 72,
-			"width": 1092,
-			"height": 100
+			"label": "AFTER: Bank menu ≥ trigger width, realistic labels wrap (incl. stress label), stays inside column",
+			"x": 12,
+			"y": 120.25,
+			"width": 396,
+			"height": 214
 		}
 	],
 	"meta": {

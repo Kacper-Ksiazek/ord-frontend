@@ -13,7 +13,7 @@
 	"frames": [
 		{
 			"id": 1,
-			"label": "AFTER: No Show more when translation fits; long rows still clamp and expand in place",
+			"label": "AFTER: No Show more when the Polish translation already fits (verbatim row)",
 			"x": 12,
 			"y": 72,
 			"width": 1090,
