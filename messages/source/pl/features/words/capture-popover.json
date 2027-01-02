@@ -31,6 +31,13 @@
 	},
 	"save_no_words": "Wpisz co najmniej jedno słowo, aby zapisać.",
 	"save_incomplete_row": "Słowo {index} nie ma tłumaczenia, opisu lub typu. Uzupełnij pola lub użyj Uzupełnij AI.",
+	"save_field_too_long": "Słowo {index}: pole {field} może mieć maksymalnie {max} znaków.",
+	"save_field_labels": {
+		"word": "Słowo",
+		"translation": "Tłumaczenie",
+		"definition": "Opis"
+	},
+	"save_validation_summary": "Popraw zaznaczone pola i spróbuj zapisać ponownie.",
 	"save_no_language": "Ustaw język nauki w profilu przed zapisem.",
 	"save_success": {
 		"header": "Słowa zapisane",

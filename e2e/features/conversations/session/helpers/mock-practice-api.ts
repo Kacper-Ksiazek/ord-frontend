@@ -243,6 +243,23 @@ export async function mockPracticeApi(page: Page) {
 
 				return { items: items.map((item) => ({ ...item, type: 'IDIOM', extraMark: null })) };
 			}
+			case '/words/batch': {
+				const { words } = body as { words: { sourceWord: string }[] };
+
+				for (const word of words ?? []) {
+					createdWords.push(word);
+				}
+
+				return (words ?? []).map((word, index) => ({
+					id: `mock-word-${createdWords.length - (words?.length ?? 0) + index + 1}`,
+					sourceWord: word.sourceWord,
+					translation: `translation of ${word.sourceWord}`,
+					definition: `Definition for ${word.sourceWord}.`,
+					type: 'NOUN',
+					language: 'ENGLISH',
+					createdAt: '2026-01-10T10:08:00Z'
+				}));
+			}
 			case '/words/':
 				createdWords.push(body as { sourceWord: string });
 

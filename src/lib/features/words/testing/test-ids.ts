@@ -51,6 +51,9 @@ export const E2E_TEST_IDS = {
 		fillRowOverlay: 'capture-words-popover-fill-row-overlay',
 		wordInput: (index: number) => `capture-words-popover-word-input-${index}`,
 		translationInput: (index: number) => `capture-words-popover-translation-input-${index}`,
+		translationFieldError: (index: number) =>
+			`capture-words-popover-translation-field-error-${index}`,
+		saveValidationAlert: 'capture-words-popover-save-validation-alert',
 		fillWithAi: 'capture-words-popover-fill-with-ai',
 		save: 'capture-words-popover-save'
 	}

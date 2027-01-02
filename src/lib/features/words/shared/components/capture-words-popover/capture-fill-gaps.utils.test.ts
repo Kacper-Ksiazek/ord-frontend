@@ -258,6 +258,27 @@ describe('buildCreateWordsPayload', () => {
 			});
 		});
 
+		it('should return field_too_long when translation exceeds the API limit', () => {
+			expect(
+				buildCreateWordsPayload(
+					[
+						createRow({
+							word: 'apple',
+							translation: 'x'.repeat(256),
+							definition: 'A fruit.',
+							type: 'NOUN'
+						})
+					],
+					'ENGLISH'
+				)
+			).toEqual({
+				ok: false,
+				reason: 'field_too_long',
+				rowIndex: 0,
+				field: 'translation'
+			});
+		});
+
 		it('should return incomplete_row when required fields are missing', () => {
 			expect(
 				buildCreateWordsPayload(

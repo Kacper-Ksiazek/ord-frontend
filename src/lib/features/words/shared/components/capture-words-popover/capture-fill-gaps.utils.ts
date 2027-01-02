@@ -4,14 +4,15 @@ import type {
 	WordFillGapsItem,
 	WordFillGapsResultItem
 } from '$words/types';
-import { CAPTURE_WORDS_POPOVER_MAX_COUNT } from './capture-words-popover.constants';
+import {
+	CAPTURE_WORDS_FIELD_MAX_LENGTH,
+	CAPTURE_WORDS_POPOVER_MAX_COUNT
+} from './capture-words-popover.constants';
 import {
 	parseEmphasisTextForHeadword,
 	plainTextFromEmphasisParts
 } from '$lib/utils/text/parse-emphasis-text';
 import type { CaptureFormRow, CollectFillGapsItemsResult } from './capture-words-popover.types';
-
-const MAX_WORD_LENGTH = 255;
 
 export function isRowEligibleForAiFill(row: CaptureFormRow): boolean {
 	return row.word.trim().length > 0 && !row.isAiGenerated;
@@ -57,7 +58,7 @@ export function collectFillGapsItems(rows: CaptureFormRow[]): CollectFillGapsIte
 			continue;
 		}
 
-		if (trimmed.length > MAX_WORD_LENGTH) {
+		if (trimmed.length > CAPTURE_WORDS_FIELD_MAX_LENGTH) {
 			return { ok: false, reason: 'word_too_long' };
 		}
 
@@ -109,9 +110,16 @@ export function applyFillResultToRow(row: CaptureFormRow, result: WordFillGapsRe
 	}
 }
 
+export type CaptureSaveFieldKey = 'word' | 'translation' | 'definition';
+
 export type BuildCreateWordsPayloadResult =
 	| { ok: true; payload: CreateWordRequest[] }
-	| { ok: false; reason: 'no_words' | 'incomplete_row'; rowIndex: number };
+	| {
+			ok: false;
+			reason: 'no_words' | 'incomplete_row' | 'field_too_long';
+			rowIndex: number;
+			field?: CaptureSaveFieldKey;
+	  };
 
 export function buildCreateWordsPayload(
 	rows: CaptureFormRow[],
@@ -130,6 +138,18 @@ export function buildCreateWordsPayload(
 		const translation = row.translation?.trim() ?? '';
 		const definition = row.definition?.trim() ?? '';
 		const type = row.type;
+
+		if (sourceWord.length > CAPTURE_WORDS_FIELD_MAX_LENGTH) {
+			return { ok: false, reason: 'field_too_long', rowIndex: index, field: 'word' };
+		}
+
+		if (translation.length > CAPTURE_WORDS_FIELD_MAX_LENGTH) {
+			return { ok: false, reason: 'field_too_long', rowIndex: index, field: 'translation' };
+		}
+
+		if (definition.length > CAPTURE_WORDS_FIELD_MAX_LENGTH) {
+			return { ok: false, reason: 'field_too_long', rowIndex: index, field: 'definition' };
+		}
 
 		if (!type || !translation || !definition) {
 			return { ok: false, reason: 'incomplete_row', rowIndex: index };

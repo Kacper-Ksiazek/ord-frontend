@@ -31,6 +31,13 @@
 	},
 	"save_no_words": "Enter at least one word to save.",
 	"save_incomplete_row": "Word {index} is missing translation, description, or type. Fill all fields or use Fill with AI.",
+	"save_field_too_long": "Word {index}: {field} must be at most {max} characters.",
+	"save_field_labels": {
+		"word": "Word",
+		"translation": "Translation",
+		"definition": "Description"
+	},
+	"save_validation_summary": "Fix the highlighted fields, then try saving again.",
 	"save_no_language": "Select a learning language in your profile before saving.",
 	"save_success": {
 		"header": "Words saved",

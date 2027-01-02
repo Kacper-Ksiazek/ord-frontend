@@ -45,6 +45,7 @@
 	import { E2E_TEST_IDS } from '$words/testing/test-ids';
 	import {
 		CAPTURE_WORDS_DESCRIPTION_MAX_LENGTH,
+		CAPTURE_WORDS_FIELD_MAX_LENGTH,
 		CAPTURE_WORDS_POPOVER_MAX_COUNT
 	} from './capture-words-popover.constants';
 	import type { CaptureWordsSaveStatus } from './capture-words-popover.types';
@@ -52,8 +53,13 @@
 		applyFillResultToRow,
 		buildCreateWordsPayload,
 		collectFillGapsItems,
-		isRowEligibleForAiFill
+		isRowEligibleForAiFill,
+		type CaptureSaveFieldKey
 	} from './capture-fill-gaps.utils';
+	import {
+		parseCaptureWordsBatchApiErrors,
+		type CaptureSaveRowFieldErrors
+	} from './capture-save-validation.utils';
 	import { clearCaptureWordsDraftFromStorage } from './capture-words-popover.storage';
 	import {
 		captureWordsPopoverStore,
@@ -103,6 +109,7 @@
 	let fillButtonStatus = $state<AiActionButtonStatus>('default');
 	let fillGlobalError = $state<string | null>(null);
 	let saveValidationError = $state<string | null>(null);
+	let saveRowFieldErrors = $state<Record<number, CaptureSaveRowFieldErrors>>({});
 	let saveStatus = $state<CaptureWordsSaveStatus>('idle');
 	let saveError = $state<string | null>(null);
 	let fillingRowIndices = $state<number[]>([]);
@@ -178,15 +185,61 @@
 		formScrollEl?.scrollTo({ top: formScrollEl.scrollHeight, behavior: 'smooth' });
 	}
 
+	function getSaveFieldLabel(field: CaptureSaveFieldKey): string {
+		return m[`features.words.capture-popover.save_field_labels.${field}`]();
+	}
+
+	function getSaveFieldTooLongMessage(rowIndex: number, field: CaptureSaveFieldKey): string {
+		return m['features.words.capture-popover.save_field_too_long']({
+			index: rowIndex + 1,
+			field: getSaveFieldLabel(field),
+			max: CAPTURE_WORDS_FIELD_MAX_LENGTH
+		});
+	}
+
 	function getSaveValidationMessage(
-		reason: 'no_words' | 'incomplete_row',
-		rowIndex: number
+		reason: 'no_words' | 'incomplete_row' | 'field_too_long',
+		rowIndex: number,
+		field?: CaptureSaveFieldKey
 	): string {
 		if (reason === 'incomplete_row') {
 			return m['features.words.capture-popover.save_incomplete_row']({ index: rowIndex + 1 });
 		}
 
+		if (reason === 'field_too_long' && field) {
+			return getSaveFieldTooLongMessage(rowIndex, field);
+		}
+
 		return m['features.words.capture-popover.save_no_words']();
+	}
+
+	function clearSaveRowFieldErrors() {
+		saveRowFieldErrors = {};
+	}
+
+	function applySaveRowFieldErrors(rowIndex: number, field: CaptureSaveFieldKey) {
+		saveRowFieldErrors = {
+			[rowIndex]: {
+				[field]: getSaveFieldTooLongMessage(rowIndex, field)
+			}
+		};
+	}
+
+	function mapApiFieldErrorsToMessages(
+		apiErrors: Record<number, CaptureSaveRowFieldErrors>
+	): Record<number, CaptureSaveRowFieldErrors> {
+		const mapped: Record<number, CaptureSaveRowFieldErrors> = {};
+
+		for (const [rowIndex, fields] of Object.entries(apiErrors)) {
+			const index = Number(rowIndex);
+			mapped[index] = {};
+
+			for (const field of Object.keys(fields) as CaptureSaveFieldKey[]) {
+				mapped[index][field] = getSaveFieldTooLongMessage(index, field);
+			}
+		}
+
+		return mapped;
 	}
 
 	function getFillValidationMessage(
@@ -327,6 +380,7 @@
 	function resetSaveState() {
 		saveStatus = 'idle';
 		saveError = null;
+		clearSaveRowFieldErrors();
 	}
 
 	function closeModal() {
@@ -363,6 +417,7 @@
 		fillButtonStatus = 'default';
 		fillGlobalError = null;
 		saveValidationError = null;
+		clearSaveRowFieldErrors();
 		resetSaveState();
 		invalidateWordCaptureQueries(queryClient);
 		toast.success(
@@ -436,12 +491,14 @@
 		fillButtonStatus = 'default';
 		fillGlobalError = null;
 		saveValidationError = null;
+		clearSaveRowFieldErrors();
 	}
 
 	function handleSave() {
 		fillGlobalError = null;
 		saveValidationError = null;
 		saveError = null;
+		clearSaveRowFieldErrors();
 
 		if (!learningLanguage) {
 			saveValidationError = m['features.words.capture-popover.save_no_language']();
@@ -451,7 +508,15 @@
 
 		const collected = buildCreateWordsPayload(captureWordsPopoverStore.values, learningLanguage);
 		if (!collected.ok) {
-			saveValidationError = getSaveValidationMessage(collected.reason, collected.rowIndex);
+			if (collected.reason === 'field_too_long' && collected.field) {
+				applySaveRowFieldErrors(collected.rowIndex, collected.field);
+			}
+
+			saveValidationError = getSaveValidationMessage(
+				collected.reason,
+				collected.rowIndex,
+				collected.field
+			);
 
 			return;
 		}
@@ -463,6 +528,16 @@
 				completeSaveSuccess(collected.payload.length);
 			},
 			onError: (error) => {
+				const apiFieldErrors = parseCaptureWordsBatchApiErrors(error);
+				if (Object.keys(apiFieldErrors).length > 0) {
+					saveRowFieldErrors = mapApiFieldErrorsToMessages(apiFieldErrors);
+					saveStatus = 'idle';
+					saveValidationError = m['features.words.capture-popover.save_validation_summary']();
+					toast.error(m['features.words.capture-popover.save_validation_summary']());
+
+					return;
+				}
+
 				saveStatus = 'error';
 				saveError = getApiErrorMessage(
 					error,
@@ -510,6 +585,7 @@
 			fillButtonStatus = 'default';
 			fillGlobalError = null;
 			saveValidationError = null;
+			clearSaveRowFieldErrors();
 			clearFillingRowIndices();
 		}
 	});
@@ -683,6 +759,7 @@
 
 						{#if saveValidationError}
 							<p
+								data-testid={E2E_TEST_IDS.capturePopover.saveValidationAlert}
 								class="rounded-control border border-danger/20 bg-danger/5 px-3 py-2 text-sm text-danger"
 								role="alert"
 							>
@@ -723,7 +800,9 @@
 							<article
 								class={cn(
 									'relative rounded-control border p-3',
-									wordRecord.aiError ? 'border-danger/25 bg-danger/5' : 'border-line bg-accent-soft/30'
+									wordRecord.aiError || saveRowFieldErrors[index]
+										? 'border-danger/25 bg-danger/5'
+										: 'border-line bg-accent-soft/30'
 								)}
 								aria-label={m['features.words.capture-popover.row_label']({ index: index + 1 })}
 							>
@@ -740,32 +819,73 @@
 									<div
 										class="grid min-w-0 flex-1 gap-2 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_7.5rem_10rem]"
 									>
-										<Input
-											dataTestId={E2E_TEST_IDS.capturePopover.wordInput(index)}
-											placeholder={m['features.words.capture-popover.word_placeholder']()}
-											class="min-w-0"
-											leftAdornment={EyeIcon}
-											bind:value={wordRecord.word}
-											disabled={isSaveBusy || isRowBeingFilled(index)}
-											onInput={() => {
-												if (wordRecord.aiError) {
-													wordRecord.aiError = null;
-												}
+										<div class="min-w-0 space-y-1">
+											<Input
+												dataTestId={E2E_TEST_IDS.capturePopover.wordInput(index)}
+												placeholder={m['features.words.capture-popover.word_placeholder']()}
+												class="min-w-0"
+												leftAdornment={EyeIcon}
+												maxLength={CAPTURE_WORDS_FIELD_MAX_LENGTH}
+												isValid={!saveRowFieldErrors[index]?.word}
+												bind:value={wordRecord.word}
+												disabled={isSaveBusy || isRowBeingFilled(index)}
+												onInput={() => {
+													if (wordRecord.aiError) {
+														wordRecord.aiError = null;
+													}
 
-												if (wordRecord.isAiGenerated) {
-													wordRecord.isAiGenerated = false;
-												}
-											}}
-										/>
+													if (wordRecord.isAiGenerated) {
+														wordRecord.isAiGenerated = false;
+													}
 
-										<Input
-											dataTestId={E2E_TEST_IDS.capturePopover.translationInput(index)}
-											placeholder={m['features.words.capture-popover.translation_placeholder']()}
-											class="min-w-0"
-											leftAdornment={ArrowLeftRight}
-											bind:value={wordRecord.translation}
-											disabled={isSaveBusy || isRowBeingFilled(index)}
-										/>
+													if (saveRowFieldErrors[index]?.word) {
+														const next = { ...saveRowFieldErrors[index] };
+														delete next.word;
+														saveRowFieldErrors = {
+															...saveRowFieldErrors,
+															[index]: next
+														};
+													}
+												}}
+											/>
+											{#if saveRowFieldErrors[index]?.word}
+												<p class="text-xs text-danger" role="alert">
+													{saveRowFieldErrors[index]?.word}
+												</p>
+											{/if}
+										</div>
+
+										<div class="min-w-0 space-y-1">
+											<Input
+												dataTestId={E2E_TEST_IDS.capturePopover.translationInput(index)}
+												placeholder={m['features.words.capture-popover.translation_placeholder']()}
+												class="min-w-0"
+												leftAdornment={ArrowLeftRight}
+												maxLength={CAPTURE_WORDS_FIELD_MAX_LENGTH}
+												isValid={!saveRowFieldErrors[index]?.translation}
+												bind:value={wordRecord.translation}
+												disabled={isSaveBusy || isRowBeingFilled(index)}
+												onInput={() => {
+													if (saveRowFieldErrors[index]?.translation) {
+														const next = { ...saveRowFieldErrors[index] };
+														delete next.translation;
+														saveRowFieldErrors = {
+															...saveRowFieldErrors,
+															[index]: next
+														};
+													}
+												}}
+											/>
+											{#if saveRowFieldErrors[index]?.translation}
+												<p
+													data-testid={E2E_TEST_IDS.capturePopover.translationFieldError(index)}
+													class="text-xs text-danger"
+													role="alert"
+												>
+													{saveRowFieldErrors[index]?.translation}
+												</p>
+											{/if}
+										</div>
 
 										<DropdownSelect
 											value={wordRecord.type}
@@ -804,7 +924,7 @@
 									{/if}
 								</div>
 
-								<div class="mt-2">
+								<div class="mt-2 space-y-1">
 									<AutoHeightTextarea
 										formField
 										LINE_HEIGHT={20}
@@ -814,6 +934,11 @@
 										disabled={isSaveBusy || isRowBeingFilled(index)}
 										bind:value={wordRecord.definition}
 									/>
+									{#if saveRowFieldErrors[index]?.definition}
+										<p class="text-xs text-danger" role="alert">
+											{saveRowFieldErrors[index]?.definition}
+										</p>
+									{/if}
 								</div>
 
 								{#if isRowBeingFilled(index)}

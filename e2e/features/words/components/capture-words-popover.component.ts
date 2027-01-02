@@ -49,15 +49,24 @@ export class CaptureWordsPopoverComponent {
 		).not.toHaveValue('', { timeout: 30_000 });
 	}
 
-	async clickSave(): Promise<void> {
-		const saveResponse = this.page.waitForResponse(
-			(response) =>
-				response.request().method() === 'POST' &&
-				/\/api\/v1\/words\/?$/.test(new URL(response.url()).pathname),
-			{ timeout: 30_000 }
-		);
+	async clickSave(expectNetwork = true): Promise<void> {
+		const saveResponse = expectNetwork
+			? this.page.waitForResponse(
+					(response) => {
+						const path = new URL(response.url()).pathname;
+
+						return (
+							response.request().method() === 'POST' &&
+							(path === '/api/v1/words/' || path === '/api/v1/words/batch')
+						);
+					},
+					{ timeout: 30_000 }
+				)
+			: null;
 
 		await this.page.getByTestId(E2E_TEST_IDS.capturePopover.save).click();
+
+		if (!saveResponse) return;
 
 		const response = await saveResponse;
 
@@ -66,6 +75,21 @@ export class CaptureWordsPopoverComponent {
 
 			throw new Error(`Save word failed (${response.status()}): ${body}`);
 		}
+	}
+
+	async fillTranslation(index: number, translation: string): Promise<void> {
+		await this.page
+			.getByTestId(E2E_TEST_IDS.capturePopover.translationInput(index))
+			.fill(translation);
+	}
+
+	async fillDefinition(index: number, definition: string): Promise<void> {
+		const root = this.page.getByTestId(E2E_TEST_IDS.capturePopover.root);
+		await root.locator('textarea').nth(index).fill(definition);
+	}
+
+	async addRow(): Promise<void> {
+		await this.page.getByRole('button', { name: /add more/i }).click();
 	}
 
 	async waitForClosed(): Promise<void> {

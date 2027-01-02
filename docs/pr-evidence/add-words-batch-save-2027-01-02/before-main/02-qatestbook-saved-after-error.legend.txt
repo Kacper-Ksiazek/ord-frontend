@@ -1,0 +1,2 @@
+1. After reload, qatestbook appears in the inbox although the UI reported total failure (partial save from parallel POST /api/v1/words/ calls).
+2. qatestapple with the invalid translation is absent.

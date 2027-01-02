@@ -1,0 +1,2 @@
+1. Valid two-row batch reached the mocked batch endpoint once and both rows appear in the inbox.
+2. Word count updated after a successful atomic save.

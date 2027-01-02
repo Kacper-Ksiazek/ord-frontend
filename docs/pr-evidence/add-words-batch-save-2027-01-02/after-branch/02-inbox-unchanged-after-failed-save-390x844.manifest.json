@@ -1,0 +1,18 @@
+{
+	"file": "02-inbox-unchanged-after-failed-save-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Empty inbox message — no qatestbook / qatestapple after validation blocked the save",
+			"x": 16,
+			"y": 80,
+			"width": 358,
+			"height": 740
+		}
+	],
+	"legend": [
+		"1. Inbox still empty: client-side validation ran before POST /api/v1/words/batch (mock recorded zero batch calls).",
+		"2. No partial save — unlike production BEFORE, qatestbook does not appear after a failed batch attempt."
+	],
+	"overlay": ["mocked local API — not production"]
+}
