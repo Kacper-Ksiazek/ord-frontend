@@ -146,6 +146,11 @@ class PlaywrightReporter implements Reporter {
 	}
 
 	private collectResult(test: TestCase, result: TestResult): void {
+		// Playwright calls onTestEnd for each retry; count only the final attempt unless we already passed.
+		if (result.status !== 'passed' && result.retry < test.retries) {
+			return;
+		}
+
 		this.totals.tests += 1;
 
 		switch (result.status) {
