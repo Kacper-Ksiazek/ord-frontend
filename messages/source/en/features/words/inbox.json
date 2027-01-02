@@ -38,10 +38,20 @@
 		"progress_completed": "Completed",
 		"bookmarked": "Bookmarked",
 		"add_bookmark": "Bookmark \"{word}\"",
-		"remove_bookmark": "Remove bookmark for \"{word}\""
+		"remove_bookmark": "Remove bookmark for \"{word}\"",
+		"delete_word": "Delete \"{word}\""
+	},
+	"delete_confirm": {
+		"title": "Delete word?",
+		"description": "“{word}” will be removed from your vocabulary, including review progress and manual notes. This cannot be undone.",
+		"confirm": "Delete",
+		"cancel": "Cancel"
 	},
 	"toast": {
-		"bookmark_error": "Couldn't update bookmark. Try again."
+		"bookmark_error": "Couldn't update bookmark. Try again.",
+		"delete_success": "“{word}” deleted",
+		"delete_success_generic": "Word deleted",
+		"delete_error": "Couldn't delete word. Try again."
 	},
 	"load_error": {
 		"header": "Couldn't load words",
