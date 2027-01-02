@@ -14,7 +14,7 @@ const outRoot =
 	path.join(process.cwd(), 'docs/pr-evidence/delete-word-vocabulary', label);
 const baseUrl = process.env.E2E_BASE_URL ?? 'http://localhost:5173';
 
-const WORD_ID = 'w-delete-evidence';
+const WORD_ID = 'a0b1c2d3-e4f5-4786-a789-0abcdef12345';
 const MOCK_USER = {
 	id: '22222222-2222-4222-8222-222222222222',
 	email: 'evidence-mock@ord.test',
