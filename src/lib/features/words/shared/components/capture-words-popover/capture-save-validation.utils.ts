@@ -14,7 +14,9 @@ function mapApiFieldToCaptureKey(apiField: string): CaptureSaveFieldKey | null {
 }
 
 /** Maps API batch validation errors (`words[1].translation`) to capture row field errors. */
-export function parseCaptureWordsBatchApiErrors(error: unknown): Record<number, CaptureSaveRowFieldErrors> {
+export function parseCaptureWordsBatchApiErrors(
+	error: unknown
+): Record<number, CaptureSaveRowFieldErrors> {
 	if (!isAxiosError(error)) return {};
 
 	const data: unknown = error.response?.data;

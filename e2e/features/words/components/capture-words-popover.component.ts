@@ -77,7 +77,9 @@ export class CaptureWordsPopoverComponent {
 	}
 
 	async fillTranslation(index: number, translation: string): Promise<void> {
-		await this.page.getByTestId(E2E_TEST_IDS.capturePopover.translationInput(index)).fill(translation);
+		await this.page
+			.getByTestId(E2E_TEST_IDS.capturePopover.translationInput(index))
+			.fill(translation);
 	}
 
 	async fillDefinition(index: number, definition: string): Promise<void> {

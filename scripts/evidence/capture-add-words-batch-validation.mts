@@ -33,7 +33,11 @@ async function main() {
 	await page.route('**/*', async (route) => {
 		const url = route.request().url();
 		if (url.includes('/api/v1/auth/me')) {
-			return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(MOCK_USER) });
+			return route.fulfill({
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify(MOCK_USER)
+			});
 		}
 		if (url.includes('/api/v1/words/ai/fill-gaps')) {
 			const payload = JSON.parse(route.request().postData() ?? '{"items":[]}');
@@ -81,8 +85,12 @@ async function main() {
 	});
 
 	await page.getByTestId('capture-words-popover-save').click();
-	await page.getByTestId('capture-words-popover-save-validation-alert').waitFor({ state: 'visible' });
-	await page.getByTestId('capture-words-popover-translation-field-error-1').waitFor({ state: 'visible' });
+	await page
+		.getByTestId('capture-words-popover-save-validation-alert')
+		.waitFor({ state: 'visible' });
+	await page
+		.getByTestId('capture-words-popover-translation-field-error-1')
+		.waitFor({ state: 'visible' });
 
 	const shotPath = path.join(outDir, '01-inline-translation-validation-1440x900.png');
 	await root.screenshot({ path: shotPath });
