@@ -1,29 +1,29 @@
 {
-  "file": "01-words-show-more-390x844.png",
-  "viewport": {
-    "width": 390,
-    "height": 844
-  },
-  "clip": {
-    "x": 0,
-    "y": 371.25,
-    "width": 368,
-    "height": 304
-  },
-  "frames": [
-    {
-      "id": 1,
-      "label": "BEFORE: Show more on verbatim although the Polish translation is fully visible (no clamp)",
-      "x": 11,
-      "y": 72,
-      "width": 344,
-      "height": 220
-    }
-  ],
-  "meta": {
-    "label": "before-main",
-    "mock": "yes",
-    "viewport": "390x844",
-    "word": "verbatim"
-  }
+	"file": "01-words-show-more-390x844.png",
+	"viewport": {
+		"width": 390,
+		"height": 844
+	},
+	"clip": {
+		"x": 0,
+		"y": 371.25,
+		"width": 368,
+		"height": 304
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "BEFORE: Show more on verbatim although the Polish translation is fully visible (no clamp)",
+			"x": 11,
+			"y": 72,
+			"width": 344,
+			"height": 220
+		}
+	],
+	"meta": {
+		"label": "before-main",
+		"mock": "yes",
+		"viewport": "390x844",
+		"word": "verbatim"
+	}
 }

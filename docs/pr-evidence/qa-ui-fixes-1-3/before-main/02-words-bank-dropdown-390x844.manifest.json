@@ -1,28 +1,28 @@
 {
-  "file": "02-words-bank-dropdown-390x844.png",
-  "viewport": {
-    "width": 390,
-    "height": 844
-  },
-  "clip": {
-    "x": 0,
-    "y": 229.75,
-    "width": 370,
-    "height": 262.25
-  },
-  "frames": [
-    {
-      "id": 1,
-      "label": "BEFORE: Bank filter menu extends past the trigger and column edge (~33px overhang)",
-      "x": 10,
-      "y": -24,
-      "width": 346,
-      "height": 196
-    }
-  ],
-  "meta": {
-    "label": "before-main",
-    "mock": "yes",
-    "viewport": "390x844"
-  }
+	"file": "02-words-bank-dropdown-390x844.png",
+	"viewport": {
+		"width": 390,
+		"height": 844
+	},
+	"clip": {
+		"x": 0,
+		"y": 229.75,
+		"width": 370,
+		"height": 262.25
+	},
+	"frames": [
+		{
+			"id": 1,
+			"label": "BEFORE: Bank filter menu extends past the trigger and column edge (~33px overhang)",
+			"x": 10,
+			"y": -24,
+			"width": 346,
+			"height": 196
+		}
+	],
+	"meta": {
+		"label": "before-main",
+		"mock": "yes",
+		"viewport": "390x844"
+	}
 }

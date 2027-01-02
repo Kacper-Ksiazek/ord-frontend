@@ -1,10 +1,10 @@
 {
-  "label": "after-branch",
-  "viewport": "390x844",
-  "mock": "yes",
-  "sendButton": {
-    "role": "button",
-    "name": "Send message",
-    "accessibleName": []
-  }
+	"label": "after-branch",
+	"viewport": "390x844",
+	"mock": "yes",
+	"sendButton": {
+		"role": "button",
+		"name": "Send message",
+		"accessibleName": []
+	}
 }

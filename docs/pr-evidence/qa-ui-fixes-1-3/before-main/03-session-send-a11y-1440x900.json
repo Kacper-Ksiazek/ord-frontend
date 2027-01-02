@@ -1,10 +1,10 @@
 {
-  "label": "before-main",
-  "viewport": "1440x900",
-  "mock": "yes",
-  "sendButton": {
-    "role": "button",
-    "name": null,
-    "accessibleName": []
-  }
+	"label": "before-main",
+	"viewport": "1440x900",
+	"mock": "yes",
+	"sendButton": {
+		"role": "button",
+		"name": null,
+		"accessibleName": []
+	}
 }
