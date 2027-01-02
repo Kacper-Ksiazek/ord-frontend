@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { cn } from '$lib/utils/cn';
 	import * as m from '$lib/paraglide/messages.js';
+	import { elementExceedsClampedHeight } from '$lib/utils/text/element-exceeds-clamped-height';
 
 	interface Props {
 		text: string;
@@ -12,14 +13,55 @@
 	let { text, lineClamp = 2, class: className }: Props = $props();
 
 	let expanded = $state(false);
+	let textEl: HTMLElement | undefined = $state();
+	let isOverflowing = $state(false);
 
-	/** Heuristic: two lines of UI copy rarely exceed ~60 chars without clipping. */
-	const canClamp = $derived(lineClamp != null && text.length > 60);
-	const isCollapsed = $derived(canClamp && !expanded);
+	const clampingEnabled = $derived(lineClamp != null && lineClamp > 0);
+	const isCollapsed = $derived(clampingEnabled && !expanded);
+	const showToggle = $derived(clampingEnabled && (isOverflowing || expanded));
+
+	$effect.pre(() => {
+		if (text.length >= 0) {
+			expanded = false;
+		}
+	});
+
+	$effect(() => {
+		const el = textEl;
+		const collapsed = isCollapsed;
+		const translation = text;
+
+		if (!el || !clampingEnabled) {
+			isOverflowing = false;
+
+			return;
+		}
+
+		function measure() {
+			if (!collapsed || !el) {
+				return;
+			}
+
+			isOverflowing = elementExceedsClampedHeight(el);
+		}
+
+		measure();
+
+		const resizeObserver = new globalThis.ResizeObserver(() => {
+			void translation;
+			measure();
+		});
+		resizeObserver.observe(el);
+
+		return () => {
+			resizeObserver.disconnect();
+		};
+	});
 </script>
 
 <div class={cn('min-w-0', className)}>
 	<p
+		bind:this={textEl}
 		class={cn(
 			'text-sm leading-snug text-ink-muted',
 			isCollapsed && lineClamp === 1 && 'line-clamp-1',
@@ -29,11 +71,12 @@
 	>
 		{text}
 	</p>
-	{#if canClamp}
+	{#if showToggle}
 		<button
 			type="button"
 			class="mt-0.5 text-left text-xs font-medium text-ink underline-offset-2 hover:underline"
-			onclick={() => {
+			onclick={(event) => {
+				event.stopPropagation();
 				expanded = !expanded;
 			}}
 		>

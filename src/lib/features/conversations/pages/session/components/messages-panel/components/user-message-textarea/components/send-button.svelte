@@ -3,6 +3,7 @@
 	import { E2E_TEST_IDS } from '$conversations/testing/test-ids';
 	import { Spinner } from '$lib/components/utils/spinner';
 	import { cn } from '$lib/utils/cn';
+	import * as m from '$lib/paraglide/messages.js';
 
 	interface Props {
 		disabled?: boolean;
@@ -16,6 +17,7 @@
 <button
 	type="button"
 	data-testid={E2E_TEST_IDS.session.sendButton}
+	aria-label={m['features.conversation.session.composer.send']()}
 	class={cn(
 		'flex size-8 shrink-0 items-center justify-center rounded-full bg-transparent p-0 transition-colors',
 		disabled && 'cursor-not-allowed opacity-30',

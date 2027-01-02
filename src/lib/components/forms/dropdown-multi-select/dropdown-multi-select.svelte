@@ -76,11 +76,12 @@
 	<DropdownMenu.Portal>
 		<DropdownMenu.Content
 			class={cn(
-				'overlay-surface z-50 mt-1 max-h-72 min-w-(--bits-floating-anchor-width) overflow-y-auto p-1',
+				'overlay-surface z-50 mt-1 max-h-72 w-(--bits-floating-anchor-width) overflow-y-auto p-1',
 				dropdownClass
 			)}
 			align="start"
 			sideOffset={4}
+			collisionPadding={8}
 		>
 			{#each options as option (option.value)}
 				{@const Icon = option.icon}
