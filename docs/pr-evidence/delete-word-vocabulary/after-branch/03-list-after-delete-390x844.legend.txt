@@ -1,0 +1,1 @@
+1 AFTER: word removed from list; empty state after successful delete

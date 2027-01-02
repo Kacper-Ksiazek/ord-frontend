@@ -1,0 +1,1 @@
+1 AFTER: delete control (trash) added beside close in word detail header
