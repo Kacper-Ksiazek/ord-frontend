@@ -57,9 +57,14 @@ export function createUpdateSelectedLearningLanguageMutation() {
 			void queryClient.invalidateQueries({ queryKey: explanationKeys.all });
 			void queryClient.invalidateQueries({ queryKey: conversationKeys.all });
 
-			toast.error(
-				getApiErrorMessage(error, m['features.app-layouts.sidebar-learning-language.update_error']())
-			);
+			const timeoutMessage = m['features.app-layouts.sidebar-learning-language.switch_timeout']();
+			const updateErrorMessage = m['features.app-layouts.sidebar-learning-language.update_error']();
+			const toastMessage =
+				error instanceof Error && error.message === timeoutMessage
+					? timeoutMessage
+					: getApiErrorMessage(error, updateErrorMessage);
+
+			toast.error(toastMessage);
 		},
 		onSuccess: (me, _body, context) => {
 			const previousLanguage = context?.previousUser?.selectedLearningLanguage;

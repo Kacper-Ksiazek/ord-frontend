@@ -40,12 +40,6 @@ export function readApiErrorText(error: unknown): string {
  * that can be a stack trace, an id or a text in another language.
  */
 export function getApiErrorMessage(error: unknown, fallback: string): string {
-	if (error instanceof Error && !isAxiosError(error)) {
-		const message = error.message.trim();
-
-		return message.length > 0 ? message : fallback;
-	}
-
 	if (!isAxiosError(error)) {
 		return fallback;
 	}
