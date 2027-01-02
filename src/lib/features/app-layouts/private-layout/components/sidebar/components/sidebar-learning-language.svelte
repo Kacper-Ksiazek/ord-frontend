@@ -9,9 +9,7 @@
 	import LanguageNameFlag from '$lib/assets/images/country-flags/language-name-flag.svelte';
 	import type { LanguageName } from '$lib/types/core/domain/languages';
 	import { cn } from '$lib/utils/cn';
-	import { getApiErrorMessage } from '$lib/utils/get-api-error-message';
 	import * as m from '$lib/paraglide/messages.js';
-	import { toast } from '$lib/components/utils/toast';
 	import { E2E_TEST_IDS } from '$appLayouts/testing/test-ids';
 	import { sidebarStore } from '../sidebar.store.svelte';
 
@@ -105,16 +103,7 @@
 		void (async () => {
 			// Let progress/home queries schedule before a reconcile PUT invalidates them.
 			await tick();
-			updateLearningLanguageMutation.mutate(
-				{ selectedLearningLanguage: nextLanguage },
-				{
-					onError: (error) => {
-						toast.error(
-							getApiErrorMessage(error, m['features.app-layouts.sidebar-learning-language.update_error']())
-						);
-					}
-				}
-			);
+			updateLearningLanguageMutation.mutate({ selectedLearningLanguage: nextLanguage });
 		})();
 	});
 
@@ -123,16 +112,7 @@
 			return;
 		}
 
-		updateLearningLanguageMutation.mutate(
-			{ selectedLearningLanguage: nextLanguage },
-			{
-				onError: (error) => {
-					toast.error(
-						getApiErrorMessage(error, m['features.app-layouts.sidebar-learning-language.update_error']())
-					);
-				}
-			}
-		);
+		updateLearningLanguageMutation.mutate({ selectedLearningLanguage: nextLanguage });
 	}
 
 	function handleAddNewLanguage() {}

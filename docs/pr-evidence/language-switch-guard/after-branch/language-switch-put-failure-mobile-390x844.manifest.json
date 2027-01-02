@@ -1,0 +1,35 @@
+{
+	"file": "language-switch-put-failure-mobile-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Switcher after mocked PUT 500 — English restored",
+			"x": 12,
+			"y": 176,
+			"width": 263,
+			"height": 48
+		},
+		{
+			"id": 2,
+			"label": "Error toast after failed language save",
+			"x": 16,
+			"y": 738.75,
+			"width": 358,
+			"height": 89.25
+		},
+		{
+			"id": 3,
+			"label": "Recent word card shows English “hello” (mocked)",
+			"x": 37,
+			"y": 777.5,
+			"width": 316,
+			"height": 400
+		}
+	],
+	"legend": [
+		"1. Switcher shows English again and is enabled after mocked PUT 500 rollback",
+		"2. One error alert toast is visible",
+		"3. Recent words show English “hello”, not German “hallo”"
+	],
+	"overlay": ["mocked local API data — not production"]
+}

@@ -3,5 +3,6 @@
 	"load_error": "Nie udało się wczytać Twoich języków. Spróbuj ponownie w ustawieniach.",
 	"loading": "Wczytywanie języków…",
 	"switching": "Przełączanie…",
+	"switch_timeout": "Przekroczono czas przełączania języka. Przywrócono poprzedni język.",
 	"update_error": "Nie udało się zapisać języka nauki. Spróbuj ponownie."
 }

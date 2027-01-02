@@ -1,0 +1,35 @@
+{
+	"file": "language-switch-pending-mobile-390x844.png",
+	"frames": [
+		{
+			"id": 1,
+			"label": "Learning-language switcher during slow PUT (mocked)",
+			"x": 12,
+			"y": 176,
+			"width": 263,
+			"height": 48
+		},
+		{
+			"id": 2,
+			"label": "Home dashboard card (progress + recent words)",
+			"x": 16,
+			"y": 80,
+			"width": 358,
+			"height": 740
+		},
+		{
+			"id": 3,
+			"label": "Quick actions row including Add words",
+			"x": 32,
+			"y": 280,
+			"width": 326,
+			"height": 136
+		}
+	],
+	"legend": [
+		"1. Switcher shows Switching… while mocked PUT is delayed (2.5s)",
+		"2. Dashboard stays at full opacity — stale English “hello” still shown under German label",
+		"3. Quick actions stay clickable (no main-content guard on main)"
+	],
+	"overlay": ["mocked local API data — not production"]
+}

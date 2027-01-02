@@ -3,5 +3,6 @@
 	"load_error": "Deine Sprachen konnten nicht geladen werden. Versuche es in den Einstellungen erneut.",
 	"loading": "Sprachen werden geladen…",
 	"switching": "Wird gewechselt…",
+	"switch_timeout": "Zeitüberschreitung beim Sprachwechsel. Deine vorherige Sprache wurde wiederhergestellt.",
 	"update_error": "Lernsprache konnte nicht gespeichert werden. Bitte erneut versuchen."
 }
